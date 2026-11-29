@@ -532,6 +532,27 @@
 .whiteboardSurface { border-radius: 14px; }
 .whiteboardCanvas { min-height: 520px; background-color: white; background-image: linear-gradient(#eef2f7 1px, transparent 1px), linear-gradient(90deg, #eef2f7 1px, transparent 1px); background-size: 28px 28px; }
 .whiteboardHint { margin: 8px 2px 0; color: var(--muted); font-size: 11px; }
+.whiteboardCanvas { overflow: hidden; }
+.whiteboardCanvas[data-text-tool=true] canvas { cursor: text; }
+.boardTextHint { margin: 0; padding: 8px 15px; font-size: .82rem; color: #344763; background: #eef2ff; }
+.boardText {
+  position: absolute; z-index: 7; left: var(--note-x); top: var(--note-y);
+  translate: min(0px, calc(var(--board-width) - var(--note-x) - 100%)) min(0px, calc(var(--board-height) - var(--note-y) - 100%));
+  display: flex; align-items: flex-start; width: max-content; max-width: min(100%, 32rem);
+  padding: 4px 30px; border: 1px solid transparent; border-radius: 6px;
+  font: 600 18px/1.45 system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.boardText[data-interactive=false] { pointer-events: none; }
+.boardText[data-interactive=true] { border-color: #bbc8d6; background: #fffffff2; }
+.boardText button, .boardText textarea { font: inherit; color: inherit; border: 0; background: transparent; }
+.boardText textarea { width: min(21rem, calc(var(--board-width) - 72px)); max-height: calc(var(--board-height) - 16px); resize: vertical; padding: 2px; }
+.boardText .editNote { padding: 0; text-align: start; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
+.boardText .editNote, .boardText > span { max-height: calc(var(--board-height) - 16px); overflow: auto; }
+.boardText .moveNote, .boardText .deleteNote { position: absolute; top: 2px; width: 28px; height: 28px; padding: 0; color: #405377; }
+.moveNote { left: 0; cursor: grab; touch-action: none; }
+.moveNote:active { cursor: grabbing; }
+.deleteNote { right: 0; cursor: pointer; }
+.boardText :focus-visible, .whiteboardCanvas canvas:focus-visible { outline: 2px solid #4338ca; outline-offset: -2px; }
 .questionCard { width: min(1180px, 100%); margin: 0 auto; padding: clamp(24px, 3.2vw, 40px); border: 1px solid #bcd4ea; border-radius: 24px; background: rgba(255, 255, 255, .97); box-shadow: 0 22px 70px rgba(24, 65, 107, .13); }
 .questionHeading { padding-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #dce8f2; }
 .questionHeading > strong { padding: 10px 15px; border-radius: 10px; color: var(--blue-dark); background: #dceeff; font-size: clamp(18px, 2vw, 24px); font-weight: 900; letter-spacing: -.035em; white-space: nowrap; }

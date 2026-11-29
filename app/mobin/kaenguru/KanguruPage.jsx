@@ -2,6 +2,7 @@
 
 import learning from '../learning.module.css'
 import SubjectHeader from '../SubjectHeader'
+import BoardText from './BoardText'
 
 import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -24,7 +25,7 @@ const EMPTY_PROGRESS = { version: 3, gradeGroup: '5-6', attempts: {}, practiceDa
 const DRAW_COLORS = ['#ef4444', '#f97316', '#2563eb', '#111827']
 const LEHR_LABELS = {
   mode: 'Lehr-Mode', hint: 'Aufgabe besprechen, markieren und skizzieren',
-  cursor: 'Bedienen', pen: 'Stift', marker: 'Marker', eraser: 'Radierer',
+  cursor: 'Bedienen', pen: 'Stift', marker: 'Marker', eraser: 'Radierer', text: 'Text',
   undo: 'Rückgängig', clear: 'Alles löschen', board: 'Whiteboard',
   closeBoard: 'Whiteboard schließen', addPage: 'Seite hinzufügen', page: 'Seite',
   resetHint: 'Notizen werden bei der nächsten Aufgabe automatisch gelöscht.',
@@ -41,6 +42,7 @@ const DAY_FORMATTER = new Intl.DateTimeFormat('de-DE', {
 function DrawIcon({ name }) {
   const paths = {
     cursor: <path d="m5 3 8 8-4 .8-2 3.2L5 3Z" />,
+    text: <path d="M3 6V3h12v3M9 3v12m-3 0h6" />,
     pen: <path d="m4 14 2.7-.6 7-7-2.1-2.1-7 7L4 14Zm6.6-8.7 2.1 2.1" />,
     marker: <path d="m5 11 6.8-6.8 2 2L7 13H5v-2Zm1.5 2H14" />,
     eraser: <path d="m5.2 12.8-2-2 6.5-6.5a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2l-4.5 4.5h-4Zm4-5.5 3.5 3.5" />,
@@ -56,6 +58,11 @@ function AnnotationSurface({ children, title, blank = false, resetKey, enabled =
   const stageRef = useRef(null)
   const strokesRef = useRef([])
   const drawingRef = useRef(null)
+  const notes = useRef([])
+  const history = useRef([])
+  const [editor, setEditor] = useState(null)
+  const [draftNote, setDraftNote] = useState(null)
+  const nextId = useRef(0)
   const [tool, setTool] = useState(blank ? 'pen' : 'cursor')
   const [color, setColor] = useState(DRAW_COLORS[0])
   const [revision, setRevision] = useState(0)
@@ -69,7 +76,6 @@ function AnnotationSurface({ children, title, blank = false, resetKey, enabled =
     context.save()
     context.scale(ratio, ratio)
     strokesRef.current.forEach(stroke => {
-      if (stroke.points.length < 2) return
       context.beginPath()
       context.globalCompositeOperation = stroke.tool === 'eraser' ? 'destination-out' : 'source-over'
       context.globalAlpha = stroke.tool === 'marker' ? .28 : 1
@@ -78,6 +84,7 @@ function AnnotationSurface({ children, title, blank = false, resetKey, enabled =
       context.lineCap = 'round'
       context.lineJoin = 'round'
       context.moveTo(stroke.points[0].x, stroke.points[0].y)
+      if (stroke.points.length === 1) context.lineTo(stroke.points[0].x + .01, stroke.points[0].y)
       stroke.points.slice(1).forEach(point => context.lineTo(point.x, point.y))
       context.stroke()
     })
@@ -90,6 +97,8 @@ function AnnotationSurface({ children, title, blank = false, resetKey, enabled =
     if (!stage || !canvas) return undefined
     const resize = () => {
       const box = stage.getBoundingClientRect()
+      stage.style.setProperty('--board-width', box.width + 'px')
+      stage.style.setProperty('--board-height', box.height + 'px')
       const ratio = window.devicePixelRatio || 1
       canvas.width = Math.max(1, Math.round(box.width * ratio))
       canvas.height = Math.max(1, Math.round(box.height * ratio))
@@ -102,10 +111,27 @@ function AnnotationSurface({ children, title, blank = false, resetKey, enabled =
     observer.observe(stage)
     return () => observer.disconnect()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [revision])
+  }, [])
+
+  useEffect(() => { redraw() }, [revision])
+
+  useEffect(() => {
+    if (editor === null) return
+    // Touch browsers do not always focus a toolbar button when it is tapped.
+    function finishOutside(event) {
+      const input = stageRef.current?.querySelector('textarea')
+      if (input && event.target !== input) input.blur()
+    }
+    document.addEventListener('pointerdown', finishOutside, true)
+    return () => document.removeEventListener('pointerdown', finishOutside, true)
+  }, [editor])
 
   useEffect(() => {
     strokesRef.current = []
+    notes.current = []
+    history.current = []
+    setEditor(null)
+    setDraftNote(null)
     drawingRef.current = null
     setTool(blank ? 'pen' : 'cursor')
     setRevision(value => value + 1)
@@ -115,32 +141,67 @@ function AnnotationSurface({ children, title, blank = false, resetKey, enabled =
     const box = canvasRef.current.getBoundingClientRect()
     return { x: event.clientX - box.left, y: event.clientY - box.top }
   }
+  function remember() {
+    history.current.push({strokes: strokesRef.current, notes: notes.current})
+    if (history.current.length > 100) history.current.shift()
+  }
+  function changeNotes(changed) {
+    remember()
+    notes.current = changed
+    setRevision(value => value + 1)
+  }
+  function addNote(point) {
+    const note = {...point, id: ++nextId.current, color, text: ''}
+    setDraftNote(note)
+    setEditor(note.id)
+  }
+  function finishNote(note, text) {
+    if (text.trim() && text !== note.text) {
+      const updated = {...note, text}
+      changeNotes(note.id === draftNote?.id ? [...notes.current, updated] : notes.current.map(n=>n.id===note.id ? updated : n))
+    } else if (!text.trim() && note.text) changeNotes(notes.current.filter(n=>n.id!==note.id))
+    setEditor(null)
+    setDraftNote(null)
+  }
   const startDrawing = event => {
-    if (tool === 'cursor') return
+    if (tool === 'cursor' || event.button !== 0 || !event.isPrimary) return
     event.preventDefault()
+    if (tool === 'text') {
+      stageRef.current.querySelector('textarea')?.blur()
+      addNote(pointFromEvent(event))
+      return
+    }
     event.currentTarget.setPointerCapture(event.pointerId)
     const stroke = { tool, color, points: [pointFromEvent(event)] }
-    strokesRef.current.push(stroke)
+    remember()
+    strokesRef.current = [...strokesRef.current, stroke]
     drawingRef.current = stroke
+    redraw()
   }
   const moveDrawing = event => {
-    if (!drawingRef.current) return
+    if (!drawingRef.current || !event.isPrimary) return
     event.preventDefault()
     drawingRef.current.points.push(pointFromEvent(event))
     redraw()
   }
   const stopDrawing = event => {
-    if (!drawingRef.current) return
+    if (!drawingRef.current || !event.isPrimary) return
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
     drawingRef.current = null
     setRevision(value => value + 1)
   }
   const undo = () => {
-    strokesRef.current.pop()
+    const previous = history.current.pop()
+    if (!previous) return
+    strokesRef.current = previous.strokes
+    notes.current = previous.notes
     setRevision(value => value + 1)
   }
   const clear = () => {
+    if (!notes.current.length && !strokesRef.current.length) return
+    remember()
     strokesRef.current = []
+    notes.current = []
     setRevision(value => value + 1)
   }
 
@@ -151,19 +212,27 @@ function AnnotationSurface({ children, title, blank = false, resetKey, enabled =
       <div className={styles.annotationToolbar} aria-label={title}>
         <strong>{title}</strong>
         <div className={styles.annotationTools}>
-          {['cursor', 'pen', 'marker', 'eraser'].map(name => blank && name === 'cursor' ? null : (
-            <button key={name} type="button" className={tool === name ? styles.annotationToolActive : ''} onClick={() => setTool(name)} title={LEHR_LABELS[name]} aria-label={LEHR_LABELS[name]}><DrawIcon name={name} /><span>{LEHR_LABELS[name]}</span></button>
+          {(blank ? ['pen','marker','text','eraser'] : ['cursor','pen','marker','eraser']).map(name => (
+            <button key={name} type="button" aria-pressed={tool===name} className={tool === name ? styles.annotationToolActive : ''} onClick={() => setTool(name)} title={LEHR_LABELS[name]} aria-label={LEHR_LABELS[name]}><DrawIcon name={name} /><span>{LEHR_LABELS[name]}</span></button>
           ))}
           <div className={styles.colorChoices} aria-label="Farbe">
             {DRAW_COLORS.map(value => <button key={value} type="button" className={color === value ? styles.colorActive : ''} style={{ '--draw-color': value }} onClick={() => setColor(value)} aria-label={value} />)}
           </div>
-          <button type="button" onClick={undo} title={LEHR_LABELS.undo} aria-label={LEHR_LABELS.undo}><DrawIcon name="undo" /></button>
+          <button type="button" disabled={!history.current.length && !editor} onClick={undo} title={LEHR_LABELS.undo} aria-label={LEHR_LABELS.undo}><DrawIcon name="undo" /></button>
           <button type="button" onClick={clear} title={LEHR_LABELS.clear} aria-label={LEHR_LABELS.clear}><DrawIcon name="trash" /></button>
         </div>
       </div>
-      <div ref={stageRef} className={`${styles.annotationStage} ${blank ? styles.whiteboardCanvas : ''}`}>
+      {tool==='text' && <p className={styles.boardTextHint}>Auf eine freie Stelle tippen und schreiben. Am Griff verschieben, zum Bearbeiten auf den Text tippen.</p>}
+      <div ref={stageRef} data-text-tool={tool==='text'} className={`${styles.annotationStage} ${blank ? styles.whiteboardCanvas : ''}`}>
         {children}
-        <canvas ref={canvasRef} className={`${styles.drawingCanvas} ${tool === 'cursor' ? styles.canvasPassive : ''}`} onPointerDown={startDrawing} onPointerMove={moveDrawing} onPointerUp={stopDrawing} onPointerCancel={stopDrawing} />
+        <canvas ref={canvasRef} className={`${styles.drawingCanvas} ${tool === 'cursor' ? styles.canvasPassive : ''}`} onPointerDown={startDrawing} onPointerMove={moveDrawing} onPointerUp={stopDrawing} onPointerCancel={stopDrawing}
+          tabIndex={tool==='text'?0:undefined} aria-label={tool==='text'?'Text einfügen (Eingabetaste)':undefined}
+          onKeyDown={e=>{if(tool==='text' && e.key==='Enter'){e.preventDefault();addNote({x:32,y:32})}}}/>
+        {blank && (draftNote ? [...notes.current,draftNote] : notes.current).map(note=><BoardText key={note.id}
+          note={note} stage={stageRef} interactive={tool==='text'} editing={editor===note.id}
+          onEdit={()=>setEditor(note.id)} onFinish={text=>finishNote(note,text)}
+          onMove={point=>{if(point.x!==note.x || point.y!==note.y) changeNotes(notes.current.map(n=>n.id===note.id?{...n,...point}:n))}}
+          onRemove={()=>changeNotes(notes.current.filter(n=>n.id!==note.id))}/>)}
       </div>
     </section>
   )
@@ -506,7 +575,7 @@ function QuizView({ session, attempts, onRecord, onToggleReview, onExit }) {
     function handleKeyDown(event) {
       if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
       const target = event.target
-      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"], [data-whiteboard]')) return
 
       const pressed = event.key.toUpperCase()
       const option = question.options.find((candidate, optionIndex) => (
@@ -569,7 +638,7 @@ function QuizView({ session, attempts, onRecord, onToggleReview, onExit }) {
       <div className={`${styles.lehrBanner} ${teaching ? '' : styles.quizToolsBanner}`}>
         <div><strong>{teaching ? LEHR_LABELS.mode : 'Lösungsbereich'}</strong><span>{teaching ? LEHR_LABELS.hint : 'Schreibe direkt auf die Aufgabe oder nutze das Whiteboard. Zum Antworten „Bedienen“ wählen.'}</span></div>
         <span className={styles.keyboardHint}>Tastatur: A–E oder 1–5 · Enter: prüfen / weiter</span>
-        <button type="button" className={whiteboardOpen ? styles.whiteboardToggleActive : ''} onClick={() => setWhiteboardOpen(value => !value)}><DrawIcon name="board" />{whiteboardOpen ? LEHR_LABELS.closeBoard : LEHR_LABELS.board}</button>
+        <button type="button" data-whiteboard aria-expanded={whiteboardOpen} className={whiteboardOpen ? styles.whiteboardToggleActive : ''} onClick={() => setWhiteboardOpen(value => !value)}><DrawIcon name="board" />{whiteboardOpen ? LEHR_LABELS.closeBoard : LEHR_LABELS.board}</button>
       </div>
       <AnnotationSurface title={teaching ? LEHR_LABELS.mode : 'Auf der Aufgabe lösen'} resetKey={question.id}>
         <article className={styles.questionCard}>
@@ -647,8 +716,7 @@ function QuizView({ session, attempts, onRecord, onToggleReview, onExit }) {
         ) : null}
         </article>
       </AnnotationSurface>
-      {whiteboardOpen ? (
-        <section className={styles.whiteboardWrap}>
+        <section data-whiteboard hidden={!whiteboardOpen} className={styles.whiteboardWrap}>
           <div className={styles.whiteboardTabs}>
             {whiteboardPages.map(page => <button key={page} type="button" className={activeWhiteboardPage === page ? styles.whiteboardTabActive : ''} onClick={() => setActiveWhiteboardPage(page)}>{LEHR_LABELS.page} {page}</button>)}
             <button type="button" className={styles.addWhiteboardPage} onClick={addWhiteboardPage}>＋ {LEHR_LABELS.addPage}</button>
@@ -660,7 +728,6 @@ function QuizView({ session, attempts, onRecord, onToggleReview, onExit }) {
           ))}
           <p className={styles.whiteboardHint}>{LEHR_LABELS.resetHint}</p>
         </section>
-      ) : null}
     </main>
   )
 }
