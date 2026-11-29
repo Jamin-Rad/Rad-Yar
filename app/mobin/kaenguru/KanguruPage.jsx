@@ -531,6 +531,61 @@ function SetupDialog({ type, gradeGroup, attempts, onClose, onStart, onGradeChan
   )
 }
 
+function RoundResult({session, questions, answers, onExit}) {
+  const heading = useRef(null)
+  useEffect(() => {
+    heading.current?.focus({preventScroll: true})
+    window.scrollTo(0, 0)
+  }, [])
+
+  const selectedById = new Map(answers.map(answer => [answer.id, answer.selected]))
+  const rows = questions.map(question => {
+    const selected = selectedById.get(question.id)
+    return {question, selected, correct: selected === question.correct}
+  })
+  const right = rows.filter(row => row.correct).length
+  const total = rows.length
+  const percent = total ? right / total * 100 : 0
+  const formatted = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 1}).format(percent)
+
+  return <main className={styles.quizPage} lang="de" dir="ltr">
+    <div className={styles.resultLayout}>
+      <header className={styles.resultHeader}>
+        <div><p>{session.label}</p><h1 ref={heading} tabIndex={-1}>{session.teaching ? 'Auswertung im Lehr-Mode' : 'Dein Ergebnis'}</h1></div>
+        <button type="button" onClick={onExit}>Zur Übersicht <ArrowIcon /></button>
+      </header>
+      <section className={styles.scorePanel} aria-label="Ergebnis der Runde">
+        <div className={styles.scoreSummary}><strong>{formatted} %</strong><span>richtig gelöst</span></div>
+        <div className={styles.scoreBreakdown}>
+          <h2>{right} von {total} {total === 1 ? 'Aufgabe' : 'Aufgaben'} richtig</h2>
+          <div className={styles.scoreBar} aria-hidden="true"><i style={{width: percent + '%'}} /></div>
+          <div className={styles.scoreLegend}><span>✓ Richtig <b>{right}</b></span><span>× Falsch <b>{total - right}</b></span></div>
+        </div>
+      </section>
+      <section className={styles.resultList} aria-label="Aufgaben dieser Runde">
+        <h2>Deine Antworten</h2>
+        {rows.map(({question, selected, correct}) => <details key={question.id}>
+          <summary>
+            <span><b>{question.year} · Aufgabe {question.part}{question.number}</b><small>{question.topic}</small></span>
+            <strong data-correct={correct}>{correct ? '✓ Richtig' : '× Falsch'}</strong>
+          </summary>
+          <div className={styles.resultDetail}>
+            <p>{question.question}</p>
+            {question.image && <Image src={question.image} alt={question.imageAlt || ''} width={600} height={300} unoptimized />}
+            <dl>{(correct ? [['Deine Antwort', selected]] : [['Deine Antwort', selected], ['Richtige Antwort', question.correct]]).map(([label,id]) => {
+              const option = question.options.find(item => item.id === id)
+              return <div key={label}><dt>{label}</dt><dd>{id} · {option?.text}
+                {option?.image && <Image src={option.image} alt={option.text} width={200} height={90} unoptimized />}</dd></div>
+            })}</dl>
+            <h3>Lösungsweg</h3>
+            {question.solutionSteps?.length ? <ol>{question.solutionSteps.map((step,i)=><li key={i}>{step}</li>)}</ol> : <p>{question.solution}</p>}
+          </div>
+        </details>)}
+      </section>
+    </div>
+  </main>
+}
+
 function QuizView({ session, attempts, onRecord, onToggleReview, onExit }) {
   const questionsById = useMemo(() => new Map(KANGURU_QUESTIONS.map(question => [question.id, question])), [])
   const questions = useMemo(() => session.ids.map(id => questionsById.get(id)).filter(Boolean), [questionsById, session.ids])
@@ -601,7 +656,6 @@ function QuizView({ session, attempts, onRecord, onToggleReview, onExit }) {
 
   const correct = checked && selected === question.correct
   const marked = Boolean(attempts[question.id]?.needsReview)
-  const score = answers.filter(answer => answer.correct).length
   const hasVisualOptions = question.options.some(option => option.image)
 
   const addWhiteboardPage = () => {
@@ -610,22 +664,7 @@ function QuizView({ session, attempts, onRecord, onToggleReview, onExit }) {
     setActiveWhiteboardPage(nextPage)
   }
 
-  if (finished) return (
-    <main className={styles.quizPage} lang="de" dir="ltr">
-      <section className={styles.resultCard}>
-        <span className={styles.resultRing}>{score}<small>/{questions.length}</small></span>
-        <h1>{teaching ? 'Lehr-Mode beendet' : 'Dein Ergebnis'}</h1>
-        <p>{teaching
-          ? 'Alle Notizen und Whiteboards dieses Durchgangs wurden verworfen.'
-          : score === questions.length
-          ? 'Stark – alle Aufgaben sind richtig.'
-          : questions.length - score === 1
-            ? 'Eine Aufgabe kannst du später noch einmal wiederholen.'
-            : `${questions.length - score} Aufgaben kannst du später noch einmal wiederholen.`}</p>
-        <button type="button" onClick={onExit}>Zurück zum Känguru-Weg</button>
-      </section>
-    </main>
-  )
+  if (finished) return <RoundResult session={session} questions={questions} answers={answers} onExit={onExit} />
 
   return (
     <main className={styles.quizPage} lang="de" dir="ltr">
