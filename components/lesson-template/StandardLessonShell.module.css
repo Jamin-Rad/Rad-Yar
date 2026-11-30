@@ -272,7 +272,19 @@
   }
   :global(html[data-theme='dark']) .page:is([data-lesson-shell='/thorax/kardio/arvc'],[data-lesson-shell='/mamma/bildgebung/mrt/basics']) :is(.primaryAction,.continueButton,.readButtonDone,.lessonCompleteButtonDone,.activeSideItem .sideIcon,.takeHomeSection .sectionIcon) {
     color: #fff;
-    background: #225d77;
+    background: var(--dark-action-fill, #225d77);
+  }
+  :global(html[data-theme='dark']) .page[data-lesson-shell='/mamma/bildgebung/mrt/basics'] {
+    --paper: #251e29 !important;
+    --canvas: #1b1721 !important;
+    --ink: #fbf2f7 !important;
+    --body: #e3d6df !important;
+    --muted: #c1aeba !important;
+    --line: #524250 !important;
+    --lesson-accent-strong: #f5abc6 !important;
+    --lesson-accent-soft: #442b3c !important;
+    --lesson-secondary-strong: #9cdae1 !important;
+    --dark-action-fill: #863557;
   }
   :global(html[data-theme='dark']) .page[data-lesson-shell='/mamma/bildgebung/mrt/basics'] .section:not(.takeHomeSection) .sectionIcon {
     background: var(--lesson-accent-soft);

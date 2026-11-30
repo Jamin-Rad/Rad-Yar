@@ -1,60 +1,32 @@
-.page :global([data-lesson-hero]) {
-  grid-template-columns: minmax(0, 1fr) minmax(350px, min(52%, 620px));
-  align-items: center;
-  gap: clamp(24px, 5vw, 72px);
-  padding-block-end: 20px;
-}
-
-.page :global([data-lesson-hero]) h1 {
-  align-self: center;
-  margin-block-start: 0;
-}
-
 .page :global([data-lesson-hero]) figure {
-  height: auto;
-  pointer-events: auto;
+  height: clamp(200px, 20vw, 290px);
 }
 
-.heroScan {
-  overflow: hidden;
-  border: 1px solid #ffffff36;
-  border-radius: 12px;
-  background: #0c1118;
-  color: #e4edf5;
-}
-
-.scanLabels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  font-size: .85rem;
-  font-weight: 650;
-  text-align: center;
-}
-
-.scanLabels span { padding: .6rem .25rem; }
-.scanLabels span + span { border-inline-start: 1px solid #ffffff36; }
-.scanLabels b { margin-inline-end: .25em; color: #abe2e4; }
-
-.page .heroScan img {
-  display: block;
-  width: 100%;
-  height: auto;
+.page :global([data-lesson-hero]) figure img {
+  object-fit: contain;
+  object-position: right center;
+  mask-image: var(--lesson-hero-image);
+  mask-mode: luminance;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: right center;
+  filter: brightness(1.4);
   transform: none;
 }
 
-.scanCredit { margin: 0; padding: .5rem .75rem; color: #bbc9d7; font-size: .75rem; text-align: center; }
-.scanCredit a { color: inherit; text-underline-offset: .18em; }
-.scanCredit a:focus-visible { outline: 2px solid #abe2e4; outline-offset: 3px; }
-
 .chapter {
   color: var(--body);
-  line-height: 1.65;
+  line-height: 1.75;
 }
+
+.chapter > p:first-child { font-size: 1.06rem; }
+.chapter :is(h3, dt) { font-family: var(--font-display); }
+.page[dir='rtl'] .chapter :is(h3, dt) { font-family: inherit; }
 
 .chapter :is(h3, dt, strong) { color: var(--ink); }
 .chapter :is(p, dl, ol, figure) { margin: 0; }
 .chapter :is(p, dl, ol, figure) + :is(p, dl, ol, figure, details, aside, div) { margin-block-start: 1rem; }
-.chapter h3 { margin: 0 0 .4rem; font-size: 1.1rem; line-height: 1.35; }
+.chapter h3 { margin: 0 0 .55rem; font-size: 1.3rem; line-height: 1.35; }
 .chapter a { color: var(--lesson-accent-strong); text-underline-offset: .15em; }
 .chapter :is(button, summary, [tabindex], a):focus-visible {
   outline: 2px solid var(--lesson-accent-strong);
@@ -66,11 +38,11 @@
   grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.5fr);
   align-items: start;
   gap: .4rem 1rem;
-  padding: .8rem 0;
+  padding: 1rem 0;
   border-block-end: 1px solid var(--line);
 }
 
-.findingRows dt { font-weight: 750; line-height: 1.45; }
+.findingRows dt { font-size: 1.12rem; font-weight: 750; line-height: 1.45; }
 .findingRows dd { min-width: 0; margin: 0; }
 .compareIntro > div { grid-template-columns: 3rem minmax(0, 1fr); }
 
@@ -87,16 +59,16 @@
 .disclosure ul { padding-inline-start: 1.25rem; }
 
 .note {
-  padding: .75rem 1rem;
-  border-inline-start: 3px solid var(--lesson-accent);
-  border-radius: 4px;
-  background: var(--canvas);
+  padding: 1rem 1.25rem;
+  border-inline-start: 4px solid var(--lesson-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--lesson-accent-soft) 50%, var(--paper));
 }
 
 .tabBox {
   overflow: clip;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--paper);
 }
 
@@ -250,19 +222,11 @@
 .page[dir='rtl'] .operator { transform: translateX(50%); }
 
 @media (max-width: 760px) {
-  .page :global([data-lesson-hero]) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .page :global([data-lesson-hero]) h1 { font-size: clamp(26px, 6.5vw, 34px); }
+  .page :global([data-lesson-hero]) { grid-template-columns: minmax(0, 1fr) minmax(135px, 42%); }
+  .page :global([data-lesson-hero]) figure { height: clamp(132px, 30vw, 175px); }
   .findingRows > div { grid-template-columns: minmax(0, 1fr); }
   .compareIntro > div { grid-template-columns: 2.5rem minmax(0, 1fr); }
   .tabList button { flex: 1 1 4rem; padding-inline: 5px; }
   .workflow > li { grid-template-columns: 1.75rem minmax(0, 1fr); gap: .55rem; }
   .stepNumber { width: 1.65rem; height: 1.65rem; font-size: .85rem; }
-}
-
-@media print {
-  .page :global([data-lesson-hero]) { grid-template-columns: 1fr 180px; }
 }

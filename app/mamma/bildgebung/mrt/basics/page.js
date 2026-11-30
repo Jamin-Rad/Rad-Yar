@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { BPE_CATEGORIES, FGT_CATEGORIES, INDICATIONS, SECTIONS, SEQUENCES, WORKFLOW, translate } from './content'
@@ -9,8 +8,10 @@ import styles from './page.module.css'
 
 const LESSON_PATH = '/mamma/bildgebung/mrt/basics'
 const THEME = {
-  backgroundImage: '/andarun-galaxy-v3.png', accent: '#417e89', accentStrong: '#24515b',
-  accentSoft: '#e4f1f1', secondary: '#bb8a5b', secondaryStrong: '#785032', heroBase: '#122630',
+  backgroundImage: '/andarun-galaxy-v3.png',
+  heroImage: '/mamma/mrt/basics-sagittal-illustration.webp',
+  accent: '#e45a88', accentStrong: '#7a2348', accentSoft: '#f4dce6',
+  secondary: '#73c5cf', secondaryStrong: '#257985', heroBase: '#0c0b13',
 }
 const SECTION_ICONS = {
   target: 'M12 2v3m0 14v3M2 12h3m14 0h3M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
@@ -22,21 +23,6 @@ const SECTION_ICONS = {
 
 function renderSectionIcon(name) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={SECTION_ICONS[name]} /></svg>
-}
-
-function BreastMriHeader({ tx }) {
-  return <div className={styles.heroScan}>
-    <div className={styles.scanLabels} dir="ltr">
-      <span><b>A</b> <bdi>{tx('Axiale Subtraktion')}</bdi></span>
-      <span><b>B</b> <bdi>{tx('Axiale MIP')}</bdi></span>
-    </div>
-    <Image src="/mamma/mrt/basics-subtraction-mip.webp" alt={tx('Axiale Mamma-MRT mit Subtraktion (A) und MIP (B)')}
-      width={1600} height={502} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 52vw, 620px" priority data-no-zoom />
-    <p className={styles.scanCredit} dir="ltr">
-      <a href="https://doi.org/10.3390/cancers16112122">Washington et al. (2024), Fig. 2</a>
-      <span aria-hidden="true"> · </span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-    </p>
-  </div>
 }
 
 const CLINICAL_NOTES = {
@@ -176,8 +162,8 @@ export default function MammaMrtBasicsPage() {
   const sections = SECTIONS.map(section => ({ ...section, label: tx(section.label), emphasis: section.id === 'prinzip' }))
 
   return <StandardLessonShell
-    lessonId={LESSON_PATH} lang={lang} title={<>{tx('Mamma-MRT')}:<br />{tx('Basics')}</>}
-    heroVisual={<BreastMriHeader tx={tx} />}
+    lessonId={LESSON_PATH} lang={lang} title={tx('Mamma-MRT: Basics')}
+    heroImageAlt={tx('Schema: drei sagittale Schichten der Mamma-MRT')}
     author="Dr. Zia" className={styles.page} theme={THEME} syncHashNavigation
     breadcrumbs={[{ label: 'RadYar', href: localize('/') }, { label: tx('Mamma'), href: localize('/lernen/mamma') }, { label: `${tx('Mamma-MRT')} · ${tx('Basics')}` }]}
     sections={sections} labels={{ contents: tx('Inhaltsverzeichnis'), takeHome: tx('Take-Home Message') }} renderIcon={renderSectionIcon}
