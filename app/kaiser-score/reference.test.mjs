@@ -1,6 +1,31 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ADC_LIMITS, adcRelation, scoreReference } from './reference.mjs'
+import { ADC_LIMITS, adcRelation, resolvePath, scoreReference } from './reference.mjs'
+
+test('all 11 web decision paths reproduce the native Kaiser scores', () => {
+  const cases = [
+    ['no', 'persistent', 'margin', 'circumscribed'],
+    ['no', 'plateau', 'margin', 'circumscribed'],
+    ['no', 'persistent', 'margin', 'irregular'],
+    ['no', 'washout', 'enhancement', 'homogeneous'],
+    ['no', 'plateau', 'margin', 'irregular'],
+    ['yes', 'persistent'],
+    ['yes', 'plateau', 'edema', 'absent'],
+    ['no', 'washout', 'enhancement', 'heterogeneous'],
+    ['yes', 'washout', 'edema', 'absent'],
+    ['yes', 'plateau', 'edema', 'present'],
+    ['yes', 'washout', 'edema', 'present'],
+  ]
+  assert.deepEqual(resolvePath({ quality: 'qualityNo' }), { qualityIssue: true })
+  for (const [index, [root, curve, question, answer]] of cases.entries()) {
+    const answers = { quality: 'qualityYes', root, curve }
+    if (question) {
+      assert.deepEqual(resolvePath(answers), { question })
+      answers[question] = answer
+    }
+    assert.deepEqual(resolvePath(answers), { score: index + 1 })
+  }
+})
 
 test('the published reference covers all 11 scores and rejects invalid scores', () => {
   assert.deepEqual(Array.from({ length: 11 }, (_, i) => scoreReference(i + 1).label), [

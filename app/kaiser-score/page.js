@@ -3,15 +3,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { QRCodeSVG } from 'qrcode.react'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { useTheme } from '@/providers/ThemeProvider'
 import { useCalculatorAnalytics } from '@/hooks/useCalculatorAnalytics'
 import { Birads4AdcGate } from './AdcAssessment'
-import { CLAUSER_URL, scoreReference } from './reference.mjs'
+import { CLAUSER_URL, resolvePath, scoreReference } from './reference.mjs'
 import styles from './page.module.css'
-
-const KAISER_SCORE_URL = 'https://www.rad-yar.com/kaiser-score'
 
 const COPY = {
   de: {
@@ -32,23 +29,22 @@ const COPY = {
       homogeneous: ['Homogen', 'Gleichmäßige interne Kontrastaufnahme'], heterogeneous: ['Heterogen oder Rim', 'Inklusive Clustered-ring Enhancement'],
       absent: ['Nicht vorhanden', 'Kein suspektes perifokales oder ipsilaterales Ödem'], present: ['Vorhanden', 'Perifokal oder diffus ipsilateral'],
     },
-    reportOptions: {
-      no: 'keine spikulierten Ausläufer', yes: 'spikulierte Ausläufer', persistent: 'einen persistierenden Kurvenverlauf', plateau: 'einen Plateauverlauf', washout: 'einen Wash-out-Verlauf', circumscribed: 'einen umschriebenen Rand', irregular: 'einen irregulären Rand', homogeneous: 'homogenes internes Enhancement', heterogeneous: 'heterogenes oder randständiges internes Enhancement', absent: 'kein suspektes perifokales Ödem', present: 'perifokales oder diffuses ipsilaterales Ödem',
-    },
     pathLabels: { quality: 'Bildqualität', root: 'Root Sign', curve: 'Kurve', margin: 'Rand', enhancement: 'Enhancement', edema: 'Ödem' },
     ladder: 'Wahrscheinlichkeits-Skala', low: 'Niedrige Wahrscheinlichkeit', intermediate: 'Intermediäre Wahrscheinlichkeit', high: 'Hohe Wahrscheinlichkeit',
     result: 'Ergebnis', corresponds: 'Publizierte Zuordnung',
-    report: 'Befundtext', finding: 'Befund', assessment: 'Beurteilung', copy: 'Befundtext kopieren', copied: 'Kopiert',
     back: 'Zurück', restart: 'Neu beginnen', continue: 'Weiter',
     qualityStop: 'Keine verlässliche Kaiser-Score-Berechnung möglich', qualityStopText: 'Der Kaiser-Score setzt eine diagnostisch ausreichende Bildqualität sowie zuverlässig beurteilbare Morphologie und Kontrastmittelkinetik voraus.',
     disclaimer: 'Nur für Fachpersonal. Das Ergebnis hängt von der korrekten Interpretation morphologischer Merkmale ab. Der Score ist keine Diagnose oder automatische BI-RADS-Zuordnung; klinischer und zeitlicher Kontext, Voraufnahmen und weitere Bildgebung bestimmen die abschließende Beurteilung.',
     source: 'Baltzer et al. · Insights Imaging · 2018', adcSource: 'Clauser et al. · Clin Cancer Res · 2021', by: 'Ein Tool von', developed: 'Entwickelt von Dr. Zia',
-    rangeLabels: { low: 'niedriger Score-Bereich (1–4)', intermediate: 'mittlerer Score-Bereich (5–7)', high: 'hoher Score-Bereich (8–11)' },
-    contextReminder: 'Die endgültige BI-RADS-Kategorie und das Vorgehen ergeben sich aus Morphologie, Klinik, Voruntersuchungen und Verlauf.',
-    lowMapping: 'Der Kaiser Score allein unterscheidet nicht zwischen BI-RADS 2 und 3.',
-    addAdc: 'ADC ergänzen',
-    findingLead: 'In der Mamma-MRT zeigt die anreichernde Läsion', assessmentLead: 'Nach dem Kaiser-Entscheidungsbaum ergibt sich',
-    adcMeasured: 'Der ergänzend bestimmte ADC-Wert beträgt',
+    contextReminder: 'Die endgültige BI-RADS-Kategorie ergibt sich aus dem Gesamtbefund, dem klinischen Kontext und dem Verlauf.',
+    mappingDescription: {
+      low: 'Benigne / wahrscheinlich benigne. Der Kaiser Score allein unterscheidet nicht zwischen BI-RADS 2 und 3.',
+      intermediate: 'Suspekte Kategorie für diese beispielhafte Kriterienkombination.',
+      high: 'Hochgradig malignitätsverdächtige Kategorie für diese beispielhafte Kriterienkombination.',
+    },
+    categoryRange: 'BI-RADS-Kategoriebereich · kein individuelles Risiko',
+    path: 'Entscheidungspfad', optionalADC: 'Optionaler ADC', addAdc: 'ADC zusätzlich beurteilen?', editAdc: 'ADC ändern',
+    yes: 'Ja', no: 'Nein',
     adcResult: {
       below: ['Malignitätsverdacht bleibt bestehen', 'Ein ADC unter 1,5 × 10⁻³ mm²/s bestätigt keine Malignität. In der Studie lagen auch 190 von 282 benignen Läsionen unter diesem Grenzwert.'],
       at: ['ADC liegt genau am Studiengrenzwert', 'Der Wert entspricht genau 1,5 × 10⁻³ mm²/s. In der Studie war eine Malignität ab diesem Wert weniger wahrscheinlich, aber nicht ausgeschlossen.'],
@@ -56,8 +52,6 @@ const COPY = {
     },
     adcException: 'Auch 14 von 414 malignen Läsionen erreichten oder überschritten den Studiengrenzwert.',
     adcCaution: 'Achtung: Der ADC allein entscheidet nicht, ob eine Biopsie erforderlich ist. Kaiser Score und BI-RADS-Referenzgruppe bleiben unverändert.',
-    recommend: 'Weiterempfehlen', recommendHint: 'Kaiser Score mit Kolleginnen und Kollegen teilen', shareTitle: 'Kaiser Score weitergeben',
-    shareText: 'QR-Code scannen oder den direkten Link versenden.', scanLabel: 'Direkt zum Kaiser-Score-Rechner', whatsapp: 'Über WhatsApp teilen', copyLink: 'Link kopieren', linkCopied: 'Link kopiert',
     theme: 'Hell-/Dunkelmodus wechseln',
   },
   en: {
@@ -78,23 +72,22 @@ const COPY = {
       homogeneous: ['Homogeneous', 'Uniform internal enhancement'], heterogeneous: ['Heterogeneous or rim', 'Includes clustered-ring enhancement'],
       absent: ['Absent', 'No suspicious perifocal or ipsilateral edema'], present: ['Present', 'Perifocal or diffuse ipsilateral'],
     },
-    reportOptions: {
-      no: 'no spiculated extensions', yes: 'spiculated extensions', persistent: 'a persistent enhancement curve', plateau: 'a plateau enhancement curve', washout: 'a wash-out enhancement curve', circumscribed: 'a circumscribed margin', irregular: 'an irregular margin', homogeneous: 'homogeneous internal enhancement', heterogeneous: 'heterogeneous or rim internal enhancement', absent: 'no suspicious perifocal edema', present: 'perifocal or diffuse ipsilateral edema',
-    },
     pathLabels: { quality: 'Image quality', root: 'Root sign', curve: 'Curve', margin: 'Margin', enhancement: 'Enhancement', edema: 'Edema' },
     ladder: 'Probability scale', low: 'Low likelihood', intermediate: 'Intermediate likelihood', high: 'High likelihood',
     result: 'Result', corresponds: 'Published mapping',
-    report: 'Report text', finding: 'Findings', assessment: 'Assessment', copy: 'Copy report text', copied: 'Copied',
     back: 'Back', restart: 'Start again', continue: 'Next',
     qualityStop: 'A reliable Kaiser Score cannot be calculated', qualityStopText: 'The Kaiser Score requires diagnostic image quality with reliably assessable morphology and enhancement kinetics.',
     disclaimer: 'For professionals only. The result depends on correct interpretation of morphology. The score is neither a diagnosis nor an automatic BI-RADS assignment; clinical and temporal context, prior imaging and other findings determine the final assessment.',
     source: 'Baltzer et al. · Insights Imaging · 2018', adcSource: 'Clauser et al. · Clin Cancer Res · 2021', by: 'A tool by', developed: 'Developed by Dr. Zia',
-    rangeLabels: { low: 'lower score range (1–4)', intermediate: 'middle score range (5–7)', high: 'higher score range (8–11)' },
-    contextReminder: 'Final BI-RADS assessment and management require morphology, clinical findings, prior examinations and interval change.',
-    lowMapping: 'The Kaiser Score alone does not distinguish BI-RADS 2 from 3.',
-    addAdc: 'Add ADC',
-    findingLead: 'On breast MRI, the enhancing lesion demonstrates', assessmentLead: 'Following the Kaiser decision tree, the result is',
-    adcMeasured: 'The additionally measured ADC value is',
+    contextReminder: 'The final BI-RADS category depends on the overall findings, clinical context and change over time.',
+    mappingDescription: {
+      low: 'Benign / probably benign. The Kaiser Score alone does not distinguish BI-RADS 2 from 3.',
+      intermediate: 'Suspicious category for this example combination of criteria.',
+      high: 'Highly suggestive of malignancy for this example combination of criteria.',
+    },
+    categoryRange: 'BI-RADS category range · not individual risk',
+    path: 'Decision path', optionalADC: 'Optional ADC', addAdc: 'Interpret ADC as well?', editAdc: 'Edit ADC',
+    yes: 'Yes', no: 'No',
     adcResult: {
       below: ['Suspicion of malignancy remains', 'An ADC below 1.5 × 10⁻³ mm²/s does not confirm malignancy. In the study, 190 of 282 benign lesions also fell below this cutoff.'],
       at: ['ADC is exactly at the study cutoff', 'The measured value is exactly 1.5 × 10⁻³ mm²/s. In the study, malignancy was less likely at or above this value, but was not ruled out.'],
@@ -102,8 +95,6 @@ const COPY = {
     },
     adcException: 'In the study, 14 of 414 malignant lesions also met or exceeded the cutoff.',
     adcCaution: 'Caution: ADC alone does not determine whether a biopsy is needed. The Kaiser Score and BI-RADS reference group remain unchanged.',
-    recommend: 'Recommend', recommendHint: 'Share the Kaiser Score with colleagues', shareTitle: 'Share the Kaiser Score',
-    shareText: 'Scan the QR code or send the direct link.', scanLabel: 'Open the Kaiser Score calculator', whatsapp: 'Share via WhatsApp', copyLink: 'Copy link', linkCopied: 'Link copied',
     theme: 'Toggle light and dark theme',
   },
 }
@@ -112,21 +103,6 @@ const OPTION_SETS = {
   quality: ['qualityNo', 'qualityYes'],
   root: ['no', 'yes'], curve: ['persistent', 'plateau', 'washout'], margin: ['circumscribed', 'irregular'],
   enhancement: ['homogeneous', 'heterogeneous'], edema: ['absent', 'present'],
-}
-
-function resolvePath(answers) {
-  if (!answers.quality) return { question: 'quality' }
-  if (answers.quality === 'qualityNo') return { qualityIssue: true }
-  if (!answers.root) return { question: 'root' }
-  if (!answers.curve) return { question: 'curve' }
-  if (answers.root === 'no') {
-    if (answers.curve === 'persistent') return answers.margin ? { score: answers.margin === 'irregular' ? 3 : 1 } : { question: 'margin' }
-    if (answers.curve === 'plateau') return answers.margin ? { score: answers.margin === 'irregular' ? 5 : 2 } : { question: 'margin' }
-    return answers.enhancement ? { score: answers.enhancement === 'heterogeneous' ? 8 : 4 } : { question: 'enhancement' }
-  }
-  if (answers.curve === 'persistent') return { score: 6 }
-  if (!answers.edema) return { question: 'edema' }
-  return { score: answers.curve === 'plateau' ? (answers.edema === 'present' ? 10 : 7) : (answers.edema === 'present' ? 11 : 9) }
 }
 
 function ArrowIcon({ reverse = false }) {
@@ -138,14 +114,6 @@ function ThemeIcons() {
     <svg className={styles.sunIcon} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
     <svg className={styles.moonIcon} viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.2A8.7 8.7 0 0 1 8.8 3.9 8.8 8.8 0 1 0 20.1 15.2Z"/></svg>
   </>
-}
-
-function ShareIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>
-}
-
-function WhatsAppIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.7Z"/><path d="M9 8.2c.2-.4.5-.4.8-.4.2 0 .4 0 .6.5l.8 1.8c.1.3 0 .5-.2.7l-.6.7c-.2.2-.1.4 0 .6.7 1.2 1.6 2.1 2.9 2.7.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.5.3.5.5 0 .3-.2 1.4-1 2-.7.6-1.6.8-2.6.5-1-.2-2.4-.8-4.1-2.3-1.4-1.2-2.4-2.8-2.7-3.8-.3-1-.1-2.1.5-2.8.3-.3.7-.3 1.2-.3Z"/></svg>
 }
 
 function OptionSchematic({ question, option }) {
@@ -222,74 +190,55 @@ function Question({ question, selected, setSelected, ui }) {
   </section>
 }
 
-function ResultPanel({ score, risk, history, ui, copied, onCopy, adcRefinement, onAddAdc, lang, track }) {
-  const [shareOpen, setShareOpen] = useState(false)
-  const [linkCopied, setLinkCopied] = useState(false)
+const CATEGORY_RANGES = { low: '≤ 2%', intermediate: '> 2% – < 95%', high: '≥ 95%' }
+
+function ResultPanel({ score, risk, history, ui, adcRefinement, showAdcGate, onAddAdc, onCloseAdc, onCompleteAdc, lang }) {
+  const [adcDeclined, setAdcDeclined] = useState(false)
   const scorePosition = `${((score - 1) / 10) * 100}%`
-  const report = buildReport(history, score, risk, ui, adcRefinement, lang)
   const adcResult = adcRefinement ? ui.adcResult[adcRefinement.relation] : null
-  const whatsAppText = encodeURIComponent(`Kaiser Score · RadYar\n${KAISER_SCORE_URL}`)
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(KAISER_SCORE_URL)
-      track('copy_link')
-      setLinkCopied(true)
-      window.setTimeout(() => setLinkCopied(false), 1800)
-    } catch {
-      setLinkCopied(false)
-    }
-  }
   return <section className={styles.resultPanel} id="score-result" data-risk={risk.key}>
     <div className={styles.resultHero}>
-      <div className={styles.riskTrack} aria-label={`Kaiser Score ${score}`}>
+      <header className={styles.scoreHeading}><span>{ui.result}</span><h1>Kaiser Score {score}</h1></header>
+      <div className={styles.riskTrack} aria-hidden="true">
         <div className={styles.gradientArrow}>
           <span className={styles.scoreMarker} style={{ '--score-position': scorePosition }}><small>KAISER</small><b>{score}</b></span>
         </div>
-        <div className={styles.scaleNumbers} aria-hidden="true">
+        <div className={styles.scaleNumbers}>
           {Array.from({ length: 11 }, (_, index) => index + 1).map(value => <span key={value} className={value === score ? styles.scaleNumberActive : ''}>{value}</span>)}
         </div>
-        <div className={styles.probabilityLegend} aria-hidden="true"><span>{ui.low}</span><span>{ui.intermediate}</span><span>{ui.high}</span></div>
+        <div className={styles.probabilityLegend}><span>{ui.low}</span><span>{ui.intermediate}</span><span>{ui.high}</span></div>
       </div>
       <div className={styles.resultClassification}>
         <span>{ui.corresponds}</span>
         <strong>{risk.label}</strong>
-        <p className={styles.recommendation}>{ui.contextReminder}{risk.key === 'low' ? ` ${ui.lowMapping}` : ''}</p>
-        {risk.key === 'intermediate' ? <button type="button" onClick={onAddAdc}>{ui.addAdc}</button> : null}
+        <p className={styles.mappingContext}>{ui.contextReminder}</p>
+        <p className={styles.mappingDescription}>{ui.mappingDescription[risk.key]}</p>
+        <div className={styles.categoryRange}><small>{ui.categoryRange}</small><b>{CATEGORY_RANGES[risk.key]}</b></div>
       </div>
-      {adcResult ? <section className={styles.adcResult} aria-labelledby="adc-result-title">
-        <h2 id="adc-result-title">{adcResult[0]}</h2>
-        <p>{adcResult[1]}{adcRefinement.relation !== 'below' ? ` ${ui.adcException}` : ''}</p>
-        <a href={CLAUSER_URL} target="_blank" rel="noreferrer">{ui.adcSource} ↗</a>
-        <p className={styles.adcWarning}>{ui.adcCaution}</p>
-      </section> : null}
-    </div>
-    <div className={styles.reportBox}><header><strong>{ui.report}</strong></header><div className={styles.reportSection}><span>{ui.finding}</span><p>{report.finding}</p></div><div className={styles.reportSection}><span>{ui.assessment}</span><p>{report.assessment}</p></div><button type="button" onClick={onCopy}>{copied ? ui.copied : ui.copy}<span>{copied ? '✓' : '⧉'}</span></button></div>
-    <section className={`${styles.shareCard} ${shareOpen ? styles.shareCardOpen : ''}`}>
-      <button type="button" className={styles.shareToggle} onClick={() => { if (!shareOpen) track('recommend_open'); setShareOpen(value => !value) }} aria-expanded={shareOpen}>
-        <span className={styles.shareIcon}><ShareIcon/></span>
-        <span><strong>{ui.recommend}</strong><small>{ui.recommendHint}</small></span>
-        <i>{shareOpen ? '−' : '+'}</i>
-      </button>
-      {shareOpen ? <div className={styles.sharePanel}>
-        <header><strong>{ui.shareTitle}</strong><p>{ui.shareText}</p></header>
-        <div className={styles.shareBody}>
-          <div className={styles.qrFrame}><QRCodeSVG value={KAISER_SCORE_URL} size={184} level="H" bgColor="#f5ffff" fgColor="#062a32" marginSize={2} imageSettings={{ src: '/kaiser-score/kaiser-score-icon-192.png', width: 42, height: 42, excavate: true }}/></div>
-          <div className={styles.shareDetails}><span>{ui.scanLabel}</span><strong>rad-yar.com/kaiser-score</strong><div className={styles.shareActions}><a href={`https://wa.me/?text=${whatsAppText}`} target="_blank" rel="noreferrer" onClick={() => track('whatsapp_click')}><WhatsAppIcon/>{ui.whatsapp}</a><button type="button" onClick={copyLink}><span>{linkCopied ? '✓' : '⧉'}</span>{linkCopied ? ui.linkCopied : ui.copyLink}</button></div></div>
-        </div>
+      {risk.key === 'intermediate' ? <div className={styles.adcCard}>
+        {showAdcGate ? <Birads4AdcGate lang={lang} initialValue={adcRefinement?.adc} onComplete={onCompleteAdc} onBack={onCloseAdc}/> : adcResult ? <section className={styles.adcResult} id="adc-result" aria-labelledby="adc-result-title">
+          <h2 id="adc-result-title">{adcResult[0]}</h2>
+          <p>{adcResult[1]}{adcRefinement.relation !== 'below' ? ` ${ui.adcException}` : ''}</p>
+          <a href={CLAUSER_URL} target="_blank" rel="noreferrer">{ui.adcSource} ↗</a>
+          <p className={styles.adcWarning}>{ui.adcCaution}</p>
+          <button className={styles.adcChoice} type="button" onClick={onAddAdc}>{ui.editAdc}</button>
+        </section> : <section className={styles.adcPrompt} aria-labelledby="adc-prompt-title">
+          <span>{ui.optionalADC}</span>
+          <h2 id="adc-prompt-title">{ui.addAdc}</h2>
+          <div>
+            <button className={styles.adcChoice} type="button" aria-pressed={adcDeclined} onClick={() => setAdcDeclined(true)}>{ui.no}</button>
+            <button className={styles.adcChoice} type="button" onClick={() => { setAdcDeclined(false); onAddAdc() }}>{ui.yes}</button>
+          </div>
+        </section>}
       </div> : null}
-    </section>
+      <details className={styles.decisionPath}>
+        <summary>{ui.path}</summary>
+        <ol>{history.map(({ key, value }) => <li key={key}><strong>{ui.pathLabels[key]}</strong> · {ui.options[value][1]}</li>)}</ol>
+        <p><strong>Kaiser Score {score}</strong> · {ui.corresponds}: {risk.label}</p>
+        <p>{ui.contextReminder}</p>
+      </details>
+    </div>
   </section>
-}
-
-function buildReport(history, score, risk, ui, adcRefinement, lang = 'de') {
-  const features = history.filter(item => item.key !== 'quality').map(item => ui.reportOptions[item.value]).join(', ')
-  const adcFinding = adcRefinement
-    ? ` ${ui.adcMeasured} ${adcRefinement.adc.toLocaleString(lang === 'en' ? 'en-US' : 'de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} × 10⁻³ mm²/s.`
-    : ''
-  return {
-    finding: `${ui.findingLead} ${features}.${adcFinding}`,
-    assessment: `${ui.assessmentLead} Kaiser Score ${score} – ${ui.rangeLabels[risk.key]}. ${ui.contextReminder}${adcRefinement ? ` ${ui.adcResult[adcRefinement.relation][1]}${adcRefinement.relation !== 'below' ? ` ${ui.adcException}` : ''} ${ui.adcCaution}` : ''}`,
-  }
 }
 
 function QualityNotice({ ui }) {
@@ -304,7 +253,6 @@ export default function KaiserScorePage() {
   const [answers, setAnswers] = useState({})
   const [history, setHistory] = useState([])
   const [selected, setSelected] = useState(null)
-  const [copied, setCopied] = useState(false)
   const [adcRefinement, setAdcRefinement] = useState(null)
   const [showAdcGate, setShowAdcGate] = useState(false)
   const analytics = useCalculatorAnalytics('kaiser-score')
@@ -317,12 +265,12 @@ export default function KaiserScorePage() {
 
   useEffect(() => {
     if (!adcRefinement) return
-    document.getElementById('score-result')?.scrollIntoView({ block: 'start' })
+    document.getElementById('adc-result')?.scrollIntoView({ block: 'start' })
   }, [adcRefinement])
 
   useEffect(() => {
-    if ((score && !needsAdcGate) || qualityIssue) analytics.complete()
-  }, [analytics.complete, needsAdcGate, qualityIssue, score])
+    if (score || qualityIssue) analytics.complete()
+  }, [analytics.complete, qualityIssue, score])
 
   const commitAnswer = () => {
     if (!current || !selected) return
@@ -344,15 +292,11 @@ export default function KaiserScorePage() {
   }
   const goBack = () => {
     if (showAdcGate) { setShowAdcGate(false); return }
-    if (adcRefinement) { setAdcRefinement(null); setCopied(false); return }
+    if (adcRefinement) { setAdcRefinement(null); return }
     goBackKaiser()
   }
-  const restart = () => { analytics.restart(); setAnswers({}); setHistory([]); setSelected(null); setCopied(false); setAdcRefinement(null); setShowAdcGate(false) }
+  const restart = () => { analytics.restart(); setAnswers({}); setHistory([]); setSelected(null); setAdcRefinement(null); setShowAdcGate(false) }
   const completeAdc = data => { setAdcRefinement(data); setShowAdcGate(false) }
-  const copyReport = async () => {
-    const report = buildReport(history, score, risk, ui, adcRefinement, activeLang)
-    try { await navigator.clipboard.writeText(`${ui.finding}:\n${report.finding}\n\n${ui.assessment}:\n${report.assessment}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800) } catch { setCopied(false) }
-  }
 
   return <main className={styles.page} lang={activeLang} dir="ltr">
     <header className={styles.topbar}>
@@ -368,7 +312,7 @@ export default function KaiserScorePage() {
     <div className={styles.shell}>
       <section className={styles.workspace}>
         <div className={styles.intro}><h2>{ui.hero.map((line, index) => <span key={line}>{index === 1 ? <>{line.replace(ui.heroScore, '')}<em>{ui.heroScore}</em></> : line}</span>)}</h2></div>
-        {current ? <Question question={current} selected={selected} setSelected={setSelected} ui={ui}/> : needsAdcGate ? <Birads4AdcGate lang={activeLang} onComplete={completeAdc} onBack={() => setShowAdcGate(false)}/> : score ? <ResultPanel score={score} risk={risk} history={history} ui={ui} copied={copied} onCopy={copyReport} adcRefinement={adcRefinement} onAddAdc={() => setShowAdcGate(true)} lang={activeLang} track={analytics.track}/> : <QualityNotice ui={ui}/>}
+        {current ? <Question question={current} selected={selected} setSelected={setSelected} ui={ui}/> : score ? <ResultPanel score={score} risk={risk} history={history} ui={ui} adcRefinement={adcRefinement} showAdcGate={needsAdcGate} onAddAdc={() => setShowAdcGate(true)} onCloseAdc={() => setShowAdcGate(false)} onCompleteAdc={completeAdc} lang={activeLang}/> : <QualityNotice ui={ui}/>}
         {!needsAdcGate ? <footer className={`${styles.actions} ${score || qualityIssue ? styles.actionsComplete : ''}`}>
           <button type="button" className={styles.backButton} onClick={goBack} disabled={!history.length}><ArrowIcon reverse/>{ui.back}</button>
           {current ? <button type="button" className={styles.nextButton} onClick={commitAnswer} disabled={!selected}>{ui.continue}<ArrowIcon/></button> : <button type="button" className={styles.nextButton} onClick={restart}>{ui.restart}<ArrowIcon/></button>}

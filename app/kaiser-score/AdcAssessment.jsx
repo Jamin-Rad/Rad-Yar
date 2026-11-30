@@ -7,37 +7,37 @@ import styles from './adc.module.css'
 const COPY = {
   de: {
     eyebrow: 'Optionale DWI-Ergänzung',
-    title: 'ADC-Wert ergänzen',
+    title: 'ADC-Wert auswählen',
     intro: 'Ordnen Sie einen gemessenen ADC-Wert ergänzend anhand der Studie von Clauser et al. ein. Der Kaiser Score bleibt unverändert.',
     quality: 'DWI/ADC diagnostisch verwertbar?',
     independent: 'Wurde die Läsion vor der ADC-Betrachtung unabhängig als BI-RADS 4 eingestuft?',
     yes: 'Ja', no: 'Nein / unklar',
     adc: 'Gemessener ADC-Wert', adcHelp: '× 10⁻³ mm²/s; gültige Messung mit der ADC-Karte abgleichen',
     decrease: 'ADC-Wert verringern', increase: 'ADC-Wert erhöhen',
-    show: 'Ergänzung anzeigen', back: 'Zurück zum Score',
+    show: 'ADC-Beurteilung anzeigen', back: 'Zurück zum Score',
     caution: 'Ein ADC-Wert allein stellt keine Diagnose und entscheidet nicht automatisch über eine Biopsie. Bei Non-mass Enhancement und abweichendem klinischem oder zeitlichem Verlauf besonders vorsichtig interpretieren.',
     source: 'Clauser et al., Clin Cancer Res 2021;27:1941–1948 · DOI 10.1158/1078-0432.CCR-20-3037',
   },
   en: {
     eyebrow: 'Optional DWI supplement',
-    title: 'Add an ADC value',
+    title: 'Select the ADC value',
     intro: 'Review a measured ADC value alongside the findings from the Clauser et al. study. The Kaiser Score remains unchanged.',
     quality: 'Are DWI and ADC diagnostically adequate?',
     independent: 'Was the lesion independently assigned BI-RADS 4 before ADC review?',
     yes: 'Yes', no: 'No / unclear',
     adc: 'Measured ADC value', adcHelp: '× 10⁻³ mm²/s; cross-check the measurement on the ADC map',
     decrease: 'Decrease ADC value', increase: 'Increase ADC value',
-    show: 'Show supplement', back: 'Back to score',
+    show: 'Show ADC interpretation', back: 'Back to score',
     caution: 'ADC alone is not a diagnosis and does not automatically determine biopsy. Interpret non-mass enhancement and discordant clinical or temporal findings with particular care.',
     source: 'Clauser et al., Clin Cancer Res 2021;27:1941–1948 · DOI 10.1158/1078-0432.CCR-20-3037',
   },
 }
 
-export function Birads4AdcGate({ lang, onComplete, onBack }) {
+export function Birads4AdcGate({ lang, initialValue, onComplete, onBack }) {
   const ui = COPY[lang] || COPY.de
   const [quality, setQuality] = useState(null)
   const [independent, setIndependent] = useState(null)
-  const [adc, setAdc] = useState(ADC_LIMITS.cutoff)
+  const [adc, setAdc] = useState(initialValue == null ? ADC_LIMITS.cutoff : Math.round(initialValue * 100))
   const relation = adcRelation(adc)
   const valid = quality === true && independent === true && relation !== null
   const valueLabel = (adc / 100).toLocaleString(lang === 'en' ? 'en-US' : 'de-DE', {
@@ -52,7 +52,7 @@ export function Birads4AdcGate({ lang, onComplete, onBack }) {
   return <section className={styles.gate} aria-labelledby="adc-gate-title">
     <header className={styles.gateHeader}>
       <span><i>A</i>{ui.eyebrow}</span>
-      <h1 id="adc-gate-title">{ui.title}</h1>
+      <h2 id="adc-gate-title">{ui.title}</h2>
       <p>{ui.intro}</p>
     </header>
     <form className={styles.gateForm} onSubmit={submit}>

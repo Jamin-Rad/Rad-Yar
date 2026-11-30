@@ -3,7 +3,7 @@
 .gateHeader { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .gateHeader > span { display: flex; align-items: center; gap: 9px; color: var(--teal); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .gateHeader > span i { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; color: var(--surface); background: var(--teal); font-style: normal; font-size: 11px; }
-.gateHeader h1 { margin: 15px 0 8px; color: var(--ink); font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(29px, 3vw, 42px); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; }
+.gateHeader h2 { margin: 12px 0 8px; color: var(--ink); font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(21px, 3vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
 .gateHeader p { max-width: 690px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
 .gateForm { padding-top: 21px; display: grid; gap: 19px; }
 .gateStep { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -31,13 +31,10 @@
 .gateForm > a { color: var(--teal); font-size: 10px; line-height: 1.5; text-decoration: underline; text-underline-offset: 2px; }
 @keyframes gateReveal { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 620px) {
-  .gate { padding-bottom: 78px; }
   .gateHeader { padding-bottom: 17px; }
-  .gateHeader h1 { font-size: 27px; }
   .gateForm { gap: 17px; }
-  .gateActions { min-height: 74px; padding: 11px 16px max(11px, env(safe-area-inset-bottom)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(15px); box-shadow: 0 -10px 30px color-mix(in srgb, var(--page-bg) 38%, transparent); }
-  .gateActions button { padding-inline: 14px; }
-  .gateBack { margin-inline-start: 43px; }
-  .gateSubmit { min-width: 178px; }
+  .gateActions { display: grid; grid-template-columns: 1fr; }
+  .gateActions button { min-width: 0; padding-inline: 12px; }
+  .gateSubmit { grid-row: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .gate { animation-duration: .01ms; } }
