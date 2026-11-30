@@ -5,12 +5,6 @@
 .page :global([data-lesson-hero]) figure img {
   object-fit: contain;
   object-position: right center;
-  mask-image: var(--lesson-hero-image);
-  mask-mode: luminance;
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: right center;
-  filter: brightness(1.4);
   transform: none;
 }
 

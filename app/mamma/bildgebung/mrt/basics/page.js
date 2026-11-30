@@ -10,7 +10,7 @@ import styles from './page.module.css'
 const LESSON_PATH = '/mamma/bildgebung/mrt/basics'
 const THEME = {
   backgroundImage: '/andarun-galaxy-v3.png',
-  heroImage: '/mamma/mrt/basics-sagittal-illustration.webp',
+  heroImage: '/mamma/mrt/basics-scanner-breast-coil.webp',
   accent: '#e45a88', accentStrong: '#7a2348', accentSoft: '#f4dce6',
   secondary: '#73c5cf', secondaryStrong: '#257985', heroBase: '#0c0b13',
 }
@@ -164,7 +164,7 @@ export default function MammaMrtBasicsPage() {
 
   return <StandardLessonShell
     lessonId={LESSON_PATH} lang={lang} title={tx('Mamma-MRT: Basics')}
-    heroImageAlt={tx('Schema: drei sagittale Schichten der Mamma-MRT')}
+    heroImageAlt={tx('MRT-Gerät mit beidseitiger Brustspule auf der Patientenliege')}
     author="Dr. Zia" className={styles.page} theme={THEME} syncHashNavigation
     breadcrumbs={[{ label: 'RadYar', href: localize('/') }, { label: tx('Mamma'), href: localize('/lernen/mamma') }, { label: `${tx('Mamma-MRT')} · ${tx('Basics')}` }]}
     sections={sections} labels={{ contents: tx('Inhaltsverzeichnis'), takeHome: tx('Take-Home Message') }} renderIcon={renderSectionIcon}
