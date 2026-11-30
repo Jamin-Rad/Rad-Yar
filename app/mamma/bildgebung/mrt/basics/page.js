@@ -62,8 +62,8 @@ function Indications({ tx, lang, screeningNote }) {
 
   return <>
     <dl className={styles.testPerformance}>
-      <div><dt>{tx('Sensitivität')}</dt><dd>{tx('Die kontrastmittelgestützte Mamma-MRT erkennt viele Mammakarzinome, weil sie die Kontrastmittelaufnahme im Tumorgewebe sichtbar macht. So können auch Tumoren auffallen, die in Mammographie und Ultraschall verborgen bleiben.')}</dd></div>
-      <div><dt>{tx('Spezifität')}</dt><dd>{tx('Auch gutartige Veränderungen können Kontrastmittel aufnehmen. Für die Einordnung eines anreichernden Befunds sind daher seine Morphologie, die zeitliche Anreicherung und der Vergleich mit Voraufnahmen wichtig.')} <a href="https://pubmed.ncbi.nlm.nih.gov/26002130/">EUSOBI</a></dd></div>
+      <div><dt>{tx('Hohe Sensitivität')}</dt><dd>{tx('Die kontrastmittelgestützte Mamma-MRT erkennt viele Mammakarzinome, weil sie die Kontrastmittelaufnahme im Tumorgewebe sichtbar macht. So können auch Tumoren auffallen, die in Mammographie und Ultraschall verborgen bleiben.')}</dd></div>
+      <div><dt>{tx('Meist geringere Spezifität')}</dt><dd>{tx('Auch gutartige Veränderungen können Kontrastmittel aufnehmen. Für die Einordnung eines anreichernden Befunds sind daher seine Morphologie, die zeitliche Anreicherung und der Vergleich mit Voraufnahmen wichtig.')}</dd></div>
     </dl>
     <InteractiveTeachingGroups groups={INDICATION_GROUPS} resolve={tx} direction={lang === 'fa' ? 'rtl' : 'ltr'} renderExtra={renderExtra} />
     <aside className={styles.note}><strong>{tx('Wichtig')}</strong><p>{tx('Die MRT sollte nicht dazu verwendet werden, eine indizierte Biopsie eines suspekten Befundes zu vermeiden. Ein klar suspekter und bioptisch zugänglicher Befund sollte in der Regel histologisch abgeklärt werden.')}</p></aside>

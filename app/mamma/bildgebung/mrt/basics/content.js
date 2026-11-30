@@ -59,8 +59,8 @@ export const BPE_CATEGORIES = [
 ]
 
 const EN = {
-  'Sensitivität': 'Sensitivity',
-  'Spezifität': 'Specificity',
+  'Hohe Sensitivität': 'High sensitivity',
+  'Meist geringere Spezifität': 'Usually lower specificity',
   'Die kontrastmittelgestützte Mamma-MRT erkennt viele Mammakarzinome, weil sie die Kontrastmittelaufnahme im Tumorgewebe sichtbar macht. So können auch Tumoren auffallen, die in Mammographie und Ultraschall verborgen bleiben.': 'Contrast-enhanced breast MRI detects many breast cancers by showing enhancement in tumour tissue. It can reveal tumours that are occult on mammography and ultrasound.',
   'Auch gutartige Veränderungen können Kontrastmittel aufnehmen. Für die Einordnung eines anreichernden Befunds sind daher seine Morphologie, die zeitliche Anreicherung und der Vergleich mit Voraufnahmen wichtig.': 'Benign changes can also enhance. To characterise an enhancing finding, assess its morphology and enhancement kinetics and compare it with prior images.',
   'Indikationen für die Mamma-MRT': 'Indications for breast MRI',
@@ -135,8 +135,8 @@ const FA = {
 }
 
 const FA_REFINED = {
-  'Sensitivität': 'حساسیت',
-  'Spezifität': 'اختصاصیت',
+  'Hohe Sensitivität': 'حساسیت بالا',
+  'Meist geringere Spezifität': 'اختصاصیت معمولاً پایین‌تر از حساسیت',
   'Die kontrastmittelgestützte Mamma-MRT erkennt viele Mammakarzinome, weil sie die Kontrastmittelaufnahme im Tumorgewebe sichtbar macht. So können auch Tumoren auffallen, die in Mammographie und Ultraschall verborgen bleiben.': 'MRI پستان با تزریق مادهٔ حاجب، جذب کنتراست در بافت تومور را نشان می‌دهد و حساسیت بالایی برای کشف سرطان پستان دارد. به همین دلیل می‌تواند تومورهایی را هم آشکار کند که در ماموگرافی و سونوگرافی دیده نمی‌شوند.',
   'Auch gutartige Veränderungen können Kontrastmittel aufnehmen. Für die Einordnung eines anreichernden Befunds sind daher seine Morphologie, die zeitliche Anreicherung und der Vergleich mit Voraufnahmen wichtig.': 'تغییرات خوش‌خیم هم می‌توانند مادهٔ حاجب جذب کنند. برای تفسیر یک یافتهٔ دارای جذب، شکل آن و الگوی زمانی جذب را بررسی کنید و آن را با تصاویر قبلی مقایسه کنید.',
   'Indikationen für die Mamma-MRT': 'اندیکاسیون‌های MRI پستان',
