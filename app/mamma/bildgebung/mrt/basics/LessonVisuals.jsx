@@ -75,7 +75,7 @@ export function ContrastKinetics({ tx }) {
       {CURVES.map(item => <button type="button" key={item.key} aria-pressed={selected === item.key} onClick={() => setSelected(item.key)}>{tx(item.label)}</button>)}
     </div>
     <p aria-live="polite">{tx(curve.detail)}</p>
-    <p>{tx('Kinetik immer zusammen mit der Morphologie beurteilen.')} <a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BI-RADS-Summary-Form-MRI.pdf">ACR BI-RADS v2025</a></p>
+    <p>{tx('Kinetik immer zusammen mit der Morphologie beurteilen.')}</p>
   </figure>
 }
 

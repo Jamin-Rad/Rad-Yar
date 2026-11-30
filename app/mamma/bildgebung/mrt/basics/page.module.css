@@ -5,7 +5,7 @@
 .page :global([data-lesson-hero]) figure img {
   object-fit: contain;
   object-position: right center;
-  transform: none;
+  transform: translateY(clamp(6px, 1vw, 14px));
 }
 
 .chapter {
@@ -26,6 +26,9 @@
   outline: 2px solid var(--lesson-accent-strong);
   outline-offset: 3px;
 }
+
+.chapter [data-lesson-print-teaching-group] > header h3 { margin-block: 0; }
+.chapter [data-lesson-print-teaching-group] > header { margin-block-end: 1rem; }
 
 .testPerformance {
   display: grid;

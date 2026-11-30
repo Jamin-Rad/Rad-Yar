@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '@/providers/LanguageProvider'
-import StandardLessonShell, { LessonSection, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
+import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import InteractiveTeachingGroups from '@/components/lesson-template/InteractiveTeachingGroups'
 import { BPE_CATEGORIES, FGT_CATEGORIES, INDICATION_GROUPS, SECTIONS, SEQUENCES, WORKFLOW, translate } from './content'
 import { ContrastKinetics, LessonTabs, SubtractionFigure, ZoomFigure } from './LessonVisuals'
@@ -14,6 +14,13 @@ const THEME = {
   accent: '#e45a88', accentStrong: '#7a2348', accentSoft: '#f4dce6',
   secondary: '#73c5cf', secondaryStrong: '#257985', heroBase: '#0c0b13',
 }
+const SOURCES = [
+  { tag: 'ACR', title: 'BI-RADS v2025 MRI Summary Form', citation: 'American College of Radiology, 2025.', href: 'https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BI-RADS-Summary-Form-MRI.pdf' },
+  { tag: 'Mamma-MRT', title: 'Breast MRI: State of the Art', citation: 'Mann et al., Radiology, 2019.', href: 'https://doi.org/10.1148/radiol.2019182947' },
+  { tag: 'ACR', title: 'Breast Cancer Screening for Women at Higher-Than-Average Risk', citation: 'Monticciolo et al., JACR, 2023.', href: 'https://pubmed.ncbi.nlm.nih.gov/37150275/' },
+  { tag: 'EUSOBI', title: 'Breast MRI: EUSOBI recommendations for women’s information', citation: 'Mann et al., European Radiology, 2015.', href: 'https://pubmed.ncbi.nlm.nih.gov/26002130/' },
+  { tag: 'DWI / ADC', title: 'Diffusion-weighted imaging of the breast', citation: 'Baltzer et al., EUSOBI consensus, European Radiology, 2020.', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7033067/' },
+]
 const SECTION_ICONS = {
   target: 'M12 2v3m0 14v3M2 12h3m14 0h3M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   layers: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
@@ -28,19 +35,19 @@ function renderSectionIcon(name) {
 
 const CLINICAL_NOTES = {
   de: {
-    screening: 'Hochrisiko-Screening richtet sich an asymptomatische Personen: Nach ACR beginnt die MRT-Überwachung bei genetisch erhöhtem Risiko typischerweise mit 25–30 Jahren. Der Mammographie-Anteil hängt von Risikotyp und Alter ab.',
+    screening: 'Bei genetisch erhöhtem Risiko oder einem berechneten Lebenszeitrisiko ab 20 % wird ein MRT-Beginn zwischen 25 und 30 Jahren empfohlen. Ab wann zusätzlich mammographiert wird, hängt von der Risikokonstellation ab.',
     roi: 'ADC gezielt messen: eine kleine ROI im geeigneten dunkelsten ADC-Bereich des anreichernden soliden Läsionsanteils platzieren und mit DWI korrelieren. Nekrose, nicht anreichernde oder verrauschte Voxel und Artefakte vermeiden. Der ADC allein bestimmt keine Diagnose.',
     subtraction: 'Bewegung zwischen Prä- und Postkontrastbildern kann helle und dunkle Kanten in der Subtraktion erzeugen. Vor Enhancement- oder Kinetikbeurteilung Quellbilder und Registrierung prüfen.',
     historical: 'Alte Berichte: „Focus“ bezeichnete ein Enhancement unter 5 mm, zu klein für verlässliche Form-/Randanalyse. Das bedeutete nicht automatisch benign. Seit BI-RADS v2025 ist Focus keine eigenständige Befundkategorie mehr; kleine Befunde werden morphologisch eingeordnet.',
   },
   en: {
-    screening: 'High-risk screening addresses asymptomatic people: ACR generally starts MRI surveillance at 25–30 years for genetic high risk. The mammography component depends on risk type and age.',
+    screening: 'For women with genetic risk or a calculated lifetime risk of at least 20%, MRI screening is recommended from age 25 to 30. The age at which mammography is added depends on the risk profile.',
     roi: 'Target ADC measurement: place a small ROI in the appropriate darkest ADC region of the enhancing solid lesion component and correlate with DWI. Avoid necrosis, non-enhancing or noisy voxels, and artifact. ADC alone does not determine the diagnosis.',
     subtraction: 'Motion between pre- and post-contrast images can create bright and dark subtraction edges. Check source images and registration before interpreting enhancement or kinetics.',
     historical: 'Older reports: “focus” meant enhancement under 5 mm, too small for reliable shape/margin analysis. It did not automatically mean benign. Since BI-RADS v2025, focus is no longer a separate finding category; small findings are classified morphologically.',
   },
   fa: {
-    screening: 'غربالگری پرخطر برای افراد بدون علامت است: ACR معمولاً پایش MRI را در خطر ژنتیکی بالا از ۲۵ تا ۳۰سالگی آغاز می‌کند. سهم ماموگرافی به نوع خطر و سن بستگی دارد.',
+    screening: 'در زنان با خطر ژنتیکی بالا یا خطر مادام‌العمر محاسبه‌شدهٔ حداقل ۲۰ درصد، شروع غربالگری با MRI بین ۲۵ تا ۳۰ سالگی توصیه می‌شود. زمان اضافه کردن ماموگرافی به نوع خطر بستگی دارد.',
     roi: 'اندازه‌گیری هدفمند ADC: یک ROI کوچک در تیره‌ترین ناحیهٔ مناسب ADC در بخش جامد دارای تقویت قرار دهید و با DWI تطبیق دهید. از نکروز، وکسل‌های بدون تقویت یا پرنویز و آرتیفکت دوری کنید. ADC به‌تنهایی تشخیص را تعیین نمی‌کند.',
     subtraction: 'حرکت بین تصاویر پیش و پس از تزریق می‌تواند در تفریق لبه‌های روشن و تیره ایجاد کند. پیش از تفسیر تقویت یا کینتیک، تصاویر اصلی و هم‌ترازی را بررسی کنید.',
     historical: 'گزارش‌های قدیمی: «کانون» به تقویت زیر ۵ میلی‌متر گفته می‌شد که برای تحلیل مطمئن شکل/حاشیه بیش از حد کوچک بود؛ این اصطلاح خودبه‌خود به معنی خوش‌خیمی نبود. از BI-RADS v2025 کانون دیگر دستهٔ مستقل یافته نیست و یافته‌های کوچک مورفولوژیک طبقه‌بندی می‌شوند.',
@@ -51,7 +58,7 @@ function Indications({ tx, lang, screeningNote }) {
   function renderExtra(item) {
     if (item.id === 'screening') return <details className={styles.disclosure}>
       <summary>{tx('Beginn der MRT-Überwachung')}</summary>
-      <p>{screeningNote} <a href="https://pubmed.ncbi.nlm.nih.gov/37150275/">ACR 2023</a></p>
+      <p>{screeningNote}</p>
     </details>
     if (item.id === 'problem-solving') return <details className={styles.disclosure}>
       <summary>{tx('Problem Solving · Beispiele')}</summary>
@@ -62,11 +69,11 @@ function Indications({ tx, lang, screeningNote }) {
 
   return <>
     <dl className={styles.testPerformance}>
-      <div><dt>{tx('Hohe Sensitivität')}</dt><dd>{tx('Die kontrastmittelgestützte Mamma-MRT erkennt viele Mammakarzinome, weil sie die Kontrastmittelaufnahme im Tumorgewebe sichtbar macht. So können auch Tumoren auffallen, die in Mammographie und Ultraschall verborgen bleiben.')}</dd></div>
+      <div><dt>{tx('Hohe Sensitivität')}</dt><dd>{tx('Viele invasive Mammakarzinome bilden neue, durchlässige Gefäße. Nach Kontrastmittelgabe reichern sie deshalb oft früh und kräftig an und heben sich vom umgebenden Drüsengewebe ab.')}</dd></div>
       <div><dt>{tx('Meist geringere Spezifität')}</dt><dd>{tx('Auch gutartige Veränderungen können Kontrastmittel aufnehmen. Für die Einordnung eines anreichernden Befunds sind daher seine Morphologie, die zeitliche Anreicherung und der Vergleich mit Voraufnahmen wichtig.')}</dd></div>
     </dl>
     <InteractiveTeachingGroups groups={INDICATION_GROUPS} resolve={tx} direction={lang === 'fa' ? 'rtl' : 'ltr'} renderExtra={renderExtra} />
-    <aside className={styles.note}><strong>{tx('Wichtig')}</strong><p>{tx('Die MRT sollte nicht dazu verwendet werden, eine indizierte Biopsie eines suspekten Befundes zu vermeiden. Ein klar suspekter und bioptisch zugänglicher Befund sollte in der Regel histologisch abgeklärt werden.')}</p></aside>
+    <aside className={styles.note}><strong>{tx('Wichtig')}</strong><p>{tx('Ist ein Befund in der Mammographie oder Sonographie biopsiebedürftig, bleibt die Gewebeentnahme auch bei unauffälliger MRT angezeigt.')}</p></aside>
   </>
 }
 
@@ -83,7 +90,7 @@ function Sequences({ tx, clinicalNotes }) {
         {sequence.key === 'T1+' ? <ContrastKinetics tx={tx} /> : null}
         {sequence.key === 'SUB' ? <><SubtractionFigure tx={tx} /><p className={styles.note}>{clinicalNotes.subtraction}</p></> : null}
         {sequence.key === 'MIP' ? <p className={styles.note}>{tx('Die MIP dient der Übersicht. Auffällige Areale auf den Quellbildern und in den übrigen Sequenzen beurteilen.')}</p> : null}
-        {sequence.key === 'ADC' ? <p className={styles.note}>{clinicalNotes.roi} <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7033067/">EUSOBI</a></p> : null}
+        {sequence.key === 'ADC' ? <p className={styles.note}>{clinicalNotes.roi}</p> : null}
       </>}
     </LessonTabs>
   </>
@@ -168,6 +175,7 @@ export default function MammaMrtBasicsPage() {
     author="Dr. Zia" className={styles.page} theme={THEME} syncHashNavigation
     breadcrumbs={[{ label: 'RadYar', href: localize('/') }, { label: tx('Mamma'), href: localize('/lernen/mamma') }, { label: `${tx('Mamma-MRT')} · ${tx('Basics')}` }]}
     sections={sections} labels={{ contents: tx('Inhaltsverzeichnis'), takeHome: tx('Take-Home Message') }} renderIcon={renderSectionIcon}
+    sources={<LessonSources title={{ de: 'Quellen', en: 'Sources', fa: 'منابع' }} items={SOURCES} />}
     actions={{
       mcq: { label: 'MCQ', href: `/ueben/quiz?fach=mamma&n=10&themen=mamma-mrt-basics&from=${from}` },
       flashcards: { label: tx('Flashcards'), href: `/flashcards/mamma-mrt-basics?from=${from}` },
