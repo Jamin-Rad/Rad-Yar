@@ -169,6 +169,11 @@
 .resultClassification .recommendation { max-width: 610px; margin: 7px 0 0; color: var(--muted); font-size: clamp(12px, 1.1vw, 15px); line-height: 1.5; font-weight: 650; }
 .resultClassification > button { margin-top: 9px; padding: 11px 17px; border: 1px solid var(--teal); border-radius: 10px; color: var(--teal); background: transparent; font-family: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
 .resultClassification > button:hover { color: var(--surface); background: var(--teal); }
+.adcResult { display: grid; gap: 7px; margin-top: 16px; padding: 17px; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--surface-soft); }
+.adcResult h2 { margin: 0; color: var(--teal); font-size: clamp(16px, 2vw, 21px); }
+.adcResult p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.adcResult a { width: fit-content; color: var(--teal); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.adcResult .adcWarning { margin-top: 5px; border-inline-start: 2px solid #d44b55; padding-inline-start: 10px; color: color-mix(in srgb, #d44b55 60%, var(--ink)); font-weight: 700; }
 .reportBox { margin-top: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--surface-soft) 86%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .reportBox header { display: flex; justify-content: space-between; gap: 10px; }
 .reportBox header strong { font-family: var(--font-fraunces), Georgia, serif; font-size: 18px; }

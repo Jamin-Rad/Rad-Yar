@@ -8,6 +8,7 @@ import { useLanguage } from '@/providers/LanguageProvider'
 import { useTheme } from '@/providers/ThemeProvider'
 import { useCalculatorAnalytics } from '@/hooks/useCalculatorAnalytics'
 import { Birads4AdcGate } from './AdcAssessment'
+import { CLAUSER_URL, scoreReference } from './reference.mjs'
 import styles from './page.module.css'
 
 const KAISER_SCORE_URL = 'https://www.rad-yar.com/kaiser-score'
@@ -36,23 +37,25 @@ const COPY = {
     },
     pathLabels: { quality: 'Bildqualität', root: 'Root Sign', curve: 'Kurve', margin: 'Rand', enhancement: 'Enhancement', edema: 'Ödem' },
     ladder: 'Wahrscheinlichkeits-Skala', low: 'Niedrige Wahrscheinlichkeit', intermediate: 'Intermediäre Wahrscheinlichkeit', high: 'Hohe Wahrscheinlichkeit',
-    result: 'Ergebnis', corresponds: 'Entspricht', recommendation: 'Bedeutung', biopsy: 'Mit Klinik und Voraufnahmen korrelieren; weiteres Vorgehen ärztlich festlegen.', clinical: 'Mit Klinik und Voraufnahmen korrelieren; weiteres Vorgehen ärztlich festlegen.',
+    result: 'Ergebnis', corresponds: 'Publizierte Zuordnung',
     report: 'Befundtext', finding: 'Befund', assessment: 'Beurteilung', copy: 'Befundtext kopieren', copied: 'Kopiert',
     back: 'Zurück', restart: 'Neu beginnen', continue: 'Weiter',
     qualityStop: 'Keine verlässliche Kaiser-Score-Berechnung möglich', qualityStopText: 'Der Kaiser-Score setzt eine diagnostisch ausreichende Bildqualität sowie zuverlässig beurteilbare Morphologie und Kontrastmittelkinetik voraus.',
-    disclaimer: 'Nur für Fachpersonal. Das Ergebnis hängt von der korrekten Interpretation morphologischer Merkmale ab. Der Kaiser Score besitzt eine etablierte BI-RADS-Zuordnung; die Auswahl zwischen BI-RADS 2 und 3 sowie das konkrete Vorgehen berücksichtigen zusätzlich Klinik, Voraufnahmen und zeitlichen Verlauf.',
-    source: 'Baltzer et al. · Insights Imaging · 2018', biradsSource: 'ACR · BI-RADS Kategorien', adcSource: 'Clauser et al. · Clin Cancer Res · 2021', by: 'Ein Tool von', developed: 'Entwickelt von Dr. Zia',
-    biradsMeanings: {
-      low: 'BI-RADS 2 bedeutet benigne; BI-RADS 3 wahrscheinlich benigne (≤ 2 % Malignitätswahrscheinlichkeit) mit kurzfristiger bildgebender Verlaufskontrolle. Die Wahl zwischen 2 und 3 erfolgt im Gesamtkontext.',
-      intermediate: 'BI-RADS 4 bedeutet suspekt (> 2 % bis < 95 % Malignitätswahrscheinlichkeit); eine histologische Abklärung sollte erwogen werden.',
-      high: 'BI-RADS 5 bedeutet hochgradig malignitätsverdächtig (≥ 95 % Malignitätswahrscheinlichkeit); angemessene diagnostische und therapeutische Maßnahmen sind angezeigt.',
-    },
-    contextReminder: 'Die Zuordnung unterstützt die Befundung; das konkrete Vorgehen berücksichtigt Klinik, Voraufnahmen und zeitlichen Verlauf.',
+    disclaimer: 'Nur für Fachpersonal. Das Ergebnis hängt von der korrekten Interpretation morphologischer Merkmale ab. Der Score ist keine Diagnose oder automatische BI-RADS-Zuordnung; klinischer und zeitlicher Kontext, Voraufnahmen und weitere Bildgebung bestimmen die abschließende Beurteilung.',
+    source: 'Baltzer et al. · Insights Imaging · 2018', adcSource: 'Clauser et al. · Clin Cancer Res · 2021', by: 'Ein Tool von', developed: 'Entwickelt von Dr. Zia',
+    rangeLabels: { low: 'niedriger Score-Bereich (1–4)', intermediate: 'mittlerer Score-Bereich (5–7)', high: 'hoher Score-Bereich (8–11)' },
+    contextReminder: 'Die endgültige BI-RADS-Kategorie und das Vorgehen ergeben sich aus Morphologie, Klinik, Voruntersuchungen und Verlauf.',
+    lowMapping: 'Der Kaiser Score allein unterscheidet nicht zwischen BI-RADS 2 und 3.',
     addAdc: 'ADC ergänzen',
-    findingLead: 'In der Mamma-MRT zeigt die anreichernde Läsion', assessmentLead: 'Nach dem Kaiser-Entscheidungsbaum ergibt sich', assessmentMapping: 'entsprechend',
+    findingLead: 'In der Mamma-MRT zeigt die anreichernde Läsion', assessmentLead: 'Nach dem Kaiser-Entscheidungsbaum ergibt sich',
     adcMeasured: 'Der ergänzend bestimmte ADC-Wert beträgt',
-    adcAbove: 'ADC ≥ 1,5 × 10⁻³ mm²/s. Ein mögliches Downgrading wurde für zuvor unabhängig als BI-RADS 4 eingestufte Läsionen untersucht; dies ist keine automatische Biopsieentscheidung.',
-    adcBelow: 'ADC < 1,5 × 10⁻³ mm²/s. Ein ADC-gestütztes Downgrading nach der zitierten Studie wird dadurch nicht gestützt.',
+    adcResult: {
+      below: ['Malignitätsverdacht bleibt bestehen', 'Ein ADC unter 1,5 × 10⁻³ mm²/s bestätigt keine Malignität. In der Studie lagen auch 190 von 282 benignen Läsionen unter diesem Grenzwert.'],
+      at: ['ADC liegt genau am Studiengrenzwert', 'Der Wert entspricht genau 1,5 × 10⁻³ mm²/s. In der Studie war eine Malignität ab diesem Wert weniger wahrscheinlich, aber nicht ausgeschlossen.'],
+      above: ['ADC spricht eher für einen benignen Befund', 'Bei ADC-Werten über 1,5 × 10⁻³ mm²/s war eine Malignität in der Studie weniger wahrscheinlich, aber nicht ausgeschlossen.'],
+    },
+    adcException: 'Auch 14 von 414 malignen Läsionen erreichten oder überschritten den Studiengrenzwert.',
+    adcCaution: 'Achtung: Der ADC allein entscheidet nicht, ob eine Biopsie erforderlich ist. Kaiser Score und BI-RADS-Referenzgruppe bleiben unverändert.',
     recommend: 'Weiterempfehlen', recommendHint: 'Kaiser Score mit Kolleginnen und Kollegen teilen', shareTitle: 'Kaiser Score weitergeben',
     shareText: 'QR-Code scannen oder den direkten Link versenden.', scanLabel: 'Direkt zum Kaiser-Score-Rechner', whatsapp: 'Über WhatsApp teilen', copyLink: 'Link kopieren', linkCopied: 'Link kopiert',
     theme: 'Hell-/Dunkelmodus wechseln',
@@ -80,23 +83,25 @@ const COPY = {
     },
     pathLabels: { quality: 'Image quality', root: 'Root sign', curve: 'Curve', margin: 'Margin', enhancement: 'Enhancement', edema: 'Edema' },
     ladder: 'Probability scale', low: 'Low likelihood', intermediate: 'Intermediate likelihood', high: 'High likelihood',
-    result: 'Result', corresponds: 'Corresponds to', recommendation: 'Meaning', biopsy: 'Correlate with clinical findings and prior imaging; determine next steps clinically.', clinical: 'Correlate with clinical findings and prior imaging; determine next steps clinically.',
+    result: 'Result', corresponds: 'Published mapping',
     report: 'Report text', finding: 'Findings', assessment: 'Assessment', copy: 'Copy report text', copied: 'Copied',
     back: 'Back', restart: 'Start again', continue: 'Next',
     qualityStop: 'A reliable Kaiser Score cannot be calculated', qualityStopText: 'The Kaiser Score requires diagnostic image quality with reliably assessable morphology and enhancement kinetics.',
-    disclaimer: 'For professionals only. The result depends on correct interpretation of morphology. The Kaiser Score has an established BI-RADS mapping; the choice between BI-RADS 2 and 3 and the specific management plan also consider clinical findings, prior imaging and interval change.',
-    source: 'Baltzer et al. · Insights Imaging · 2018', biradsSource: 'ACR · BI-RADS categories', adcSource: 'Clauser et al. · Clin Cancer Res · 2021', by: 'A tool by', developed: 'Developed by Dr. Zia',
-    biradsMeanings: {
-      low: 'BI-RADS 2 means benign; BI-RADS 3 means probably benign (≤ 2% likelihood of malignancy) with short-interval imaging follow-up. The overall context determines the choice between 2 and 3.',
-      intermediate: 'BI-RADS 4 means suspicious (> 2% to < 95% likelihood of malignancy); tissue diagnosis should be considered.',
-      high: 'BI-RADS 5 means highly suggestive of malignancy (≥ 95% likelihood); appropriate diagnostic and therapeutic action is indicated.',
-    },
-    contextReminder: 'The mapping supports assessment; the specific management plan also considers clinical findings, prior imaging and interval change.',
+    disclaimer: 'For professionals only. The result depends on correct interpretation of morphology. The score is neither a diagnosis nor an automatic BI-RADS assignment; clinical and temporal context, prior imaging and other findings determine the final assessment.',
+    source: 'Baltzer et al. · Insights Imaging · 2018', adcSource: 'Clauser et al. · Clin Cancer Res · 2021', by: 'A tool by', developed: 'Developed by Dr. Zia',
+    rangeLabels: { low: 'lower score range (1–4)', intermediate: 'middle score range (5–7)', high: 'higher score range (8–11)' },
+    contextReminder: 'Final BI-RADS assessment and management require morphology, clinical findings, prior examinations and interval change.',
+    lowMapping: 'The Kaiser Score alone does not distinguish BI-RADS 2 from 3.',
     addAdc: 'Add ADC',
-    findingLead: 'On breast MRI, the enhancing lesion demonstrates', assessmentLead: 'Following the Kaiser decision tree, the result is', assessmentMapping: 'corresponding to',
+    findingLead: 'On breast MRI, the enhancing lesion demonstrates', assessmentLead: 'Following the Kaiser decision tree, the result is',
     adcMeasured: 'The additionally measured ADC value is',
-    adcAbove: 'ADC ≥ 1.5 × 10⁻³ mm²/s. Possible downgrading was studied in lesions independently assigned BI-RADS 4 beforehand; this is not an automatic biopsy decision.',
-    adcBelow: 'ADC < 1.5 × 10⁻³ mm²/s. ADC-based downgrading under the cited study is not supported.',
+    adcResult: {
+      below: ['Suspicion of malignancy remains', 'An ADC below 1.5 × 10⁻³ mm²/s does not confirm malignancy. In the study, 190 of 282 benign lesions also fell below this cutoff.'],
+      at: ['ADC is exactly at the study cutoff', 'The measured value is exactly 1.5 × 10⁻³ mm²/s. In the study, malignancy was less likely at or above this value, but was not ruled out.'],
+      above: ['ADC favors a benign finding', 'For ADC values above 1.5 × 10⁻³ mm²/s, malignancy was less likely in the study, but was not ruled out.'],
+    },
+    adcException: 'In the study, 14 of 414 malignant lesions also met or exceeded the cutoff.',
+    adcCaution: 'Caution: ADC alone does not determine whether a biopsy is needed. The Kaiser Score and BI-RADS reference group remain unchanged.',
     recommend: 'Recommend', recommendHint: 'Share the Kaiser Score with colleagues', shareTitle: 'Share the Kaiser Score',
     shareText: 'Scan the QR code or send the direct link.', scanLabel: 'Open the Kaiser Score calculator', whatsapp: 'Share via WhatsApp', copyLink: 'Copy link', linkCopied: 'Link copied',
     theme: 'Toggle light and dark theme',
@@ -122,13 +127,6 @@ function resolvePath(answers) {
   if (answers.curve === 'persistent') return { score: 6 }
   if (!answers.edema) return { question: 'edema' }
   return { score: answers.curve === 'plateau' ? (answers.edema === 'present' ? 10 : 7) : (answers.edema === 'present' ? 11 : 9) }
-}
-
-function riskFor(score) {
-  if (!score) return null
-  if (score <= 4) return { key: 'low', birads: 'BI-RADS 2/3' }
-  if (score <= 7) return { key: 'intermediate', birads: 'BI-RADS 4' }
-  return { key: 'high', birads: 'BI-RADS 5' }
 }
 
 function ArrowIcon({ reverse = false }) {
@@ -229,7 +227,7 @@ function ResultPanel({ score, risk, history, ui, copied, onCopy, adcRefinement, 
   const [linkCopied, setLinkCopied] = useState(false)
   const scorePosition = `${((score - 1) / 10) * 100}%`
   const report = buildReport(history, score, risk, ui, adcRefinement, lang)
-  const adcNote = adcRefinement ? (adcRefinement.aboveThreshold ? ui.adcAbove : ui.adcBelow) : null
+  const adcResult = adcRefinement ? ui.adcResult[adcRefinement.relation] : null
   const whatsAppText = encodeURIComponent(`Kaiser Score · RadYar\n${KAISER_SCORE_URL}`)
   const copyLink = async () => {
     try {
@@ -252,7 +250,18 @@ function ResultPanel({ score, risk, history, ui, copied, onCopy, adcRefinement, 
         </div>
         <div className={styles.probabilityLegend} aria-hidden="true"><span>{ui.low}</span><span>{ui.intermediate}</span><span>{ui.high}</span></div>
       </div>
-      <div className={styles.resultClassification}><span>{ui.corresponds}</span><strong>{risk.birads}</strong><p className={styles.recommendation}>{ui.biradsMeanings[risk.key]}</p>{adcNote ? <p className={styles.recommendation}>{adcNote}</p> : null}<p className={styles.recommendation}>{ui.contextReminder}</p>{score >= 5 && score <= 7 ? <button type="button" onClick={onAddAdc}>{ui.addAdc}</button> : null}</div>
+      <div className={styles.resultClassification}>
+        <span>{ui.corresponds}</span>
+        <strong>{risk.label}</strong>
+        <p className={styles.recommendation}>{ui.contextReminder}{risk.key === 'low' ? ` ${ui.lowMapping}` : ''}</p>
+        {risk.key === 'intermediate' ? <button type="button" onClick={onAddAdc}>{ui.addAdc}</button> : null}
+      </div>
+      {adcResult ? <section className={styles.adcResult} aria-labelledby="adc-result-title">
+        <h2 id="adc-result-title">{adcResult[0]}</h2>
+        <p>{adcResult[1]}{adcRefinement.relation !== 'below' ? ` ${ui.adcException}` : ''}</p>
+        <a href={CLAUSER_URL} target="_blank" rel="noreferrer">{ui.adcSource} ↗</a>
+        <p className={styles.adcWarning}>{ui.adcCaution}</p>
+      </section> : null}
     </div>
     <div className={styles.reportBox}><header><strong>{ui.report}</strong></header><div className={styles.reportSection}><span>{ui.finding}</span><p>{report.finding}</p></div><div className={styles.reportSection}><span>{ui.assessment}</span><p>{report.assessment}</p></div><button type="button" onClick={onCopy}>{copied ? ui.copied : ui.copy}<span>{copied ? '✓' : '⧉'}</span></button></div>
     <section className={`${styles.shareCard} ${shareOpen ? styles.shareCardOpen : ''}`}>
@@ -279,7 +288,7 @@ function buildReport(history, score, risk, ui, adcRefinement, lang = 'de') {
     : ''
   return {
     finding: `${ui.findingLead} ${features}.${adcFinding}`,
-    assessment: `${ui.assessmentLead} Kaiser Score ${score} – ${ui.assessmentMapping} ${risk.birads}. ${ui.biradsMeanings[risk.key]} ${adcRefinement ? `${adcRefinement.aboveThreshold ? ui.adcAbove : ui.adcBelow} ` : ''}${ui.contextReminder}`,
+    assessment: `${ui.assessmentLead} Kaiser Score ${score} – ${ui.rangeLabels[risk.key]}. ${ui.contextReminder}${adcRefinement ? ` ${ui.adcResult[adcRefinement.relation][1]}${adcRefinement.relation !== 'below' ? ` ${ui.adcException}` : ''} ${ui.adcCaution}` : ''}`,
   }
 }
 
@@ -303,7 +312,7 @@ export default function KaiserScorePage() {
   const score = resolution.score || null
   const current = resolution.question || null
   const qualityIssue = Boolean(resolution.qualityIssue)
-  const risk = riskFor(score)
+  const risk = scoreReference(score)
   const needsAdcGate = Boolean(score && risk?.key === 'intermediate' && showAdcGate)
 
   useEffect(() => {
@@ -369,6 +378,6 @@ export default function KaiserScorePage() {
         <div className={styles.anatomyVisual}/>
       </aside>
     </div>
-    <footer className={styles.disclaimer}><span>i</span><p>{ui.disclaimer}</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5990997/" target="_blank" rel="noreferrer">{ui.source} ↗</a><a href="https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Reporting-and-Data-Systems/BI-RADS" target="_blank" rel="noreferrer">{ui.biradsSource} ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/33446565/" target="_blank" rel="noreferrer">{ui.adcSource} ↗</a><small><Link href="/">{ui.by} <strong>RadYar</strong></Link> · {ui.developed}</small></footer>
+    <footer className={styles.disclaimer}><span>i</span><p>{ui.disclaimer}</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5990997/" target="_blank" rel="noreferrer">{ui.source} ↗</a><a href={CLAUSER_URL} target="_blank" rel="noreferrer">{ui.adcSource} ↗</a><small><Link href="/">{ui.by} <strong>RadYar</strong></Link> · {ui.developed}</small></footer>
   </main>
 }
