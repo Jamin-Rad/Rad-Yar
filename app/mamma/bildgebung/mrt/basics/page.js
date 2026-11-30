@@ -1,7 +1,7 @@
 'use client'
 
+import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
-import { LESSON_DESIGN_HEROES } from '@/data/lessonDesignHeroes'
 import StandardLessonShell, { LessonSection, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { BPE_CATEGORIES, FGT_CATEGORIES, INDICATIONS, SECTIONS, SEQUENCES, WORKFLOW, translate } from './content'
 import { ContrastKinetics, LessonTabs, SubtractionFigure, ZoomFigure } from './LessonVisuals'
@@ -22,6 +22,21 @@ const SECTION_ICONS = {
 
 function renderSectionIcon(name) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={SECTION_ICONS[name]} /></svg>
+}
+
+function BreastMriHeader({ tx }) {
+  return <div className={styles.heroScan}>
+    <div className={styles.scanLabels} dir="ltr">
+      <span><b>A</b> <bdi>{tx('Axiale Subtraktion')}</bdi></span>
+      <span><b>B</b> <bdi>{tx('Axiale MIP')}</bdi></span>
+    </div>
+    <Image src="/mamma/mrt/basics-subtraction-mip.webp" alt={tx('Axiale Mamma-MRT mit Subtraktion (A) und MIP (B)')}
+      width={1600} height={502} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 52vw, 620px" priority data-no-zoom />
+    <p className={styles.scanCredit} dir="ltr">
+      <a href="https://doi.org/10.3390/cancers16112122">Washington et al. (2024), Fig. 2</a>
+      <span aria-hidden="true"> · </span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </p>
+  </div>
 }
 
 const CLINICAL_NOTES = {
@@ -162,7 +177,7 @@ export default function MammaMrtBasicsPage() {
 
   return <StandardLessonShell
     lessonId={LESSON_PATH} lang={lang} title={<>{tx('Mamma-MRT')}:<br />{tx('Basics')}</>}
-    heroImageSrc={LESSON_DESIGN_HEROES[LESSON_PATH]} heroImageAlt={tx('MRT-Gerät mit Brustspule, generierte Illustration')}
+    heroVisual={<BreastMriHeader tx={tx} />}
     author="Dr. Zia" className={styles.page} theme={THEME} syncHashNavigation
     breadcrumbs={[{ label: 'RadYar', href: localize('/') }, { label: tx('Mamma'), href: localize('/lernen/mamma') }, { label: `${tx('Mamma-MRT')} · ${tx('Basics')}` }]}
     sections={sections} labels={{ contents: tx('Inhaltsverzeichnis'), takeHome: tx('Take-Home Message') }} renderIcon={renderSectionIcon}

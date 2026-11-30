@@ -16,6 +16,8 @@ export default function LessonPublicPreview({ preview, children }) {
   const pick = copy => copy?.[lang] || copy?.de || copy?.en || copy?.fa
   const title = pick(preview.title)
   const excerpt = pick(preview.excerpt)
+  const imageCredit = preview.imageCredit
+  const sizedImage = preview.imageSize
   return <main className={styles.preview} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
     <article className={styles.article}>
       <div>
@@ -27,8 +29,9 @@ export default function LessonPublicPreview({ preview, children }) {
           <ul>{preview.headings.map((heading, index) => <li key={index}>{pick(heading)}</li>)}</ul>
         </>}
       </div>
-      {preview.image && <figure className={styles.figure}>
-        <Image src={preview.image} alt={title} fill sizes="(max-width: 700px) 90vw, 400px" priority />
+      {preview.image && <figure className={sizedImage ? styles.sizedFigure : styles.figure}>
+        <Image src={preview.image} alt={pick(preview.imageAlt) || title} {...(sizedImage || { fill: true })} sizes="(max-width: 700px) 90vw, 400px" priority data-no-zoom={imageCredit ? true : undefined} />
+        {imageCredit && <figcaption dir="ltr"><a href={imageCredit.href}>{imageCredit.label}</a><span aria-hidden="true"> · </span><a href={imageCredit.licenseHref}>{imageCredit.license}</a></figcaption>}
       </figure>}
     </article>
     <section className={styles.locked} aria-label={locked}>

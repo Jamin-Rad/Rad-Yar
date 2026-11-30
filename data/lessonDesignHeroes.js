@@ -118,7 +118,6 @@ export const LESSON_DESIGN_HEROES = {
   "/abdomen/gi/gist": "/educational/lesson-design/gist.webp",
   "/lunge/sarkoidose": "/educational/lesson-design/lunge--sarkoidose.webp",
   "/mamma/bildgebung/mammographie/grundlagen": "/educational/lesson-design/mamma--bildgebung--mammographie--grundlagen.webp",
-  "/mamma/bildgebung/mrt/basics": "/educational/lesson-design/mamma--bildgebung--mrt--basics.webp",
   "/mamma/bildgebung/mrt/besondere-mammakarzinome": "/educational/lesson-design/mamma--bildgebung--mrt--besondere-mammakarzinome.webp",
   "/mamma/bildgebung/mrt/kaiser-score": "/educational/lesson-design/mamma--bildgebung--mrt--kaiser-score.webp",
   "/mamma/bildgebung/mrt/laesionscharakterisierung": "/educational/lesson-design/mamma--bildgebung--mrt--laesionscharakterisierung.webp",
