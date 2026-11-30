@@ -2,7 +2,8 @@
 
 import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
-import { BPE_CATEGORIES, FGT_CATEGORIES, INDICATIONS, SECTIONS, SEQUENCES, WORKFLOW, translate } from './content'
+import InteractiveTeachingGroups from '@/components/lesson-template/InteractiveTeachingGroups'
+import { BPE_CATEGORIES, FGT_CATEGORIES, INDICATION_GROUPS, SECTIONS, SEQUENCES, WORKFLOW, translate } from './content'
 import { ContrastKinetics, LessonTabs, SubtractionFigure, ZoomFigure } from './LessonVisuals'
 import styles from './page.module.css'
 
@@ -46,25 +47,25 @@ const CLINICAL_NOTES = {
   },
 }
 
-function Indications({ tx, screeningNote }) {
+function Indications({ tx, lang, screeningNote }) {
+  function renderExtra(item) {
+    if (item.id === 'screening') return <details className={styles.disclosure}>
+      <summary>{tx('Beginn der MRT-Überwachung')}</summary>
+      <p>{screeningNote} <a href="https://pubmed.ncbi.nlm.nih.gov/37150275/">ACR 2023</a></p>
+    </details>
+    if (item.id === 'problem-solving') return <details className={styles.disclosure}>
+      <summary>{tx('Problem Solving · Beispiele')}</summary>
+      <ul>{['nicht sicher erklärbare Asymmetrie', 'unklare Architekturstörung', 'diskrepante Befunde zwischen Mammographie und Sonographie', 'schwer beurteilbare postoperative Veränderungen'].map(example => <li key={example}>{tx(example)}</li>)}</ul>
+    </details>
+    return null
+  }
+
   return <>
-    <p>{tx('Die Mamma-MRT ist die')} <strong>{tx('sensitivste bildgebende Methode')}</strong> {tx('zum Nachweis eines Mammakarzinoms. Ihre hohe Sensitivität beruht vor allem auf der Darstellung der')} <strong>{tx('Tumorvaskularisation und Kontrastmittelaufnahme')}</strong>. {tx('Gleichzeitig ist die Spezifität begrenzt: Auch zahlreiche benigne Veränderungen können Kontrastmittel aufnehmen.')}</p>
-    <dl className={styles.findingRows}>
-      {INDICATIONS.map(item => <div key={item.title}>
-        <dt>{tx(item.title)}</dt>
-        <dd>
-          <p>{tx(item.text)}</p>
-          {item.tag === 'Screening' ? <details className={styles.disclosure}>
-            <summary>{tx('Beginn der MRT-Überwachung')}</summary>
-            <p>{screeningNote} <a href="https://pubmed.ncbi.nlm.nih.gov/37150275/">ACR 2023</a></p>
-          </details> : null}
-          {item.tag === 'Klärung' ? <details className={styles.disclosure}>
-            <summary>{tx('Problem Solving · Beispiele')}</summary>
-            <ul>{['nicht sicher erklärbare Asymmetrie', 'unklare Architekturstörung', 'diskrepante Befunde zwischen Mammographie und Sonographie', 'schwer beurteilbare postoperative Veränderungen'].map(example => <li key={example}>{tx(example)}</li>)}</ul>
-          </details> : null}
-        </dd>
-      </div>)}
+    <dl className={styles.testPerformance}>
+      <div><dt>{tx('Sensitivität')}</dt><dd>{tx('Die kontrastmittelgestützte Mamma-MRT erkennt viele Mammakarzinome, weil sie die Kontrastmittelaufnahme im Tumorgewebe sichtbar macht. So können auch Tumoren auffallen, die in Mammographie und Ultraschall verborgen bleiben.')}</dd></div>
+      <div><dt>{tx('Spezifität')}</dt><dd>{tx('Auch gutartige Veränderungen können Kontrastmittel aufnehmen. Für die Einordnung eines anreichernden Befunds sind daher seine Morphologie, die zeitliche Anreicherung und der Vergleich mit Voraufnahmen wichtig.')} <a href="https://pubmed.ncbi.nlm.nih.gov/26002130/">EUSOBI</a></dd></div>
     </dl>
+    <InteractiveTeachingGroups groups={INDICATION_GROUPS} resolve={tx} direction={lang === 'fa' ? 'rtl' : 'ltr'} renderExtra={renderExtra} />
     <aside className={styles.note}><strong>{tx('Wichtig')}</strong><p>{tx('Die MRT sollte nicht dazu verwendet werden, eine indizierte Biopsie eines suspekten Befundes zu vermeiden. Ein klar suspekter und bioptisch zugänglicher Befund sollte in der Regel histologisch abgeklärt werden.')}</p></aside>
   </>
 }
@@ -172,7 +173,7 @@ export default function MammaMrtBasicsPage() {
       flashcards: { label: tx('Flashcards'), href: `/flashcards/mamma-mrt-basics?from=${from}` },
     }}
   >
-    <LessonSection id="indikationen" bodyClassName={styles.chapter}><Indications tx={tx} screeningNote={clinicalNotes.screening} /></LessonSection>
+    <LessonSection id="indikationen" bodyClassName={styles.chapter}><Indications tx={tx} lang={lang} screeningNote={clinicalNotes.screening} /></LessonSection>
     <LessonSection id="sequenzen" title={tx('Welche Sequenzen brauchen wir?')} bodyClassName={styles.chapter}><Sequences tx={tx} clinicalNotes={clinicalNotes} /></LessonSection>
     <LessonSection id="systematik" title={tx('Wie liest man eine Mamma-MRT systematisch?')} bodyClassName={styles.chapter}><ReadingWorkflow tx={tx} historicalNote={clinicalNotes.historical} /></LessonSection>
     <LessonSection id="fgt-bpe" title={tx('FGT und BPE')} bodyClassName={styles.chapter}><TissueComparison tx={tx} /></LessonSection>

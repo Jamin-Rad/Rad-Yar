@@ -33,6 +33,22 @@
   outline-offset: 3px;
 }
 
+.testPerformance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.testPerformance > div {
+  border-block-start: 2px solid var(--lesson-accent);
+  padding-block-start: .7rem;
+}
+
+.testPerformance > div + div { border-color: var(--lesson-secondary-strong); }
+.testPerformance dt { font-size: 1.25rem; font-weight: 750; }
+.testPerformance dd { margin: .3rem 0 0; }
+.chapter .note { margin-block-start: 1rem; }
+
 .findingRows > div {
   display: grid;
   grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.5fr);

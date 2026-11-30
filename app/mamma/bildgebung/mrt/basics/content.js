@@ -6,14 +6,21 @@ export const SECTIONS = [
   { id: 'prinzip', label: 'Take-Home Message', icon: 'check' },
 ]
 
-export const INDICATIONS = [
-  { tag: 'Screening', title: 'Hochrisiko-Screening', text: 'Die kontrastmittelgestützte Mamma-MRT ist besonders wichtig bei Frauen mit deutlich erhöhtem Lebenszeitrisiko für ein Mammakarzinom.' },
-  { tag: 'Staging', title: 'Präoperatives Staging', text: 'Bei histologisch gesichertem Mammakarzinom kann die MRT helfen, die tatsächliche Tumorausdehnung besser einzuschätzen.' },
-  { tag: 'Response', title: 'Neoadjuvante Therapie', text: 'Die MRT dient zur Verlaufskontrolle des Tumoransprechens und zur Einschätzung eines möglichen Residualtumors.' },
-  { tag: 'Suche', title: 'Okkultes Mammakarzinom', text: 'Bei axillärer Lymphknotenmetastase, aber fehlendem Primärtumornachweis in Mammographie und Sonographie, kann die MRT nach dem okkulten Primärtumor suchen.' },
-  { tag: 'Klärung', title: 'Problem Solving', text: 'Ausgewählte, trotz vollständiger konventioneller Diagnostik unklar gebliebene Befunde können weiter abgeklärt werden.' },
-  { tag: 'Implantat', title: 'Implantatdiagnostik', text: 'Silikon-sensitive Sequenzen beurteilen die Implantatintegrität. Für die reine Rupturdiagnostik ist kein intravenöses Gadolinium erforderlich.' },
+const INDICATIONS = [
+  { id: 'screening', label: 'Hochrisiko-Screening', text: 'Die kontrastmittelgestützte Mamma-MRT ist besonders wichtig bei Frauen mit deutlich erhöhtem Lebenszeitrisiko für ein Mammakarzinom.' },
+  { id: 'staging', label: 'Präoperatives Staging', text: 'Bei histologisch gesichertem Mammakarzinom kann die MRT helfen, die tatsächliche Tumorausdehnung besser einzuschätzen.' },
+  { id: 'response', label: 'Neoadjuvante Therapie', text: 'Die MRT dient zur Verlaufskontrolle des Tumoransprechens und zur Einschätzung eines möglichen Residualtumors.' },
+  { id: 'occult-primary', label: 'Okkultes Mammakarzinom', text: 'Bei axillärer Lymphknotenmetastase, aber fehlendem Primärtumornachweis in Mammographie und Sonographie, kann die MRT nach dem okkulten Primärtumor suchen.' },
+  { id: 'problem-solving', label: 'Problem Solving', text: 'Ausgewählte, trotz vollständiger konventioneller Diagnostik unklar gebliebene Befunde können weiter abgeklärt werden.' },
+  { id: 'implant', label: 'Implantatdiagnostik', text: 'Silikon-sensitive Sequenzen beurteilen die Implantatintegrität. Für die reine Rupturdiagnostik ist kein intravenöses Gadolinium erforderlich.' },
 ]
+
+export const INDICATION_GROUPS = [{
+  id: 'breast-mri-indications',
+  title: 'Indikationen für die Mamma-MRT',
+  intro: 'Wähle eine Indikation, um die klinische Anwendung zu sehen.',
+  items: INDICATIONS,
+}]
 
 export const SEQUENCES = [
   { key: 'T2', role: 'T2', accent: 'blue', intro: 'Hier schauen wir vor allem auf:', points: ['Zysten und Flüssigkeit', 'Ödem', 'Hautverdickung', 'Lymphknoten', 'T2-Signal einer Läsion'], followUp: 'T2 hilft uns vor allem dabei, eine Läsion besser zu charakterisieren.' },
@@ -52,6 +59,12 @@ export const BPE_CATEGORIES = [
 ]
 
 const EN = {
+  'Sensitivität': 'Sensitivity',
+  'Spezifität': 'Specificity',
+  'Die kontrastmittelgestützte Mamma-MRT erkennt viele Mammakarzinome, weil sie die Kontrastmittelaufnahme im Tumorgewebe sichtbar macht. So können auch Tumoren auffallen, die in Mammographie und Ultraschall verborgen bleiben.': 'Contrast-enhanced breast MRI detects many breast cancers by showing enhancement in tumour tissue. It can reveal tumours that are occult on mammography and ultrasound.',
+  'Auch gutartige Veränderungen können Kontrastmittel aufnehmen. Für die Einordnung eines anreichernden Befunds sind daher seine Morphologie, die zeitliche Anreicherung und der Vergleich mit Voraufnahmen wichtig.': 'Benign changes can also enhance. To characterise an enhancing finding, assess its morphology and enhancement kinetics and compare it with prior images.',
+  'Indikationen für die Mamma-MRT': 'Indications for breast MRI',
+  'Wähle eine Indikation, um die klinische Anwendung zu sehen.': 'Select an indication to see when breast MRI is used.',
   'T2, T1 und DWI werden aufgenommen. Subtraktion und MIP entstehen aus den aufgenommenen Bildern.': 'T2, T1 and DWI are acquired. Subtraction and MIP are derived from the acquired images.',
   'Verteilung des BPE': 'distribution of BPE',
   'Die MIP dient der Übersicht. Auffällige Areale auf den Quellbildern und in den übrigen Sequenzen beurteilen.': 'Use the MIP for an overview. Assess suspicious areas on the source images and other sequences.',
@@ -122,6 +135,12 @@ const FA = {
 }
 
 const FA_REFINED = {
+  'Sensitivität': 'حساسیت',
+  'Spezifität': 'اختصاصیت',
+  'Die kontrastmittelgestützte Mamma-MRT erkennt viele Mammakarzinome, weil sie die Kontrastmittelaufnahme im Tumorgewebe sichtbar macht. So können auch Tumoren auffallen, die in Mammographie und Ultraschall verborgen bleiben.': 'MRI پستان با تزریق مادهٔ حاجب، جذب کنتراست در بافت تومور را نشان می‌دهد و حساسیت بالایی برای کشف سرطان پستان دارد. به همین دلیل می‌تواند تومورهایی را هم آشکار کند که در ماموگرافی و سونوگرافی دیده نمی‌شوند.',
+  'Auch gutartige Veränderungen können Kontrastmittel aufnehmen. Für die Einordnung eines anreichernden Befunds sind daher seine Morphologie, die zeitliche Anreicherung und der Vergleich mit Voraufnahmen wichtig.': 'تغییرات خوش‌خیم هم می‌توانند مادهٔ حاجب جذب کنند. برای تفسیر یک یافتهٔ دارای جذب، شکل آن و الگوی زمانی جذب را بررسی کنید و آن را با تصاویر قبلی مقایسه کنید.',
+  'Indikationen für die Mamma-MRT': 'اندیکاسیون‌های MRI پستان',
+  'Wähle eine Indikation, um die klinische Anwendung zu sehen.': 'برای دیدن کاربرد بالینی، یکی از اندیکاسیون‌ها را انتخاب کنید.',
   'T2, T1 und DWI werden aufgenommen. Subtraktion und MIP entstehen aus den aufgenommenen Bildern.': 'سکانس‌های T2، T1 و DWI تصویربرداری می‌شوند. تصاویر تفریقی و MIP از تصاویر به‌دست‌آمده ساخته می‌شوند.',
   'Verteilung des BPE': 'توزیع تقویت زمینه‌ای',
   'Die MIP dient der Übersicht. Auffällige Areale auf den Quellbildern und in den übrigen Sequenzen beurteilen.': 'از MIP برای مرور کلی استفاده کنید. نواحی مشکوک را در تصاویر اصلی و سایر سکانس‌ها ارزیابی کنید.',
