@@ -1,0 +1,87 @@
+{
+  "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+  "imageTreatment": "Published still images reproduced without modification.",
+  "cases": [
+    {
+      "caseId": "22196",
+      "contributor": "Frank Gaillard",
+      "url": "https://radiopaedia.org/cases/22196",
+      "images": {
+        "22196-coronal-t1.jpeg": "https://prod-images-static.radiopaedia.org/images/3060586/downloaded_image20240531-982-xns77m_big_gallery.jpeg",
+        "22196-axial-flair.jpeg": "https://prod-images-static.radiopaedia.org/images/3060600/downloaded_image20240531-973-bflmiw_big_gallery.jpeg"
+      }
+    },
+    {
+      "caseId": "22224",
+      "contributor": "Frank Gaillard",
+      "url": "https://radiopaedia.org/cases/22224",
+      "images": {
+        "22224-coronal-t1.jpg": "https://prod-images-static.radiopaedia.org/images/3065147/2ad6b4a3b75c7e6cf46f9ed6c0a97f_big_gallery.jpg",
+        "22224-axial-flair.jpg": "https://prod-images-static.radiopaedia.org/images/3065071/6539b184d16a0a0df24cbe3891a2ac_big_gallery.jpg"
+      }
+    },
+    {
+      "caseId": "28774",
+      "contributor": "Frank Gaillard",
+      "url": "https://radiopaedia.org/cases/28774",
+      "images": {
+        "28774-coronal-t1.jpg": "https://prod-images-static.radiopaedia.org/images/6659121/2dfa8554354497d2bec36777fe7855_big_gallery.jpg",
+        "28774-axial-flair.jpg": "https://prod-images-static.radiopaedia.org/images/6658733/6e448d573c0627a5630a38b8f661a9_big_gallery.jpg"
+      }
+    },
+    {
+      "caseId": "42027",
+      "contributor": "Bruno Di Muzio",
+      "url": "https://radiopaedia.org/cases/42027",
+      "images": {
+        "42027-mta.jpeg": "https://prod-images-static.radiopaedia.org/images/18553613/10fa08a7b01e2141d083d0a502043f_big_gallery.jpeg"
+      }
+    },
+    {
+      "caseId": "43384",
+      "contributor": "Gabrielle Matta",
+      "url": "https://radiopaedia.org/cases/43384",
+      "images": {
+        "43384-sagittal-t1.png": "https://prod-images-static.radiopaedia.org/images/20037244/32339469673b63d244671edab27279.png",
+        "43384-coronal-t1.jpeg": "https://prod-images-static.radiopaedia.org/images/20039304/41305ce3bf3dec7bf0421535f6490e_big_gallery.jpeg",
+        "43384-axial-t2.jpeg": "https://prod-images-static.radiopaedia.org/images/20040023/bdac9b2baeb020b47cfae2366c739f_big_gallery.jpeg"
+      }
+    },
+    {
+      "caseId": "92412",
+      "contributor": "Frank Gaillard",
+      "url": "https://radiopaedia.org/cases/92412",
+      "images": {
+        "92412-axial-t1.png": "https://prod-images-static.radiopaedia.org/images/55754745/71.png",
+        "92412-coronal-t1.jpeg": "https://prod-images-static.radiopaedia.org/images/55754669/109_big_gallery.jpeg"
+      }
+    },
+    {
+      "caseId": "203694",
+      "contributor": "Siang Ching Raymond Chieng",
+      "url": "https://radiopaedia.org/cases/203694",
+      "images": {
+        "203694-axial-t2.jpeg": "https://prod-images-static.radiopaedia.org/images/69337153/c3a90018a5b32046d136a4e53368202f4ebe77c48d0bf140248540b5059b7171_big_gallery.jpeg",
+        "203694-axial-flair.jpeg": "https://prod-images-static.radiopaedia.org/images/69337180/73c3464613bfdb08b7675660a363de2395ede0befe9b38d91ce595f2472bb2ea_big_gallery.jpeg"
+      }
+    },
+    {
+      "caseId": "36927",
+      "contributor": "Bruno Di Muzio",
+      "url": "https://radiopaedia.org/cases/36927",
+      "images": {
+        "36927-fazekas.jpeg": "https://prod-images-static.radiopaedia.org/images/12735148/e69c30bde439e5a216128284f7a681_big_gallery.jpeg"
+      }
+    }
+  ],
+  "additionalCase": {
+    "caseId": "73685",
+    "contributor": "Mostafa Elfeky",
+    "url": "https://radiopaedia.org/cases/73685",
+    "images": [
+      "/normaldruckhydrozephalus/case-73685/coronal-t2.jpeg",
+      "/normaldruckhydrozephalus/case-73685/axial-t2.jpeg",
+      "/normaldruckhydrozephalus/case-73685/sagittal-t1.jpeg"
+    ]
+  }
+}
