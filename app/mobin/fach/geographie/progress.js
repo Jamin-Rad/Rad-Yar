@@ -6,6 +6,11 @@ export function geographyRoundFamily(id) {
   return id.replace(/-plus$/, '')
 }
 
+export function isGeographyRoundComplete(round, record) {
+  return Boolean(round && record && record.index === round.items.length &&
+    record.answers.length === round.items.length)
+}
+
 export function geographyExpansionSeed(key, state) {
   const [id, , suffix] = key.split('/')
   const originalId = geographyRoundFamily(id)
@@ -16,8 +21,13 @@ export function geographyExpansionSeed(key, state) {
     (record.answers.length > 0 || record.selection !== null)
   )).map(([, record]) => record)
   const prior = candidates.sort((a, b) => b.index - a.index || b.answers.length - a.answers.length || b.updatedAt - a.updatedAt)[0]
-  if (!prior || (current && current.index >= prior.index && current.answers.length >= prior.answers.length)) return null
-  return prior
+  if (!prior) return null
+  const originalSize = geographyRoundById[originalId].items.length
+  const seed = prior.answers.length === originalSize && prior.index < originalSize
+    ? {...prior, index: originalSize, selection: null}
+    : prior
+  if (current && current.index >= seed.index && current.answers.length >= seed.answers.length) return null
+  return seed
 }
 
 export function geographyRoundForAttempt(key, state) {
@@ -27,7 +37,7 @@ export function geographyRoundForAttempt(key, state) {
   if (!suffix) return suffix === undefined ? round : null
   if (suffix !== 'review') return null
   const source = state?.[`${roundId}/${id}`]
-  if (source?.index !== round.items.length) return null
+  if (!isGeographyRoundComplete(round, source)) return null
   const items = round.items.filter((item, index) => item.options[source.answers[index]] !== item.answer)
   return items.length ? {...round, type: 'review', title: round.title + ' · Fehlerwiederholung', items, basis: source.answers.join('')} : null
 }
@@ -38,10 +48,10 @@ function normalizeAttempt(round, raw) {
   const size = round.items.length
   const answers = raw.answers.slice(0, size)
   if (answers.some((value, i) => !Number.isInteger(value) || !round.items[i].options[value])) return null
-  const index = raw.index
+  const index = raw.index === size ? answers.length : raw.index
   const checked = index === answers.length - 1 && round.type !== 'exam'
   if (index < 0 || !Number.isInteger(index) || (index !== answers.length && !checked)) return null
-  const validSelection = Number.isInteger(raw.selection) && Boolean(round.items[index]?.options[raw.selection])
+  const validSelection = raw.index === index && Number.isInteger(raw.selection) && Boolean(round.items[index]?.options[raw.selection])
   const selection = checked ? answers[index] : validSelection ? raw.selection : null
   const updatedAt = Number.isSafeInteger(raw.updatedAt) && raw.updatedAt >= 0 && raw.updatedAt <= 8.64e15 ? raw.updatedAt : 0
   return {index, answers, selection, updatedAt, ...(round.basis ? {basis: round.basis} : {})}
@@ -82,7 +92,7 @@ export function migrateGeographyProgress(previous) {
 export function canSaveGeographyAttempt(key, state) {
   const [roundId, id, suffix] = key.split('/')
   const round = geographyRoundForAttempt(key, state)
-  if (!round || state[key]?.index === round.items.length) return false
+  if (!round || isGeographyRoundComplete(round, state[key])) return false
   const family = geographyRoundFamily(roundId)
   const keys = Object.keys(state).filter(other => other !== key && geographyRoundFamily(other.split('/')[0]) === family)
   if (suffix === 'review') return !keys.some(other => other.endsWith('/review'))
@@ -91,7 +101,7 @@ export function canSaveGeographyAttempt(key, state) {
     if (other.endsWith('/review')) return false
     const previous = geographyRoundForAttempt(other)
     const locksRound = previous && (previous.id === roundId || roundId === family)
-    return locksRound && state[other].index === previous.items.length
+    return locksRound && isGeographyRoundComplete(previous, state[other])
   })
 }
 
@@ -101,9 +111,8 @@ export function mergeGeographyProgress(previous, incoming, enforceLimits = false
     const saved = merged[key]
     const round = geographyRoundForAttempt(key, merged)
     if (!round || (round.basis && incomingRecord.basis !== round.basis)) continue
-    const size = round.items.length
     // Keep an original browser result even if the expanded round was completed before it synced.
-    const migratedResult = key === geographyRoundFamily(round.id) + '/initial' && incomingRecord.updatedAt === 0 && incomingRecord.index === size
+    const migratedResult = key === geographyRoundFamily(round.id) + '/initial' && incomingRecord.updatedAt === 0 && isGeographyRoundComplete(round, incomingRecord)
     if (enforceLimits && !migratedResult && !canSaveGeographyAttempt(key, merged)) continue
     let next = incomingRecord
     const seed = enforceLimits && geographyExpansionSeed(key, merged)
@@ -113,7 +122,7 @@ export function mergeGeographyProgress(previous, incoming, enforceLimits = false
       next = {...next, answers: [...seed.answers, ...next.answers.slice(seed.answers.length)]}
       if (next.index < next.answers.length) next.selection = next.answers[next.index]
     }
-    if (!saved || (saved.index < size && (
+    if (!saved || (!isGeographyRoundComplete(round, saved) && (
       next.index > saved.index ||
       (next.index === saved.index && (next.answers.length > saved.answers.length ||
         (next.answers.length === saved.answers.length && next.updatedAt > saved.updatedAt)))

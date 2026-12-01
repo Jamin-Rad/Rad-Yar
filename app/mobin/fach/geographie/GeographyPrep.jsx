@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import {useEffect, useRef, useState} from 'react'
 import {geographyRounds} from './questions'
-import {canSaveGeographyAttempt, geographyExpansionSeed, geographyRoundFamily, geographyRoundForAttempt} from './progress'
+import {canSaveGeographyAttempt, geographyExpansionSeed, geographyRoundFamily, geographyRoundForAttempt, isGeographyRoundComplete} from './progress'
 import useGeographyProgress, {geographyAttempts} from './useGeographyProgress'
 import styles from './page.module.css'
 
@@ -32,7 +32,7 @@ export default function GeographyPrep() {
   const attempts = geographyAttempts(saved)
   const round = active && geographyRoundForAttempt(active, saved)
   const record = (active && geographyExpansionSeed(active, saved)) || saved?.[active] || emptyRound
-  const finished = round && record.index === round.items.length
+  const finished = isGeographyRoundComplete(round, record)
   const resume = attempts.find(attempt => !attempt.finished)
   const resumeRound = resume && (resume.round.type === 'review'
     ? resume.round
@@ -43,7 +43,7 @@ export default function GeographyPrep() {
     const previous = attempts.find(attempt => attempt.round.id === item.id && attempt.round.type !== 'review')
     const key = previous?.key || item.id + '/initial'
     const progress = geographyExpansionSeed(key, saved) || previous?.record
-    return {key, progress, finished: progress?.index === item.items.length}
+    return {key, progress, finished: isGeographyRoundComplete(item, progress)}
   }
 
   function openRound(key) {
@@ -102,10 +102,11 @@ export default function GeographyPrep() {
                     <span className={styles.cardStatus}>
                       <span className={styles.meta}>{item.meta ? item.meta + ' · ' : ''}{item.items.length} Aufgaben</span>
                       {finished && <CompletionBadge />}
+                      {progress && !finished && <span className={styles.inProgress}>{progress.answers.length}/{item.items.length} bearbeitet</span>}
                     </span>
                     <strong>{item.title}</strong>
                     <span>{item.description}</span>
-                    <b>{finished ? `Antworten ansehen · ${score(item, progress)}/${item.items.length}` : progress ? `Fortsetzen · ${progress.answers.length}/${item.items.length} bearbeitet` : 'Starten'} <span aria-hidden="true">→</span></b>
+                    <b>{finished ? `Antworten ansehen · ${score(item, progress)}/${item.items.length}` : progress ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
                   </button>
                 })}
               </div>
@@ -127,7 +128,7 @@ export default function GeographyPrep() {
   const reviewKey = relatedReview?.key || sourceKey + '/review'
   const reviewRound = geographyRoundForAttempt(reviewKey, saved)
   const reviewRecord = saved?.[reviewKey]
-  const reviewFinished = reviewRound && reviewRecord?.index === reviewRound.items.length
+  const reviewFinished = isGeographyRoundComplete(reviewRound, reviewRecord)
   const showReview = reviewRound && !review && (reviewFinished || canSaveGeographyAttempt(reviewKey, saved))
 
   function advance() {

@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react'
 import {bindProgressSaveQueue, createProgressSaveQueue} from '../../progressSaveQueue'
-import {canSaveGeographyAttempt, geographyRoundForAttempt, mergeGeographyProgress, migrateGeographyProgress, normalizeGeographyProgress} from './progress'
+import {canSaveGeographyAttempt, geographyRoundForAttempt, isGeographyRoundComplete, mergeGeographyProgress, migrateGeographyProgress, normalizeGeographyProgress} from './progress'
 
 const CACHE = 'mobin-geographie-account-v1'
 const OLD_CACHE = 'mobin-geographie-2026-12-03'
@@ -109,7 +109,7 @@ export default function useGeographyProgress() {
 export function geographyAttempts(saved) {
   return Object.entries(saved || {}).map(([key, record]) => {
     const round = geographyRoundForAttempt(key, saved)
-    return {key, round, record, finished: record.index === round.items.length}
+    return {key, round, record, finished: isGeographyRoundComplete(round, record)}
   }).filter(item => item.finished || canSaveGeographyAttempt(item.key, saved))
     .sort((a, b) => b.record.updatedAt - a.record.updatedAt)
 }

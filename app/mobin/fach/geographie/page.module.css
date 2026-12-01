@@ -88,7 +88,7 @@
 .resume strong { font-size: 1.15rem; }
 .resume:hover { background: #dcefed; }
 .card .cardStatus { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; width: 100%; gap: 6px; }
-.completed {
+.completed, .inProgress {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -103,6 +103,7 @@
   white-space: nowrap;
 }
 .completed > span { font-size: .94rem; line-height: 1; }
+.inProgress { background: #fff3dc; border-color: #e5c595; color: #704820; }
 .cards .card[data-completed=true] { border-left-color: #31875c; background: #f0f8f2; }
 .cards .card[data-completed=true]:hover { background: #e6f4ea; }
 .result .completed { margin-bottom: 12px; }
