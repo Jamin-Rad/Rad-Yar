@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import {useEffect, useRef, useState} from 'react'
 import {geographyRounds} from './questions'
 import {geographyRoundForAttempt} from './progress'
@@ -58,9 +57,6 @@ export default function GeographyPrep() {
             <h1>Geographie</h1>
             <p>Europa, Landschaften, Klima und Landnutzung</p>
             <time dateTime="2026-12-03">Klassenarbeit am 3. Dezember</time>
-          </div>
-          <div className={styles.heroImage}>
-            <Image src="/mobin/geographie/fjord.webp" alt="" fill sizes="(max-width: 720px) 94vw, 630px" priority />
           </div>
         </header>
         <div className={styles.accountBar}>
