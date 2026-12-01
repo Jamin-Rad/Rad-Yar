@@ -4,11 +4,11 @@ import PlaceholderPage from '../../PlaceholderPage'
 import LanguageHome from '../../LanguageHome'
 import latin from '../latein/latin-home.module.css'
 
+// Dedicated subject pages must stay out of these fallback routes.
 const subjects = {
   nwt: 'NWT',
   physik: 'Physik',
   biologie: 'Biologie',
-  geographie: 'Geographie',
   sport: 'Sport',
   spanisch: 'Spanisch',
   latein: 'Latein',
