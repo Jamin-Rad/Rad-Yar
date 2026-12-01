@@ -60,10 +60,9 @@
   font-size: .86rem;
 }
 .accountBar p { margin: 0; }
-.accountBar a { color: #fff; font-weight: 750; text-underline-offset: 3px; }
 .accountBar p[data-synced=true]::before, .sessionStatus[data-synced=true]::before { content: '✓ '; }
 .sessionStatus { margin: 10px 0 0; color: #fff; font-size: .83rem; }
-.resume, .history button {
+.resume {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -84,21 +83,10 @@
   border-left: 4px solid #5b9ba0;
   border-radius: 12px;
 }
-.resume > span:first-child, .history button > span { display: grid; gap: 2px; }
-.resume b, .history b { color: var(--accent); font-size: .88rem; }
+.resume > span:first-child { display: grid; gap: 2px; }
+.resume b { color: var(--accent); font-size: .88rem; }
 .resume strong { font-size: 1.15rem; }
-.resume:hover, .history button:hover { background: #dcefed; }
-.history {
-  overflow: hidden;
-  margin-top: 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: white;
-}
-.history button { background: transparent; border: 0; }
-.history button + button { border-top: 1px solid var(--line); }
-.history small { color: var(--muted); font-size: .78rem; }
-.history .historyStatus { justify-items: end; gap: 5px; text-align: right; }
+.resume:hover { background: #dcefed; }
 .card .cardStatus { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; width: 100%; gap: 6px; }
 .completed {
   display: inline-flex;

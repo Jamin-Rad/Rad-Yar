@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import {useEffect, useRef, useState} from 'react'
 import {geographyRounds} from './questions'
-import {canSaveGeographyAttempt, geographyRoundFamily, geographyRoundForAttempt} from './progress'
+import {canSaveGeographyAttempt, geographyExpansionSeed, geographyRoundFamily, geographyRoundForAttempt} from './progress'
 import useGeographyProgress, {geographyAttempts} from './useGeographyProgress'
 import styles from './page.module.css'
 
@@ -31,9 +31,26 @@ export default function GeographyPrep() {
 
   const attempts = geographyAttempts(saved)
   const round = active && geographyRoundForAttempt(active, saved)
-  const record = saved?.[active] || emptyRound
+  const record = (active && geographyExpansionSeed(active, saved)) || saved?.[active] || emptyRound
   const finished = round && record.index === round.items.length
   const resume = attempts.find(attempt => !attempt.finished)
+  const resumeRound = resume && (resume.round.type === 'review'
+    ? resume.round
+    : geographyRounds.find(item => geographyRoundFamily(item.id) === geographyRoundFamily(resume.round.id)))
+  const resumeTarget = resumeRound && (resumeRound.type === 'review' ? {key: resume.key, progress: resume.record} : roundCard(resumeRound))
+
+  function roundCard(item) {
+    const previous = attempts.find(attempt => attempt.round.id === item.id && attempt.round.type !== 'review')
+    const key = previous?.key || item.id + '/initial'
+    const progress = geographyExpansionSeed(key, saved) || previous?.record
+    return {key, progress, finished: progress?.index === item.items.length}
+  }
+
+  function openRound(key) {
+    const seed = geographyExpansionSeed(key, saved)
+    if (seed) save(key, seed, true)
+    setActive(key)
+  }
 
   useEffect(() => {
     if (active) {
@@ -61,19 +78,18 @@ export default function GeographyPrep() {
         </header>
         <div className={styles.accountBar}>
           <p role="status" data-synced={status === 'synced'}>{statusCopy[status]}</p>
-          {attempts.length > 0 && <a href="#verlauf">Lernverlauf ↓</a>}
         </div>
-        {resume && <button className={styles.resume} type="button" onClick={() => setActive(resume.key)}>
-          <span><b>Weiterlernen</b><strong>{resume.round.title}</strong></span>
-          <span>Aufgabe {resume.record.index + 1} von {resume.round.items.length} <b aria-hidden="true">→</b></span>
-        </button>}
+        {resumeTarget?.progress && !resumeTarget.finished &&
+          <button className={styles.resume} type="button" onClick={() => openRound(resumeTarget.key)}>
+            <span><b>Weiterlernen</b><strong>{resumeRound.title}</strong></span>
+            <span>Aufgabe {resumeTarget.progress.index + 1} von {resumeRound.items.length} <b aria-hidden="true">→</b></span>
+          </button>}
         <div className={styles.board}>
           <nav className={styles.studyNav} aria-label="Lernbereiche">
             <strong>Vorbereitung</strong>
             {groups.map((group, index) => <a key={group.type} href={'#' + group.type}>
               <span>{group.title}</span><small>{['8 Themen', '2 Runden', '3 Tests'][index]}</small>
             </a>)}
-            {attempts.length > 0 && <a href="#verlauf"><span>Lernverlauf</span><small>{attempts.length} Einträge</small></a>}
           </nav>
           <div className={styles.studyContent}>
             {groups.map(group => <section id={group.type} key={group.type} className={styles.group}>
@@ -81,34 +97,19 @@ export default function GeographyPrep() {
               <p>{group.description}</p>
               <div className={styles.cards} data-type={group.type}>
                 {geographyRounds.filter(item => item.type === group.type).map(item => {
-                  const family = geographyRoundFamily(item.id)
-                  const matching = attempts.filter(attempt => attempt.round.type !== 'review' && geographyRoundFamily(attempt.round.id) === family)
-                  const previous = matching.find(attempt => attempt.finished) || matching[0]
-                  const shown = previous?.round || item
-                  return <button type="button" className={styles.card} data-completed={previous?.finished || undefined} key={item.id} disabled={!saved} onClick={() => setActive(previous?.key || item.id + '/initial')}>
+                  const {key, progress, finished} = roundCard(item)
+                  return <button type="button" className={styles.card} data-completed={finished || undefined} key={item.id} disabled={!saved} onClick={() => openRound(key)}>
                     <span className={styles.cardStatus}>
-                      <span className={styles.meta}>{shown.meta ? shown.meta + ' · ' : ''}{shown.items.length} Aufgaben</span>
-                      {previous?.finished && <CompletionBadge />}
+                      <span className={styles.meta}>{item.meta ? item.meta + ' · ' : ''}{item.items.length} Aufgaben</span>
+                      {finished && <CompletionBadge />}
                     </span>
                     <strong>{item.title}</strong>
-                    <span>{shown.description}</span>
-                    <b>{previous?.finished ? `Antworten ansehen · ${score(shown, previous.record)}/${shown.items.length}` : previous ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
+                    <span>{item.description}</span>
+                    <b>{finished ? `Antworten ansehen · ${score(item, progress)}/${item.items.length}` : progress ? `Fortsetzen · ${progress.answers.length}/${item.items.length} bearbeitet` : 'Starten'} <span aria-hidden="true">→</span></b>
                   </button>
                 })}
               </div>
             </section>)}
-            {attempts.length > 0 && <section id="verlauf" className={styles.group}>
-              <h2>Lernverlauf</h2>
-              <div className={styles.history}>{attempts.map(item => <button key={item.key} type="button" onClick={() => setActive(item.key)}>
-                <span><strong>{item.round.title}</strong>
-                  <small>{item.round.id.endsWith('-plus') ? item.record.updatedAt > 0 && new Date(item.record.updatedAt).toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin'}) : 'Ursprüngliche Runde'}</small>
-                </span>
-                <span className={styles.historyStatus}>
-                  {item.finished && <CompletionBadge />}
-                  <b>{item.finished ? `${score(item.round, item.record)}/${item.round.items.length} richtig` : `Aufgabe ${item.record.index + 1}/${item.round.items.length}`} →</b>
-                </span>
-              </button>)}</div>
-            </section>}
           </div>
         </div>
       </div>
@@ -122,7 +123,8 @@ export default function GeographyPrep() {
   const review = round.type === 'review'
   const last = record.index + 1 === round.items.length
   const sourceKey = review ? active.slice(0, -'/review'.length) : active
-  const reviewKey = sourceKey + '/review'
+  const relatedReview = !review && attempts.find(item => item.round.type === 'review' && geographyRoundFamily(item.round.id) === geographyRoundFamily(round.id))
+  const reviewKey = relatedReview?.key || sourceKey + '/review'
   const reviewRound = geographyRoundForAttempt(reviewKey, saved)
   const reviewRecord = saved?.[reviewKey]
   const reviewFinished = reviewRound && reviewRecord?.index === reviewRound.items.length
