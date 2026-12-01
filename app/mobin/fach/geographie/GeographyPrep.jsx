@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import {useEffect, useRef, useState} from 'react'
 import {geographyRounds} from './questions'
-import {canSaveGeographyAttempt, geographyRoundForAttempt} from './progress'
+import {canSaveGeographyAttempt, geographyRoundFamily, geographyRoundForAttempt} from './progress'
 import useGeographyProgress, {geographyAttempts} from './useGeographyProgress'
 import styles from './page.module.css'
 
@@ -81,15 +81,18 @@ export default function GeographyPrep() {
               <p>{group.description}</p>
               <div className={styles.cards} data-type={group.type}>
                 {geographyRounds.filter(item => item.type === group.type).map(item => {
-                  const previous = attempts.find(attempt => attempt.round.id === item.id && attempt.round.type !== 'review')
+                  const family = geographyRoundFamily(item.id)
+                  const matching = attempts.filter(attempt => attempt.round.type !== 'review' && geographyRoundFamily(attempt.round.id) === family)
+                  const previous = matching.find(attempt => attempt.finished) || matching[0]
+                  const shown = previous?.round || item
                   return <button type="button" className={styles.card} data-completed={previous?.finished || undefined} key={item.id} disabled={!saved} onClick={() => setActive(previous?.key || item.id + '/initial')}>
                     <span className={styles.cardStatus}>
-                      <span className={styles.meta}>{item.meta ? item.meta + ' · ' : ''}{item.items.length} Aufgaben</span>
+                      <span className={styles.meta}>{shown.meta ? shown.meta + ' · ' : ''}{shown.items.length} Aufgaben</span>
                       {previous?.finished && <CompletionBadge />}
                     </span>
                     <strong>{item.title}</strong>
-                    <span>{item.description}</span>
-                    <b>{previous?.finished ? `Antworten ansehen · ${score(item, previous.record)}/${item.items.length}` : previous ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
+                    <span>{shown.description}</span>
+                    <b>{previous?.finished ? `Antworten ansehen · ${score(shown, previous.record)}/${shown.items.length}` : previous ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
                   </button>
                 })}
               </div>

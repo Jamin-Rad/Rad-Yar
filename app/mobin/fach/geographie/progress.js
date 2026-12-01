@@ -2,6 +2,10 @@ import {geographyRoundById} from './questions'
 
 const attemptId = /^(?:initial|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/
 
+export function geographyRoundFamily(id) {
+  return id.replace(/-plus$/, '')
+}
+
 export function geographyRoundForAttempt(key, state) {
   const [roundId, id, suffix, extra] = key.split('/')
   const round = Object.hasOwn(geographyRoundById, roundId) && geographyRoundById[roundId]
@@ -65,20 +69,23 @@ export function canSaveGeographyAttempt(key, state) {
   const [roundId, id, suffix] = key.split('/')
   const round = geographyRoundForAttempt(key, state)
   if (!round || state[key]?.index === round.items.length) return false
-  const keys = Object.keys(state).filter(other => other.startsWith(roundId + '/') && other !== key)
+  const family = geographyRoundFamily(roundId)
+  const keys = Object.keys(state).filter(other => other !== key && geographyRoundFamily(other.split('/')[0]) === family)
   if (suffix === 'review') return !keys.some(other => other.endsWith('/review'))
   if (id !== 'initial' && !state[key]) return false
-  return !keys.some(other => !other.endsWith('/review') && state[other].index === round.items.length)
+  return !keys.some(other => !other.endsWith('/review') && state[other].index === geographyRoundForAttempt(other)?.items.length)
 }
 
 export function mergeGeographyProgress(previous, incoming, enforceLimits = false) {
   const merged = {...previous}
   for (const [key, next] of Object.entries(incoming)) {
-    if (enforceLimits && !canSaveGeographyAttempt(key, merged)) continue
     const saved = merged[key]
     const round = geographyRoundForAttempt(key, merged)
     if (!round || (round.basis && next.basis !== round.basis)) continue
     const size = round.items.length
+    // Keep an original browser result even if the expanded round was completed before it synced.
+    const migratedResult = key === geographyRoundFamily(round.id) + '/initial' && next.updatedAt === 0 && next.index === size
+    if (enforceLimits && !migratedResult && !canSaveGeographyAttempt(key, merged)) continue
     if (!saved || (saved.index < size && (
       next.index > saved.index ||
       (next.index === saved.index && (next.answers.length > saved.answers.length ||
