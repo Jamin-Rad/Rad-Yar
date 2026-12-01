@@ -62,6 +62,56 @@
   font-weight: 700;
 }
 .heroIndex a:hover { color: #b7e5cd; }
+.heroIndex a span { color: #b7e5cd; font-size: .79rem; white-space: nowrap; }
+.accountBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: .86rem;
+}
+.accountBar p { margin: 0; }
+.accountBar a { color: var(--accent); font-weight: 750; text-underline-offset: 3px; }
+.accountBar p[data-synced=true]::before, .sessionStatus[data-synced=true]::before { content: '✓ '; }
+.sessionStatus { margin: 8px 0 0; color: var(--muted); font-size: .83rem; }
+.resume, .history button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  width: 100%;
+  padding: 14px 18px;
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.resume {
+  flex-wrap: wrap;
+  margin: 20px 0 0;
+  padding: 18px 22px;
+  background: #e4f2e7;
+  border: 1px solid #a9cdb6;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+.resume > span:first-child, .history button > span { display: grid; gap: 2px; }
+.resume b, .history b { color: var(--accent); font-size: .88rem; }
+.resume strong { font-size: 1.15rem; }
+.resume:hover, .history button:hover { background: #d3eadc; }
+.history {
+  overflow: hidden;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.history button { background: transparent; border: 0; }
+.history button + button { border-top: 1px solid var(--line); }
+.history small { color: var(--muted); font-size: .78rem; }
 .group { margin-top: clamp(32px, 5vw, 56px); scroll-margin-top: 18px; }
 .group h2, .roundHeader h1, .review h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); }
 .group > p, .keys { margin: 5px 0 16px; color: var(--muted); line-height: 1.55; }
@@ -85,6 +135,9 @@
 }
 .cards[data-type=exam] .card { border-top-color: #b77c33; }
 .card:hover { background: #f9fdf9; border-color: #569079; }
+.cards[data-type=mixed] .card { border-top-color: #397f89; background: #fbfefe; }
+.cards[data-type=exam] .card { background: #fffdf7; }
+.cards[data-type=exam] .card b { color: #865219; }
 .card strong { font-size: 1.08rem; line-height: 1.3; }
 .card > span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
 .card .meta { font-size: .78rem; font-weight: 750; }

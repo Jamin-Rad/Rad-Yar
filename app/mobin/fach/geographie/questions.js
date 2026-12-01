@@ -1,3 +1,5 @@
+import {advancedRows} from './advancedQuestions'
+
 const topics = [
   {
     title: 'Europa als Kontinent', pages: '196–197',
@@ -145,11 +147,12 @@ function question(row, topicIndex, rowIndex) {
 function mixed(rowIndex, offset) {
   return topics.map((_, index) => {
     const topicIndex = (index + offset) % topics.length
-    return question(topics[topicIndex].rows[rowIndex], topicIndex, rowIndex)
+    const row = rowIndex < 9 ? topics[topicIndex].rows[rowIndex] : advancedRows[topicIndex][rowIndex - 9]
+    return question(row, topicIndex, rowIndex)
   })
 }
 
-export const geographyRounds = [
+export const initialRounds = [
   ...topics.map((topic, index) => ({
     id: `topic-${index + 1}`, type: 'topic', title: topic.title,
     meta: `S. ${topic.pages}`, description: topic.note,
@@ -166,3 +169,18 @@ export const geographyRounds = [
     items: mixed(row, i * 2),
   })),
 ]
+
+export const geographyRounds = initialRounds.map((round, index) => {
+  const topic = round.type === 'topic'
+  const added = topic
+    ? advancedRows[index].slice(0, 4).map((row, i) => question(row, index, 9 + i))
+    : mixed(index - 4 + 9, (index + 1) % topics.length)
+  return {
+    ...round,
+    id: round.id + '-plus',
+    description: round.type === 'mixed' ? 'Zwei Aufgaben pro Thema mit direkter Rückmeldung.' : round.description,
+    items: [...round.items, ...added],
+  }
+})
+
+export const geographyRoundById = Object.fromEntries([...initialRounds, ...geographyRounds].map(round => [round.id, round]))
