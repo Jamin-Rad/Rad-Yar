@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import {useEffect, useRef, useState} from 'react'
 import {geographyRounds} from './questions'
-import {geographyRoundForAttempt} from './progress'
+import {canSaveGeographyAttempt, geographyRoundForAttempt} from './progress'
 import useGeographyProgress, {geographyAttempts} from './useGeographyProgress'
 import styles from './page.module.css'
 
@@ -48,7 +48,7 @@ export default function GeographyPrep() {
     window.scrollTo(0, 0)
   }
 
-  if (!round) {
+  if (!round || (!finished && !canSaveGeographyAttempt(active, saved))) {
     return <main className={styles.page} lang="de" dir="ltr">
       <div className={styles.layout}>
         <Link className={styles.back} href="/mobin?bereich=1">← Mobin</Link>
@@ -81,12 +81,15 @@ export default function GeographyPrep() {
               <p>{group.description}</p>
               <div className={styles.cards} data-type={group.type}>
                 {geographyRounds.filter(item => item.type === group.type).map(item => {
-                  const previous = attempts.find(attempt => attempt.round.id === item.id)
-                  return <button type="button" className={styles.card} key={item.id} disabled={!saved} onClick={() => setActive(previous?.key || item.id + '/initial')}>
-                    <span className={styles.meta}>{item.meta ? item.meta + ' · ' : ''}{item.items.length} Aufgaben</span>
+                  const previous = attempts.find(attempt => attempt.round.id === item.id && attempt.round.type !== 'review')
+                  return <button type="button" className={styles.card} data-completed={previous?.finished || undefined} key={item.id} disabled={!saved} onClick={() => setActive(previous?.key || item.id + '/initial')}>
+                    <span className={styles.cardStatus}>
+                      <span className={styles.meta}>{item.meta ? item.meta + ' · ' : ''}{item.items.length} Aufgaben</span>
+                      {previous?.finished && <CompletionBadge />}
+                    </span>
                     <strong>{item.title}</strong>
                     <span>{item.description}</span>
-                    <b>{previous?.finished ? `Ergebnis ansehen · ${score(item, previous.record)}/${item.items.length}` : previous ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
+                    <b>{previous?.finished ? `Antworten ansehen · ${score(item, previous.record)}/${item.items.length}` : previous ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
                   </button>
                 })}
               </div>
@@ -97,7 +100,10 @@ export default function GeographyPrep() {
                 <span><strong>{item.round.title}</strong>
                   <small>{item.round.id.endsWith('-plus') ? item.record.updatedAt > 0 && new Date(item.record.updatedAt).toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin'}) : 'Ursprüngliche Runde'}</small>
                 </span>
-                <b>{item.finished ? `${score(item.round, item.record)}/${item.round.items.length} richtig` : `Aufgabe ${item.record.index + 1}/${item.round.items.length}`} →</b>
+                <span className={styles.historyStatus}>
+                  {item.finished && <CompletionBadge />}
+                  <b>{item.finished ? `${score(item.round, item.record)}/${item.round.items.length} richtig` : `Aufgabe ${item.record.index + 1}/${item.round.items.length}`} →</b>
+                </span>
               </button>)}</div>
             </section>}
           </div>
@@ -117,6 +123,7 @@ export default function GeographyPrep() {
   const reviewRound = geographyRoundForAttempt(reviewKey, saved)
   const reviewRecord = saved?.[reviewKey]
   const reviewFinished = reviewRound && reviewRecord?.index === reviewRound.items.length
+  const showReview = reviewRound && !review && (reviewFinished || canSaveGeographyAttempt(reviewKey, saved))
 
   function advance() {
     if (checked) {
@@ -129,12 +136,6 @@ export default function GeographyPrep() {
     }
   }
 
-  function repeat() {
-    const nextKey = round.id + '/' + crypto.randomUUID()
-    save(nextKey, emptyRound, false)
-    setActive(nextKey)
-  }
-
   function openReview() {
     if (!reviewRecord) save(reviewKey, {...emptyRound, basis: reviewRound.basis}, false)
     setActive(reviewKey)
@@ -144,9 +145,9 @@ export default function GeographyPrep() {
     <div className={styles.layout}>
       <button className={styles.back} type="button" onClick={goBack}>← Geographie</button>
       <p className={styles.sessionStatus} role="status" data-synced={status === 'synced'}>{statusCopy[status]}</p>
-      {finished ? <Result round={round} record={record} heading={heading} actions={
+      {finished ? <Result round={round} record={record} heading={heading} actions={(showReview || review) &&
         <div className={styles.resultActions}>
-          {reviewRound && !review && <div>
+          {showReview && <div>
             <p>{reviewFinished
               ? `Fehlerwiederholung · ${score(reviewRound, reviewRecord)}/${reviewRound.items.length} richtig`
               : `${reviewRound.items.length} ${reviewRound.items.length === 1 ? 'Aufgabe' : 'Aufgaben'} aus diesem Versuch`}</p>
@@ -154,9 +155,7 @@ export default function GeographyPrep() {
               {reviewFinished ? 'Ergebnis der Fehlerwiederholung' : reviewRecord ? 'Fehlerwiederholung fortsetzen' : 'Fehler wiederholen'}
             </button>
           </div>}
-          {review
-            ? <button className={styles.back} type="button" onClick={() => setActive(sourceKey)}>Zum Prüfungsergebnis</button>
-            : <button className={styles.back} type="button" onClick={repeat}>Runde erneut starten</button>}
+          {review && <button className={styles.back} type="button" onClick={() => setActive(sourceKey)}>Zum ersten Ergebnis</button>}
         </div>
       } /> : <>
         <header className={styles.roundHeader}>
@@ -194,6 +193,10 @@ export default function GeographyPrep() {
   </main>
 }
 
+function CompletionBadge() {
+  return <span className={styles.completed}><span aria-hidden="true">✓</span> Abgeschlossen</span>
+}
+
 function ClimateTable({station}) {
   return <table className={styles.climate}>
     <caption>{station.title} · Beispielwerte</caption>
@@ -211,6 +214,7 @@ function Result({round, record, heading, actions}) {
   return <>
     <header className={styles.result}>
       <div><p className={styles.eyebrow}>{round.title}</p>
+        <CompletionBadge />
         <h1 ref={heading} tabIndex={-1}>{correct} von {total} richtig</h1>
         <p>{percent} richtig · {total - correct} Fehler</p>
         <progress className={styles.progress} max={total} value={correct} aria-label="Richtig beantwortet" />

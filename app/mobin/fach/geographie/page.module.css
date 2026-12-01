@@ -98,6 +98,26 @@
 .history button { background: transparent; border: 0; }
 .history button + button { border-top: 1px solid var(--line); }
 .history small { color: var(--muted); font-size: .78rem; }
+.history .historyStatus { justify-items: end; gap: 5px; text-align: right; }
+.card .cardStatus { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; width: 100%; gap: 6px; }
+.completed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 1px solid #abd7bb;
+  border-radius: 6px;
+  background: #e2f5e8;
+  color: #15583b;
+  font-size: .75rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+.completed > span { font-size: .94rem; line-height: 1; }
+.cards .card[data-completed=true] { border-left-color: #31875c; background: #f0f8f2; }
+.cards .card[data-completed=true]:hover { background: #e6f4ea; }
+.result .completed { margin-bottom: 12px; }
 .board { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 22px; }
 .studyContent { min-width: 0; padding: clamp(16px, 3vw, 34px); border: 1px solid #fff9; border-radius: 14px; background: #f7f6f0; box-shadow: 0 12px 36px #07152130; }
 .studyNav { display: grid; position: sticky; top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf8; }

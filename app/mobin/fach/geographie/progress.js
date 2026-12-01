@@ -7,7 +7,7 @@ export function geographyRoundForAttempt(key, state) {
   const round = Object.hasOwn(geographyRoundById, roundId) && geographyRoundById[roundId]
   if (!round || !attemptId.test(id) || extra !== undefined) return null
   if (!suffix) return suffix === undefined ? round : null
-  if (suffix !== 'review' || round.type !== 'exam') return null
+  if (suffix !== 'review') return null
   const source = state?.[`${roundId}/${id}`]
   if (source?.index !== round.items.length) return null
   const items = round.items.filter((item, index) => item.options[source.answers[index]] !== item.answer)
@@ -61,9 +61,20 @@ export function migrateGeographyProgress(previous) {
   })))
 }
 
-export function mergeGeographyProgress(previous, incoming) {
+export function canSaveGeographyAttempt(key, state) {
+  const [roundId, id, suffix] = key.split('/')
+  const round = geographyRoundForAttempt(key, state)
+  if (!round || state[key]?.index === round.items.length) return false
+  const keys = Object.keys(state).filter(other => other.startsWith(roundId + '/') && other !== key)
+  if (suffix === 'review') return !keys.some(other => other.endsWith('/review'))
+  if (id !== 'initial' && !state[key]) return false
+  return !keys.some(other => !other.endsWith('/review') && state[other].index === round.items.length)
+}
+
+export function mergeGeographyProgress(previous, incoming, enforceLimits = false) {
   const merged = {...previous}
   for (const [key, next] of Object.entries(incoming)) {
+    if (enforceLimits && !canSaveGeographyAttempt(key, merged)) continue
     const saved = merged[key]
     const round = geographyRoundForAttempt(key, merged)
     if (!round || (round.basis && next.basis !== round.basis)) continue

@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react'
 import {bindProgressSaveQueue, createProgressSaveQueue} from '../../progressSaveQueue'
-import {geographyRoundForAttempt, mergeGeographyProgress, migrateGeographyProgress, normalizeGeographyProgress} from './progress'
+import {canSaveGeographyAttempt, geographyRoundForAttempt, mergeGeographyProgress, migrateGeographyProgress, normalizeGeographyProgress} from './progress'
 
 const CACHE = 'mobin-geographie-account-v1'
 const OLD_CACHE = 'mobin-geographie-2026-12-03'
@@ -12,6 +12,7 @@ export default function useGeographyProgress() {
   const [saved, setSaved] = useState(null)
   const [status, setStatus] = useState('loading')
   const current = useRef({})
+  const confirmed = useRef({})
   const pending = useRef({})
   const queue = useRef(null)
 
@@ -29,7 +30,9 @@ export default function useGeographyProgress() {
       persist()
     } catch {}
     function applyRemote(data) {
-      current.current = mergeGeographyProgress(normalizeGeographyProgress(data.state), current.current)
+      const remote = normalizeGeographyProgress(data.state)
+      confirmed.current = mergeGeographyProgress(confirmed.current, remote)
+      current.current = mergeGeographyProgress(confirmed.current, pending.current, true)
       persist()
       if (live) {
         setSaved(current.current)
@@ -88,6 +91,7 @@ export default function useGeographyProgress() {
   }, [])
 
   function save(key, next, urgent) {
+    if (!canSaveGeographyAttempt(key, current.current)) return
     const record = {...next, updatedAt: Math.max(Date.now(), (current.current[key]?.updatedAt ?? 0) + 1)}
     current.current = {...current.current, [key]: record}
     pending.current = {...pending.current, [key]: record}
@@ -106,5 +110,6 @@ export function geographyAttempts(saved) {
   return Object.entries(saved || {}).map(([key, record]) => {
     const round = geographyRoundForAttempt(key, saved)
     return {key, round, record, finished: record.index === round.items.length}
-  }).sort((a, b) => b.record.updatedAt - a.record.updatedAt)
+  }).filter(item => item.finished || canSaveGeographyAttempt(item.key, saved))
+    .sort((a, b) => b.record.updatedAt - a.record.updatedAt)
 }

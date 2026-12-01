@@ -46,7 +46,7 @@ export async function PATCH(request) {
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const row = await readRow()
       const saved = normalizeGeographyProgress(row?.data)
-      const state = mergeGeographyProgress(saved, normalizeGeographyProgress(incoming, saved))
+      const state = mergeGeographyProgress(saved, normalizeGeographyProgress(incoming, saved), true)
       const updatedAt = new Date(Math.max(Date.now(), (Date.parse(row?.updated_at) || 0) + 1)).toISOString()
       if (!row) {
         const result = await supabaseAdmin.from('mobin_progress').insert({ id: ROW_ID, data: state, updated_at: updatedAt }).select('data').single()
