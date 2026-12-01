@@ -37,7 +37,7 @@ export async function PATCH(request) {
     if (body.length > 60_000) return json({ error: 'Die Lernhistorie ist zu groß.' }, 413)
     const payload = JSON.parse(body)
     if (!payload?.state || typeof payload.state !== 'object' || Array.isArray(payload.state)) return json({ error: 'Ungültiger Lernstand.' }, 400)
-    incoming = normalizeGeographyProgress(payload.state)
+    incoming = payload.state
   } catch {
     return json({ error: 'Ungültige Anfrage.' }, 400)
   }
@@ -45,7 +45,8 @@ export async function PATCH(request) {
     // Compare-and-swap prevents concurrent devices from overwriting each other.
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const row = await readRow()
-      const state = mergeGeographyProgress(normalizeGeographyProgress(row?.data), incoming)
+      const saved = normalizeGeographyProgress(row?.data)
+      const state = mergeGeographyProgress(saved, normalizeGeographyProgress(incoming, saved))
       const updatedAt = new Date(Math.max(Date.now(), (Date.parse(row?.updated_at) || 0) + 1)).toISOString()
       if (!row) {
         const result = await supabaseAdmin.from('mobin_progress').insert({ id: ROW_ID, data: state, updated_at: updatedAt }).select('data').single()

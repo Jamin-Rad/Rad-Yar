@@ -2,8 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react'
 import {bindProgressSaveQueue, createProgressSaveQueue} from '../../progressSaveQueue'
-import {mergeGeographyProgress, migrateGeographyProgress, normalizeGeographyProgress} from './progress'
-import {geographyRoundById} from './questions'
+import {geographyRoundForAttempt, mergeGeographyProgress, migrateGeographyProgress, normalizeGeographyProgress} from './progress'
 
 const CACHE = 'mobin-geographie-account-v1'
 const OLD_CACHE = 'mobin-geographie-2026-12-03'
@@ -26,7 +25,7 @@ export default function useGeographyProgress() {
       const cache = JSON.parse(localStorage.getItem(CACHE))
       const legacy = cache ? {} : migrateGeographyProgress(JSON.parse(localStorage.getItem(OLD_CACHE)))
       current.current = mergeGeographyProgress(normalizeGeographyProgress(cache?.saved), legacy)
-      pending.current = mergeGeographyProgress(normalizeGeographyProgress(cache?.pending), legacy)
+      pending.current = mergeGeographyProgress(normalizeGeographyProgress(cache?.pending, current.current), legacy)
       persist()
     } catch {}
     function applyRemote(data) {
@@ -105,8 +104,7 @@ export default function useGeographyProgress() {
 
 export function geographyAttempts(saved) {
   return Object.entries(saved || {}).map(([key, record]) => {
-    const [id] = key.split('/')
-    const round = geographyRoundById[id]
+    const round = geographyRoundForAttempt(key, saved)
     return {key, round, record, finished: record.index === round.items.length}
   }).sort((a, b) => b.record.updatedAt - a.record.updatedAt)
 }

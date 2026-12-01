@@ -2,8 +2,21 @@ import {geographyRoundById} from './questions'
 
 const attemptId = /^(?:initial|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/
 
+export function geographyRoundForAttempt(key, state) {
+  const [roundId, id, suffix, extra] = key.split('/')
+  const round = Object.hasOwn(geographyRoundById, roundId) && geographyRoundById[roundId]
+  if (!round || !attemptId.test(id) || extra !== undefined) return null
+  if (!suffix) return suffix === undefined ? round : null
+  if (suffix !== 'review' || round.type !== 'exam') return null
+  const source = state?.[`${roundId}/${id}`]
+  if (source?.index !== round.items.length) return null
+  const items = round.items.filter((item, index) => item.options[source.answers[index]] !== item.answer)
+  return items.length ? {...round, type: 'review', title: round.title + ' · Fehlerwiederholung', items, basis: source.answers.join('')} : null
+}
+
 function normalizeAttempt(round, raw) {
   if (!raw || !Array.isArray(raw.answers)) return null
+  if (round.basis && raw.basis !== round.basis) return null
   const size = round.items.length
   const answers = raw.answers.slice(0, size)
   if (answers.some((value, i) => !Number.isInteger(value) || !round.items[i].options[value])) return null
@@ -13,18 +26,25 @@ function normalizeAttempt(round, raw) {
   const validSelection = Number.isInteger(raw.selection) && Boolean(round.items[index]?.options[raw.selection])
   const selection = checked ? answers[index] : validSelection ? raw.selection : null
   const updatedAt = Number.isSafeInteger(raw.updatedAt) && raw.updatedAt >= 0 && raw.updatedAt <= 8.64e15 ? raw.updatedAt : 0
-  return {index, answers, selection, updatedAt}
+  return {index, answers, selection, updatedAt, ...(round.basis ? {basis: round.basis} : {})}
 }
 
-export function normalizeGeographyProgress(value) {
+export function normalizeGeographyProgress(value, source = {}) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
-  return Object.fromEntries(Object.entries(value).flatMap(([key, raw]) => {
-    const [roundId, id, extra] = key.split('/')
-    const round = Object.hasOwn(geographyRoundById, roundId) && geographyRoundById[roundId]
-    if (!round || extra !== undefined || !attemptId.test(id)) return []
-    const attempt = normalizeAttempt(round, raw)
-    return attempt ? [[key, attempt]] : []
-  }))
+  const normalized = {}
+  const entries = Object.entries(value)
+  for (const [key, raw] of entries.filter(([key]) => !key.endsWith('/review'))) {
+    const round = geographyRoundForAttempt(key)
+    const attempt = round && normalizeAttempt(round, raw)
+    if (attempt) normalized[key] = attempt
+  }
+  const sources = mergeGeographyProgress(source, normalized)
+  for (const [key, raw] of entries.filter(([key]) => key.endsWith('/review'))) {
+    const round = geographyRoundForAttempt(key, sources)
+    const attempt = round && normalizeAttempt(round, raw)
+    if (attempt) normalized[key] = attempt
+  }
+  return normalized
 }
 
 export function migrateGeographyProgress(previous) {
@@ -45,7 +65,9 @@ export function mergeGeographyProgress(previous, incoming) {
   const merged = {...previous}
   for (const [key, next] of Object.entries(incoming)) {
     const saved = merged[key]
-    const size = geographyRoundById[key.split('/')[0]].items.length
+    const round = geographyRoundForAttempt(key, merged)
+    if (!round || (round.basis && next.basis !== round.basis)) continue
+    const size = round.items.length
     if (!saved || (saved.index < size && (
       next.index > saved.index ||
       (next.index === saved.index && (next.answers.length > saved.answers.length ||

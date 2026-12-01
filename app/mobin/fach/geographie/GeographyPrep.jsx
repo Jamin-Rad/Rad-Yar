@@ -1,8 +1,10 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import {useEffect, useRef, useState} from 'react'
-import {geographyRoundById, geographyRounds} from './questions'
+import {geographyRounds} from './questions'
+import {geographyRoundForAttempt} from './progress'
 import useGeographyProgress, {geographyAttempts} from './useGeographyProgress'
 import styles from './page.module.css'
 
@@ -29,7 +31,7 @@ export default function GeographyPrep() {
   const heading = useRef(null)
 
   const attempts = geographyAttempts(saved)
-  const round = active && geographyRoundById[active.split('/')[0]]
+  const round = active && geographyRoundForAttempt(active, saved)
   const record = saved?.[active] || emptyRound
   const finished = round && record.index === round.items.length
   const resume = attempts.find(attempt => !attempt.finished)
@@ -53,14 +55,12 @@ export default function GeographyPrep() {
         <Link className={styles.back} href="/mobin?bereich=1">← Mobin</Link>
         <header className={styles.hero}>
           <div className={styles.heroContent}>
-            <p className={styles.eyebrow}>Klassenarbeit · <time dateTime="2026-12-03">3. Dezember</time></p>
             <h1>Geographie</h1>
             <p>Europa, Landschaften, Klima und Landnutzung</p>
+            <time dateTime="2026-12-03">Klassenarbeit am 3. Dezember</time>
           </div>
-          <div className={styles.heroIndex}>
-            <a href="#topic">Themen üben <span>8 Themen ↓</span></a>
-            <a href="#mixed">Gemischt üben <span>2 Runden ↓</span></a>
-            <a href="#exam">Probe-Klassenarbeiten <span>3 Tests ↓</span></a>
+          <div className={styles.heroImage}>
+            <Image src="/mobin/geographie/fjord.webp" alt="" fill sizes="(max-width: 720px) 94vw, 630px" priority />
           </div>
         </header>
         <div className={styles.accountBar}>
@@ -71,30 +71,41 @@ export default function GeographyPrep() {
           <span><b>Weiterlernen</b><strong>{resume.round.title}</strong></span>
           <span>Aufgabe {resume.record.index + 1} von {resume.round.items.length} <b aria-hidden="true">→</b></span>
         </button>}
-        {groups.map(group => <section id={group.type} key={group.type} className={styles.group}>
-          <h2>{group.title}</h2>
-          <p>{group.description}</p>
-          <div className={styles.cards} data-type={group.type}>
-            {geographyRounds.filter(item => item.type === group.type).map(item => {
-              const previous = attempts.find(attempt => attempt.round.id === item.id)
-              return <button type="button" className={styles.card} key={item.id} disabled={!saved} onClick={() => setActive(previous?.key || item.id + '/initial')}>
-                <span className={styles.meta}>{item.meta ? item.meta + ' · ' : ''}{item.items.length} Aufgaben</span>
-                <strong>{item.title}</strong>
-                <span>{item.description}</span>
-                <b>{previous?.finished ? `Ergebnis ansehen · ${score(item, previous.record)}/${item.items.length}` : previous ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
-              </button>
-            })}
+        <div className={styles.board}>
+          <nav className={styles.studyNav} aria-label="Lernbereiche">
+            <strong>Vorbereitung</strong>
+            {groups.map((group, index) => <a key={group.type} href={'#' + group.type}>
+              <span>{group.title}</span><small>{['8 Themen', '2 Runden', '3 Tests'][index]}</small>
+            </a>)}
+            {attempts.length > 0 && <a href="#verlauf"><span>Lernverlauf</span><small>{attempts.length} Einträge</small></a>}
+          </nav>
+          <div className={styles.studyContent}>
+            {groups.map(group => <section id={group.type} key={group.type} className={styles.group}>
+              <h2>{group.title}</h2>
+              <p>{group.description}</p>
+              <div className={styles.cards} data-type={group.type}>
+                {geographyRounds.filter(item => item.type === group.type).map(item => {
+                  const previous = attempts.find(attempt => attempt.round.id === item.id)
+                  return <button type="button" className={styles.card} key={item.id} disabled={!saved} onClick={() => setActive(previous?.key || item.id + '/initial')}>
+                    <span className={styles.meta}>{item.meta ? item.meta + ' · ' : ''}{item.items.length} Aufgaben</span>
+                    <strong>{item.title}</strong>
+                    <span>{item.description}</span>
+                    <b>{previous?.finished ? `Ergebnis ansehen · ${score(item, previous.record)}/${item.items.length}` : previous ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
+                  </button>
+                })}
+              </div>
+            </section>)}
+            {attempts.length > 0 && <section id="verlauf" className={styles.group}>
+              <h2>Lernverlauf</h2>
+              <div className={styles.history}>{attempts.map(item => <button key={item.key} type="button" onClick={() => setActive(item.key)}>
+                <span><strong>{item.round.title}</strong>
+                  <small>{item.round.id.endsWith('-plus') ? item.record.updatedAt > 0 && new Date(item.record.updatedAt).toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin'}) : 'Ursprüngliche Runde'}</small>
+                </span>
+                <b>{item.finished ? `${score(item.round, item.record)}/${item.round.items.length} richtig` : `Aufgabe ${item.record.index + 1}/${item.round.items.length}`} →</b>
+              </button>)}</div>
+            </section>}
           </div>
-        </section>)}
-        {attempts.length > 0 && <section id="verlauf" className={styles.group}>
-          <h2>Lernverlauf</h2>
-          <div className={styles.history}>{attempts.map(item => <button key={item.key} type="button" onClick={() => setActive(item.key)}>
-            <span><strong>{item.round.title}</strong>
-              <small>{item.round.id.endsWith('-plus') ? item.record.updatedAt > 0 && new Date(item.record.updatedAt).toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin'}) : 'Ursprüngliche Runde'}</small>
-            </span>
-            <b>{item.finished ? `${score(item.round, item.record)}/${item.round.items.length} richtig` : `Aufgabe ${item.record.index + 1}/${item.round.items.length}`} →</b>
-          </button>)}</div>
-        </section>}
+        </div>
       </div>
     </main>
   }
@@ -103,7 +114,13 @@ export default function GeographyPrep() {
   const selected = record.selection
   const checked = !finished && record.answers[record.index] != null
   const exam = round.type === 'exam'
+  const review = round.type === 'review'
   const last = record.index + 1 === round.items.length
+  const sourceKey = review ? active.slice(0, -'/review'.length) : active
+  const reviewKey = sourceKey + '/review'
+  const reviewRound = geographyRoundForAttempt(reviewKey, saved)
+  const reviewRecord = saved?.[reviewKey]
+  const reviewFinished = reviewRound && reviewRecord?.index === reviewRound.items.length
 
   function advance() {
     if (checked) {
@@ -111,7 +128,7 @@ export default function GeographyPrep() {
     } else if (selected !== null) {
       const answers = [...record.answers, selected]
       save(active, exam
-        ? {index: record.index + 1, selection: null, answers}
+        ? {...record, index: record.index + 1, selection: null, answers}
         : {...record, answers}, exam)
     }
   }
@@ -122,11 +139,30 @@ export default function GeographyPrep() {
     setActive(nextKey)
   }
 
+  function openReview() {
+    if (!reviewRecord) save(reviewKey, {...emptyRound, basis: reviewRound.basis}, false)
+    setActive(reviewKey)
+  }
+
   return <main className={styles.page} lang="de" dir="ltr">
     <div className={styles.layout}>
       <button className={styles.back} type="button" onClick={goBack}>← Geographie</button>
       <p className={styles.sessionStatus} role="status" data-synced={status === 'synced'}>{statusCopy[status]}</p>
-      {finished ? <Result round={round} record={record} heading={heading} onRepeat={repeat} /> : <>
+      {finished ? <Result round={round} record={record} heading={heading} actions={
+        <div className={styles.resultActions}>
+          {reviewRound && !review && <div>
+            <p>{reviewFinished
+              ? `Fehlerwiederholung · ${score(reviewRound, reviewRecord)}/${reviewRound.items.length} richtig`
+              : `${reviewRound.items.length} ${reviewRound.items.length === 1 ? 'Aufgabe' : 'Aufgaben'} aus diesem Versuch`}</p>
+            <button type="button" className={styles.primary} onClick={openReview}>
+              {reviewFinished ? 'Ergebnis der Fehlerwiederholung' : reviewRecord ? 'Fehlerwiederholung fortsetzen' : 'Fehler wiederholen'}
+            </button>
+          </div>}
+          {review
+            ? <button className={styles.back} type="button" onClick={() => setActive(sourceKey)}>Zum Prüfungsergebnis</button>
+            : <button className={styles.back} type="button" onClick={repeat}>Runde erneut starten</button>}
+        </div>
+      } /> : <>
         <header className={styles.roundHeader}>
           <h1>{round.title}</h1>
           <span>Aufgabe {record.index + 1} von {round.items.length}</span>
@@ -172,7 +208,7 @@ function ClimateTable({station}) {
   </table>
 }
 
-function Result({round, record, heading, onRepeat}) {
+function Result({round, record, heading, actions}) {
   const total = round.items.length
   const correct = score(round, record)
   const percent = new Intl.NumberFormat('de-DE', {style: 'percent', maximumFractionDigits: 1}).format(correct / total)
@@ -184,6 +220,7 @@ function Result({round, record, heading, onRepeat}) {
         <progress className={styles.progress} max={total} value={correct} aria-label="Richtig beantwortet" />
       </div>
     </header>
+    {actions}
     <section className={styles.review}>
       <h2>Antworten und Erklärungen</h2>
       {round.items.map((item, index) => {
@@ -198,6 +235,5 @@ function Result({round, record, heading, onRepeat}) {
         </details>
       })}
     </section>
-    <button className={styles.primary} type="button" onClick={onRepeat}>Runde erneut starten</button>
   </>
 }
