@@ -1,4 +1,5 @@
 import { L } from './lessonContent'
+import seriesCatalog from './caseSeries.json'
 
 const original = '/educational/demenzmuster/radiopaedia/'
 const nph = '/normaldruckhydrozephalus/case-73685/'
@@ -6,6 +7,12 @@ const coronalT1 = L('Koronar · T1', 'Coronal · T1', 'کرونال · T1')
 const sagittalT1 = L('Sagittal · T1', 'Sagittal · T1', 'ساژیتال · T1')
 const axialFlair = L('Axial · FLAIR', 'Axial · FLAIR', 'اکسیال · FLAIR')
 const axialT2 = L('Axial · T2', 'Axial · T2', 'اکسیال · T2')
+
+function sliceView(label, caption, seriesKey) {
+  const series = seriesCatalog[seriesKey]
+  const frames = series.frames.map(file => original + file)
+  return [label, frames[series.initialFrame], caption, { ...series, frames }]
+}
 
 export const license = 'https://creativecommons.org/licenses/by-nc-sa/3.0/'
 export const caseUrl = id => `https://radiopaedia.org/cases/${id}`
@@ -17,7 +24,7 @@ export const cases = [
     label: L('Mesiotemporal', 'Medial temporal', 'تمپورال داخلی'),
     history: L('70-jährige Frau mit progredientem Verlust des Kurzzeitgedächtnisses. Ältere und autobiografische Erinnerungen waren vergleichsweise gut erhalten.', 'A 70-year-old woman with progressive short-term memory loss. Remote and autobiographical memories were relatively preserved.', 'زن ۷۰ ساله با کاهش پیش‌روندهٔ حافظهٔ کوتاه‌مدت. خاطرات دور و زندگی شخصی نسبتاً حفظ شده بودند.'),
     views: [
-      [coronalT1, original + '22196-coronal-t1.jpeg', L('Vergleiche die Hippokampi beidseits mit den angrenzenden Liquorräumen. Im Gesamtstapel sind auch Amygdala und entorhinaler Kortex volumenreduziert.', 'Compare both hippocampi with the adjacent CSF spaces. In the full stack, the amygdalae and entorhinal cortices also have reduced volume.', 'هیپوکامپ‌ها را دوطرفه با فضاهای مجاور CSF مقایسه کنید. در سری کامل، آمیگدالا و قشر انتورینال هم کاهش حجم دارند.')],
+      sliceView(coronalT1, L('Vergleiche die Höhe der Hippokampi direkt unter den Temporalhörnern. Blättere durch die Schichten auf Höhe des Mittelhirns und achte oberhalb der Hippokampi auf die Weite der Fissurae choroideae.', 'Compare hippocampal height just below the temporal horns. Browse the slices at the level of the midbrain and inspect the width of the choroidal fissures above the hippocampi.', 'ارتفاع هیپوکامپ‌ها را درست زیر شاخ‌های تمپورال مقایسه کنید. در برش‌های سطح میان‌مغز، به گشادی فیشورهای کوروئید در بالای هیپوکامپ‌ها توجه کنید.'), 'medial'),
       [axialFlair, original + '22196-axial-flair.jpeg', L('Prüfe die periventrikulären und tiefen Marklagerhyperintensitäten als separaten Begleitbefund.', 'Review periventricular and deep white matter hyperintensities as a separate accompanying finding.', 'هایپراینتنسیتی‌های پری‌ونتریکولار و عمقی را به‌عنوان یافتهٔ همراه جداگانه بررسی کنید.')],
     ],
     findings: [
@@ -31,9 +38,9 @@ export const cases = [
     label: L('Posterior', 'Posterior', 'خلفی'),
     history: L('55-jähriger Mann mit kognitiver und funktioneller Verschlechterung über vier Jahre. Im Verlauf bestanden Schwierigkeiten beim Ankleiden, bei der Sprache und bei Alltagsaufgaben.', 'A 55-year-old man with four years of cognitive and functional decline, including difficulty dressing, language problems and impaired daily activities.', 'مرد ۵۵ ساله با چهار سال افت شناختی و عملکردی، همراه با مشکل در لباس پوشیدن، زبان و کارهای روزمره.'),
     views: [
-      [coronalT1, original + '43384-coronal-t1.jpeg', L('Vergleiche die oberen Parietalläppchen beidseits. Fahre in der Serie nach posterior, um den Schwerpunkt des Volumenverlusts zu erfassen.', 'Compare the superior parietal lobules on both sides. Browse posteriorly in the full stack to find where volume loss is greatest.', 'لوبول‌های پاریتال فوقانی را دوطرفه مقایسه کنید. برای یافتن بیشترین کاهش حجم در سری کامل به سمت خلف بروید.')],
-      [sagittalT1, original + '43384-sagittal-t1.png', L('Orientiere dich am Precuneus und am Sulcus parietooccipitalis. Für Koedam zusätzlich parasagittale Schichten und die beiden anderen Ebenen vergleichen.', 'Orient yourself using the precuneus and parieto-occipital sulcus. For Koedam grading, compare parasagittal slices and the other two planes.', 'پره‌کونئوس و شیار پاریتو–اکسیپیتال را پیدا کنید. برای Koedam، برش‌های پاراساژیتال و دو صفحهٔ دیگر را هم مقایسه کنید.')],
-      [axialT2, original + '43384-axial-t2.jpeg', L('Verfolge die intraparietalen Sulci in höheren Schichten der Originalserie und vergleiche die vorderen mit den hinteren Hirnabschnitten.', 'Follow the intraparietal sulci on superior slices of the original series and compare anterior with posterior regions.', 'در برش‌های بالاتر سری اصلی، شیارهای اینتراپاریتال را دنبال کنید و نواحی قدامی و خلفی را مقایسه کنید.')],
+      sliceView(axialFlair, L('Vergleiche im oberen Hirnabschnitt die breiten parietalen Sulci unten im Bild mit den schmaleren frontalen Sulci oben. Blättere durch die benachbarten Schnitte. Die Atrophie ist beidseits sichtbar.', 'In the high axial images, compare the widened parietal sulci at the bottom of the image with the narrower frontal sulci at the top. Browse adjacent levels. Both parietal lobes are affected.', 'در برش‌های اکسیال فوقانی، شیارهای پهن پاریتال در پایین تصویر را با شیارهای باریک‌تر فرونتال در بالای تصویر مقایسه کنید. درگیری هر دو لوب پاریتال را در برش‌های مجاور دنبال کنید.'), 'posteriorFlair'),
+      sliceView(sagittalT1, L('Orientiere dich am hinteren Balken und suche darüber den Precuneus. Verfolge die hinteren Sulci beim Wechsel von der Mittellinie in die parasagittalen Ebenen.', 'Find the posterior corpus callosum, then look above it for the precuneus. Follow the posterior sulci as you move between midline and parasagittal slices.', 'بخش خلفی جسم پینه‌ای را پیدا کنید. پره‌کونئوس در بالای آن است. شیارهای خلفی را از خط وسط تا برش‌های پاراساژیتال دنبال کنید.'), 'posteriorSagittal'),
+      [coronalT1, original + '43384-coronal-t1.jpeg', L('Dieser koronare Schnitt zeigt die vergleichsweise gut erhaltenen mesialen Temporallappen. Den parietalen Schwerpunkt siehst du in den oberen axialen Schichten besonders gut.', 'This coronal level shows the relatively preserved medial temporal lobes. Compare it with the parietal predominance on the high axial slices.', 'در این برش کرونال، تمپورال داخلی نسبتاً حفظ شده است. آن را با غلبهٔ آتروفی پاریتال در برش‌های فوقانی اکسیال مقایسه کنید.')],
     ],
     findings: [
       L('Ausgeprägter bilateraler parietaler Volumenverlust, links etwas stärker, mit erweiterten intraparietalen Sulci und geringen Volumina der oberen Parietalläppchen.', 'Marked bilateral parietal loss, slightly greater on the left, with widened intraparietal sulci and reduced superior parietal lobular volume.', 'کاهش حجم واضح پاریتال دوطرفه، کمی بیشتر در چپ، با گشادی شیارهای اینتراپاریتال و کاهش حجم لوبول‌های پاریتال فوقانی.'),
@@ -46,7 +53,7 @@ export const cases = [
     label: L('Frontal', 'Frontal', 'فرونتال'),
     history: L('70-jähriger Mann mit zweijähriger Verhaltensänderung und Enthemmung.', 'A 70-year-old man with two years of behavioural change and disinhibition.', 'مرد ۷۰ ساله با دو سال تغییر رفتار و مهارگسیختگی.'),
     views: [
-      [L('Axial · T1', 'Axial · T1', 'اکسیال · T1'), original + '92412-axial-t1.png', L('Vergleiche frontal die Sulcusweite und die Vorderhörner mit den hinteren Hirnabschnitten.', 'Compare frontal sulcal width and the ventricular frontal horns with the posterior brain.', 'عرض شیارهای فرونتال و شاخ‌های قدامی بطن را با نواحی خلفی مغز مقایسه کنید.')],
+      sliceView(L('Axial · T1', 'Axial · T1', 'اکسیال · T1'), L('Vergleiche die weit geöffneten frontalen Sulci im vorderen Bilddrittel mit dem hinteren Kortex. Blättere zu den Vorderhörnern und vergleiche die beiden Seiten.', 'Compare the widened frontal sulci in the anterior third of the image with the posterior cortex. Browse down to the frontal horns and compare both sides.', 'گشادی شیارهای فرونتال در یک‌سوم قدامی تصویر را با قشر خلفی مقایسه کنید. تا سطح شاخ‌های فرونتال حرکت کنید و دو طرف را بسنجید.'), 'frontal'),
       [coronalT1, original + '92412-coronal-t1.jpeg', L('Nutze den Seitenvergleich. Prüfe im Originalstapel den anterior-posterioren Gradienten und die relative Schonung der Hippokampi.', 'Compare sides. In the original stack, assess the anterior-to-posterior gradient and relative hippocampal sparing.', 'دو طرف را مقایسه کنید. در سری اصلی، شیب درگیری از قدام به خلف و حفظ نسبی هیپوکامپ‌ها را بررسی کنید.')],
     ],
     findings: [
@@ -60,8 +67,8 @@ export const cases = [
     label: L('Anterior temporal', 'Anterior temporal', 'تمپورال قدامی'),
     history: L('50-jähriger Mann mit über zwei Jahre zunehmender rezeptiver und expressiver Sprachstörung.', 'A 50-year-old man with two years of progressive receptive and expressive language impairment.', 'مرد ۵۰ ساله با دو سال اختلال پیش‌رونده در درک و بیان زبان.'),
     views: [
-      [axialFlair, original + '22224-axial-flair.jpg', L('Vergleiche die vorderen Temporallappen und die Größe der Temporalhörner. Links fällt der stärkere Volumenverlust auf.', 'Compare the anterior temporal lobes and temporal horn size. The volume loss is more marked on the left.', 'تمپورال قدامی و اندازهٔ شاخ تمپورال را در دو سمت مقایسه کنید. کاهش حجم در چپ واضح‌تر است.')],
-      [coronalT1, original + '22224-coronal-t1.jpg', L('Vergleiche die Temporallappen koronar. Verfolge in der Originalserie den Gradienten bis zu den Temporalpolen.', 'Compare the temporal lobes coronally. Follow the gradient forward to the temporal poles in the original series.', 'لوب‌های تمپورال را در کرونال مقایسه کنید. در سری اصلی شیب درگیری را تا قطب‌های تمپورال دنبال کنید.')],
+      sliceView(axialFlair, L('In der Ausgangsschicht ist der Temporalpol links (rechts im Bild) schmaler. Vergleiche beim Wechsel nach kranial die Temporalhörner und den stärker ausgesparten hinteren Kortex.', 'On the opening slice, the left temporal pole (image right) is markedly smaller. As you move superiorly, compare the temporal horns and the relatively preserved posterior cortex.', 'در برش آغازین، قطب تمپورال چپ (سمت راست تصویر) به‌وضوح کوچک‌تر است. در برش‌های بالاتر، شاخ‌های تمپورال و حفظ نسبی قشر خلفی را مقایسه کنید.'), 'anteriorFlair'),
+      sliceView(coronalT1, L('Vergleiche die vorderen Temporallappen unterhalb der Sylvischen Fissuren. In den benachbarten Schichten lässt sich der stärkere Volumenverlust links entlang des Temporalpols verfolgen.', 'Compare the anterior temporal lobes below the Sylvian fissures. On neighbouring slices, follow the greater left-sided volume loss along the temporal pole.', 'لوب‌های تمپورال قدامی را زیر شیارهای سیلوین مقایسه کنید. در برش‌های مجاور، کاهش حجم بیشتر سمت چپ را در امتداد قطب تمپورال دنبال کنید.'), 'anteriorCoronal'),
     ],
     findings: [
       L('Ausgeprägter Volumenverlust links anterior temporal, mit Erweiterung des linken Temporalhorns.', 'Marked left anterior temporal volume loss with enlargement of the left temporal horn.', 'کاهش حجم واضح تمپورال قدامی چپ با گشادی شاخ تمپورال چپ.'),
@@ -71,7 +78,7 @@ export const cases = [
   },
   {
     id: '28774', study: '29075', author: 'Frank Gaillard',
-    label: L('Geringe regionale Betonung', 'Little regional predominance', 'غلبهٔ ناحیه‌ای کم'),
+    label: L('Global', 'Global', 'آتروفی کلی'),
     history: L('70-jähriger Mann mit vergleichsweise rascher Verschlechterung von Alltagsfunktion und Kognition. Eine Sprachstörung oder auffällige Gedächtnisstörung stand in der veröffentlichten Anamnese nicht im Vordergrund.', 'A 70-year-old man with relatively rapid functional and cognitive decline. Language impairment or striking memory loss did not dominate the published history.', 'مرد ۷۰ ساله با افت نسبتاً سریع عملکرد روزمره و شناخت. در شرح حال منتشرشده، اختلال زبان یا کاهش چشمگیر حافظه علامت غالب نبود.'),
     views: [
       [coronalT1, original + '28774-coronal-t1.jpg', L('Vergleiche die mesialen Temporallappen beidseits mit der übrigen kortikalen Atrophie. Suche im Vollstapel nach einem klaren regionalen Schwerpunkt.', 'Compare the medial temporal lobes with the rest of the cortex for proportional atrophy. Look for any clear regional predominance in the full stack.', 'آتروفی تمپورال داخلی را دوطرفه با بقیهٔ قشر مقایسه کنید. در سری کامل به دنبال غلبهٔ ناحیه‌ای واضح بگردید.')],
@@ -88,7 +95,7 @@ export const cases = [
     label: L('Lakunen und WMH', 'Lacunes and WMH', 'لاکون و WMH'),
     history: L('75-jährige Frau mit breitbasigem Gang, Instabilität und wiederholten Stürzen. Die MRT sollte unter anderem einen Infarkt im hinteren Stromgebiet abklären.', 'A 75-year-old woman with a broad-based gait, instability and recurrent falls. MRI was obtained in part to assess for posterior circulation infarction.', 'زن ۷۵ ساله با راه‌رفتن با قاعدهٔ باز، ناپایداری و افتادن مکرر. بررسی انفارکت گردش خلفی از دلایل انجام MRI بود.'),
     views: [
-      [axialFlair, original + '203694-axial-flair.jpeg', L('Suche periventrikuläre und tiefe Hyperintensitäten. Verfolge konfluierende Areale bis in die höheren Schichten der Originalserie.', 'Look for periventricular and deep hyperintensities. Follow confluent areas to more superior levels in the original series.', 'هایپراینتنسیتی‌های پری‌ونتریکولار و عمقی را پیدا کنید. نواحی به‌هم‌پیوسته را تا برش‌های بالاتر سری اصلی دنبال کنید.')],
+      sliceView(axialFlair, L('Beginne oberhalb der Ventrikel, wo die tiefen Hyperintensitäten beidseits zusammenfließen. Blättere weiter zu den Ventrikeln und vergleiche tiefe mit periventrikulären Veränderungen.', 'Start above the ventricles, where the deep white matter hyperintensities become confluent bilaterally. Scroll towards the ventricles and compare deep with periventricular changes.', 'از بالای بطن‌ها شروع کنید. هایپراینتنسیتی‌های عمقی دوطرفه در این سطح به هم می‌پیوندند. به سمت بطن‌ها حرکت کنید و تغییرات عمقی و پری‌ونتریکولار را مقایسه کنید.'), 'vascular'),
       [axialT2, original + '203694-axial-t2.jpeg', L('Suche kleine liquorähnliche Defekte in den tiefen Strukturen. Nutze FLAIR und DWI/ADC im Originalstapel zur Einordnung chronischer Lakunen.', 'Look for small CSF-like cavities in deep structures. Use FLAIR and DWI/ADC in the full stack to characterise chronic lacunes.', 'حفره‌های کوچک مشابه CSF را در ساختارهای عمقی پیدا کنید. برای طبقه‌بندی لاکون‌های مزمن، FLAIR و DWI/ADC را در سری کامل ببینید.')],
     ],
     findings: [

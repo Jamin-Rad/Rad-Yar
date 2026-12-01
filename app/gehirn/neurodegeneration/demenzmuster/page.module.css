@@ -4,10 +4,21 @@
   --study-border: #b7d4de;
   --study-surface: #f7fbfc;
   --study-muted: #324e5e;
-  padding-top: 98px;
+  padding-top: 85px;
 }
 
-.chapter { min-width: 0; }
+.page :global([data-lesson-hero][data-hero-topic]) {
+  display: block;
+  min-height: 0;
+  padding-block: 0 23px;
+}
+.page :global([data-lesson-hero][data-hero-topic]) h1 {
+  margin: 0;
+  font-size: clamp(29px, 4vw, 55px);
+  text-wrap: pretty;
+}
+.page :global([data-lesson-hero][data-hero-topic]) figure { display: none; }
+.page .chapter { min-width: 0; padding: 21px clamp(13px, 2.35vw, 32px) 25px; }
 .chapter p, .chapter dd { line-height: 1.68; text-wrap: pretty; }
 .lead { max-width: 75ch; margin-block: 0 16px; font-size: 1.02rem; }
 .page :is(button, a, summary, [role='tabpanel']):focus-visible {
@@ -74,41 +85,22 @@
   gap: 23px;
   align-items: start;
 }
-.diagram {
-  margin: 0;
-  padding: 14px;
-  border: 1px solid var(--study-border);
-  border-radius: 13px;
-  background: var(--study-surface);
-  text-align: center;
-  color: var(--study-accent);
-}
-.diagram svg { display: block; width: 100%; max-height: 150px; }
-.brainOutline { fill: var(--study-tint); stroke: currentColor; stroke-width: 1.4; }
-.brainLines { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: .65; }
-.brainRegion { fill: #d29655; fill-opacity: .75; stroke: #8e501c; stroke-width: 1.2; }
-.orientation { display: flex; justify-content: space-between; font-size: .75rem; }
-.diagram figcaption { margin-block-start: 8px; line-height: 1.5; font-size: .78rem; color: var(--study-muted); }
-
 .caseFile {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 16px 21px;
-  padding: 16px;
-  border-radius: 15px;
-  border: 1px solid var(--study-border);
-  background: var(--study-surface);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding-block-start: 15px;
+  border-block-start: 1px solid var(--study-border);
 }
 .history {
-  grid-column: 1 / -1;
-  padding-block-end: 13px;
-  border-block-end: 1px solid var(--study-border);
+  max-width: 72ch;
 }
 .history h3, .caseReading h3 { margin: 0 0 5px; font-size: 1rem; }
 .history p { margin: 0; }
+.caseMedia { width: min(100%, 560px); margin-inline: auto; }
 .viewTabs .tabs { gap: 5px; margin-block-end: 10px; }
 .viewTabs .tabs button { padding-inline: 8px; }
-.caseReading { min-width: 0; }
+.caseReading { min-width: 0; max-width: 74ch; }
 .caseReading .external { margin-block-end: 14px; padding-block: 7px; }
 .caseReading ul { display: grid; gap: 8px; margin: 0; padding-inline-start: 20px; line-height: 1.58; }
 .caseReading li::marker { color: var(--study-accent); }
@@ -123,6 +115,26 @@
 .disclosure p { margin: 9px 0 0; }
 
 .figure { margin: 0; min-width: 0; }
+.sequenceFigure > div {
+  overflow: hidden;
+  border-radius: 8px;
+}
+.sequenceFigure :global([data-lesson-print-case-viewport]) {
+  max-height: min(67vh, 570px);
+}
+.sequenceFigure :global([data-lesson-print-case-viewport])::after { box-shadow: none; }
+.figureCaptionLine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; }
+.figureCaptionLine button {
+  background: transparent;
+  border: 0;
+  min-height: 36px;
+  color: var(--study-accent);
+  font: inherit;
+  font-weight: 750;
+  text-underline-offset: .2em;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .imageButton {
   position: relative;
   display: grid;
@@ -131,8 +143,8 @@
   padding: 0;
   border: 0;
   overflow: hidden;
-  border-radius: 10px;
-  background: #070b13;
+  border-radius: 8px;
+  background: #000;
   color: #f4fbff;
   cursor: zoom-in;
 }
@@ -223,14 +235,12 @@
   letter-spacing: 0;
 }
 @media (max-width: 900px) {
-  .caseFile { grid-template-columns: minmax(0, 1fr); }
-  .imageButton { max-width: 500px; }
+  .caseMedia { width: min(100%, 510px); }
 }
 @media (max-width: 700px) {
-  .page { padding: 86px 10px 104px; }
+  .page { padding: 76px 10px 104px; }
   .patternPanel { grid-template-columns: minmax(0, 1fr); gap: 15px; }
-  .diagram { max-width: 310px; }
-  .caseFile { padding: 10px; }
+  .patternPanel .figure { width: min(100%, 420px); }
   .tabs button { flex: 1 1 110px; }
   .viewTabs .tabs button { flex-basis: auto; }
 }

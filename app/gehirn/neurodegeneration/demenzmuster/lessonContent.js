@@ -7,7 +7,7 @@ export const copy = {
     'پرسش اصلی در MRI دمانس این است که کاهش حجم در کدام ناحیه غالب است. ابتدا توزیع و تقارن، سپس شدت و یافته‌های همراه را ارزیابی کنید. ارزش تشخیصی الگو وقتی بیشتر است که با سیر زمانی و علامت شناختی غالب همخوان باشد.'
   ),
   atlas: L('MRT-Fallatlas', 'MRI case atlas', 'اطلس کیس‌های MRI'),
-  atlasIntro: L('Lies zuerst die Anamnese. Wechsle dann zwischen den ausgewählten Originalaufnahmen, prüfe die Befunde und öffne zuletzt die Einordnung. Die vollständigen Serien sind pro Fall verlinkt.', 'Read the history first. Switch between the selected original images, review the findings, then reveal the interpretation. Each case links to its full study.', 'ابتدا شرح حال را بخوانید، سپس نماهای اصلی منتخب را عوض کنید و یافته‌ها را بررسی کنید. در پایان تفسیر را باز کنید. پیوند سری کامل برای هر کیس در دسترس است.'),
+  atlasIntro: L('Lies die Anamnese und blättere durch die ausgewählten MRT-Schichten. Wo ist der Volumenverlust am stärksten?', 'Read the history and browse the selected MRI slices. Where is volume loss most pronounced?', 'شرح حال را بخوانید و برش‌های منتخب MRI را مرور کنید. بیشترین کاهش حجم در کدام ناحیه است؟'),
   protocol: L('Lesereihenfolge und MRT-Sequenzen', 'Reading order and MRI sequences', 'ترتیب خواندن و توالی‌های MRI'),
   scales: L('Visuelle Skalen und Messungen', 'Visual scales and measurements', 'مقیاس‌های بصری و اندازه‌گیری‌ها'),
   vascular: L('Gefäßlast und Ventrikelweite', 'Vascular burden and ventricular size', 'بار عروقی و اندازهٔ بطن‌ها'),
@@ -15,11 +15,6 @@ export const copy = {
   look: L('Wo hinschauen?', 'Where to look', 'کجا نگاه کنیم؟'),
   finding: L('Was verändert sich?', 'What changes?', 'چه تغییری دیده می‌شود؟'),
   meaning: L('Was bedeutet es?', 'What does it mean?', 'معنای تشخیصی چیست؟'),
-  scheme: L('Lehrschema · Lage der typischen Schwerpunkte', 'Teaching diagram · typical regional predominance', 'شماتیک آموزشی · محل درگیری غالب'),
-  front: L('Frontal', 'Anterior', 'قدام'),
-  back: L('Okzipital', 'Posterior', 'خلف'),
-  lateral: L('Seitenansicht', 'Lateral view', 'نمای جانبی'),
-  medial: L('Medialansicht', 'Medial view', 'نمای داخلی'),
 }
 
 export const reading = [

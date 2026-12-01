@@ -1,0 +1,88 @@
+{
+  "medial": {
+    "frames": [
+      "22196-coronal-t1.jpeg",
+      "22196-coronal-t1-3060593.jpeg",
+      "22196-coronal-t1-3060601.jpeg",
+      "22196-coronal-t1-3060608.jpeg",
+      "22196-coronal-t1-3060616.jpeg",
+      "22196-coronal-t1-3060624.jpeg"
+    ],
+    "initialFrame": 1,
+    "aspectRatio": 1
+  },
+  "posteriorFlair": {
+    "frames": [
+      "43384-axial-flair-20036224.png",
+      "43384-axial-flair-20036222.png",
+      "43384-axial-flair-20036220.png",
+      "43384-axial-flair-20036218.png",
+      "43384-axial-flair-20036216.png",
+      "43384-axial-flair-20036214.png",
+      "43384-axial-flair-20036212.png"
+    ],
+    "initialFrame": 2,
+    "aspectRatio": 0.875
+  },
+  "posteriorSagittal": {
+    "frames": [
+      "43384-sagittal-t1-20037359.png",
+      "43384-sagittal-t1-20037339.png",
+      "43384-sagittal-t1-20037315.png",
+      "43384-sagittal-t1-20037293.png",
+      "43384-sagittal-t1-20037268.png",
+      "43384-sagittal-t1.png",
+      "43384-sagittal-t1-20037219.png"
+    ],
+    "initialFrame": 6,
+    "aspectRatio": 1
+  },
+  "frontal": {
+    "frames": [
+      "92412-axial-t1-55754751.png",
+      "92412-axial-t1-55754749.png",
+      "92412-axial-t1-55754747.png",
+      "92412-axial-t1.png",
+      "92412-axial-t1-55754741.png",
+      "92412-axial-t1-55754737.png",
+      "92412-axial-t1-55754733.png",
+      "92412-axial-t1-55754729.png"
+    ],
+    "initialFrame": 4,
+    "aspectRatio": 1
+  },
+  "anteriorCoronal": {
+    "frames": [
+      "22224-coronal-t1.jpg",
+      "22224-coronal-t1-3065151.jpg",
+      "22224-coronal-t1-3065155.jpg",
+      "22224-coronal-t1-3065159.jpg",
+      "22224-coronal-t1-3065163.jpg",
+      "22224-coronal-t1-3065167.jpg"
+    ],
+    "initialFrame": 3,
+    "aspectRatio": 1
+  },
+  "anteriorFlair": {
+    "frames": [
+      "22224-axial-flair.jpg",
+      "22224-axial-flair-3065078.jpg",
+      "22224-axial-flair-3065083.jpg",
+      "22224-axial-flair-3065089.jpg",
+      "22224-axial-flair-3065095.jpg"
+    ],
+    "initialFrame": 0,
+    "aspectRatio": 1
+  },
+  "vascular": {
+    "frames": [
+      "203694-axial-flair-69337180.jpg",
+      "203694-axial-flair-69337182.jpg",
+      "203694-axial-flair-69337184.jpg",
+      "203694-axial-flair-69337186.jpg",
+      "203694-axial-flair-69337188.jpg"
+    ],
+    "initialFrame": 2,
+    "aspectRatio": 0.875
+  }
+}

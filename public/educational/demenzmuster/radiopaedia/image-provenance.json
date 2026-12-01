@@ -8,7 +8,12 @@
       "url": "https://radiopaedia.org/cases/22196",
       "images": {
         "22196-coronal-t1.jpeg": "https://prod-images-static.radiopaedia.org/images/3060586/downloaded_image20240531-982-xns77m_big_gallery.jpeg",
-        "22196-axial-flair.jpeg": "https://prod-images-static.radiopaedia.org/images/3060600/downloaded_image20240531-973-bflmiw_big_gallery.jpeg"
+        "22196-axial-flair.jpeg": "https://prod-images-static.radiopaedia.org/images/3060600/downloaded_image20240531-973-bflmiw_big_gallery.jpeg",
+        "22196-coronal-t1-3060593.jpeg": "https://prod-images-static.radiopaedia.org/images/3060593/downloaded_image20240531-982-884ljd_big_gallery.jpeg",
+        "22196-coronal-t1-3060601.jpeg": "https://prod-images-static.radiopaedia.org/images/3060601/downloaded_image20240531-982-o1afl2_big_gallery.jpeg",
+        "22196-coronal-t1-3060608.jpeg": "https://prod-images-static.radiopaedia.org/images/3060608/downloaded_image20240531-982-ya1793_big_gallery.jpeg",
+        "22196-coronal-t1-3060616.jpeg": "https://prod-images-static.radiopaedia.org/images/3060616/downloaded_image20240531-982-amqhow_big_gallery.jpeg",
+        "22196-coronal-t1-3060624.jpeg": "https://prod-images-static.radiopaedia.org/images/3060624/downloaded_image20240531-982-jts16v_big_gallery.jpeg"
       }
     },
     {
@@ -17,7 +22,16 @@
       "url": "https://radiopaedia.org/cases/22224",
       "images": {
         "22224-coronal-t1.jpg": "https://prod-images-static.radiopaedia.org/images/3065147/2ad6b4a3b75c7e6cf46f9ed6c0a97f_big_gallery.jpg",
-        "22224-axial-flair.jpg": "https://prod-images-static.radiopaedia.org/images/3065071/6539b184d16a0a0df24cbe3891a2ac_big_gallery.jpg"
+        "22224-axial-flair.jpg": "https://prod-images-static.radiopaedia.org/images/3065071/6539b184d16a0a0df24cbe3891a2ac_big_gallery.jpg",
+        "22224-coronal-t1-3065151.jpg": "https://prod-images-static.radiopaedia.org/images/3065151/efd7426590553295f03f7053add979_big_gallery.jpg",
+        "22224-coronal-t1-3065155.jpg": "https://prod-images-static.radiopaedia.org/images/3065155/9b18a1a7f7060fbf033cea6d66ed7a_big_gallery.jpg",
+        "22224-coronal-t1-3065159.jpg": "https://prod-images-static.radiopaedia.org/images/3065159/8a372d3c5c22c25a2acc65663acf19_big_gallery.jpg",
+        "22224-coronal-t1-3065163.jpg": "https://prod-images-static.radiopaedia.org/images/3065163/3504452740d4d7c7a68e67caed9f0d_big_gallery.jpg",
+        "22224-coronal-t1-3065167.jpg": "https://prod-images-static.radiopaedia.org/images/3065167/61978784c956cbff911400c584a7ea_big_gallery.jpg",
+        "22224-axial-flair-3065078.jpg": "https://prod-images-static.radiopaedia.org/images/3065078/f9b835db07fa5a24c3510e701d0f36_big_gallery.jpg",
+        "22224-axial-flair-3065083.jpg": "https://prod-images-static.radiopaedia.org/images/3065083/e43eca16d8d3f254dad198f6f0cd73_big_gallery.jpg",
+        "22224-axial-flair-3065089.jpg": "https://prod-images-static.radiopaedia.org/images/3065089/4304393a1b83b1cdce84fcad5773e7_big_gallery.jpg",
+        "22224-axial-flair-3065095.jpg": "https://prod-images-static.radiopaedia.org/images/3065095/47ea5ae6b96e96fc9d56e969dec42f_big_gallery.jpg"
       }
     },
     {
@@ -44,7 +58,20 @@
       "images": {
         "43384-sagittal-t1.png": "https://prod-images-static.radiopaedia.org/images/20037244/32339469673b63d244671edab27279.png",
         "43384-coronal-t1.jpeg": "https://prod-images-static.radiopaedia.org/images/20039304/41305ce3bf3dec7bf0421535f6490e_big_gallery.jpeg",
-        "43384-axial-t2.jpeg": "https://prod-images-static.radiopaedia.org/images/20040023/bdac9b2baeb020b47cfae2366c739f_big_gallery.jpeg"
+        "43384-axial-t2.jpeg": "https://prod-images-static.radiopaedia.org/images/20040023/bdac9b2baeb020b47cfae2366c739f_big_gallery.jpeg",
+        "43384-axial-flair-20036224.png": "https://prod-images-static.radiopaedia.org/images/20036224/bd31f25cfb8a3207a199de4c577f9a.png",
+        "43384-axial-flair-20036222.png": "https://prod-images-static.radiopaedia.org/images/20036222/5c848092cab266499d8a64c3f9a520.png",
+        "43384-axial-flair-20036220.png": "https://prod-images-static.radiopaedia.org/images/20036220/11aa8f0f0c554df94ad38e957b9cbb.png",
+        "43384-axial-flair-20036218.png": "https://prod-images-static.radiopaedia.org/images/20036218/d2a4ba747c2cf740c0dbd6d65e79ad.png",
+        "43384-axial-flair-20036216.png": "https://prod-images-static.radiopaedia.org/images/20036216/e2430b337ea720d07a8419fe001fbb.png",
+        "43384-axial-flair-20036214.png": "https://prod-images-static.radiopaedia.org/images/20036214/1ba10cbc2f622f9ec98951ed4e2447.png",
+        "43384-axial-flair-20036212.png": "https://prod-images-static.radiopaedia.org/images/20036212/9c76747016cc88c49bf59defb688f2.png",
+        "43384-sagittal-t1-20037359.png": "https://prod-images-static.radiopaedia.org/images/20037359/62a9a652a740a1c59ab7bdd1742062.png",
+        "43384-sagittal-t1-20037339.png": "https://prod-images-static.radiopaedia.org/images/20037339/489285538c0df8e3194394b44a1ef1.png",
+        "43384-sagittal-t1-20037315.png": "https://prod-images-static.radiopaedia.org/images/20037315/a668c6e950eb74076231f058ed47d3.png",
+        "43384-sagittal-t1-20037293.png": "https://prod-images-static.radiopaedia.org/images/20037293/0cb0b14f8153b9e1b85b9704203712.png",
+        "43384-sagittal-t1-20037268.png": "https://prod-images-static.radiopaedia.org/images/20037268/c6ef17b94dcf552151658f4914752c.png",
+        "43384-sagittal-t1-20037219.png": "https://prod-images-static.radiopaedia.org/images/20037219/5c7447901b0f5901e5357974841bc4.png"
       }
     },
     {
@@ -53,7 +80,14 @@
       "url": "https://radiopaedia.org/cases/92412",
       "images": {
         "92412-axial-t1.png": "https://prod-images-static.radiopaedia.org/images/55754745/71.png",
-        "92412-coronal-t1.jpeg": "https://prod-images-static.radiopaedia.org/images/55754669/109_big_gallery.jpeg"
+        "92412-coronal-t1.jpeg": "https://prod-images-static.radiopaedia.org/images/55754669/109_big_gallery.jpeg",
+        "92412-axial-t1-55754751.png": "https://prod-images-static.radiopaedia.org/images/55754751/83.png",
+        "92412-axial-t1-55754749.png": "https://prod-images-static.radiopaedia.org/images/55754749/79.png",
+        "92412-axial-t1-55754747.png": "https://prod-images-static.radiopaedia.org/images/55754747/75.png",
+        "92412-axial-t1-55754741.png": "https://prod-images-static.radiopaedia.org/images/55754741/63.png",
+        "92412-axial-t1-55754737.png": "https://prod-images-static.radiopaedia.org/images/55754737/55.png",
+        "92412-axial-t1-55754733.png": "https://prod-images-static.radiopaedia.org/images/55754733/47.png",
+        "92412-axial-t1-55754729.png": "https://prod-images-static.radiopaedia.org/images/55754729/39.png"
       }
     },
     {
@@ -62,7 +96,12 @@
       "url": "https://radiopaedia.org/cases/203694",
       "images": {
         "203694-axial-t2.jpeg": "https://prod-images-static.radiopaedia.org/images/69337153/c3a90018a5b32046d136a4e53368202f4ebe77c48d0bf140248540b5059b7171_big_gallery.jpeg",
-        "203694-axial-flair.jpeg": "https://prod-images-static.radiopaedia.org/images/69337180/73c3464613bfdb08b7675660a363de2395ede0befe9b38d91ce595f2472bb2ea_big_gallery.jpeg"
+        "203694-axial-flair.jpeg": "https://prod-images-static.radiopaedia.org/images/69337180/73c3464613bfdb08b7675660a363de2395ede0befe9b38d91ce595f2472bb2ea_big_gallery.jpeg",
+        "203694-axial-flair-69337180.jpg": "https://prod-images-static.radiopaedia.org/images/69337180/dr-original.jpg",
+        "203694-axial-flair-69337182.jpg": "https://prod-images-static.radiopaedia.org/images/69337182/dr-original.jpg",
+        "203694-axial-flair-69337184.jpg": "https://prod-images-static.radiopaedia.org/images/69337184/dr-original.jpg",
+        "203694-axial-flair-69337186.jpg": "https://prod-images-static.radiopaedia.org/images/69337186/dr-original.jpg",
+        "203694-axial-flair-69337188.jpg": "https://prod-images-static.radiopaedia.org/images/69337188/dr-original.jpg"
       }
     },
     {

@@ -85,7 +85,6 @@ export const LESSON_DESIGN_HEROES = {
   "/gehirn/infektionen/meningitis-enzephalitis": "/educational/lesson-design/gehirn--infektionen--meningitis-enzephalitis.webp",
   "/gehirn/infektionen/muster": "/educational/lesson-design/gehirn--infektionen--muster.webp",
   "/gehirn/neurodegeneration/cjd": "/educational/lesson-design/gehirn--neurodegeneration--cjd.webp",
-  "/gehirn/neurodegeneration/demenzmuster": "/educational/lesson-design/gehirn--neurodegeneration--demenzmuster.webp",
   "/gehirn/neurodegeneration/parkinson": "/educational/lesson-design/gehirn--neurodegeneration--parkinson.webp",
   "/gehirn/neurofibromatose/nf1": "/educational/lesson-design/gehirn--neurofibromatose--nf1.webp",
   "/gehirn/trauma/epidurale-blutung": "/educational/lesson-design/gehirn--trauma--epidurale-blutung.webp",

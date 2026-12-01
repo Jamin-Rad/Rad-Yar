@@ -29,7 +29,7 @@ function Icon({ name, className = '' }) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
 
-export function CaseSequence({ lang, caseData }) {
+export function CaseSequence({ lang, caseData, onFrameChange }) {
   const { frames, initialFrame, alt } = caseData
   const [frameIndex, setFrameIndex] = useState(initialFrame)
   const [aspectRatio, setAspectRatio] = useState(caseData.aspectRatio || 1)
@@ -46,7 +46,8 @@ export function CaseSequence({ lang, caseData }) {
     const next = Math.min(frames.length - 1, Math.max(0, index))
     frameIndexRef.current = next
     setFrameIndex(next)
-  }, [frames.length])
+    onFrameChange?.(next)
+  }, [frames.length, onFrameChange])
 
   const moveFrame = useCallback(delta => selectFrame(frameIndexRef.current + delta), [selectFrame])
 

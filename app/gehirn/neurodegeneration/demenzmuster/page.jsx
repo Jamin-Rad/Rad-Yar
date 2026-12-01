@@ -11,20 +11,18 @@ import { L, alternatives, copy, patterns, reading, references, reporting, scales
 import styles from './page.module.css'
 
 const route = '/gehirn/neurodegeneration/demenzmuster'
-const hero = '/educational/lesson-design/gehirn--neurodegeneration--demenzmuster.webp'
 const brain = L('Gehirn', 'Brain', 'مغز')
-const heroAlt = L('Schematische Illustration des Gehirns mit MRT-Schnittebenen', 'Teaching illustration of the brain with MRI imaging planes', 'تصویر آموزشی مغز همراه با صفحات برش MRI')
 const sourceTitle = L('Quellen und Bildnachweise', 'References and image credits', 'منابع علمی و تصویری')
 const relatedCase = L('Passenden MRT-Fall ansehen', 'View matching MRI case', 'مشاهدهٔ کیس MRI مرتبط')
 
 const titles = {
+  atlas: copy.atlas,
   mrt: copy.protocol,
   alzheimer: L('Mesiotemporal oder posterior?', 'Medial temporal or posterior?', 'تمپورال داخلی یا خلفی؟'),
   ftd: L('Frontotemporale Muster', 'Frontotemporal patterns', 'الگوهای فرونتوتمپورال'),
   lewy: patterns[4].title,
   skalen: copy.scales,
   vascular: copy.vascular,
-  atlas: copy.atlas,
   befund: copy.report,
   'self-check': L('Selbstcheck', 'Self-check', 'خودآزمایی'),
   'take-home': L('Take Home Message', 'Take Home Message', 'پیام نهایی'),
@@ -43,6 +41,8 @@ const icons = {
   'take-home': 'm12 2 1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6L12 2Z',
 }
 const caseForPattern = { alzheimer: '22196', posterior: '43384', ftd: '92412', semantic: '22224', lewy: '28774' }
+const initialCase = cases.findIndex(item => item.id === caseForPattern.posterior)
+const casesById = Object.fromEntries(cases.map(item => [item.id, item]))
 const sectionsForLanguage = Object.fromEntries(['de', 'en', 'fa'].map(lang => [lang, Object.entries(titles).map(([id, title]) => ({
   id, icon: id, label: localize(title, lang), emphasis: id === 'take-home',
 }))]))
@@ -69,27 +69,10 @@ function Rows({ rows, lang }) {
   </div>)}</dl>
 }
 
-const schemePaths = {
-  alzheimer: 'M89 85c9-11 25-13 37-6 7 4 3 11-2 11-16-5-26 5-33 5-5 0-6-5-2-10Z',
-  posterior: 'M118 33c11-10 37-11 51-4 12 7 18 21 14 29-8 3-14-2-25-3-15-2-23 4-35 2-10-2-13-15-5-24Z',
-  ftd: 'M30 43c10-15 33-22 52-20 1 11-3 18-11 23-10 7-16 16-29 19-16 2-20-10-12-22Z',
-  semantic: 'M44 76c10-2 24-1 34 3 10 5 16 15 9 21-14 3-31 0-42-5-10-4-11-14-1-19Z',
-}
-
-function PatternDiagram({ pattern, lang }) {
+function PatternImage({ item, lang }) {
   const t = value => localize(value, lang)
-  const medial = pattern.id === 'alzheimer' || pattern.id === 'posterior'
-  return <figure className={styles.diagram}>
-    <svg viewBox="14 12 176 98" aria-hidden="true" focusable="false">
-      <path className={styles.brainOutline} d="M25 67C17 54 28 38 38 32c14-11 30-10 43-12 11-2 21-7 34-4 13 3 21 3 33 4 17 1 31 11 36 26 6 18-3 28-14 33-15 6-27 4-40 11-12 6-27 10-39 14-13 4-37 1-47-5-14-8-7-21-19-32Z"/>
-      {medial
-        ? <path className={styles.brainLines} d="M53 62c13-23 63-31 83-15 8 7 12 13 11 20M69 62c15-12 36-15 50-8 9 5 5 10 0 11M125 68c14-7 22-12 31-23m4-20-8 17m3 13 19 9M92 66c-5 6-7 14-15 17"/>
-        : <path className={styles.brainLines} d="M35 42c17-8 27 3 36-3s13-10 26-9m-64 25c15 7 28-5 39-2m24-33c-5 16-3 23-10 34-4 8-11 13-21 17m-23 8c14-2 22-13 35-14 15 0 21 6 40 1 17-5 21-7 41-4m-53-33c7 5 5 14 3 23m18-27c-4 12-2 22 4 26m-68 37c17 3 31-4 43-8 15-5 24-1 36-5"/>}
-      <path className={styles.brainRegion} d={schemePaths[pattern.id]}/>
-    </svg>
-    <div className={styles.orientation} dir="ltr"><span>{t(copy.front)}</span><span>{t(copy.back)}</span></div>
-    <figcaption>{t(copy.scheme)}<br/><strong>{t(medial ? copy.medial : copy.lateral)}</strong></figcaption>
-  </figure>
+  const [label, src, caption] = item.views[0]
+  return <ImageFigure src={src} alt={`${t(item.label)} · ${t(label)}`} label={t(label)} caption={t(caption)} credit={<Credit item={item}/>} lang={lang}/>
 }
 
 function PatternExplorer({ items, label, lang, openCase }) {
@@ -97,7 +80,7 @@ function PatternExplorer({ items, label, lang, openCase }) {
   const t = value => localize(value, lang)
   return <Tabs items={items} selected={selected} onSelect={setSelected} label={label} lang={lang}>
     {pattern => <div className={styles.patternPanel}>
-      <PatternDiagram pattern={pattern} lang={lang}/>
+      <PatternImage key={pattern.id} item={casesById[caseForPattern[pattern.id]]} lang={lang}/>
       <div>
         <Rows rows={pattern.rows} lang={lang}/>
         <a className={styles.caseLink} href="#atlas" onClick={() => openCase(caseForPattern[pattern.id])}>{t(relatedCase)} <span aria-hidden="true">↓</span></a>
@@ -118,7 +101,7 @@ function ScaleExplorer({ lang }) {
         <span aria-hidden="true">{new Intl.NumberFormat(lang).format(index)}</span><p>{t(grade)}</p>
       </li>)}</ol>
       {figure && <ImageFigure src={figure.src} alt={t(figure.alt)} caption={t(figure.caption)}
-        credit={<Credit item={figure}/>} lang={lang} unframed/>}
+        credit={<Credit item={figure}/>} lang={lang} montage/>}
       {scale.id === 'koedam' && <a className={styles.external} href={caseUrl('43384')} target="_blank" rel="noreferrer">Radiopaedia · rID 43384 ↗</a>}
       {scale.id === 'fazekas' && <a className={styles.external} href={caseUrl('203694')} target="_blank" rel="noreferrer">Radiopaedia · rID 203694 ↗</a>}
     </div>}
@@ -128,17 +111,20 @@ function ScaleExplorer({ lang }) {
 export default function DementiaPatternsPage() {
   const { lang } = useLanguage()
   const t = value => localize(value, lang)
-  const [caseIndex, setCaseIndex] = useState(0)
+  const [caseIndex, setCaseIndex] = useState(initialCase)
   const openCase = id => setCaseIndex(cases.findIndex(item => item.id === id))
   const localPath = href => lang === 'de' ? href : `${href}?lang=${lang}`
   return <StandardLessonShell lessonId={originalLesson.id} heroLessonId={route} lang={lang} title={t(originalLesson.title)} author="Dr. Zia"
     breadcrumbs={[{ label: 'RadYar', href: localPath('/') }, { label: t(brain), href: localPath('/lernen/gehirn') }, { label: t(originalLesson.title) }]}
     sections={sectionsForLanguage[lang] || sectionsForLanguage.de} renderIcon={name => <Icon name={name}/>}
-    className={styles.page} theme={theme} heroImageSrc={hero} heroImageAlt={t(heroAlt)} syncHashNavigation hashAliases={hashAliases}
+    className={styles.page} theme={theme} syncHashNavigation hashAliases={hashAliases}
     sources={<LessonSources title={sourceTitle} items={sourceItems} lang={lang}/>}>
+    <LessonSection id="atlas" bodyClassName={styles.chapter}>
+      <p className={styles.lead}>{t(copy.atlasIntro)}</p>
+      <Atlas lang={lang} label={copy.atlas} selected={caseIndex} onSelect={setCaseIndex}/>
+    </LessonSection>
     <LessonSection id="mrt" bodyClassName={styles.chapter}>
       <p className={styles.lead}>{t(copy.intro)}</p>
-      <a className={styles.caseLink} href="#atlas">{t(copy.atlas)} <span aria-hidden="true">↓</span></a>
       <Rows rows={reading} lang={lang}/>
     </LessonSection>
     <LessonSection id="alzheimer" bodyClassName={styles.chapter}>
@@ -158,10 +144,6 @@ export default function DementiaPatternsPage() {
       <Rows rows={alternatives} lang={lang}/>
       <h3 className={styles.measureHeading}>{t(L('Messung der Ventrikelweite', 'Measuring ventricular enlargement', 'اندازه‌گیری بزرگی بطن‌ها'))}</h3>
       <Rows rows={ventricleMeasurements} lang={lang}/>
-    </LessonSection>
-    <LessonSection id="atlas" bodyClassName={styles.chapter}>
-      <p className={styles.lead}>{t(copy.atlasIntro)}</p>
-      <Atlas lang={lang} label={copy.atlas} selected={caseIndex} onSelect={setCaseIndex}/>
     </LessonSection>
     <LessonSection id="befund" bodyClassName={styles.chapter}>
       <Rows rows={reporting} lang={lang}/>

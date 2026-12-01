@@ -3,15 +3,6 @@
   "generatedAt": "2026-10-19",
   "assets": [
     {
-      "file": "/educational/lesson-design/gehirn--neurodegeneration--demenzmuster.webp",
-      "generatedAt": "2026-12-01",
-      "contributor": "RadYar using built-in ImageGen",
-      "prompt": "Create a genuine alpha-transparent cutout for the RadYar educational lesson hero, centered in a landscape canvas with ample fully transparent margin on all four sides. Preserve this anatomically plausible three-quarter lateral human brain as a recognizable medical textbook illustration, with its cerebellum and soft teal-highlighted sulci, and preserve a suggestion of delicate translucent MRI imaging plane outlines around it. Remove the entire midnight-blue background and all background haze/shadow. Do not retain dark or colored rectangular matte pixels, including in the former left margin. Center and enlarge the brain as the sole subject so it reads in the existing narrow hero image column on phones. Use slightly brighter cyan-blue highlights for readability against the dark website. Clean silhouette with genuine alpha transparency. No text, letters, labels, frame or logo.",
-      "modality": "Conceptual brain illustration with MRI imaging planes",
-      "teachingPurpose": "Orient the reader to multiplanar structural MRI.",
-      "limits": "The illustration does not depict a patient's MRI or an atrophy pattern."
-    },
-    {
       "file": "alzheimer-mta-p72.png",
       "sourcePage": "PDF p.72, printed p.71",
       "crop": "Rendered source page cropped to the five-panel MTA 0–4 comparison; no pixels were annotated or retouched.",
