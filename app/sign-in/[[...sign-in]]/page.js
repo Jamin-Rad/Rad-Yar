@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { useSignIn } from '@clerk/nextjs'
+import { useEffect, useState } from 'react'
+import { useAuth, useSignIn } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import styles from '@/components/AuthLayout.module.css'
@@ -51,9 +51,34 @@ function needsClientTrust(status) {
   return normalizedStatus === 'needs_client_trust' || normalizedStatus === 'need_client_trust'
 }
 
+function getRedirectTarget() {
+  const searchParams = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '')
+  const requested = searchParams.get('redirect_url') || searchParams.get('redirectUrl') || searchParams.get('returnTo')
+  if (requested) {
+    try {
+      const url = new URL(requested, window.location.origin)
+      if (url.origin === window.location.origin && !url.pathname.startsWith('/sign-in') && !url.pathname.startsWith('/sign-up')) {
+        return `${url.pathname}${url.search}${url.hash}`
+      }
+    } catch {}
+  }
+
+  try {
+    if (document.referrer) {
+      const referrer = new URL(document.referrer)
+      if (referrer.origin === window.location.origin && !referrer.pathname.startsWith('/sign-in') && !referrer.pathname.startsWith('/sign-up')) {
+        return `${referrer.pathname}${referrer.search}${referrer.hash}`
+      }
+    }
+  } catch {}
+
+  return '/'
+}
+
 // view: 'login' | 'client-trust' | 'reset-email' | 'reset-code'
 export default function SignInPage() {
   const { isLoaded, signIn, setActive } = useSignIn()
+  const { isLoaded: authLoaded, isSignedIn } = useAuth()
   const router = useRouter()
 
   const [view,        setView]        = useState('login')
@@ -70,29 +95,12 @@ export default function SignInPage() {
   const [success,     setSuccess]     = useState('')
   const [loading,     setLoading]     = useState(false)
 
-  function getRedirectTarget() {
-    const searchParams = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '')
-    const requested = searchParams.get('redirect_url') || searchParams.get('redirectUrl') || searchParams.get('returnTo')
-    if (requested) {
-      try {
-        const url = new URL(requested, window.location.origin)
-        if (url.origin === window.location.origin && !url.pathname.startsWith('/sign-in') && !url.pathname.startsWith('/sign-up')) {
-          return `${url.pathname}${url.search}${url.hash}`
-        }
-      } catch {}
+  useEffect(() => {
+    if (authLoaded && isSignedIn) {
+      // The native consent endpoint returns a document, so resume with a full navigation.
+      window.location.replace(getRedirectTarget())
     }
-
-    try {
-      if (document.referrer) {
-        const referrer = new URL(document.referrer)
-        if (referrer.origin === window.location.origin && !referrer.pathname.startsWith('/sign-in') && !referrer.pathname.startsWith('/sign-up')) {
-          return `${referrer.pathname}${referrer.search}${referrer.hash}`
-        }
-      }
-    } catch {}
-
-    return '/'
-  }
+  }, [authLoaded, isSignedIn])
 
   function showError(err) {
     setError(err?.errors?.[0]?.longMessage || err?.errors?.[0]?.message || err?.message || 'Something went wrong. Please try again.')
@@ -100,7 +108,7 @@ export default function SignInPage() {
 
   async function completeSignIn(result) {
     await setActive({ session: result.createdSessionId })
-    router.push(getRedirectTarget())
+    window.location.replace(getRedirectTarget())
   }
 
   async function prepareClientTrust(result) {
