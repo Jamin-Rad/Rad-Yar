@@ -450,7 +450,6 @@ export default function LernenFachPage() {
             </header>
 
             <div className={styles.topicModalBody}>
-              {selectedKapitel === 'msk-schulter' && <SchulterProTraining />}
               {selectedTopic ? (
                 <div className={styles.subtopicPopupList}>
                   {selectedTopic.sub?.map((subtopic, index) => {
@@ -475,6 +474,7 @@ export default function LernenFachPage() {
                   })}
                 </div>
               ) : <div className={styles.topicGroups}>
+                {selectedKapitel === 'msk-schulter' && <SchulterProTraining />}
                 {groupThemen(selectedEntry.themen).map((section, groupIndex) => (
                   <div key={groupIndex} className={styles.topicGroup}>
                     {section.key && (
