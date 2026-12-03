@@ -1,10 +1,10 @@
-import Reader from './Reader'
+import Course from './Course'
 
 export const metadata = {
-  title: 'شانه پرو | رادیار',
-  description: 'جزوهٔ تعاملی فارسی برای یادگیری آناتومی، خواندن MRI شانه و نوشتن گزارش.',
+  title: 'Schulter Pro | RadYar',
+  description: 'Interaktiver Kurs zur Schulterbildgebung mit Anatomie, MRT-Befundung, Patientenfällen, MCQ und Karteikarten.',
 }
 
 export default function ShoulderProPage() {
-  return <Reader />
+  return <Course />
 }

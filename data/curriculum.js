@@ -9,6 +9,7 @@
 
 import { CONTRAST_GROUPS } from './contrastGroups'
 import assessmentLinks from './assessmentQuality/routeLinks.json'
+import { schulterProTopics } from './schulterProTopics'
 import { shoulderMriTopics } from './shoulderMriChapter.mjs'
 
 export const CURRICULUM = [
@@ -1324,20 +1325,11 @@ export const CURRICULUM = [
         ],
       },
       {
-        id: 'msk-schulter-pro',
-        title: { de: 'Schulter Pro', en: 'Shoulder Pro', fa: 'شانه پرو' },
-        icon: '💪',
-        lessonLink: '/msk/schulter-pro',
-        themen: [{
-          id: 'schulter-pro', title: { de: 'Interaktiver MRT-Kurs (Persisch)', en: 'Interactive MRI course (Persian)', fa: 'خواندن MRI شانه، از آناتومی تا گزارش' },
-          tags: ['MRT'], diff: 2, link: '/msk/schulter-pro', ready: true,
-        }],
-      },
-      {
         id: 'msk-schulter',
-        title: { de: '11. Schulter', en: '11. Shoulder', fa: '۱۱. شانه' },
+        title: { de: '11. Schulter Pro', en: 'Schulter Pro', fa: 'Schulter Pro' },
         icon: '💪',
         themen: [
+          ...schulterProTopics,
           ...shoulderMriTopics,
           { id: 'schulter-anatomie', title: { de: 'Schulteranatomie: Knochen und Landmarken', en: 'Shoulder Anatomy: Bones and Landmarks', fa: 'آناتومی شانه؛ استخوان‌ها و نشانه‌های مهم' }, tags: ['Rö','MRT'], diff: 1, link: '/msk/schulter/anatomie', inProgress: true, updatedAt: '2026-10-25' },
           {"id": "glenohumerale-arthrose", "title": {"de": "Glenohumerale Arthrose", "en": "Glenohumeral osteoarthritis", "fa": "آرتروز گلنوهومرال"}, "tags": ["Rö", "CT"], "diff": 1, "link": "/msk/schulter/arthrose", "mcqLink": "/ueben/quiz?fach=msk&n=2&themen=glenohumerale-arthrose", "flashcardLink": "/flashcards/glenohumerale-arthrose", "ready": true, "inProgress": true, "updatedAt": "2026-10-24"},

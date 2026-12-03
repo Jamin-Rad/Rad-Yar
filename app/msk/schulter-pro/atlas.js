@@ -5,65 +5,109 @@ const patientFrames = new Map(shoulderCases.flatMap(record => record.frames.map(
   { src: frame.src, credit: record.credit, url: record.url, source: frame.source || record.imageSource },
 ])))
 
-export function patient(id, label, caption, modality = 'MRI واقعی', points = []) {
-  return { ...patientFrames.get(id), label, caption, kind: modality, points }
+export function patient(id, label, caption, modality = 'Patientenbild · MRT', points = []) {
+  return { ...patientFrames.get(id), label, caption, kind: modality, category: 'patient', points }
 }
 
 export function generated(id, label, caption, points = []) {
   return {
-    src: '/educational/schulter-pro/' + id + '.webp', label, caption, points,
-    kind: id.startsWith('sim-') ? 'MRI شبیه‌سازی‌شده' : 'مدل سه‌بعدی آموزشی',
+    src: '/educational/schulter-pro/' + id + '.webp', label, caption, points, category: 'synthetic',
+    kind: id.startsWith('sim-') ? 'MRT-Simulation · KI-generiert' : '3D-Lehrmodell · KI-generiert',
   }
 }
 
-export const posterior = generated('posterior', 'پشت کتف', 'برجستگی استخوانیِ پشت کتف را پیدا کن. هر شماره را لمس کن تا ببینی کدام ساختار زیر آن است.', [
-  [46, 25, 'خار کتف', 'این تیغهٔ استخوانی روی پشت کتف مانند یک خط‌کش عمل می‌کند. بالای آن سوپرااسپیناتوس و پایین آن اینفرااسپیناتوس قرار دارد.'],
-  [40, 17, 'سوپرااسپیناتوس', 'از شکم عضله به سمت خارج برو. تاندون از زیر آکرومیون می‌گذرد و روی تکمهٔ بزرگ بازو می‌نشیند. همین مسیر را بعداً در کرونال مایل دنبال می‌کنی.'],
-  [43, 47, 'اینفرااسپیناتوس', 'عضلهٔ پهن زیر خار کتف را تا تاندون خلفی دنبال کن. همراه ترس مینور در چرخش خارجی بازو نقش دارد.'],
-  [74, 13, 'آکرومیون', 'انتهای خارجی خار کتف به سقف استخوانی شانه تبدیل می‌شود. بورس و تاندون سوپرااسپیناتوس زیر این سقف‌اند.'],
+export const posterior = generated('posterior', 'Von hinten', 'Suche zuerst den hellen Knochenkamm, der quer über das Schulterblatt zieht. Wähle eine Zahl, um die benachbarte Struktur zu bestimmen.', [
+  [46, 25, 'Spina scapulae', 'Der Knochenkamm trennt die Fossa supraspinata oberhalb von der Fossa infraspinata unterhalb. Er führt nach außen zum Akromion.'],
+  [40, 17, 'M. supraspinatus', 'Folge den Fasern nach außen. Die Sehne unterquert das Akromion und erreicht das Tuberculum majus. Diesen Verlauf siehst du später im parakoronalen MRT.'],
+  [43, 47, 'M. infraspinatus', 'Der breite Muskel liegt unter der Spina scapulae. Seine Sehne zieht zur Rückseite des Tuberculum majus. Er unterstützt mit dem Teres minor die Außenrotation.'],
+  [74, 13, 'Akromion', 'Das äußere Ende der Spina scapulae bildet das knöcherne Schulterdach über Bursa und Supraspinatussehne.'],
 ])
 
-export const anterior = generated('anterior', 'جلوی کتف', 'سطح جلویی کتف مقابل دنده‌ها قرار می‌گیرد. به تفاوت مسیر عرضی ساب‌اسکاپولاریس و مسیر عمودی بایسپس دقت کن.', [
-  [62, 48, 'ساب‌اسکاپولاریس', 'از سطح جلویی کتف به تکمهٔ کوچک بازو می‌رود. برای دیدن اتصال آن از برش‌های اکسیال استفاده کن.'],
-  [22, 49, 'سر بلند بایسپس', 'طناب روشنِ عمودی در شیار بین دو تکمه است. همین تاندون در MRI اکسیال به شکل مقطع کوچک و معمولاً تیره دیده می‌شود.'],
-  [48, 20, 'کوراکوئید', 'زائدهٔ منقاری در جلوی مفصل قرار دارد. در MRI نشانه‌ای برای پیدا کردن سمت قدامی شانه است.'],
+export const anterior = generated('anterior', 'Von vorn', 'Vorne überkreuzen sich zwei Blickrichtungen. Die Subscapularissehne zieht quer zum Humerus. Die lange Bizepssehne verläuft im Sulcus nach unten.', [
+  [62, 48, 'M. subscapularis', 'Der Muskel bedeckt die Vorderseite der Skapula. Seine Sehne setzt am Tuberculum minus an. Im axialen MRT kannst du den Ansatz neben dem Sulcus verfolgen.'],
+  [22, 49, 'Lange Bizepssehne', 'Der helle Strang verläuft zwischen beiden Tuberkeln. Im axialen MRT triffst du ihn quer als kleines, meist signalarmes Oval.'],
+  [48, 20, 'Korakoid', 'Der hakenförmige Fortsatz liegt vor dem Gelenk. Er hilft bei der Orientierung zur ventralen Seite.'],
 ])
 
-export const intact = generated('sim-intact', 'تاندون پیوسته', 'باند تیره را روی سر بازو تا محل اتصال دنبال کن. نوار روشنِ بالای تاندون را از خود الیاف جدا ببین.', [
-  [26, 33, 'الیاف تاندون', 'الیاف تیره در امتداد انحنای سر بازو به محل اتصال می‌رسند. روشنایی مجاور تاندون به‌تنهایی نشانهٔ قطع الیاف نیست.'],
+export const intact = generated('sim-intact', 'Durchgehende Fasern', 'Verfolge das dunkle Band über der Humeruskopfkalotte bis zum Ansatz. Achte darauf, ob die Fasern bis zum Knochen reichen.', [
+  [26, 33, 'Sehnenfasern', 'Die dunklen Fasern folgen der Rundung des Humeruskopfs. Der schmale helle Saum darüber liegt außerhalb der Sehne.'],
 ])
-export const defect = generated('sim-defect', 'تاندون با شکاف', 'در انتهای خارجی باند تیره مکث کن. این تصویر ساخته شده تا جای شکاف را پیش از دیدن نمونهٔ واقعی پیدا کنی.', [
-  [22, 34, 'شکاف روشن', 'در این مدل، مایع جای بخشی از الیاف را در محل اتصال گرفته است. در بیمار، ارتباط شکاف با هر دو سطح را در چند برش بررسی می‌کنیم.'],
+
+export const defect = generated('sim-defect', 'Lücke am Ansatz', 'Suche am äußeren Ende des dunklen Bandes die helle Unterbrechung. Das Modell verdeutlicht den Ort des Defekts.', [
+  [22, 34, 'Flüssigkeitsspalt', 'Im Modell ersetzt Flüssigkeit einen Teil der Fasern am Ansatz. In einer klinischen Serie verfolgst du den Spalt zur Gelenk- und zur Bursaseite.'],
 ])
 
 export const planes = [
-  patient('normal-coronal', 'کرونال مایل', 'سر گرد بازو را پیدا کن. بالای آن، تاندون تیرهٔ سوپرااسپیناتوس از زیر آکرومیون به سمت تکمهٔ بزرگ می‌رود.', 'MRI واقعی', [
-    [33, 38, 'سر بازو', 'سطح گرد سر بازو را به سمت بالا دنبال کن تا به باند کم‌سیگنال تاندون برسی.'],
-    [25, 24, 'سوپرااسپیناتوس', 'باند تیره از زیر آکرومیون عبور می‌کند. مسیرش را تا محل اتصال در سمت خارج دنبال کن.'],
-    [39, 13, 'آکرومیون', 'این استخوان بالای تاندون، سقف فضای زیرآکرومیال را تشکیل می‌دهد.'],
+  patient('normal-coronal', 'Parakoronal', 'Orientiere dich am Humeruskopf. Über seiner Kalotte zieht die dunkle Supraspinatussehne unter dem Akromion bis zum Tuberculum majus.', 'Patientenbild · MRT', [
+    [33, 38, 'Humeruskopf', 'Folge der Rundung nach oben, bis du das dunkle Sehnenband oberhalb des Gelenkknorpels erreichst.'],
+    [25, 24, 'Supraspinatussehne', 'Verfolge das dunkle Band unter dem Akromion nach außen bis zum knöchernen Ansatz.'],
+    [39, 13, 'Akromion', 'Dieser Knochen liegt über dem Sehnenband. Seine Unterfläche begrenzt den Subakromialraum nach oben.'],
   ]),
-  patient('normal-axial', 'اکسیال', 'سر بازو و گلنوئید را روبه‌روی هم پیدا کن. در جلوی سر بازو به شیار بایسپس و اتصال ساب‌اسکاپولاریس نگاه کن. لبه‌های قدامی و خلفی گلنوئید محل بررسی لابروم‌اند.', 'MRI واقعی', [
-    [36, 46, 'سر بازو', 'این مقطعِ تقریباً دایره‌ای را با سطح کم‌عمق گلنوئید در سمت داخل مقایسه کن.'],
-    [64, 62, 'گلنوئید', 'بین استخوان گلنوئید و سر بازو، خط مفصل گلنوهومرال قرار دارد. لابروم را روی لبه‌های این حفره جست‌وجو کن.'],
+  patient('normal-axial', 'Axial', 'Suche zuerst Humeruskopf und Glenoid. An der Vorderseite des Kopfs liegen der Sulcus intertubercularis und der Subscapularisansatz.', 'Patientenbild · MRT', [
+    [36, 46, 'Humeruskopf', 'Seine runde Gelenkfläche steht der flachen Pfanne medial gegenüber.'],
+    [64, 62, 'Glenoid', 'Verfolge den Gelenkspalt zu den beiden Pfannenrändern. Dort suchst du das vordere und das hintere Labrum.'],
   ]),
-  patient('normal-sagittal', 'ساژیتال مایل', 'این برش خارجی از سر بازو می‌گذرد. قوس کاف را از جلو به عقب دنبال کن. برای بررسی حجم و چربی عضلات باید در سری کامل به سمت داخل، تا نمای Y کتف بروی.', 'MRI واقعی', [
-    [45, 39, 'سر بازو', 'در این سطح خارجی، سر بازو زیر قوس تاندونی دیده می‌شود.'],
-    [48, 21, 'قوس کاف', 'ضخامت و پیوستگی باند تاندونی را در امتداد قدامی‌ـ‌خلفی بررسی کن.'],
+  patient('normal-sagittal', 'Parasagittal', 'Diese laterale Schicht verläuft durch den Humeruskopf. Verfolge den Sehnenbogen von vorn nach hinten. Zur Muskelbeurteilung gehst du in der Serie nach medial zum Skapula-Y.', 'Patientenbild · MRT', [
+    [45, 39, 'Humeruskopf', 'Die Kalotte liegt in dieser lateralen Schicht unter dem Sehnenbogen.'],
+    [48, 21, 'Rotatorenmanschette', 'Der Sehnenbogen lässt sich hier entlang seiner Ausdehnung von vorn nach hinten prüfen.'],
   ]),
 ]
-export const biceps = patient('subscapularis-biceps', 'برش اکسیال', 'در جلوی سر بازو شیار بین دو تکمه را بیاب. حالا نقطهٔ تیرهٔ تاندون را نسبت به شیار پیدا کن.')
+
+export const biceps = patient('subscapularis-biceps', 'Axiale PD mit Fettsättigung', 'Suche den Sulcus an der Vorderseite des Humeruskopfs. Bestimme die Lage des dunklen Sehnenquerschnitts relativ zur medialen Sulcuskante.')
+
 export const labrum = [
-  patient('perthes-native', 'MRI بدون تزریق', 'برش اکسیال حساس به مایع. محل اتصال لابروم قدامی‌ـ‌تحتانی به لبهٔ گلنوئید را دنبال کن.'),
-  patient('alpsa-arthrogram', 'آرتروگرافی MR', 'در همان بیمار، مادهٔ حاجب داخل مفصل روشن است. فاصلهٔ مجموعهٔ لابروم و کپسول را از لبهٔ استخوان تا گردن گلنوئید مقایسه کن.', 'آرتروگرافی MR واقعی'),
+  patient('perthes-native', 'Native MRT', 'Suche im axialen flüssigkeitssensitiven Bild den vorderen unteren Pfannenrand. Verfolge die Grenzfläche zwischen Labrum und Knochen.'),
+  patient('alpsa-arthrogram', 'MR-Arthrographie', 'Beim selben Patienten grenzt das helle intraartikuläre Kontrastmittel den abgelösten Gewebekomplex am Glenoidhals ab.', 'Patientenbild · MR-Arthrographie'),
 ]
+
 export const trauma = [
-  patient('posterior-ap', 'رادیوگرافی روبه‌رو', 'تنها با این نما تعیین رابطهٔ سر بازو و گلنوئید دشوار است. پیش از نتیجه‌گیری نمای دوم را باز کن.', 'رادیوگرافی واقعی'),
-  patient('posterior-y', 'نمای Y کتف', 'مرکز Y جای تقریبی گلنوئید است. ببین مرکز سر بازو نسبت به آن و زوائد آکرومیون و کوراکوئید کجا قرار گرفته است.', 'رادیوگرافی واقعی'),
-  patient('posterior-ct', 'CT اکسیال', 'در این برش، سر بازو خلف گلنوئید قرار دارد. سطح قدامی‌ـ‌داخلی سر بازو را برای فرورفتگی بررسی کن.', 'CT واقعی'),
+  patient('posterior-ap', 'Röntgen a. p.', 'Beurteile zuerst die Überlagerung von Kopf und Pfanne. Wechsle dann zur zweiten Ebene, bevor du die Luxationsrichtung festlegst.', 'Patientenbild · Röntgen'),
+  patient('posterior-y', 'Skapula-Y', 'Das Zentrum des Y markiert die projizierte Pfanne. Vergleiche die Lage des Humeruskopfzentrums mit der Gabelung zwischen Korakoid und Akromion.', 'Patientenbild · Röntgen'),
+  patient('posterior-ct', 'Axiale CT', 'In der axialen Ebene ist die Position des Humeruskopfs hinter der Pfanne erkennbar. Inspiziere die vordere innere Kopfkontur auf eine Impression.', 'Patientenbild · CT'),
 ]
+
 export const tearFrames = [
-  patient('partial-width-coronal', 'کرونال مایل', 'در محل اتصال سوپرااسپیناتوس، مسیر مایع را از سطح عمقی به سطح بالایی دنبال کن.'),
-  patient('partial-width-sagittal', 'ساژیتال مایل', 'در امتداد قدام به خلف ببین چه مقدار از عرض تاندون گرفتار شده و آیا الیاف خلفی باقی مانده‌اند.'),
+  patient('partial-width-coronal', 'Parakoronal', 'Verfolge den Defekt am Supraspinatusansatz von der tiefen Gelenkseite in Richtung Bursa.'),
+  patient('partial-width-sagittal', 'Parasagittal', 'Prüfe, welcher Anteil der Sehnenbreite von vorn nach hinten betroffen ist und ob weiter dorsal Fasern erhalten sind.'),
 ]
-export const interstitial = patient('interstitial-tear', 'کرونال حساس به مایع', 'سیگنال روشن داخل تاندون را نسبت به سطح رو به مفصل و سطح رو به بورس بررسی کن.')
-export const bursal = patient('impingement-bursal', 'سطح بورسال', 'سطح بالایی تاندون سوپرااسپیناتوس را زیر آکرومیون دنبال کن. شکاف از سمت بورس وارد تاندون می‌شود.')
+
+export const interstitial = patient('interstitial-tear', 'Parakoronale PD mit Fettsättigung', 'Vergleiche das helle Signal im Sehneninneren mit der gelenkseitigen und der bursaseitigen Fasergrenze.')
+export const bursal = patient('impingement-bursal', 'Bursaseitiger Defekt', 'Verfolge die obere Supraspinatuskontur unter dem Akromion. Von der Bursaseite reicht ein Defekt in die Sehne hinein.')
+
+export const osteoarthritis = {
+  src: '/educational/glenohumeral-oa/typical-oa.jpg', label: 'Glenohumerale Arthrose', category: 'patient', kind: 'Patientenbild · Röntgen',
+  caption: 'Suche den schmalen Gelenkspalt zwischen Kopf und Pfanne. Der knöcherne Vorsprung am unteren Humeruskopfrand ist ein Osteophyt.',
+  credit: 'V. V. Senatorov, R. Cuevas-Trisan, F. J. Garcia, G. P. Suciu, R. H. Parkes und A. M. Alonso · CC BY 4.0',
+  url: 'https://doi.org/10.4172/2167-7921.1000200',
+  source: 'https://commons.wikimedia.org/wiki/File:X-ray_of_osteoarthritis_of_the_shoulder.jpg',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+}
+
+export const cuffArthropathy = {
+  src: '/educational/glenohumeral-oa/radiopaedia-43425.png', label: 'Humeruskopfhochstand', category: 'patient', kind: 'Patientenbild · Röntgen',
+  caption: 'Vergleiche den Abstand zwischen Humeruskopf und Akromion mit dem ersten Beispiel. Ausgeprägter Hochstand und degenerativer Umbau lenken den Blick auf die Funktion der Manschette.',
+  credit: 'Domenico Nicoletti · Radiopaedia.org · rID 43425', url: 'https://radiopaedia.org/cases/43425',
+  source: 'https://www.orthopaedia.com/glenohumeral-arthritis/',
+}
+
+export const acJoint = {
+  src: '/ak-luxation/schulter-ap-rid48600.png', label: 'AC- und CC-Abstand', category: 'patient', kind: 'Patientenbild · Röntgen',
+  caption: 'Die Markierungen zeigen Gelenkspalt und korakoklavikulären Abstand als Messorte. Nutze die Aufnahme zur Orientierung vor der Beurteilung einer Stufenbildung.',
+  credit: 'Jeffrey Hocking · Radiopaedia.org · rID 48600', url: 'https://radiopaedia.org/cases/48600',
+}
+
+export const calcium = {
+  src: '/educational/schulter-pro/calcific-tendinopathy.jpg', label: 'Kalkdepots am Ansatz', category: 'patient', kind: 'Patientenbild · Röntgen',
+  caption: 'Am oberen äußeren Humeruskopf liegen kalkdichte Herde in Projektion auf die Sehnenansätze. Suche ihre Grenzen zur benachbarten Knochenkortikalis.',
+  credit: 'Frank Gaillard · Radiopaedia.org · rID 7501', url: 'https://radiopaedia.org/cases/7501',
+  source: 'https://prod-images-static.radiopaedia.org/images/133457/ef3cbca76f5c6f697762f880e2e0bd_gallery.jpg',
+  points: [[18.5, 38, 'Laterales Kalkdepot', 'Der kleine dichte Fokus liegt direkt außerhalb der lateralen Knochenkontur. In der Originalserie werden Depots in Supra- und Infraspinatus beschrieben.']],
+}
+
+export const capsule = {
+  src: '/educational/schulter-pro/adhesive-capsulitis.jpg', label: 'Recessus axillaris', category: 'patient', kind: 'Patientenbild · MRT',
+  caption: 'Parakoronaler flüssigkeitssensitiver Schnitt. Folge der unteren Gelenkkapsel vom unteren Glenoidrand zum Humerushals. Beachte die verdickte Kapsel und die Signalsteigerung in ihrer Umgebung.',
+  credit: 'Dai Roberts · Radiopaedia.org · rID 77586', url: 'https://radiopaedia.org/cases/77586',
+  source: 'https://prod-images-static.radiopaedia.org/images/52650943/2eb64d7f8f20783fe012b2ab7917ea_gallery.jpeg',
+  points: [[47, 67, 'Unterer Kapselumschlag', 'Hier liegt der Recessus axillaris. Die Kapselwand umschließt den kleinen hellen Flüssigkeitssaum.']],
+}

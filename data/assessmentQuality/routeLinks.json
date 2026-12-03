@@ -623,6 +623,14 @@
       "questionCount": 12,
       "cardTopic": "kavernom",
       "subject": "gehirn"
+    },
+    "/msk/schulter-pro": {
+      "topicIds": [
+        "schulter-pro"
+      ],
+      "questionCount": 24,
+      "cardTopic": "schulter-pro",
+      "subject": "msk"
     }
   },
   "counts": {
@@ -935,6 +943,7 @@
     "aq-parkinson": 3,
     "aq-demenzmuster": 3,
     "inguinal-femoral-hernia": 2,
-    "osteomyelitis": 3
+    "osteomyelitis": 3,
+    "schulter-pro": 24
   }
 }

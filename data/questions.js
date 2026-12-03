@@ -143,6 +143,8 @@ import { MAMMOGRAPHY_CALCIFICATIONS_QUESTIONS } from './mammaMammographyCalcific
 import { CARDIOMYOPATHY_QUESTIONS } from './cardiomyopathy'
 import { ARVC_QUESTIONS } from './arvcTraining'
 import { SHOULDER_MRI_QUESTIONS } from './shoulderMriQuestions'
+import { shoulderProQuestions } from './shoulderProQuestions'
+import { shoulderProId, shoulderProTitle } from './shoulderProTopic'
 import { shoulderMriTopics } from './shoulderMriChapter.mjs'
 import { MYOCARDIAL_INJURY_QUESTIONS } from './myocardialInjury'
 import { ABDOMEN_THORAX_REGISTERED_QUESTIONS, ABDOMEN_THORAX_REGISTERED_TOPIC_GROUPS } from './abdomenThoraxRegisteredQuestions'
@@ -8080,6 +8082,7 @@ export const QUESTION_BANK = Object.fromEntries(
 for (const lang of Object.keys(QUESTION_BANK)) {
   QUESTION_BANK[lang].push(...LIVER_VESSELS_QUESTIONS.filter(question => question.id.startsWith(`liver-vessels-${lang}-`)))
   QUESTION_BANK[lang].push(...SHOULDER_MRI_QUESTIONS[lang])
+  QUESTION_BANK[lang].push(...shoulderProQuestions[lang])
 }
 
 for (const lang of Object.keys(QUESTION_BANK)) {
@@ -8359,8 +8362,9 @@ export const MCQ_TOPIC_GROUPS = [
   {
     fachId: 'msk',
     kapitelId: 'msk-schulter',
-    title: { de: '11. Schulter', en: '11. Shoulder', fa: '۱۱. شانه' },
+    title: shoulderProTitle,
     topics: [
+      { id: shoulderProId, title: shoulderProTitle },
       { id: 'rotatorenmanschette', title: { de: 'Rotatorenmanschette', en: 'Rotator Cuff', fa: 'روتاتور کاف' } },
       ...shoulderMriTopics.map(({ id, title }) => ({ id, title })),
     ],

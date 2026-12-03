@@ -2598,6 +2598,14 @@
     "kapitelId": "msk-schulter",
     "topics": [
       {
+        "id": "schulter-pro",
+        "title": {
+          "de": "Schulter Pro",
+          "en": "Shoulder Pro",
+          "fa": "شانه پرو"
+        }
+      },
+      {
         "id": "rotatorenmanschette",
         "title": {
           "de": "Rotatorenmanschette",

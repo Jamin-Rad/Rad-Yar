@@ -10,7 +10,9 @@
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
-  font: 400 17px/1.85 Vazirmatn, Tahoma, sans-serif;
+  font: 400 17px/1.65 var(--font-inter, system-ui), sans-serif;
+  overflow-wrap: break-word;
+  hyphens: auto;
   text-align: start;
   user-select: text;
 }
@@ -39,8 +41,8 @@
 .mast { border-bottom: 1px solid var(--rule); }
 .mast h1 { margin: 24px 0 0; font-size: clamp(2.65rem,5.8vw,4.65rem); letter-spacing: -.055em; line-height: 1.4; font-weight: 900; }
 .mast p { margin: 2px 0 25px; font-size: clamp(1.05rem,2vw,1.35rem); color: var(--muted); }
-.spread { display: grid; grid-template-columns: minmax(185px, .30fr) minmax(0,1fr); gap: clamp(22px,3.7vw,52px); }
-.rail { align-self: start; position: sticky; top: 76px; border-inline-end: 1px solid var(--rule); padding: 22px 0 25px 18px; }
+.spread { display: grid; grid-template-columns: minmax(205px, .35fr) minmax(0,1fr); gap: clamp(22px,3.7vw,52px); }
+.rail { align-self: start; position: sticky; top: 76px; border-inline-end: 1px solid var(--rule); padding: 22px 18px 20px 0; max-height: calc(100dvh - 90px); overflow-y: auto; }
 .rail h2 { font-size: 1.15rem; color: var(--tint); margin: 0 10px 14px; }
 .chapterList { display: grid; gap: 3px; }
 .chapterList button { border: 0; text-align: start; padding: 8px 10px; font-size: .94rem; line-height: 1.6; }
@@ -59,7 +61,7 @@
 .plate { background: var(--plate); color: #fff; text-align: center; border-radius: 6px; overflow: hidden; }
 .imageArea { max-width: 100%; position: relative; display: table; margin: 0 auto; }
 .imageArea img { display: block; width: auto; height: auto; max-width: 100%; max-height: 405px; }
-.plateTools { border-top: 1px solid #33424b; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #12212a; color: #eff8f8; padding: 4px 12px; font-size: .8rem; }
+.plateTools { flex-wrap: wrap; border-top: 1px solid #33424b; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #12212a; color: #eff8f8; padding: 4px 12px; font-size: .8rem; }
 .plateTools button { border-color: #6d818a; padding: 3px 9px; color: #fff; }
 .reader .pin { position: absolute; display: grid; place-items: center; transform: translate(-50%,-50%); min-width: 32px; height: 32px; padding: 0; line-height: 1; font-size: 1.05rem; background: #f7fffd; color: #064b46; border: 2px solid #0c5e58; border-radius: 50%; box-shadow: 0 1px 5px #0008; }
 .reader .pin[aria-pressed='true'] { color: #fff; background: #075e58; border-color: #fff; }
@@ -86,6 +88,8 @@
 .draft { display: block; width: 100%; padding: 12px; border: 1px solid var(--rule); border-radius: 6px; resize: vertical; background: var(--paper); }
 .checkRow { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
 .checkRow input { accent-color: var(--button); }
+.completion { margin-top: 20px; }
+.completion button { padding: 7px 14px; }
 .pager { margin: 28px 0 15px; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .pager span { color: var(--muted); font-size: .88rem; }
 .pager button { padding: 6px 13px; }
@@ -97,7 +101,7 @@
 @media (max-width: 740px) {
   .sheet { padding-top: 15px; }
   .spread { display: block; }
-  .rail { position: static; border-inline-end: 0; border-bottom: 1px solid var(--rule); padding: 12px 0; }
+  .rail { max-height: none; overflow: visible; position: static; border-inline-end: 0; border-bottom: 1px solid var(--rule); padding: 12px 0; }
   .chapterList, .rail h2 { display: none; }
   .mobileNav { display: flex; align-items: center; gap: 10px; font-weight: 700; }
   .mobileNav select { flex: 1; min-width: 0; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); padding: 5px 8px; }
@@ -108,3 +112,8 @@
   .imageArea img { max-height: 360px; }
   .reader .pin { min-width: 29px; height: 29px; }
 }
+
+.reader .mast nav[aria-label="Schulter Pro trainieren"] a:first-child { color: #fff; }
+.reader .mast nav[aria-label="Schulter Pro trainieren"] a:last-child { color: #075f59; border: 1px solid var(--rule) !important; }
+
+.answerBlock { margin-block: 14px; padding-inline-start: 16px; border-inline-start: 2px solid var(--rule); }
