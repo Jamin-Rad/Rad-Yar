@@ -9,10 +9,13 @@ import { chapters } from '../app/msk/schulter-pro/chapters.js'
 import { cases } from '../app/msk/schulter-pro/practice.js'
 import { lessonAssessmentActions } from '../lib/lessonAssessmentLinks.js'
 
-const entry = getKapitel('msk', 'msk-schulter')
-assert.match(entry.title.de, /Schulter Pro$/)
-assert.equal(getKapitel('msk', 'msk-schulter-pro'), undefined)
-assert.deepEqual(entry.themen.filter(topic => topic.course === 'schulter-pro'), schulterProTopics)
+const original = getKapitel('msk', 'msk-schulter')
+const pro = getKapitel('msk', 'msk-schulter-pro')
+assert.equal(original.title.de, '11. Schulter')
+assert.ok(original.themen.some(topic => topic.id === 'rotatorenmanschette'))
+assert.ok(original.themen.every(topic => topic.course !== 'schulter-pro'))
+assert.equal(pro.title.de, 'Schulter Pro')
+assert.deepEqual(pro.themen, schulterProTopics)
 assert.deepEqual(schulterProTopics.map(topic => topic.id), chapters.map(chapter => schulterProTopicId(chapter.id)))
 chapters.forEach((chapter, index) => {
   const topic = schulterProTopics[index]

@@ -8361,10 +8361,15 @@ export const MCQ_TOPIC_GROUPS = [
   },
   {
     fachId: 'msk',
-    kapitelId: 'msk-schulter',
+    kapitelId: 'msk-schulter-pro',
     title: shoulderProTitle,
+    topics: [{ id: shoulderProId, title: shoulderProTitle }],
+  },
+  {
+    fachId: 'msk',
+    kapitelId: 'msk-schulter',
+    title: { de: '11. Schulter', en: '11. Shoulder', fa: '۱۱. شانه' },
     topics: [
-      { id: shoulderProId, title: shoulderProTitle },
       { id: 'rotatorenmanschette', title: { de: 'Rotatorenmanschette', en: 'Rotator Cuff', fa: 'روتاتور کاف' } },
       ...shoulderMriTopics.map(({ id, title }) => ({ id, title })),
     ],

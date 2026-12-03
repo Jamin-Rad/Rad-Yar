@@ -1326,10 +1326,9 @@ export const CURRICULUM = [
       },
       {
         id: 'msk-schulter',
-        title: { de: '11. Schulter Pro', en: 'Schulter Pro', fa: 'Schulter Pro' },
+        title: { de: '11. Schulter', en: '11. Shoulder', fa: '۱۱. شانه' },
         icon: '💪',
         themen: [
-          ...schulterProTopics,
           ...shoulderMriTopics,
           { id: 'schulter-anatomie', title: { de: 'Schulteranatomie: Knochen und Landmarken', en: 'Shoulder Anatomy: Bones and Landmarks', fa: 'آناتومی شانه؛ استخوان‌ها و نشانه‌های مهم' }, tags: ['Rö','MRT'], diff: 1, link: '/msk/schulter/anatomie', inProgress: true, updatedAt: '2026-10-25' },
           {"id": "glenohumerale-arthrose", "title": {"de": "Glenohumerale Arthrose", "en": "Glenohumeral osteoarthritis", "fa": "آرتروز گلنوهومرال"}, "tags": ["Rö", "CT"], "diff": 1, "link": "/msk/schulter/arthrose", "mcqLink": "/ueben/quiz?fach=msk&n=2&themen=glenohumerale-arthrose", "flashcardLink": "/flashcards/glenohumerale-arthrose", "ready": true, "inProgress": true, "updatedAt": "2026-10-24"},
@@ -1341,6 +1340,12 @@ export const CURRICULUM = [
           { id: 'frozen-shoulder', title: { de: 'Adhäsive Kapsulitis (Frozen Shoulder)', en: 'Adhesive Capsulitis (Frozen Shoulder)', fa: 'کپسولیت چسبنده (شانه یخ‌زده)' }, tags: ['MRT'], diff: 2 },
           { id: 'acg-gelenk', title: { de: 'ACG-Gelenk', en: 'AC Joint', fa: 'مفصل آکرومیوکلاویکولار (ACG)' }, tags: ['Rö','MRT'], diff: 1 },
         ],
+      },
+      {
+        id: 'msk-schulter-pro',
+        title: { de: 'Schulter Pro', en: 'Shoulder Pro', fa: 'Schulter Pro' },
+        icon: '💪',
+        themen: schulterProTopics,
       },
       {
         id: 'msk-ellenbogen',
