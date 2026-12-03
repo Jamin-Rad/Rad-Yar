@@ -9,7 +9,6 @@
 
 import { CONTRAST_GROUPS } from './contrastGroups'
 import assessmentLinks from './assessmentQuality/routeLinks.json'
-import { schulterProTopics } from './schulterProTopics'
 import { shoulderMriTopics } from './shoulderMriChapter.mjs'
 
 export const CURRICULUM = [
@@ -1340,12 +1339,6 @@ export const CURRICULUM = [
           { id: 'frozen-shoulder', title: { de: 'Adhäsive Kapsulitis (Frozen Shoulder)', en: 'Adhesive Capsulitis (Frozen Shoulder)', fa: 'کپسولیت چسبنده (شانه یخ‌زده)' }, tags: ['MRT'], diff: 2 },
           { id: 'acg-gelenk', title: { de: 'ACG-Gelenk', en: 'AC Joint', fa: 'مفصل آکرومیوکلاویکولار (ACG)' }, tags: ['Rö','MRT'], diff: 1 },
         ],
-      },
-      {
-        id: 'msk-schulter-pro',
-        title: { de: 'Schulter Pro', en: 'Shoulder Pro', fa: 'Schulter Pro' },
-        icon: '💪',
-        themen: schulterProTopics,
       },
       {
         id: 'msk-ellenbogen',

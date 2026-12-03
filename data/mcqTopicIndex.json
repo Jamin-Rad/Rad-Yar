@@ -2595,20 +2595,6 @@
   },
   {
     "fachId": "msk",
-    "kapitelId": "msk-schulter-pro",
-    "topics": [
-      {
-        "id": "schulter-pro",
-        "title": {
-          "de": "Schulter Pro",
-          "en": "Shoulder Pro",
-          "fa": "شانه پرو"
-        }
-      }
-    ]
-  },
-  {
-    "fachId": "msk",
     "kapitelId": "msk-schulter",
     "topics": [
       {

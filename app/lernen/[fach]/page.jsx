@@ -11,7 +11,6 @@ import { pullReadStatusFromServer } from '@/utils/readStatus'
 import { activateUserCache } from '@/utils/progressCache'
 import { loadReadState, projectReadState } from '@/utils/readProgressStore'
 import { CONTRAST_GROUPS } from '@/data/contrastMedia'
-import SchulterProTraining from '@/components/SchulterProTraining'
 import { ChapterIcon } from '@/components/ChapterIcons'
 import { useLanguage } from '@/providers/LanguageProvider'
 import styles from './page.module.css'
@@ -22,7 +21,7 @@ const T = {
   fa: { contentStatus:'وضعیت محتوا', learningStatus:'وضعیت یادگیری', planned:'برنامه‌ریزی‌شده', in_progress:'دسترسی زودهنگام', emptyFiltered:'موضوعی با این ترکیب پیدا نشد. وضعیت محتوا یا یادگیری را تغییر بده.', back:'ناحیه‌های بدن →', search:'جستجوی موضوع…', readNow:'مطالعه کنید', noResult:'نتیجه‌ای برای', themen:'موضوع', available:'موجود', complete:'کامل', inProgress:'دسترسی زودهنگام', unread:'هنوز یاد نگرفته‌ام', read:'یاد گرفته‌ام', all:'همه', mcq:'MCQ', flash:'فلش‌کارت', fall:'کیس', building:'برنامه‌ریزی‌شده', emptyAvailable:'هنوز هیچ درسی از این سرفصل در دسترس نیست.', emptyUnread:'همه درس‌های موجود در این تخصص مطالعه شده‌اند.', emptyRead:'هنوز چیزی را در این تخصص خوانده‌شده علامت نزده‌ای.', emptyAllFach:'این تخصص هنوز در حال آماده‌سازی است – بزودی برمی‌گردیم.', showAll:'نمایش همه موضوعات', lessonsTitle:'موضوعات اصلی', lessonsLead:'موضوع را انتخاب کنید و درس‌ها را ببینید', close:'بستن', backToModalities:'بازگشت به روش‌ها', chooseModality:'انتخاب روش تصویربرداری', subtopics:'زیرعنوان' },
 }
 
-const MSK_JOINT_CHAPTERS = ['msk-schulter', 'msk-schulter-pro', 'msk-knie', 'msk-hand', 'msk-fuss', 'msk-ellenbogen', 'msk-huefte']
+const MSK_JOINT_CHAPTERS = ['msk-schulter', 'msk-knie', 'msk-hand', 'msk-fuss', 'msk-ellenbogen', 'msk-huefte']
 const MSK_JOINT_TITLE = { de: 'Wichtige Gelenke', en: 'Major joints', fa: 'مفاصل مهم' }
 
 // Gruppiert Themen anhand thema.group (Reihenfolge wie in den Daten):
@@ -285,8 +284,6 @@ export default function LernenFachPage() {
 
   const fachName = getFachTitle(fach, lang)
   const selectedEntry = visibleKapitel.find(({ kapitel }) => kapitel.id === selectedKapitel)
-  const modalLang = selectedKapitel === 'msk-schulter-pro' ? 'de' : lang
-  const modalText = T[modalLang] || t
   const selectedTopic = selectedEntry?.themen.find(thema => thema.id === selectedThema)
   const jointEntries = isMsk
     ? MSK_JOINT_CHAPTERS.map(id => visibleKapitel.find(({ kapitel }) => kapitel.id === id)).filter(Boolean)
@@ -431,21 +428,21 @@ export default function LernenFachPage() {
           setSelectedKapitel(null)
         }}>
           <section className={styles.topicModal} style={{ '--topic-color': fach.color }}
-            role="dialog" lang={modalLang} dir={modalLang === 'fa' ? 'rtl' : 'ltr'} aria-modal="true" aria-labelledby="topic-modal-title"
+            role="dialog" aria-modal="true" aria-labelledby="topic-modal-title"
             onMouseDown={event => event.stopPropagation()}>
             <header className={styles.topicListHeader}>
               <span className={styles.topicListIcon}>
                 <ChapterIcon fachId={fach.id} kapitel={selectedEntry.kapitel} className={styles.chapterIconSvg} />
               </span>
               <div>
-                <h3 id="topic-modal-title">{selectedTopic ? getThemaTitle(selectedTopic, modalLang) : withoutLeadingNumber(getKapitelTitle(selectedEntry.kapitel, modalLang))}</h3>
-                <p>{selectedTopic ? `${selectedTopic.sub?.length || 0} ${modalText.subtopics}` : `${selectedEntry.themen.length} ${modalText.themen}`}</p>
+                <h3 id="topic-modal-title">{selectedTopic ? getThemaTitle(selectedTopic, lang) : withoutLeadingNumber(getKapitelTitle(selectedEntry.kapitel, lang))}</h3>
+                <p>{selectedTopic ? `${selectedTopic.sub?.length || 0} ${t.subtopics}` : `${selectedEntry.themen.length} ${t.themen}`}</p>
               </div>
               <button className={styles.topicModalClose} onClick={() => {
                 setSelectedThema(null)
                 setSelectedKapitel(null)
               }}
-                aria-label={modalText.close}>×</button>
+                aria-label={t.close}>×</button>
             </header>
 
             <div className={styles.topicModalBody}>
@@ -457,10 +454,10 @@ export default function LernenFachPage() {
                     const content = (
                       <>
                         <span className={styles.subtopicPopupNumber}>{String(index + 1).padStart(2, '0')}</span>
-                        <span className={styles.topicRowTitle}>{getThemaTitle(subtopic, modalLang)}</span>
-                        {isRead(subtopic, readArticles) && <span className={styles.readBadge}>✓ {modalText.read}</span>}
+                        <span className={styles.topicRowTitle}>{getThemaTitle(subtopic, lang)}</span>
+                        {isRead(subtopic, readArticles) && <span className={styles.readBadge}>✓ {t.read}</span>}
                         <span className={`${styles.topicRowStatus} ${contentStatus === 'complete' ? styles.topicRowStatusReady : contentStatus === 'in_progress' ? styles.topicRowStatusProgress : ''}`}>
-                          {contentStatus === 'complete' ? modalText.complete : contentStatus === 'in_progress' ? modalText.inProgress : modalText.building}
+                          {contentStatus === 'complete' ? t.complete : contentStatus === 'in_progress' ? t.inProgress : t.building}
                         </span>
                         <span className={styles.topicRowArrow}>→</span>
                       </>
@@ -473,14 +470,13 @@ export default function LernenFachPage() {
                   })}
                 </div>
               ) : <div className={styles.topicGroups}>
-                {selectedKapitel === 'msk-schulter-pro' && <SchulterProTraining />}
                 {groupThemen(selectedEntry.themen).map((section, groupIndex) => (
                   <div key={groupIndex} className={styles.topicGroup}>
                     {section.key && (
                       <div className={styles.topicGroupHeader}>
                         <h4>{section.overview ? (
                           <Link className={styles.topicGroupOverview} href={withPageLang(section.overview.link)}>
-                            {section.overview.title[modalLang] ?? section.key}
+                            {section.overview.title[lang] ?? section.key}
                           </Link>
                         ) : section.key}</h4>
                         <span>{section.items.length}</span>
@@ -491,10 +487,10 @@ export default function LernenFachPage() {
                         const contentStatus = getContentStatus(th)
                         const rowContent = (
                           <>
-                            <span className={styles.topicRowTitle}>{getThemaTitle(th, modalLang)}</span>
-                            {isRead(th, readArticles) && <span className={styles.readBadge}>✓ {modalText.read}</span>}
+                            <span className={styles.topicRowTitle}>{getThemaTitle(th, lang)}</span>
+                            {isRead(th, readArticles) && <span className={styles.readBadge}>✓ {t.read}</span>}
                             <span className={`${styles.topicRowStatus} ${contentStatus === 'complete' ? styles.topicRowStatusReady : contentStatus === 'in_progress' ? styles.topicRowStatusProgress : ''}`}>
-                              {contentStatus === 'complete' ? modalText.complete : contentStatus === 'in_progress' ? modalText.inProgress : modalText.building}
+                              {contentStatus === 'complete' ? t.complete : contentStatus === 'in_progress' ? t.inProgress : t.building}
                             </span>
                             {th.link && <span className={styles.topicRowArrow}>→</span>}
                           </>
@@ -504,8 +500,6 @@ export default function LernenFachPage() {
                           <div key={th.id} className={styles.topicListItem}>
                             {th.sub && fach.id === 'mamma' && selectedEntry.kapitel.id === 'mamma-bildgebung' ? (
                               <button className={`${styles.topicRow} ${styles.topicRowButton}`} onClick={() => setSelectedThema(th.id)}>{rowContent}<span className={styles.topicRowArrow}>→</span></button>
-                            ) : th.course === 'schulter-pro' ? (
-                              <a href={th.link} className={styles.topicRow}>{rowContent}</a>
                             ) : th.link ? (
                               <Link href={withPageLang(th.link)} className={styles.topicRow}>{rowContent}</Link>
                             ) : (

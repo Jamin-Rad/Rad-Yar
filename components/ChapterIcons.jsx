@@ -34,7 +34,7 @@ export function MskChapterIcon({ id, className }) {
     'msk-postop': <><path d="M17 8c3-2 6 1 7 4 2-3 5-5 8-2 3 4 0 7-3 9l-9 12c-3 4-8 1-7-3 0-2 2-4 4-6-4-1-5-6-2-9"/><path d="M29 19 38 28M34 24l-10 10"/><circle cx="35" cy="27" r="4"/></>,
   }
 
-  return <svg {...common}>{icons[id === 'msk-schulter-pro' ? 'msk-schulter' : id] || icons['msk-anatomie']}</svg>
+  return <svg {...common}>{icons[id] || icons['msk-anatomie']}</svg>
 }
 
 export function ThoraxChapterIcon({ id, className }) {

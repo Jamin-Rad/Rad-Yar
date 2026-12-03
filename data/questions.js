@@ -143,8 +143,6 @@ import { MAMMOGRAPHY_CALCIFICATIONS_QUESTIONS } from './mammaMammographyCalcific
 import { CARDIOMYOPATHY_QUESTIONS } from './cardiomyopathy'
 import { ARVC_QUESTIONS } from './arvcTraining'
 import { SHOULDER_MRI_QUESTIONS } from './shoulderMriQuestions'
-import { shoulderProQuestions } from './shoulderProQuestions'
-import { shoulderProId, shoulderProTitle } from './shoulderProTopic'
 import { shoulderMriTopics } from './shoulderMriChapter.mjs'
 import { MYOCARDIAL_INJURY_QUESTIONS } from './myocardialInjury'
 import { ABDOMEN_THORAX_REGISTERED_QUESTIONS, ABDOMEN_THORAX_REGISTERED_TOPIC_GROUPS } from './abdomenThoraxRegisteredQuestions'
@@ -8082,7 +8080,6 @@ export const QUESTION_BANK = Object.fromEntries(
 for (const lang of Object.keys(QUESTION_BANK)) {
   QUESTION_BANK[lang].push(...LIVER_VESSELS_QUESTIONS.filter(question => question.id.startsWith(`liver-vessels-${lang}-`)))
   QUESTION_BANK[lang].push(...SHOULDER_MRI_QUESTIONS[lang])
-  QUESTION_BANK[lang].push(...shoulderProQuestions[lang])
 }
 
 for (const lang of Object.keys(QUESTION_BANK)) {
@@ -8358,12 +8355,6 @@ export const MCQ_TOPIC_GROUPS = [
       { id: 'meniskus', title: { de: 'Meniskus', en: 'Meniscus', fa: 'منیسک' } },
       { id: 'kreuzbaender', title: { de: 'Knie-Ligamente', en: 'Knee ligaments', fa: 'رباط‌های زانو' } },
     ],
-  },
-  {
-    fachId: 'msk',
-    kapitelId: 'msk-schulter-pro',
-    title: shoulderProTitle,
-    topics: [{ id: shoulderProId, title: shoulderProTitle }],
   },
   {
     fachId: 'msk',
