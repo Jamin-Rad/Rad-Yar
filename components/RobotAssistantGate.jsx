@@ -10,6 +10,7 @@ export default function RobotAssistantGate() {
   const { user, isLoaded, isSignedIn } = useUser()
   const hiddenRoute = (
     pathname?.startsWith('/admin')
+    || pathname === '/vorschau/rotatorenmanschette'
     || pathname?.startsWith('/exam')
     || pathname?.startsWith('/andarun')
     || pathname === '/fatima'

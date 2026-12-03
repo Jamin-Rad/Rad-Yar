@@ -63,7 +63,8 @@ export default function LegalNotice() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const primaryButtonRef = useRef(null)
-  const copy = COPY.en
+  const language = pathname === '/vorschau/rotatorenmanschette' ? 'de' : 'en'
+  const copy = COPY[language]
 
   useEffect(() => {
     const showSettings = () => setOpen(true)
@@ -100,7 +101,7 @@ export default function LegalNotice() {
 
   return (
     <div className={styles.overlay} role="presentation" data-print-exclude>
-      <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="legal-notice-title" dir="ltr" lang="en">
+      <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="legal-notice-title" dir="ltr" lang={language}>
         <div className={styles.icon} aria-hidden="true">RY</div>
         <p className={styles.eyebrow}>{copy.eyebrow}</p>
         <h2 id="legal-notice-title">{copy.title}</h2>
