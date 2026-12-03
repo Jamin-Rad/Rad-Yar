@@ -21,7 +21,7 @@ const T = {
   fa: { contentStatus:'وضعیت محتوا', learningStatus:'وضعیت یادگیری', planned:'برنامه‌ریزی‌شده', in_progress:'دسترسی زودهنگام', emptyFiltered:'موضوعی با این ترکیب پیدا نشد. وضعیت محتوا یا یادگیری را تغییر بده.', back:'ناحیه‌های بدن →', search:'جستجوی موضوع…', readNow:'مطالعه کنید', noResult:'نتیجه‌ای برای', themen:'موضوع', available:'موجود', complete:'کامل', inProgress:'دسترسی زودهنگام', unread:'هنوز یاد نگرفته‌ام', read:'یاد گرفته‌ام', all:'همه', mcq:'MCQ', flash:'فلش‌کارت', fall:'کیس', building:'برنامه‌ریزی‌شده', emptyAvailable:'هنوز هیچ درسی از این سرفصل در دسترس نیست.', emptyUnread:'همه درس‌های موجود در این تخصص مطالعه شده‌اند.', emptyRead:'هنوز چیزی را در این تخصص خوانده‌شده علامت نزده‌ای.', emptyAllFach:'این تخصص هنوز در حال آماده‌سازی است – بزودی برمی‌گردیم.', showAll:'نمایش همه موضوعات', lessonsTitle:'موضوعات اصلی', lessonsLead:'موضوع را انتخاب کنید و درس‌ها را ببینید', close:'بستن', backToModalities:'بازگشت به روش‌ها', chooseModality:'انتخاب روش تصویربرداری', subtopics:'زیرعنوان' },
 }
 
-const MSK_JOINT_CHAPTERS = ['msk-schulter', 'msk-knie', 'msk-hand', 'msk-fuss', 'msk-ellenbogen', 'msk-huefte']
+const MSK_JOINT_CHAPTERS = ['msk-schulter', 'msk-schulter-pro', 'msk-knie', 'msk-hand', 'msk-fuss', 'msk-ellenbogen', 'msk-huefte']
 const MSK_JOINT_TITLE = { de: 'Wichtige Gelenke', en: 'Major joints', fa: 'مفاصل مهم' }
 
 // Gruppiert Themen anhand thema.group (Reihenfolge wie in den Daten):
@@ -71,6 +71,13 @@ function JointChapters({ entries, color, lang, topicLabel, onSelect }) {
       <ul className={styles.jointGrid}>
         {entries.map(({ kapitel, themen }) => (
           <li key={kapitel.id}>
+            {kapitel.lessonLink ? (
+              <Link href={kapitel.lessonLink + '?lang=' + lang} className={styles.jointCard}>
+                <span className={styles.jointIcon}><ChapterIcon fachId="msk" kapitel={{ id: 'msk-schulter' }} className={styles.jointIconSvg} /></span>
+                <span className={styles.jointText}><strong>{getKapitelTitle(kapitel, lang)}</strong><small>{getThemaTitle(themen[0], lang)}</small></span>
+                <span className={styles.jointArrow} dir="ltr" aria-hidden="true">{lang === 'fa' ? '‹' : '›'}</span>
+              </Link>
+            ) : (
             <button type="button" className={styles.jointCard} aria-haspopup="dialog" onClick={() => onSelect(kapitel.id)}>
               <span className={styles.jointIcon}>
                 <ChapterIcon fachId="msk" kapitel={kapitel} className={styles.jointIconSvg} />
@@ -81,6 +88,7 @@ function JointChapters({ entries, color, lang, topicLabel, onSelect }) {
               </span>
               <span className={styles.jointArrow} dir="ltr" aria-hidden="true">{lang === 'fa' ? '‹' : '›'}</span>
             </button>
+            )}
           </li>
         ))}
       </ul>

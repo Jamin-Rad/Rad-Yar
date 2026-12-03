@@ -1324,6 +1324,16 @@ export const CURRICULUM = [
         ],
       },
       {
+        id: 'msk-schulter-pro',
+        title: { de: 'Schulter Pro', en: 'Shoulder Pro', fa: 'شانه پرو' },
+        icon: '💪',
+        lessonLink: '/msk/schulter-pro',
+        themen: [{
+          id: 'schulter-pro', title: { de: 'Interaktiver MRT-Kurs (Persisch)', en: 'Interactive MRI course (Persian)', fa: 'خواندن MRI شانه، از آناتومی تا گزارش' },
+          tags: ['MRT'], diff: 2, link: '/msk/schulter-pro', ready: true,
+        }],
+      },
+      {
         id: 'msk-schulter',
         title: { de: '11. Schulter', en: '11. Shoulder', fa: '۱۱. شانه' },
         icon: '💪',

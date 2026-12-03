@@ -8,6 +8,7 @@ const NON_LESSON_PATH_PREFIXES = [
 
 const COMPLETED_LESSON_PATHS = new Set([
   SHOULDER_MRI_PATH,
+  '/msk/schulter-pro',
   '/becken-m/prostata/prostatakarzinom',
   '/thorax/kardio/arvc',
   '/gehirn/vaskulaer/caa',
