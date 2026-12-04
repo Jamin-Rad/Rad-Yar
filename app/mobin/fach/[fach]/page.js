@@ -8,7 +8,6 @@ import latin from '../latein/latin-home.module.css'
 const subjects = {
   nwt: 'NWT',
   physik: 'Physik',
-  biologie: 'Biologie',
   sport: 'Sport',
   spanisch: 'Spanisch',
   latein: 'Latein',
