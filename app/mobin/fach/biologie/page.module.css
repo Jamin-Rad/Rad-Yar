@@ -94,6 +94,7 @@
 .result p { margin: 0 0 8px; color: #d1e7d8; }
 .result h1 { margin: 0 0 9px; font-size: clamp(1.7rem, 4.5vw, 2.8rem); }
 .result .progress { accent-color: #bcdfb2; }
+.resultActions { display: flex; flex-wrap: wrap; gap: 0 10px; }
 .solutions { margin-top: 18px; padding: clamp(15px, 3vw, 26px); background: white; border: 1px solid var(--line); border-radius: 10px; }
 .solutions details { border-top: 1px solid var(--line); padding: 12px 0; }
 .solutions summary { cursor: pointer; }

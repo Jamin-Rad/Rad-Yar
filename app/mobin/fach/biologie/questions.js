@@ -138,7 +138,64 @@ const chapters = [
   },
 ]
 
-export const topicRounds = chapters.map(({questions, ...chapter}) => ({
+const graph = {image: 'temperaturkurve.webp', width: 780, height: 490, caption: 'Temperaturkurven eines Sommertages · Beispieldaten', alt: 'Messzeiten 8, 10, 12, 14, 16, 18 Uhr. Luft: 14, 19, 26, 30, 27, 21 °C. Tier A: 17, 25, 32, 34, 32, 25 °C. Tier B: 38, 38, 39, 39, 38, 38 °C.'}
+const lungs = {image: 'lungenvergleich.webp', width: 780, height: 412, caption: 'Zwei vereinfachte Lungenschnitte', alt: 'A und B haben ungefähr dieselbe äußere Form. Innen ist die Wand von A glatt. Bei B ragen mehrere Falten in die Hohlräume.'}
+const skin = {image: 'hautvergleich.webp', width: 780, height: 355, caption: 'Zwei vergrößerte Hautoberflächen · Schema', alt: 'A zeigt regelmäßig angeordnete, sich überdeckende Plättchen. B zeigt eine unregelmäßig gefleckte Oberfläche mit Feuchtigkeitstropfen.'}
+const beeBody = {image: 'bienenbau.webp', width: 780, height: 370, caption: 'Honigbiene von der Seite · Schema', alt: 'Die Biene schaut nach links. A zeigt auf den vorderen Abschnitt mit dem Auge, B auf den mittleren Abschnitt an den Beinen, C auf den gestreiften hinteren Abschnitt, D auf einen dünnen Fortsatz vorn am Kopf und E auf die flächigen Strukturen oberhalb des Körpers.'}
+const mouthparts = {image: 'mundwerkzeuge.webp', width: 780, height: 360, caption: 'Vier Mundwerkzeuge · vereinfachte Modelle', alt: 'A ist ein langer, spiralig gerollter Rüssel. B zeigt zwei kräftige, nach innen gezähnte Kiefer. C ist ein Bündel langer, spitzer Teile. D ist eine längliche Zunge mit verbreitertem Ende und zwei kurzen seitlichen Kiefern.'}
+
+const pictureQuestions = {
+  temperatur: [
+    choice('Lies die Kurve von Tier A ab. In welchem Zeitabschnitt steigt seine Körpertemperatur am stärksten?', ['8–10 Uhr', '10–12 Uhr', '12–14 Uhr', '14–16 Uhr'], 0, 'Zwischen 8 und 10 Uhr steigt die Temperatur von 17 °C auf 25 °C, also um 8 °C. Die nächsten Anstiege betragen 7 °C und 2 °C.', graph),
+    multi('Welche zwei Aussagen über den Zeitraum von 14 bis 18 Uhr lassen sich aus der Grafik ablesen?', ['Tier A kühlt um mehr als 5 °C ab.', 'Tier B kühlt genau so stark ab wie die Luft.', 'Tier A erreicht um 18 Uhr dieselbe Temperatur wie die Luft.', 'Tier B bleibt zwischen 38 °C und 39 °C.'], [0,3], 'Tier A fällt von 34 auf 25 °C, also um 9 °C. Die Luft erreicht am Ende 21 °C. Tier B bewegt sich im ganzen Zeitraum zwischen 38 °C und 39 °C.', graph),
+  ],
+  bewegung: [
+    choice('Verfolge in der Zeichnung eines der Hinterbeine bis zum Rumpf. Welche Markierung zeigt auf den Knochenbereich, an dem es ansetzt?', ['A', 'D', 'C', 'B'], 1, 'D markiert das Becken. Dort setzen die Hinterbeine seitlich von der Wirbelsäule an.', skeleton),
+    choice('Ein Schüler hält die Struktur bei C für einen Teil des Hinterbeins. Welches sichtbare Detail spricht dagegen?', ['C liegt vor dem Schädel.', 'C führt direkt zu den Zehen des Hinterbeins.', 'Bei C wiederholen sich seitliche Bögen entlang der Wirbelsäule.', 'Bei C endet die Wirbelsäule in der Schwanzspitze.'], 2, 'An der Markierung C sind mehrere ähnlich geformte Rippenbögen zu sehen. Die Hinterbeine setzen weiter hinten am Becken an.', skeleton),
+  ],
+  'haut-atmung-entwicklung': [
+    choice('Vergleiche A und B. Welche Beobachtung erklärt, warum das Innere von B eine größere Oberfläche bietet?', ['Der äußere Umriss von B ist doppelt so groß.', 'B hat einen breiteren Eingang als A.', 'Bei B ragen Wandfalten in den Hohlraum, bei A ist die Wand glatter.', 'A hat zwei Lungenhälften und B nur eine.'], 2, 'Die Falten verlängern die innere Wand. Bei ähnlich großem Außenumriss entsteht so mehr Oberfläche für den Gasaustausch.', lungs),
+    choice('Eine Eidechse wird von trockener Luft umgeben. Welche der gezeigten Hautoberflächen passt zu ihr, und warum?', ['B, weil die Tropfen zeigen, dass über die Haut vor allem Sauerstoff aufgenommen wird.', 'A, weil die überlappenden Hornschuppen Wasserverlust bremsen.', 'A, weil die Schuppen aktiv Wasser aus der Luft pumpen.', 'B, weil eine ständig feuchte Haut die Verdunstung verhindert.'], 1, 'Die Plättchen bei A stellen Hornschuppen dar. Sie bilden eine schützende Außenschicht, die den Wasserverlust verringert.', skin),
+  ],
+  vergleich: [
+    choice('Beide Hautproben stammen von langschwänzigen Wirbeltieren. Welche Einordnung wird durch das Bild gestützt?', ['A passt zur Zauneidechse, B zum erwachsenen Kammmolch.', 'A passt zum Kammmolch, B zur Zauneidechse.', 'A und B müssen Reptilien sein, weil beide Tiere einen Schwanz haben.', 'A und B müssen Amphibien sein, weil beide Tiere Wirbeltiere sind.'], 0, 'A zeigt eine regelmäßig beschuppte Oberfläche. B zeigt eine feuchte, nicht mit Hornschuppen bedeckte Oberfläche. Diese Merkmale stützen die Zuordnung.', skin),
+    multi('Welche zwei Aussagen sind Bildbeobachtungen, die du direkt aus den Hautproben A und B entnehmen kannst?', ['Bei A sind nebeneinander angeordnete, einander überdeckende Plättchen sichtbar.', 'Tier B ist wechselwarm.', 'Bei B ist die Oberfläche feucht dargestellt.', 'Die Jungtiere von A schlüpfen an Land.'], [0,2], 'Die Hautstruktur und die Feuchtigkeit sind im Bild zu erkennen. Über Körpertemperatur und Eiablage bräuchtest du weitere Daten.', skin),
+  ],
+  biene: [
+    match('Beschrifte im Bild die drei Hauptabschnitte des Bienenkörpers.', ['A', 'B', 'C'], ['Brust (Thorax)', 'Hinterleib', 'Kopf'], [2,0,1], 'Das Auge liegt am Kopf (A). Die Beine setzen an der Brust (B) an. Der gestreifte Abschnitt dahinter ist der Hinterleib (C).', beeBody),
+    choice('Welche Markierung zeigt auf das Organpaar, das die Biene zum Riechen und Tasten nutzt?', ['A', 'C', 'D', 'E'], 2, 'D zeigt auf einen der beiden Fühler am Kopf. An ihnen sitzen unter anderem Tast- und Geruchssinneszellen.', beeBody),
+  ],
+  organe: [
+    match('Ordne den drei markierten Strukturen im Bild ihre Aufgabe zu.', ['A', 'B', 'C'], ['Reize weiterleiten und Bewegungen steuern', 'Hämolymphe in Richtung Kopf bewegen', 'Nahrung verdauen und Nährstoffe aufnehmen'], [1,2,0], 'Oben liegt das Röhrenherz (A). In der Mitte verläuft der Darm (B). Der bauchseitige Nervenstrang (C) gehört zum Nervensystem.', organs),
+    short('Welches längliche Organ ist im Bild mit C markiert? Gib den Fachbegriff für die gezeichnete Struktur oder das zugehörige Nervensystem an.', ['nervenstrang', 'bauchmark', 'bauchseitiger nervenstrang', 'bauchseitige nervenstränge', 'strickleiternervensystem', 'strickleiter-nervensystem'], 'Unten im Bild liegt der bauchseitige Nervenstrang des Strickleiternervensystems. Die Verdauung und der Kreislauf sind in anderen Bahnen dargestellt.', organs),
+  ],
+  mundwerkzeuge: [
+    match('Nutze die Form im Bild und ordne jedes Werkzeug seinem Tier zu.', ['A', 'B', 'C', 'D'], ['Honigbiene', 'Weibliche Stechmücke', 'Schmetterling', 'Ameise'], [2,3,1,0], 'A ist ein aufrollbarer Saugrüssel, B zeigt zwei Beißkiefer, C zeigt spitze Stechorgane und D die leckend-saugende Zunge mit seitlichen Kiefern.', mouthparts),
+    choice('Ein Tier muss einen festen Nahrungsteil packen und zerkleinern. Welche markierte Struktur eignet sich dafür besonders gut?', ['A, weil die Spirale harte Stellen durchsticht.', 'B, weil die gezähnten Kiefer gegeneinander zupacken können.', 'C, weil das dünne Stechwerkzeug wie zwei Beißkiefer funktioniert.', 'D, weil die verbreiterte Zungenspitze harte Nahrung mahlt.'], 1, 'Das Paar kräftiger, gezähnter Mandibeln bei B kann festes Material greifen und bearbeiten.', mouthparts),
+  ],
+  'gemischt-1': [
+    choice('Welches Bilddetail zeigt beim Bienenmodell, dass der markierte Flügel E nicht zum Hinterleib gehört?', ['Die Flügelwurzel liegt bei B, zwischen dem Kopf und dem gestreiften Teil.', 'E liegt auf dem längsten sichtbaren Abschnitt C.', 'E und D liegen auf demselben schmalen Fortsatz.', 'E liegt am Vorderende vor dem Auge.'], 0, 'Verfolge die Flügelfläche bis zu ihrer Wurzel. Sie setzt am mittleren Körperabschnitt B an, der Brust.', beeBody),
+    choice('Tier A und die Luft verlaufen in der Grafik ähnlich. Welches konkrete Detail widerlegt, dass Körpertemperatur und Lufttemperatur dabei immer gleich sind?', ['Sie erreichen beide ihren höchsten Wert um 14 Uhr.', 'Die Kurve von Tier B verläuft fast waagerecht.', 'Um 12 Uhr hat Tier A 32 °C, während die Luft 26 °C hat.', 'Die Luft ist um 8 Uhr kälter als um 18 Uhr.'], 2, 'Die beiden Werte liegen um 12 Uhr um 6 °C auseinander. Äußerer Wärmeeinfluss kann die Temperatur mitbestimmen, ohne dass beide genau gleich sind.', graph),
+  ],
+  'gemischt-2': [
+    choice('Eine der Lungen stammt von einer Zauneidechse, die andere von einem Kammmolch. Welche Zuordnung ist anhand der Innenstruktur plausibel?', ['B passt zur Zauneidechse, weil die Innenwand stärker gegliedert ist.', 'A passt zur Zauneidechse, weil beide Hälften innen glatt dargestellt sind.', 'B passt zum Kammmolch, weil seine Haut keine Gase austauschen kann.', 'Keine Zuordnung ist möglich, weil die Innenwände gleich aussehen.'], 0, 'Im Unterrichtsvergleich hat die Zauneidechse die stärker gegliederte Lunge B. Beim Kammmolch trägt zusätzlich die feuchte Haut zum Gasaustausch bei.', lungs),
+    choice('Ein Pfeil im Schema soll den Weg der Hämolymphe im Röhrenherz zeigen. Wo und in welche Richtung muss er verlaufen?', ['Bei B nach rechts, zum Hinterleib.', 'Bei C nach links, zum Kopf.', 'Bei A nach rechts, zum Hinterleib.', 'Bei A nach links, zum Kopf.'], 3, 'A zeigt das oben liegende Röhrenherz. Der Kopf liegt links, und im Röhrenherz wird die Hämolymphe in Richtung Kopf gepumpt.', organs),
+  ],
+  'gemischt-3': [
+    choice('Bei einer engen Blütenröhre soll das Tier Flüssigkeit aufnehmen, ohne die Blüte anzustechen. Welches der gezeigten Werkzeuge kann das durch Ausrollen erreichen?', ['D', 'C', 'A', 'B'], 2, 'Die Spirale A ist ein aufgerollter Saugrüssel. Ausgerollt reicht er in eine tiefe Blütenröhre. Das Stechwerkzeug C ist anders gebaut.', mouthparts),
+    multi('Welche zwei Bildbelege sprechen dafür, dass hier ein Wirbeltier mit einem Innenskelett dargestellt ist?', ['Bei A ist ein knöcherner Schädel zu erkennen.', 'Bei C ist ein Chitinpanzer eingezeichnet.', 'Bei B beginnt eine gegliederte Knochenachse, die sich zum Schwanz fortsetzt.', 'An D sind zwei Flügelpaare eingezeichnet.'], [0,2], 'A markiert den Schädel und B die Wirbelsäule mit den einzelnen Wirbeln. Zusammen sind sie ein klarer Hinweis auf ein Wirbeltier.', skeleton),
+  ],
+}
+
+const withPictureQuestions = round => ({
+  ...round,
+  originalLength: round.items.length,
+  items: [...round.items, ...pictureQuestions[round.id].map((question, index) => ({
+    ...question, id: round.id + '-bild-' + (index + 1), topic: question.topic ?? round.title,
+  }))],
+})
+
+export const topicRounds = chapters.map(({questions, ...chapter}) => withPictureQuestions({
   ...chapter,
   items: questions.slice(0, 6).map((question, index) => ({...question, id: chapter.id + '-' + index, topic: chapter.title})),
 }))
@@ -147,7 +204,7 @@ export const mixedRounds = [
   ['Gemischt 1', 'Beobachtungen deuten und Merkmale begründen'],
   ['Gemischt 2', 'Tiergruppen vergleichen und Funktionen erklären'],
   ['Gemischt 3', 'Unterrichtswissen auf neue Situationen anwenden'],
-].map(([title, description], index) => ({
+].map(([title, description], index) => withPictureQuestions({
   id: 'gemischt-' + (index + 1), title, description,
   items: chapters.map((_, position) => {
     const chapter = chapters[(position + index * 2) % chapters.length]

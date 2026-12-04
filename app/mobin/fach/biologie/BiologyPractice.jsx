@@ -50,49 +50,93 @@ function ready(question, value) {
   return value?.length === question.labels.length && value.every(Number.isInteger)
 }
 
-function mismatches(round, record) {
-  return round.items.filter((question, index) => !correct(question, record.answers[index]))
+function mismatches(items, record) {
+  return items.filter((question, index) => !correct(question, record.answers[index]))
+}
+
+function originalAttempt(round, record) {
+  // The first release did not store the size of the question set.
+  return Boolean(record && !record.itemCount && record.answers.length === round.originalLength)
+}
+
+function complete(items, record) {
+  return Boolean(record && items.length && record.answers.length === items.length)
+}
+
+function parseBook(value) {
+  try {
+    const data = JSON.parse(value)
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data
+  } catch {}
+  return null
 }
 
 export default function BiologyPractice() {
   const [book, setBook] = useState(null)
   const [active, setActive] = useState(null)
+  const [lastFeedback, setLastFeedback] = useState(null)
   const [saveFailed, setSaveFailed] = useState(false)
   const heading = useRef(null)
   const input = useRef(null)
 
   useEffect(() => {
     try {
-      const data = JSON.parse(localStorage.getItem(STORAGE_KEY))
-      setBook(data && typeof data === 'object' && !Array.isArray(data) ? data : {})
+      setBook(parseBook(localStorage.getItem(STORAGE_KEY)) ?? {})
     } catch { setBook({}) }
+    function sync(event) {
+      if (event.key === STORAGE_KEY) setBook(parseBook(event.newValue) ?? {})
+    }
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
   }, [])
 
+  const [roundId, part] = active?.split('/') ?? []
+  const round = biologyRounds.find(item => item.id === roundId)
+  const picturesOnly = part === 'bilder'
   const review = active?.endsWith('/review')
-  const round = biologyRounds.find(item => item.id === active?.split('/')[0])
-  const prior = book?.[round?.id]
-  const items = round && (review ? mismatches(round, prior) : round.items)
+  const unitKey = picturesOnly ? roundId + '/bilder' : roundId
+  const reviewKey = unitKey + '/review'
+  const original = round && originalAttempt(round, book?.[roundId])
+  const unitItems = round && (picturesOnly ? round.items.slice(round.originalLength) :
+    original ? round.items.slice(0, round.originalLength) : round.items)
+  const prior = book?.[unitKey]
+  const mistakes = unitItems && complete(unitItems, prior) ? mismatches(unitItems, prior) : []
+  const items = review ? mistakes : unitItems
   const record = book?.[active] || EMPTY
-  const finished = Boolean(items && record.index === items.length)
-  const question = items?.[record.index]
-  const checked = Boolean(question && record.answers.length > record.index)
-  const title = review ? round.title + ' · Fehlerwiederholung' : round?.title
+  const done = Boolean(items && complete(items, record))
+  const showFinalFeedback = done && lastFeedback === active
+  const finished = done && !showFinalFeedback
+  const index = showFinalFeedback ? items.length - 1 : record.index
+  const question = finished ? null : items?.[index]
+  const checked = Boolean(question && record.answers.length > index)
+  const title = round && [round.title, picturesOnly && 'Bildaufgaben', review && 'Fehlerwiederholung'].filter(Boolean).join(' · ')
 
   useEffect(() => {
     if (!active) return
     window.scrollTo(0, 0)
     if (input.current && !checked) input.current.focus({preventScroll: true})
     else heading.current?.focus({preventScroll: true})
-  }, [active, record.index, finished])
+  }, [active, index, finished])
 
   function save(next) {
-    const updated = {...book, [active]: next}
+    const nextRecord = {...next, itemCount: items.length}
+    let updated = {...book, [active]: nextRecord}
+    try {
+      const latest = parseBook(localStorage.getItem(STORAGE_KEY))
+      const current = latest?.[active] ?? EMPTY
+      if (latest && (current.index !== record.index || current.answers.length !== record.answers.length)) {
+        setBook(latest)
+        return false
+      }
+      if (latest) updated = {...latest, [active]: nextRecord}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+    } catch { setSaveFailed(true) }
     setBook(updated)
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(updated)) }
-    catch { setSaveFailed(true) }
+    return true
   }
 
   function goHome() {
+    setLastFeedback(null)
     setActive(null)
     window.scrollTo(0, 0)
   }
@@ -101,24 +145,31 @@ export default function BiologyPractice() {
 
   function submit(event) {
     event.preventDefault()
-    if (checked) save({...record, index: record.index + 1, draft: null})
-    else if (ready(question, record.draft)) save({...record, answers: [...record.answers, record.draft]})
+    if (showFinalFeedback) setLastFeedback(null)
+    else if (checked) save({...record, index: index + 1, draft: null})
+    else if (ready(question, record.draft)) {
+      const last = index + 1 === items.length
+      const saved = save({...record, index: last ? items.length : index, answers: [...record.answers, record.draft]})
+      if (last && saved) setLastFeedback(active)
+    }
   }
 
   const card = item => {
     const state = book?.[item.id]
-    const complete = state?.index === item.items.length
-    const inProgress = Boolean(state && !complete && (state.answers.length || state.draft !== null))
-    return <button type="button" className={styles.card} key={item.id} disabled={!book} data-complete={complete}
+    const legacy = originalAttempt(item, state)
+    const total = legacy ? item.originalLength : item.items.length
+    const finished = state?.answers.length === total
+    const inProgress = Boolean(state && !finished && (state.answers.length || state.draft !== null))
+    return <button type="button" className={styles.card} key={item.id} disabled={!book} data-complete={finished}
       onClick={() => setActive(item.id)}>
       <span className={styles.cardMeta}>
-        <span>{item.items.length} Aufgaben</span>
-        {complete && <span className={styles.done}>✓ Abgeschlossen</span>}
-        {!complete && inProgress && <span className={styles.partial}>{state.answers.length}/{item.items.length} bearbeitet</span>}
+        <span>{total} Aufgaben</span>
+        {finished && <span className={styles.done}>✓ Abgeschlossen</span>}
+        {inProgress && <span className={styles.partial}>{state.answers.length}/{total} bearbeitet</span>}
       </span>
       <strong>{item.title}</strong>
       <span>{item.description}</span>
-      <b>{complete ? 'Antworten ansehen' : inProgress ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
+      <b>{finished ? 'Antworten ansehen' : inProgress ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
     </button>
   }
 
@@ -152,9 +203,10 @@ export default function BiologyPractice() {
     </main>
   }
 
-  const reviewKey = round.id + '/review'
-  const mistakes = finished && !review ? mismatches(round, record) : []
-  const reviewDone = mistakes.length > 0 && book?.[reviewKey]?.index === mistakes.length
+  const reviewDone = complete(mistakes, book?.[reviewKey])
+  const pictureKey = roundId + '/bilder'
+  const pictureRecord = book?.[pictureKey]
+  const pictureCount = round.items.length - round.originalLength
 
   return <main className={styles.page} lang="de" dir="ltr">
     <div className={styles.wrap}>
@@ -162,33 +214,41 @@ export default function BiologyPractice() {
       {saveFailed && <p role="status">Dieser Browser konnte deinen Lernstand nicht speichern.</p>}
       {finished ? <>
         <Result title={title} items={items} record={record} heading={heading}>
-          {mistakes.length > 0 && <button className={styles.primary} type="button" onClick={() => setActive(reviewKey)}>
-            {reviewDone ? 'Ergebnis der Fehlerwiederholung' : book?.[reviewKey] ? 'Fehlerwiederholung fortsetzen' : 'Fehler wiederholen'}
-          </button>}
-          {review && <button className={styles.primary} type="button" onClick={() => setActive(round.id)}>Zum ersten Ergebnis</button>}
+          <div className={styles.resultActions}>
+            {!review && mistakes.length > 0 && <button className={styles.primary} type="button" onClick={() => setActive(reviewKey)}>
+              {reviewDone ? 'Ergebnis der Fehlerwiederholung' : book?.[reviewKey] ? 'Fehlerwiederholung fortsetzen' : 'Fehler wiederholen'}
+            </button>}
+            {review && <button className={styles.primary} type="button" onClick={() => setActive(unitKey)}>Zum ersten Ergebnis</button>}
+            {!review && original && (picturesOnly ?
+              <button className={styles.primary} type="button" onClick={() => setActive(roundId)}>Zum Übungsergebnis</button> :
+              <button className={styles.primary} type="button" onClick={() => setActive(pictureKey)}>
+                {pictureRecord?.answers.length === pictureCount ? 'Ergebnis der Bildaufgaben' :
+                  pictureRecord ? 'Bildaufgaben fortsetzen' : pictureCount + ' neue Bildaufgaben'}
+              </button>)}
+          </div>
         </Result>
       </> : question && <>
         <header className={styles.roundHeader}>
           <h1>{title}</h1>
-          <span>Aufgabe {record.index + 1} von {items.length}</span>
+          <span>Aufgabe {index + 1} von {items.length}</span>
         </header>
         <progress className={styles.progress} value={record.answers.length} max={items.length} aria-label="Bearbeitete Aufgaben" />
         <form className={styles.question} onSubmit={submit}>
           <div className={styles.questionCopy}>
-            <p className={styles.tag}>{labels[question.type]}{question.material ? ' · Material' : ''}</p>
+            <p className={styles.tag}>{labels[question.type]}{question.material && (question.material.table ? ' · Tabelle' : ' · Bildaufgabe')}</p>
             <h2 ref={heading} tabIndex={-1}>{question.prompt}</h2>
             <Material material={question.material} />
           </div>
           <div className={styles.answerPanel}>
             <p className={styles.instruction}>{instructions[question.type]}</p>
             <AnswerControls question={question} value={record.draft} checked={checked} select={select} input={input} />
-            {checked && <div role="status" className={styles.feedback} data-correct={correct(question, record.answers[record.index])}>
-              <strong>{correct(question, record.answers[record.index]) ? '✓ Richtig' : 'Noch nicht richtig'}</strong>
-              {!correct(question, record.answers[record.index]) && <p>Lösung · {answerText(question, question.type === 'short' ? question.answer[0] : question.answer)}</p>}
+            {checked && <div role="status" className={styles.feedback} data-correct={correct(question, record.answers[index])}>
+              <strong>{correct(question, record.answers[index]) ? '✓ Richtig' : 'Noch nicht richtig'}</strong>
+              {!correct(question, record.answers[index]) && <p>Lösung · {answerText(question, question.type === 'short' ? question.answer[0] : question.answer)}</p>}
               <p>{question.explanation}</p>
             </div>}
             <button type="submit" className={styles.primary} data-mobin-enter disabled={!checked && !ready(question, record.draft)}>
-              {checked ? record.index + 1 === items.length ? 'Ergebnis anzeigen' : 'Weiter →' : 'Antwort prüfen'}
+              {checked ? index + 1 === items.length ? 'Ergebnis anzeigen' : 'Weiter →' : 'Antwort prüfen'}
             </button>
           </div>
         </form>
@@ -199,9 +259,9 @@ export default function BiologyPractice() {
 
 function Material({material}) {
   if (!material) return null
-  const {image, alt, caption} = material.diagram ? diagrams[material.diagram] : material
+  const {image, alt, caption, width, height} = material.diagram ? diagrams[material.diagram] : material
   if (image) return <figure className={styles.figure}>
-    <Image src={'/mobin/biologie/' + image} alt={alt} width={material.diagram ? 780 : 1280} height={material.diagram ? 340 : 854} sizes="(max-width: 720px) 92vw, 600px" />
+    <Image src={'/mobin/biologie/' + image} alt={alt} width={width ?? (material.diagram ? 780 : 1280)} height={height ?? (material.diagram ? 340 : 854)} sizes="(max-width: 720px) 92vw, 600px" />
     <figcaption>{caption}</figcaption>
   </figure>
   const {title, columns, rows} = material.table
