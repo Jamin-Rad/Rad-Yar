@@ -7,31 +7,44 @@ import {mergeBiologyProgress} from './progress'
 const CACHE = 'mobin-biologie-account-v1'
 const OLD_CACHE = 'mobin-biologie-2026-12-07'
 const API = '/api/mobin/biologie'
+const REFRESH_INTERVAL = 120_000
 
 export default function useBiologyProgress() {
   const [saved, setSaved] = useState(null)
   const [status, setStatus] = useState('loading')
   const current = useRef({})
-  const confirmed = useRef({})
   const pending = useRef({})
   const queue = useRef(null)
+  const legacyImported = useRef(false)
 
   function persist() {
-    try { localStorage.setItem(CACHE, JSON.stringify({saved: current.current, pending: pending.current})) } catch {}
+    try { localStorage.setItem(CACHE, JSON.stringify({saved: current.current, pending: pending.current, legacyImported: legacyImported.current})) } catch {}
   }
 
   useEffect(() => {
     let live = true
+    let reading = false
+    let lastSync = -Infinity
+    let lastRefresh = -Infinity
     try {
       const cache = JSON.parse(localStorage.getItem(CACHE))
-      const legacy = cache ? {} : mergeBiologyProgress({}, JSON.parse(localStorage.getItem(OLD_CACHE)))
-      current.current = mergeBiologyProgress({}, cache?.saved ?? legacy)
-      pending.current = cache?.pending ?? legacy
+      const cached = mergeBiologyProgress({}, cache?.saved)
+      current.current = cached
+      pending.current = cache?.pending ?? {}
+      if (!cache?.legacyImported) {
+        const legacy = JSON.parse(localStorage.getItem(OLD_CACHE))
+        current.current = mergeBiologyProgress(cached, legacy)
+        for (const [key, record] of Object.entries(current.current)) {
+          if (record !== cached[key]) pending.current[key] = record
+        }
+      }
+      legacyImported.current = true
       persist()
     } catch {}
+    setSaved(current.current)
     function applyRemote(data) {
-      confirmed.current = mergeBiologyProgress({}, data.state)
-      current.current = mergeBiologyProgress(confirmed.current, pending.current)
+      lastSync = Date.now()
+      current.current = mergeBiologyProgress(mergeBiologyProgress({}, data.state), pending.current)
       persist()
       if (live) {
         setSaved(current.current)
@@ -45,6 +58,7 @@ export default function useBiologyProgress() {
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({state: snapshot}),
           keepalive: onExit,
+          signal: AbortSignal.timeout(8000),
         })
         if (!response.ok) throw new Error('Save failed')
         const data = await response.json()
@@ -61,21 +75,25 @@ export default function useBiologyProgress() {
     const unbind = bindProgressSaveQueue(writer)
 
     async function refresh() {
+      if (reading || Date.now() - Math.max(lastSync, lastRefresh) < REFRESH_INTERVAL) return
+      lastRefresh = Date.now()
+      if (Object.keys(pending.current).length) {
+        writer.enqueue({...pending.current})
+        setStatus('saving')
+        void writer.flush()
+        return
+      }
+      reading = true
+      const startedAt = lastSync
       try {
         const response = await fetch(API, {cache: 'no-store', signal: AbortSignal.timeout(6000)})
         if (!response.ok) throw new Error('Read failed')
         const data = await response.json()
-        if (live) applyRemote(data)
+        if (live && lastSync === startedAt) applyRemote(data)
       } catch {
-        if (live) {
-          setSaved(current.current)
-          setStatus('offline')
-        }
+        if (live) setStatus('offline')
       } finally {
-        if (live && Object.keys(pending.current).length) {
-          writer.enqueue({...pending.current})
-          void writer.flush()
-        }
+        reading = false
       }
     }
 
@@ -90,7 +108,6 @@ export default function useBiologyProgress() {
   }, [])
 
   function save(key, next, urgent) {
-
     const record = {...next, updatedAt: Math.max(Date.now(), (current.current[key]?.updatedAt ?? 0) + 1)}
     const nextState = mergeBiologyProgress(current.current, {[key]: record})
     if (nextState[key] === current.current[key]) return false

@@ -139,3 +139,13 @@
 .learningProgress { margin: 16px 0 10px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: white; }
 .learningProgress h2 { margin: 0 0 5px; font-size: 1.15rem; }
 .learningProgress p { margin: 4px 0; }
+
+.attempts { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.attempts li + li { border-top: 1px solid var(--line); }
+.attempt {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
+  width: 100%; padding: 10px 0; border: 0; background: transparent; color: var(--ink);
+  text-align: left; font: inherit; cursor: pointer;
+}
+.attempt small { display: block; color: var(--muted); margin-top: 3px; }
+.attempt > span:last-child { color: var(--green); font-size: .85rem; font-weight: 750; }

@@ -89,7 +89,7 @@ export default function BiologyPractice() {
   }, [active, index, finished])
 
   function save(next) {
-    return saveProgress(active, {...next, itemCount: items.length}, next.answers.length > record.answers.length)
+    return saveProgress(active, {...next, itemCount: items.length}, complete(items, next))
   }
 
   function goHome() {
@@ -122,10 +122,15 @@ export default function BiologyPractice() {
     return complete(itemsForAttempt(item.id, book ?? {}), attempt)
   }).length
 
-  const resume = Object.entries(book ?? {}).filter(([key, attempt]) => {
+  const attempts = Object.entries(book ?? {}).map(([key, attempt]) => {
     const questions = itemsForAttempt(key, book)
-    return questions.length && !complete(questions, attempt)
-  }).sort(([, a], [, b]) => b.updatedAt - a.updatedAt)[0]
+    const [id] = key.split('/')
+    const round = biologyRounds.find(item => item.id === id)
+    const name = [round?.title, key.includes('/bilder') && 'Bildaufgaben',
+      key.endsWith('/review') && 'Fehlerwiederholung'].filter(Boolean).join(' · ')
+    return {key, attempt, questions, name, finished: complete(questions, attempt)}
+  }).filter(({questions}) => questions.length).sort((a, b) => b.attempt.updatedAt - a.attempt.updatedAt)
+  const resume = attempts.find(attempt => !attempt.finished)
 
   const card = item => {
     const state = book?.[item.id]
@@ -169,12 +174,21 @@ export default function BiologyPractice() {
           <p>{completedRounds} von {biologyRounds.length} Runden abgeschlossen</p>
           <progress className={styles.progress} max={biologyRounds.length} value={completedRounds} aria-labelledby="biology-progress" />
           <p className={styles.syncStatus} role="status">{syncCopy[syncStatus]}</p>
+          {attempts.length > 0 && <ul className={styles.attempts} aria-label="Bisherige Übungen">
+            {attempts.map(({key, attempt, questions, name, finished}) => <li key={key}>
+              <button type="button" className={styles.attempt} onClick={() => setActive(key)}>
+                <span><strong>{name}</strong><small>{finished
+                  ? `${score(questions, attempt)}/${questions.length} richtig`
+                  : `${attempt.answers.length}/${questions.length} bearbeitet`}</small></span>
+                <span>{finished ? 'Ergebnis' : 'Fortsetzen'} →</span>
+              </button>
+            </li>)}
+          </ul>}
         </section>
-        {resume && <button className={styles.card} type="button" onClick={() => setActive(resume[0])}>
+        {resume && <button className={styles.card} type="button" onClick={() => setActive(resume.key)}>
           <b>Weiterlernen →</b>
-          <strong>{biologyRounds.find(item => item.id === resume[0].split('/')[0]).title}
-            {resume[0].includes('/bilder') && ' · Bildaufgaben'}{resume[0].endsWith('/review') && ' · Fehlerwiederholung'}</strong>
-          <span>{resume[1].answers.length} von {itemsForAttempt(resume[0], book).length} Aufgaben bearbeitet</span>
+          <strong>{resume.name}</strong>
+          <span>{resume.attempt.answers.length} von {resume.questions.length} Aufgaben bearbeitet</span>
         </button>}
         {['Reptilien', 'Wirbellose'].map(group => <section key={group} id={group.toLowerCase()} className={styles.group}>
           <h2>{group}</h2>
