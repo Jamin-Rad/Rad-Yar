@@ -11,21 +11,18 @@ const REFRESH_INTERVAL = 120_000
 
 export default function useBiologyProgress() {
   const [saved, setSaved] = useState(null)
-  const [studySeconds, setStudySeconds] = useState(null)
   const [status, setStatus] = useState('loading')
   const current = useRef({})
   const pending = useRef({})
   const queue = useRef(null)
-  const legacyImported = useRef(false)
 
   function persist() {
-    try { localStorage.setItem(CACHE, JSON.stringify({saved: current.current, pending: pending.current, legacyImported: legacyImported.current})) } catch {}
+    try { localStorage.setItem(CACHE, JSON.stringify({saved: current.current, pending: pending.current})) } catch {}
   }
 
   useEffect(() => {
     let live = true
     let reading = false
-    let includeStudyTime = true
     let lastSync = -Infinity
     let lastRefresh = -Infinity
     try {
@@ -33,14 +30,12 @@ export default function useBiologyProgress() {
       const cached = mergeBiologyProgress({}, cache?.saved)
       current.current = cached
       pending.current = cache?.pending ?? {}
-      if (!cache?.legacyImported) {
-        const legacy = JSON.parse(localStorage.getItem(OLD_CACHE))
-        current.current = mergeBiologyProgress(cached, legacy)
-        for (const [key, record] of Object.entries(current.current)) {
-          if (record !== cached[key]) pending.current[key] = record
-        }
+      // An older tab may have saved more answers after this account cache was created.
+      const legacy = JSON.parse(localStorage.getItem(OLD_CACHE))
+      current.current = mergeBiologyProgress(cached, legacy)
+      for (const [key, record] of Object.entries(current.current)) {
+        if (record !== cached[key]) pending.current[key] = record
       }
-      legacyImported.current = true
       persist()
     } catch {}
     setSaved(current.current)
@@ -48,10 +43,6 @@ export default function useBiologyProgress() {
       lastSync = Date.now()
       current.current = mergeBiologyProgress(mergeBiologyProgress({}, data.state), pending.current)
       persist()
-      if (typeof data.studySeconds === 'number') {
-        includeStudyTime = false
-        if (live) setStudySeconds(data.studySeconds)
-      }
       if (live) {
         setSaved(current.current)
         setStatus(Object.keys(pending.current).length ? 'saving' : 'synced')
@@ -59,7 +50,7 @@ export default function useBiologyProgress() {
     }
     const writer = createProgressSaveQueue(async (snapshot, onExit) => {
       try {
-        const response = await fetch(includeStudyTime ? API + '?today' : API, {
+        const response = await fetch(API, {
           method: 'PATCH',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({state: snapshot}),
@@ -128,5 +119,5 @@ export default function useBiologyProgress() {
   }
 
   function flush() { void queue.current?.flush(true) }
-  return {saved, status, studySeconds, save, flush}
+  return {saved, status, save, flush}
 }
