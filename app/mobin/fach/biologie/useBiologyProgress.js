@@ -11,6 +11,7 @@ const REFRESH_INTERVAL = 120_000
 
 export default function useBiologyProgress() {
   const [saved, setSaved] = useState(null)
+  const [studySeconds, setStudySeconds] = useState(null)
   const [status, setStatus] = useState('loading')
   const current = useRef({})
   const pending = useRef({})
@@ -24,6 +25,7 @@ export default function useBiologyProgress() {
   useEffect(() => {
     let live = true
     let reading = false
+    let includeStudyTime = true
     let lastSync = -Infinity
     let lastRefresh = -Infinity
     try {
@@ -46,6 +48,10 @@ export default function useBiologyProgress() {
       lastSync = Date.now()
       current.current = mergeBiologyProgress(mergeBiologyProgress({}, data.state), pending.current)
       persist()
+      if (typeof data.studySeconds === 'number') {
+        includeStudyTime = false
+        if (live) setStudySeconds(data.studySeconds)
+      }
       if (live) {
         setSaved(current.current)
         setStatus(Object.keys(pending.current).length ? 'saving' : 'synced')
@@ -53,7 +59,7 @@ export default function useBiologyProgress() {
     }
     const writer = createProgressSaveQueue(async (snapshot, onExit) => {
       try {
-        const response = await fetch(API, {
+        const response = await fetch(includeStudyTime ? API + '?today' : API, {
           method: 'PATCH',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({state: snapshot}),
@@ -122,5 +128,5 @@ export default function useBiologyProgress() {
   }
 
   function flush() { void queue.current?.flush(true) }
-  return {saved, status, save, flush}
+  return {saved, status, studySeconds, save, flush}
 }
