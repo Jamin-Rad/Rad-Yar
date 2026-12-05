@@ -11,7 +11,6 @@ const EMPTY = {answers: [], draft: null, index: 0}
 const labels = {choice: 'Eine Antwort', multi: 'Mehrere Antworten', order: 'Reihenfolge', match: 'Zuordnung', short: 'Kurzantwort'}
 const instructions = {
   choice: 'Wähle die passendste Antwort. Tasten 1–4 funktionieren ebenfalls.',
-  multi: 'Wähle alle passenden Antworten.',
   order: 'Wähle die Schritte nacheinander. Du kannst den letzten Schritt zurücknehmen.',
   match: 'Wähle zu jeder Zeile den passenden Begriff.',
   short: 'Tippe den gesuchten Fachbegriff ein.',
@@ -35,6 +34,15 @@ function correct(question, value) {
   return question.answer.every((answer, index) => answer === value[index])
 }
 
+function outcome(question, value) {
+  if (correct(question, value)) return 'right'
+  if (question.type === 'multi' && Array.isArray(value) && value.length > 0 &&
+      value.length < question.answer.length && value.every(option => question.answer.includes(option))) return 'partial'
+  return 'wrong'
+}
+
+const outcomeLabels = {right: '✓ Richtig', partial: 'Richtig, aber unvollständig', wrong: '× Falsch'}
+
 function answerText(question, value) {
   if (question.type === 'short') return value
   if (question.type === 'choice') return question.options[value]
@@ -45,7 +53,7 @@ function answerText(question, value) {
 function ready(question, value) {
   if (question.type === 'short') return typeof value === 'string' && Boolean(value.trim())
   if (question.type === 'choice') return Number.isInteger(value)
-  if (question.type === 'multi') return value?.length > 0
+  if (question.type === 'multi') return value?.length === question.answer.length
   if (question.type === 'order') return value?.length === question.options.length
   return value?.length === question.labels.length && value.every(Number.isInteger)
 }
@@ -109,6 +117,7 @@ export default function BiologyPractice() {
   const index = showFinalFeedback ? items.length - 1 : record.index
   const question = finished ? null : items?.[index]
   const checked = Boolean(question && record.answers.length > index)
+  const status = checked ? outcome(question, record.answers[index]) : null
   const title = round && [round.title, picturesOnly && 'Bildaufgaben', review && 'Fehlerwiederholung'].filter(Boolean).join(' · ')
 
   useEffect(() => {
@@ -141,17 +150,22 @@ export default function BiologyPractice() {
     window.scrollTo(0, 0)
   }
 
-  function select(value) { save({...record, draft: value}) }
+  function check(value) {
+    const last = index + 1 === items.length
+    const saved = save({...record, draft: value, index: last ? items.length : index, answers: [...record.answers, value]})
+    if (last && saved) setLastFeedback(active)
+  }
+
+  function select(value) {
+    if (question.type === 'choice') check(value)
+    else save({...record, draft: value})
+  }
 
   function submit(event) {
     event.preventDefault()
     if (showFinalFeedback) setLastFeedback(null)
     else if (checked) save({...record, index: index + 1, draft: null})
-    else if (ready(question, record.draft)) {
-      const last = index + 1 === items.length
-      const saved = save({...record, index: last ? items.length : index, answers: [...record.answers, record.draft]})
-      if (last && saved) setLastFeedback(active)
-    }
+    else if (ready(question, record.draft)) check(record.draft)
   }
 
   const card = item => {
@@ -240,16 +254,18 @@ export default function BiologyPractice() {
             <Material material={question.material} />
           </div>
           <div className={styles.answerPanel}>
-            <p className={styles.instruction}>{instructions[question.type]}</p>
+            <p className={styles.instruction}>{question.type === 'multi'
+              ? `Wähle genau ${question.answer.length} Antworten. ${record.draft?.length ?? 0} von ${question.answer.length} ausgewählt.`
+              : instructions[question.type]}</p>
             <AnswerControls question={question} value={record.draft} checked={checked} select={select} input={input} />
-            {checked && <div role="status" className={styles.feedback} data-correct={correct(question, record.answers[index])}>
-              <strong>{correct(question, record.answers[index]) ? '✓ Richtig' : 'Noch nicht richtig'}</strong>
-              {!correct(question, record.answers[index]) && <p>Lösung · {answerText(question, question.type === 'short' ? question.answer[0] : question.answer)}</p>}
+            {checked && <div role="status" className={styles.feedback} data-status={status}>
+              <strong>{outcomeLabels[status]}</strong>
+              {status !== 'right' && <p>Lösung · {answerText(question, question.type === 'short' ? question.answer[0] : question.answer)}</p>}
               <p>{question.explanation}</p>
             </div>}
-            <button type="submit" className={styles.primary} data-mobin-enter disabled={!checked && !ready(question, record.draft)}>
+            {(checked || question.type !== 'choice') && <button type="submit" className={styles.primary} data-mobin-enter disabled={!checked && !ready(question, record.draft)}>
               {checked ? index + 1 === items.length ? 'Ergebnis anzeigen' : 'Weiter →' : 'Antwort prüfen'}
-            </button>
+            </button>}
           </div>
         </form>
       </>}
@@ -308,35 +324,57 @@ function AnswerControls({question, value, checked, select, input}) {
     <div className={styles.options} role="group" aria-label="Antwortmöglichkeiten">
       {question.options.map((option, index) => {
         const selected = ordering || multiple ? list.includes(index) : value === index
+        const right = checked && (multiple ? question.answer.includes(index) : !ordering && question.answer === index)
+        const wrong = checked && selected && !right && !ordering
         return <button className={styles.option} type="button" key={option} data-mobin-option={index + 1} aria-pressed={selected}
-          disabled={checked || (ordering && selected)} onClick={() => choose(index)}>
-          <kbd>{index + 1}</kbd>{option}
+          data-status={right ? 'right' : wrong ? 'wrong' : undefined}
+          disabled={checked || (ordering && selected) || (multiple && !selected && list.length >= question.answer.length)} onClick={() => choose(index)}>
+          <kbd>{index + 1}</kbd><span>{option}</span>{(right || wrong) && <small>{right ? '✓ Richtig' : '× Falsch'}</small>}
         </button>
       })}
     </div>
   </>
 }
 
+function AnswerBreakdown({question, value}) {
+  if (!['multi', 'match'].includes(question.type)) return <div>{answerText(question, value)}</div>
+  return <ul>{value.map((answer, index) => <li key={index}>
+    {question.type === 'match' ? question.labels[index] + ' → ' : ''}{question.options[answer]}
+  </li>)}</ul>
+}
+
 function Result({title, items, record, heading, children}) {
-  const score = items.filter((question, index) => correct(question, record.answers[index])).length
+  const statuses = items.map((question, index) => outcome(question, record.answers[index]))
+  const score = statuses.filter(status => status === 'right').length
+  const partial = statuses.filter(status => status === 'partial').length
   return <>
     <header className={styles.result}>
       <p>{title}</p>
       <h1 ref={heading} tabIndex={-1}>{score} von {items.length} richtig</h1>
-      <progress className={styles.progress} max={items.length} value={score} aria-label="Richtig beantwortet" />
+      <progress className={styles.progress} max={items.length} value={score} aria-label="Vollständig richtig beantwortet" />
+      <p className={styles.resultCounts}>{items.length - score - partial} falsch{partial > 0 && ` · ${partial} unvollständig`}</p>
     </header>
     {children}
     <section className={styles.solutions}>
       <h2>Antworten und Erklärungen</h2>
       {items.map((question, index) => {
         const value = record.answers[index]
-        const right = correct(question, value)
-        return <details key={question.id}>
-          <summary>{question.prompt} <b data-correct={right}>{right ? '✓ Richtig' : '× Falsch'}</b></summary>
-          <Material material={question.material} />
-          <p><strong>Deine Antwort</strong> · {answerText(question, value)}</p>
-          {!right && <p><strong>Lösung</strong> · {answerText(question, question.type === 'short' ? question.answer[0] : question.answer)}</p>}
-          <p>{question.explanation}</p>
+        const status = statuses[index]
+        return <details key={question.id} className={styles.solutionCard} data-status={status}>
+          <summary>
+            <span className={styles.solutionNumber}>{index + 1}</span>
+            <span>{question.prompt}</span>
+            <b className={styles.statusBadge}>{outcomeLabels[status]}</b>
+          </summary>
+          <div className={styles.solutionBody}>
+            <div className={styles.solutionAnswers}>
+              <div><strong>Deine Antwort</strong><AnswerBreakdown question={question} value={value} /></div>
+              {status !== 'right' && <div><strong>Richtige Lösung</strong><AnswerBreakdown question={question}
+                value={question.type === 'short' ? question.answer[0] : question.answer} /></div>}
+            </div>
+            <p>{question.explanation}</p>
+            <Material material={question.material} />
+          </div>
         </details>
       })}
     </section>
