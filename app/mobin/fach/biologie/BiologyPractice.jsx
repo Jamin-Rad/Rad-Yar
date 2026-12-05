@@ -55,7 +55,7 @@ function score(items, record) {
 }
 
 export default function BiologyPractice() {
-  const {saved: book, status: syncStatus, save: saveProgress, flush} = useBiologyProgress()
+  const {saved: book, status: syncStatus, studySeconds, save: saveProgress, flush} = useBiologyProgress()
   const [active, setActive] = useState(null)
   const [lastFeedback, setLastFeedback] = useState(null)
   const heading = useRef(null)
@@ -171,6 +171,8 @@ export default function BiologyPractice() {
         </nav>
         <section className={styles.learningProgress} aria-labelledby="biology-progress">
           <h2 id="biology-progress">Lernfortschritt</h2>
+          {studySeconds > 0 && <p><strong>Heute gelernt</strong> · {studySeconds < 60
+            ? `${studySeconds} Sek.` : `${Math.floor(studySeconds / 60)} Min. ${studySeconds % 60} Sek.`}</p>}
           <p>{completedRounds} von {biologyRounds.length} Runden abgeschlossen</p>
           <progress className={styles.progress} max={biologyRounds.length} value={completedRounds} aria-labelledby="biology-progress" />
           <p className={styles.syncStatus} role="status">{syncCopy[syncStatus]}</p>
