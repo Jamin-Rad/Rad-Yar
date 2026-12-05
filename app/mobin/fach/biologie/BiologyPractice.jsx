@@ -4,10 +4,16 @@ import Link from 'next/link'
 import Image from 'next/image'
 import {useEffect, useRef, useState} from 'react'
 import {biologyRounds, mixedRounds, topicRounds} from './questions'
+import {complete, correct, EMPTY, itemsForAttempt, originalAttempt} from './progress'
+import useBiologyProgress from './useBiologyProgress'
 import styles from './page.module.css'
 
-const STORAGE_KEY = 'mobin-biologie-2026-12-07'
-const EMPTY = {answers: [], draft: null, index: 0}
+const syncCopy = {
+  loading: 'Lernstand wird geladen …',
+  saving: 'Lernstand wird mit dem Konto synchronisiert …',
+  synced: 'Mit dem Mobin-Konto synchronisiert',
+  offline: 'Kontosync momentan nicht erreichbar',
+}
 const labels = {choice: 'Eine Antwort', multi: 'Mehrere Antworten', order: 'Reihenfolge', match: 'Zuordnung', short: 'Kurzantwort'}
 const instructions = {
   choice: 'Wähle die passendste Antwort. Tasten 1–4 funktionieren ebenfalls.',
@@ -18,20 +24,6 @@ const instructions = {
 const diagrams = {
   skeleton: {image: 'skelett.webp', alt: 'Vereinfachte Draufsicht. A zeigt an das Vorderende, B auf die Mittelachse, C auf einen seitlich abgehenden Bogen und D ans hintere Beinpaar.', caption: 'Skelettschema einer Eidechse · A–D'},
   organs: {image: 'organe.webp', alt: 'Seitliches Schema eines Insekts mit Kopf links. A zeigt auf einen Strang am Rücken, B auf einen Schlauch in der Mitte, C auf einen Strang nahe der Bauchseite.', caption: 'Innere Organe eines Insekts · vereinfachtes Schema'},
-}
-
-function normalizeWord(value) {
-  return String(value ?? '').normalize('NFC').trim().toLowerCase()
-    .replace(/[.!?]+$/, '').replace(/^(der|die|das|eine?|ein)\s+/, '').replace(/\s+/g, ' ')
-    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-}
-
-function correct(question, value) {
-  if (question.type === 'short') return question.answer.some(answer => normalizeWord(answer) === normalizeWord(value))
-  if (question.type === 'choice') return question.answer === value
-  if (!Array.isArray(value) || value.length !== question.answer.length) return false
-  if (question.type === 'multi') return question.answer.every(answer => value.includes(answer))
-  return question.answer.every((answer, index) => answer === value[index])
 }
 
 function outcome(question, value) {
@@ -58,45 +50,16 @@ function ready(question, value) {
   return value?.length === question.labels.length && value.every(Number.isInteger)
 }
 
-function mismatches(items, record) {
-  return items.filter((question, index) => !correct(question, record.answers[index]))
-}
-
-function originalAttempt(round, record) {
-  // The first release did not store the size of the question set.
-  return Boolean(record && !record.itemCount && record.answers.length === round.originalLength)
-}
-
-function complete(items, record) {
-  return Boolean(record && items.length && record.answers.length === items.length)
-}
-
-function parseBook(value) {
-  try {
-    const data = JSON.parse(value)
-    if (data && typeof data === 'object' && !Array.isArray(data)) return data
-  } catch {}
-  return null
+function score(items, record) {
+  return items.filter((question, index) => correct(question, record.answers[index])).length
 }
 
 export default function BiologyPractice() {
-  const [book, setBook] = useState(null)
+  const {saved: book, status: syncStatus, save: saveProgress, flush} = useBiologyProgress()
   const [active, setActive] = useState(null)
   const [lastFeedback, setLastFeedback] = useState(null)
-  const [saveFailed, setSaveFailed] = useState(false)
   const heading = useRef(null)
   const input = useRef(null)
-
-  useEffect(() => {
-    try {
-      setBook(parseBook(localStorage.getItem(STORAGE_KEY)) ?? {})
-    } catch { setBook({}) }
-    function sync(event) {
-      if (event.key === STORAGE_KEY) setBook(parseBook(event.newValue) ?? {})
-    }
-    window.addEventListener('storage', sync)
-    return () => window.removeEventListener('storage', sync)
-  }, [])
 
   const [roundId, part] = active?.split('/') ?? []
   const round = biologyRounds.find(item => item.id === roundId)
@@ -105,10 +68,8 @@ export default function BiologyPractice() {
   const unitKey = picturesOnly ? roundId + '/bilder' : roundId
   const reviewKey = unitKey + '/review'
   const original = round && originalAttempt(round, book?.[roundId])
-  const unitItems = round && (picturesOnly ? round.items.slice(round.originalLength) :
-    original ? round.items.slice(0, round.originalLength) : round.items)
-  const prior = book?.[unitKey]
-  const mistakes = unitItems && complete(unitItems, prior) ? mismatches(unitItems, prior) : []
+  const unitItems = round ? itemsForAttempt(unitKey, book ?? {}) : []
+  const mistakes = round ? itemsForAttempt(reviewKey, book ?? {}) : []
   const items = review ? mistakes : unitItems
   const record = book?.[active] || EMPTY
   const done = Boolean(items && complete(items, record))
@@ -128,23 +89,11 @@ export default function BiologyPractice() {
   }, [active, index, finished])
 
   function save(next) {
-    const nextRecord = {...next, itemCount: items.length}
-    let updated = {...book, [active]: nextRecord}
-    try {
-      const latest = parseBook(localStorage.getItem(STORAGE_KEY))
-      const current = latest?.[active] ?? EMPTY
-      if (latest && (current.index !== record.index || current.answers.length !== record.answers.length)) {
-        setBook(latest)
-        return false
-      }
-      if (latest) updated = {...latest, [active]: nextRecord}
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
-    } catch { setSaveFailed(true) }
-    setBook(updated)
-    return true
+    return saveProgress(active, {...next, itemCount: items.length}, next.answers.length > record.answers.length)
   }
 
   function goHome() {
+    flush()
     setLastFeedback(null)
     setActive(null)
     window.scrollTo(0, 0)
@@ -168,10 +117,21 @@ export default function BiologyPractice() {
     else if (ready(question, record.draft)) check(record.draft)
   }
 
+  const completedRounds = biologyRounds.filter(item => {
+    const attempt = book?.[item.id]
+    return complete(itemsForAttempt(item.id, book ?? {}), attempt)
+  }).length
+
+  const resume = Object.entries(book ?? {}).filter(([key, attempt]) => {
+    const questions = itemsForAttempt(key, book)
+    return questions.length && !complete(questions, attempt)
+  }).sort(([, a], [, b]) => b.updatedAt - a.updatedAt)[0]
+
   const card = item => {
     const state = book?.[item.id]
     const legacy = originalAttempt(item, state)
-    const total = legacy ? item.originalLength : item.items.length
+    const questions = legacy ? item.items.slice(0, item.originalLength) : item.items
+    const total = questions.length
     const finished = state?.answers.length === total
     const inProgress = Boolean(state && !finished && (state.answers.length || state.draft !== null))
     return <button type="button" className={styles.card} key={item.id} disabled={!book} data-complete={finished}
@@ -183,7 +143,7 @@ export default function BiologyPractice() {
       </span>
       <strong>{item.title}</strong>
       <span>{item.description}</span>
-      <b>{finished ? 'Antworten ansehen' : inProgress ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
+      <b>{finished ? `Antworten ansehen · ${score(questions, state)}/${total}` : inProgress ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></b>
     </button>
   }
 
@@ -204,7 +164,18 @@ export default function BiologyPractice() {
           <a href="#wirbellose">Wirbellose <span>↓</span></a>
           <a href="#gemischt">Gemischt üben <span>↓</span></a>
         </nav>
-        {saveFailed && <p role="status">Dieser Browser konnte deinen Lernstand nicht speichern.</p>}
+        <section className={styles.learningProgress} aria-labelledby="biology-progress">
+          <h2 id="biology-progress">Lernfortschritt</h2>
+          <p>{completedRounds} von {biologyRounds.length} Runden abgeschlossen</p>
+          <progress className={styles.progress} max={biologyRounds.length} value={completedRounds} aria-labelledby="biology-progress" />
+          <p className={styles.syncStatus} role="status">{syncCopy[syncStatus]}</p>
+        </section>
+        {resume && <button className={styles.card} type="button" onClick={() => setActive(resume[0])}>
+          <b>Weiterlernen →</b>
+          <strong>{biologyRounds.find(item => item.id === resume[0].split('/')[0]).title}
+            {resume[0].includes('/bilder') && ' · Bildaufgaben'}{resume[0].endsWith('/review') && ' · Fehlerwiederholung'}</strong>
+          <span>{resume[1].answers.length} von {itemsForAttempt(resume[0], book).length} Aufgaben bearbeitet</span>
+        </button>}
         {['Reptilien', 'Wirbellose'].map(group => <section key={group} id={group.toLowerCase()} className={styles.group}>
           <h2>{group}</h2>
           <div className={styles.cards}>{topicRounds.filter(item => item.group === group).map(card)}</div>
@@ -225,12 +196,12 @@ export default function BiologyPractice() {
   return <main className={styles.page} lang="de" dir="ltr">
     <div className={styles.wrap}>
       <button className={styles.back} type="button" onClick={goHome}>← Biologie</button>
-      {saveFailed && <p role="status">Dieser Browser konnte deinen Lernstand nicht speichern.</p>}
+      <p className={styles.syncStatus} role="status">{syncCopy[syncStatus]}</p>
       {finished ? <>
         <Result title={title} items={items} record={record} heading={heading}>
           <div className={styles.resultActions}>
             {!review && mistakes.length > 0 && <button className={styles.primary} type="button" onClick={() => setActive(reviewKey)}>
-              {reviewDone ? 'Ergebnis der Fehlerwiederholung' : book?.[reviewKey] ? 'Fehlerwiederholung fortsetzen' : 'Fehler wiederholen'}
+              {reviewDone ? `Fehlerwiederholung · ${score(mistakes, book[reviewKey])}/${mistakes.length} richtig` : book?.[reviewKey] ? 'Fehlerwiederholung fortsetzen' : 'Fehler wiederholen'}
             </button>}
             {review && <button className={styles.primary} type="button" onClick={() => setActive(unitKey)}>Zum ersten Ergebnis</button>}
             {!review && original && (picturesOnly ?
@@ -257,7 +228,7 @@ export default function BiologyPractice() {
             <p className={styles.instruction}>{question.type === 'multi'
               ? `Wähle genau ${question.answer.length} Antworten. ${record.draft?.length ?? 0} von ${question.answer.length} ausgewählt.`
               : instructions[question.type]}</p>
-            <AnswerControls question={question} value={record.draft} checked={checked} select={select} input={input} />
+            <AnswerControls question={question} value={checked ? record.answers[index] : record.draft} checked={checked} select={select} input={input} />
             {checked && <div role="status" className={styles.feedback} data-status={status}>
               <strong>{outcomeLabels[status]}</strong>
               {status !== 'right' && <p>Lösung · {answerText(question, question.type === 'short' ? question.answer[0] : question.answer)}</p>}
