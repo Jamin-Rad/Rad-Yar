@@ -134,3 +134,8 @@
 .page :is(a, button, input, select, summary):focus-visible { outline: 3px solid #bc782f; outline-offset: 2px; }
 @media (max-width: 720px) { .hero, .question { grid-template-columns: 1fr; } .heroImage { min-height: 200px; } .cards[data-mixed=true] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 490px) { .cards, .cards[data-mixed=true] { grid-template-columns: 1fr; } }
+
+.syncStatus { margin: 12px 0; color: var(--muted); font-size: .85rem; }
+.learningProgress { margin: 16px 0 10px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.learningProgress h2 { margin: 0 0 5px; font-size: 1.15rem; }
+.learningProgress p { margin: 4px 0; }
