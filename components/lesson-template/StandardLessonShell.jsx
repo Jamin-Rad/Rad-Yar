@@ -62,7 +62,10 @@ function Icon({ name }) {
 
 function Action({ action, className, icon }) {
   if (!action) return null
-  const content = <><Icon name={icon} /><span>{action.label}</span>{action.trailingIcon ? <Icon name={action.trailingIcon} /> : null}</>
+  const label = typeof action.label === 'string' && (icon === 'quiz' || icon === 'cards')
+    ? action.label.replace(/[🧠⚡🎯🏹]\uFE0F?/gu, '').trim()
+    : action.label
+  const content = <><Icon name={icon} /><span>{label}</span>{action.trailingIcon ? <Icon name={action.trailingIcon} /> : null}</>
   if (action.href) return <Link className={className} href={action.href}>{content}</Link>
   return <button type="button" className={className} onClick={action.onClick} aria-disabled={action.disabled || undefined} disabled={action.nativeDisabled}>{content}</button>
 }

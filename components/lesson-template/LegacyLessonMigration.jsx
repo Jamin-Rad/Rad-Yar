@@ -1,6 +1,6 @@
 'use client'
 
-import { Children, Fragment, isValidElement } from 'react'
+import { Children, cloneElement, isValidElement } from 'react'
 import StandardLessonShell, { LessonSection, TakeHomeList } from './StandardLessonShell'
 import styles from './LegacyLessonMigration.module.css'
 import LessonHero from '@/components/LessonHero'
@@ -28,13 +28,43 @@ const sourcePattern = /^(?:sources?|quellen|references|further-reading)$/i
 const text = node => Children.toArray(node).map(child => typeof child === 'string' || typeof child === 'number' ? String(child) : isValidElement(child) ? text(child.props.children) : '').join(' ').replace(/\s+/g,' ').trim()
 const walk = (nodes, callback) => Children.forEach(nodes, node => { if (!isValidElement(node)) return; if (callback(node) !== false) walk(node.props.children, callback) })
 const first = (nodes, match) => { let found; walk(nodes, node => { if (!found && match(node)) { found=node; return false } return !found }); return found }
-const cleanPanel = nodes => Children.toArray(nodes).flatMap(node => {
+const assessmentHref = /(?:\/ueben\/quiz|\/flashcards\/)/
+const isHeaderKeyPoints = node => node.type===LessonKeyPoints || /heroStats|heroKeyPoints|heroFacts/.test(node.props.className||'')
+function removeEmbeddedActions(node) {
+  if (Array.isArray(node)) {
+    const children = node.map(removeEmbeddedActions)
+    return children.some((child, index) => child !== node[index]) ? children : node
+  }
+  if (!isValidElement(node)) return node
+  if (assessmentHref.test(node.props.href || '')) return null
+  const children = removeEmbeddedActions(node.props.children)
+  return children === node.props.children ? node : cloneElement(node, undefined, children)
+}
+
+const cleanPanel = (nodes, unwrap = true) => Children.toArray(nodes).flatMap(node => {
   if (!isValidElement(node)) return [node]
-  if (node.props['data-legacy-section-read'])return []
-  if (node.type==='button' && (first(node.props.children,e=>e.type==='h2') || /sectionHeader|cardHeader|readButton|sectionRead/.test(node.props.className||'') || String(node.props['aria-controls']||'').endsWith('-panel')) || node.type==='h2' && first(node.props.children,e=>e.type==='button')) return []
-  if (node.props.hidden !== undefined || /sectionBody|chapterBody/.test(node.props.className || '')) return cleanPanel(node.props.children)
-  return [node]
+  if (assessmentHref.test(node.props.href || '')) return []
+  if (unwrap && node.props['data-legacy-section-read']) return []
+  if (unwrap && (node.type==='button' && (first(node.props.children,e=>e.type==='h2') || /sectionHeader|cardHeader|readButton|sectionRead/.test(node.props.className||'') || String(node.props['aria-controls']||'').endsWith('-panel')) || node.type==='h2' && first(node.props.children,e=>e.type==='button'))) return []
+  if (unwrap && (node.props.hidden !== undefined || /sectionBody|chapterBody/.test(node.props.className || ''))) return cleanPanel(node.props.children)
+  return [removeEmbeddedActions(node)]
 })
+
+const chapterIcons = [
+  ['summary', summaryPattern],
+  ['case', /fallbeispiel|fallstud|fallatlas|\bcases?\b|\bfall\b|نمونهٔ بالینی|کیس/iu],
+  ['scan', /bildgebung|imaging|sequenz|protokoll|protocol|\bmrt\b|\bmri\b|\bct\b|تصویربرداری/iu],
+  ['criteria', /diagnos|kriter|criteri|klassifi|classifi|تشخیص|معیار/iu],
+  ['warning', /fallstrick|pitfall|fehler|error|cave|هشدار|خطا/iu],
+  ['report', /befund|report|documentation|گزارش/iu],
+  ['anatomy', /anatom|normal|struktur|structure|variant|آناتومی|ساختار/iu],
+  ['treatment', /therap|behandl|treat|management|درمان/iu],
+]
+
+function chapterIcon(id, label) {
+  const topic = id.replace(/[-_]/g, ' ') + ' ' + text(label)
+  return chapterIcons.find(([, pattern]) => pattern.test(topic))?.[0] || 'map'
+}
 
 function summaryItems(nodes, lang) {
   const pick=value=>typeof value==='string'?value:value?.[lang]||value?.de||''
@@ -65,7 +95,17 @@ function summaryItems(nodes, lang) {
 }
 
 function Icon({name}) {
-  const paths={summary:'M12 3l2.5 6 6.5 3-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-3z',case:'M5 4h14v17H5zM8 9h8M8 13h8M8 17h5',scan:'M4 4h16v16H4zM7 12h10M12 7v10',map:'M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2zM9 3v16M15 5v16'}
+  const paths={
+    summary:'M12 3l2.5 6 6.5 3-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-3z',
+    case:'M3 7h18v13H3zM8 7V4h8v3M9 13h6m-3-3v6',
+    scan:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M8 12h8',
+    criteria:'m4 7 2 2 3-4m-5 9 2 2 3-4m3-5h8m-8 7h8m-8 5h8',
+    warning:'M12 3 2 20h20L12 3zm0 6v5m0 3h.01',
+    report:'M5 4h10l4 4v13H5zM14 4v5h5M8 13h8m-8 4h6',
+    anatomy:'M12 4v16m0-14c-3-3-7-2-8 1s1 6 4 5m4-6c3-3 7-2 8 1s-1 6-4 5M8 12v4m8-4v4',
+    treatment:'M4 12h4l3-6 3 12 2-6h4',
+    map:'M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2zM9 3v16M15 5v16',
+  }
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]||paths.map}/></svg>
 }
 
@@ -96,7 +136,8 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
     ids.add(id)
     const localHeading=first(node.props.children,e=>e.type==='h2'||e.type==='strong')
     const label=node.props.title||node.props.section?.title||localHeading?.props.children||id
-    const chapter={id,label,icon:summaryPattern.test(id+' '+text(label))?'summary':/fall|case|bild/i.test(id)?'case':'map',body:<>{node.props.lead?<p>{node.props.lead}</p>:null}{custom?node.props.children:cleanPanel(node.props.children)}</>,summaryBody:custom?node.props.children:cleanPanel(node.props.children)}
+    const body=cleanPanel(node.props.children,!custom)
+    const chapter={id,label,icon:chapterIcon(id,label),body:<>{node.props.lead?<p>{node.props.lead}</p>:null}{body}</>,summaryBody:body}
     if(sourcePattern.test(id))sources.push(chapter);else chapters.push(chapter)
     return false
   })
@@ -105,7 +146,8 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
     walk(children,node=>{
       if(node.type!=='section')return
       const heading=first(node.props.children,e=>e.type==='h2')
-      chapters.push({id:`content-${chapters.length+1}`,label:heading?.props.children||title,icon:'map',body:node.props.children});return false
+      const label=heading?.props.children||title
+      chapters.push({id:`content-${chapters.length+1}`,label,icon:chapterIcon(node.props.id||'',label),body:cleanPanel(node.props.children,false)});return false
     })
   }
   const summary=chapters.find(chapter=>chapter.id===summarySectionId||summaryPattern.test(chapter.id+' '+text(chapter.label)))
@@ -118,11 +160,12 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
   const headerIntro=[...retainedIntro]
   const preserveHeader = nodes => Children.forEach(nodes,node=>{
     if(!isValidElement(node))return
+    if(isHeaderKeyPoints(node))return
     if(node.type===LessonHero) {if(node.props.visual&&node.props.visualCaption)headerIntro.push(<figure className={styles.retainedDiagram} key="authored-header-diagram">{node.props.visual}<figcaption>{node.props.visualCaption}</figcaption></figure>);return}
     if(node.type==='h1'||node.type==='nav'||node.type==='button'||/breadcrumb|sourceBadge|eyebrow/.test(node.props.className||''))return
     if(node.props.href) {if(!/\/ueben\/quiz|\/flashcards\/|^\/$|^\/lernen(?:\/|$)/.test(node.props.href))headerIntro.push(node);return}
     const hasTitle=first(node.props.children,e=>e.type==='h1'||e.type===LessonHero)
-    if(!hasTitle&&(node.type==='aside'||node.type==='article'||node.type===LessonKeyPoints||/heroStats/.test(node.props.className||'')||first(node.props.children,e=>e.type==='h3')&&first(node.props.children,e=>e.type==='p'))) {headerIntro.push(node);return}
+    if(!hasTitle&&!first(node.props.children,isHeaderKeyPoints)&&(node.type==='aside'||node.type==='article'||first(node.props.children,e=>e.type==='h3')&&first(node.props.children,e=>e.type==='p'))) {headerIntro.push(removeEmbeddedActions(node));return}
     if(node.type==='p'){headerIntro.push(node);return}
     preserveHeader(node.props.children)
   })
