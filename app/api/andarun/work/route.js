@@ -16,16 +16,20 @@ function unavailable() {
   return NextResponse.json({ error: 'Andarun work storage is not available.' }, { status: 503 })
 }
 
-function normalizeState(value) {
-  const state = value && typeof value === 'object' ? value : {}
-  const shifts = Array.isArray(state.shifts) ? state.shifts : []
+function normalizeShifts(value) {
+  const shifts = Array.isArray(value) ? value : []
   const normalizedShifts = shifts.map(item => {
     const date = cleanDate(item?.date)
     const model = cleanText(item?.model, 20)
     return { ...item, id: canonicalShiftId(date, model) }
   })
+  return [...new Map(normalizedShifts.map(item => [shiftKey(item), item])).values()]
+}
+
+function normalizeState(value) {
+  const state = value && typeof value === 'object' ? value : {}
   return {
-    shifts: [...new Map(normalizedShifts.map(item => [shiftKey(item), item])).values()],
+    shifts: normalizeShifts(state.shifts),
     findings: Array.isArray(state.findings) ? state.findings : [],
     findingTimers: Array.isArray(state.findingTimers) ? state.findingTimers : [],
   }
@@ -55,14 +59,15 @@ function shiftKey(shift) {
   return `${shift?.date || ''}:${isAbsenceModel(shift?.model) ? shift.model : 'service'}`
 }
 
-async function readState() {
+async function readState(shiftsOnly = false) {
   const { data, error } = await supabaseAdmin
     .from('admin_budget_state')
-    .select('store')
+    .select(shiftsOnly ? 'shifts:store->shifts' : 'store')
     .eq('id', STATE_ID)
     .maybeSingle()
 
   if (error) throw error
+  if (shiftsOnly) return { shifts: normalizeShifts(data?.shifts) }
   return normalizeState(data?.store || EMPTY_STATE)
 }
 
@@ -151,12 +156,13 @@ function sanitizeFindingTimer(value) {
   }
 }
 
-export async function GET() {
+export async function GET(request) {
   const access = await requireReadAccess()
   if (access.response) return access.response
 
   try {
-    return NextResponse.json(await readState())
+    const shiftsOnly = request && new URL(request.url).searchParams.get('view') === 'shifts'
+    return NextResponse.json(await readState(shiftsOnly))
   } catch (error) {
     return NextResponse.json({ error: error.message }, { status: 503 })
   }

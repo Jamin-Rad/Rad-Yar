@@ -5,9 +5,13 @@ import { sanitizeSavedFinding } from '../lib/findingCollection.js'
 
 function workRoute(initial, allowed = true) {
   let store = structuredClone(initial)
+  let projection
   const table = {
-    select() { return this }, eq() { return this },
-    async maybeSingle() { return { data: { store } } },
+    select(columns) { projection = columns; return this }, eq() { return this },
+    async maybeSingle() {
+      assert.ok(['store', 'shifts:store->shifts'].includes(projection))
+      return { data: projection === 'store' ? { store } : { shifts: store.shifts } }
+    },
     upsert(payload) { store = structuredClone(payload.store); return this },
     async single() { return { data: { store } } },
   }
@@ -27,6 +31,18 @@ const initial = {
     { id: 'control', type: 'question', name: 'Kontrolle', status: 'erledigt', dueDate: '2024-01-01' },
   ],
 }
+
+test('calendar reads only shifts and preserves the full view’s legacy shift normalization', async () => {
+  const request = new Request('https://example.test/api/andarun/work?view=shifts')
+  for (const shifts of [null, [], [...initial.shifts, { date: '2026-10-28', model: 'T', id: 'old' }, { date: '2026-10-28', model: 'U' }]]) {
+    const route = workRoute({ ...initial, shifts })
+    const full = await (await route.GET()).json()
+    const calendar = await (await route.GET(request)).json()
+    assert.deepEqual(calendar, { shifts: full.shifts })
+    assert.deepEqual(full.findings, initial.findings)
+  }
+  assert.equal((await workRoute(initial, false).GET(request)).status, 403)
+})
 
 test('reference-only control save keeps archived cases, previous controls, shifts and timer history', async () => {
   const route = workRoute(initial)

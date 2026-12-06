@@ -406,7 +406,7 @@ export default function TodoPage({ apiBase = '/api/andarun/todos', homeHref = '/
 
     async function loadWorkPlan() {
       try {
-        const response = await fetch('/api/andarun/work', { cache: 'no-store' })
+        const response = await fetch('/api/andarun/work?view=shifts', { cache: 'no-store' })
         if (!response.ok) throw new Error('Dienstplan konnte nicht geladen werden.')
         const payload = await response.json()
         if (!active) return
