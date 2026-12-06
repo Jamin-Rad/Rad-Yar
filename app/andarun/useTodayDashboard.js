@@ -16,7 +16,9 @@ export default function useTodayDashboard(initialNow) {
     let active = true
     let controller
     let timeout
+    let lastRefresh = -Infinity
     function refresh() {
+      lastRefresh = performance.now()
       controller?.abort()
       clearTimeout(timeout)
       controller = new AbortController()
@@ -43,11 +45,17 @@ export default function useTodayDashboard(initialNow) {
       })
     }
     function visibleRefresh() {
-      if (document.visibilityState === 'visible') refresh()
+      if (document.visibilityState === 'visible' && performance.now() - lastRefresh >= 100) refresh()
     }
     refreshRef.current = refresh
-    refresh()
-    const interval = setInterval(visibleRefresh, 60000)
+    visibleRefresh()
+    const poll = setInterval(visibleRefresh, 5 * 60_000)
+    const clockTick = setInterval(() => {
+      if (document.visibilityState !== 'visible') return
+      const clock = berlinNow()
+      if (clock.date !== dateRef.current) refresh()
+      else setNow(clock)
+    }, 60_000)
     window.addEventListener('focus', visibleRefresh)
     window.addEventListener('pageshow', visibleRefresh)
     document.addEventListener('visibilitychange', visibleRefresh)
@@ -55,7 +63,8 @@ export default function useTodayDashboard(initialNow) {
       active = false
       controller?.abort()
       clearTimeout(timeout)
-      clearInterval(interval)
+      clearInterval(clockTick)
+      clearInterval(poll)
       window.removeEventListener('focus', visibleRefresh)
       window.removeEventListener('pageshow', visibleRefresh)
       document.removeEventListener('visibilitychange', visibleRefresh)
