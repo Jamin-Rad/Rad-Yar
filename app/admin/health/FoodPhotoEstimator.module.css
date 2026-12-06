@@ -7,28 +7,13 @@
 .header button { border: 0; }
 .dialog svg { width: 22px; height: 22px; }
 .body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 26px 18px; }
-.photoRow { display: grid; grid-template-columns: 130px minmax(0,1fr); gap: 22px; align-items: center; margin: 6px 0 22px; }
-.preview, .placeholder { width: 130px; height: 130px; object-fit: cover; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
-.placeholder { display: grid; place-items: center; color: var(--muted); }
-.placeholder svg { width: 36px; height: 36px; }
-.photoActions { display: grid; gap: 10px; }
-.fileButton { display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; min-height: 48px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
-.fileButton input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.fileButton:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .description, .item label { display: grid; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 500; }
 .description { margin: 0; }
-.description > span { display: inline; }
-.description input, .description textarea, .item input { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); font: 500 16px/1.4 var(--font-manrope,system-ui,sans-serif); }
-.description textarea { min-height: 72px; resize: vertical; }
+.description input, .item input { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); font: 500 16px/1.4 var(--font-manrope,system-ui,sans-serif); }
 .hint { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 12px 0; }
-.consent { display: flex; align-items: center; gap: 10px; margin-top: 20px; color: var(--ink); font-size: 13px; line-height: 1.5; cursor: pointer; }
-.consent input { flex-shrink: 0; width: 20px; height: 20px; accent-color: var(--accent); }
-.consentNote { margin: 7px 0 4px 30px; color: var(--muted); font-size: 11px; line-height: 1.7; }
-.consentNote a { color: var(--accent); text-decoration: underline; }
 .warning { padding: 10px 12px; margin: 12px 0; border: 1px solid #d99a2855; border-radius: 10px; background: #d99a2810; color: var(--ink); font-size: 12px; line-height: 1.6; }
 .mealHeading { display: flex; align-items: center; gap: 18px; }
 .mealHeading .description { flex: 1; min-width: 0; }
-.mealPreview { width: 80px; height: 80px; border-radius: 14px; object-fit: cover; }
 .estimate { display: grid; gap: 6px; text-align: center; padding: 20px 0 18px; border-top: 1px solid var(--line); }
 .estimate strong { font-size: 42px; letter-spacing: -.045em; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--accent); }
 .estimate strong small { font-size: 23px; }
@@ -67,8 +52,8 @@
 .primary { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
 :global(html[data-theme='dark']) .primary { color: #082b25; }
 .dialog button:disabled { opacity: .45; cursor: not-allowed; }
-.dialog button:focus-visible, .dialog input:focus-visible, .dialog textarea:focus-visible, .dialog summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dialog button:focus-visible, .dialog input:focus-visible, .dialog summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .numberInput:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .numberInput input:focus-visible { outline: none; }
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-@media (max-width: 600px) { .backdrop { padding: 8px; } .dialog { max-height: calc(100dvh - 16px); border-radius: 18px; } .header, .footer { padding: 16px; } .body { padding: 0 16px 12px; } .header h2 { font-size: 24px; } .photoRow { grid-template-columns: 96px minmax(0,1fr); gap: 12px; } .preview, .placeholder { width: 96px; height: 118px; } .fileButton { font-size: 12px; } .itemHeading { grid-template-columns: minmax(0,1fr) 82px 38px; gap: 8px; } .itemHeading > button { width: 38px; } .item input { padding: 10px 8px; font-size: 16px; } .numberInput span { padding: 10px 6px; font-size: 11px; } .fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } .footer button { font-size: 12px; padding: 12px; } .nutrients span { font-size: 11px; } .nutrients strong { font-size: 18px; } .estimate strong { font-size: 36px; } .portions button { min-width: 0; flex: 1; } }
+@media (max-width: 600px) { .backdrop { padding: 8px; } .dialog { max-height: calc(100dvh - 16px); border-radius: 18px; } .header, .footer { padding: 16px; } .body { padding: 0 16px 12px; } .header h2 { font-size: 24px; } .itemHeading { grid-template-columns: minmax(0,1fr) 82px 38px; gap: 8px; } .itemHeading > button { width: 38px; } .item input { padding: 10px 8px; font-size: 16px; } .numberInput span { padding: 10px 6px; font-size: 11px; } .fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } .footer button { font-size: 12px; padding: 12px; } .nutrients span { font-size: 11px; } .nutrients strong { font-size: 18px; } .estimate strong { font-size: 36px; } .portions button { min-width: 0; flex: 1; } }

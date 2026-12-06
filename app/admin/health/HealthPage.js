@@ -245,7 +245,7 @@ function estimateMacros(food, grams) {
   }
 }
 
-export default function HealthPage({ apiBase = '/api/andarun/health', homeHref = '', homeLabel = 'Jaminova' }) {
+export default function HealthPage({ apiBase, homeHref = '', homeLabel = 'Fatima' }) {
   const [tab, setTab] = useState('eintragen')
   const [records, setRecords] = useState([])
   const [customSports, setCustomSports] = useState([])
@@ -454,7 +454,7 @@ export default function HealthPage({ apiBase = '/api/andarun/health', homeHref =
     sugar: Math.max(25, Math.round((dailyKcalTarget * 0.1) / 4)),
     fat: Math.max(35, Math.round((dailyKcalTarget * 0.3) / 9)),
   }
-  const medicationName = homeLabel === 'Fatima' ? 'Mounjaro' : ['Jaminova', 'Andarun'].includes(homeLabel) ? 'Ozempic' : ''
+  const medicationName = homeLabel === 'Fatima' ? 'Mounjaro' : ''
   const todayWeekday = String(new Date(`${TODAY}T12:00:00`).getDay())
   const injectionDueToday = medicationName && caloriePlan.injectionDay === todayWeekday
   const injectionDoneToday = Array.isArray(caloriePlan.injectionDoneDates) && caloriePlan.injectionDoneDates.includes(TODAY)
@@ -695,7 +695,7 @@ export default function HealthPage({ apiBase = '/api/andarun/health', homeHref =
           <HealthTodayOverview form={form} today={TODAY} saving={saving}
             saved={Boolean(saveMessage && !saveMessage.includes('fehl') && !saveMessage.includes('nicht'))}
             formatDate={formatHealthDate} shiftDate={shiftEntryDate} selectDate={selectEntryDate}
-            photoEnabled={apiBase === '/api/andarun/health'} openPhoto={meal => setPhotoEditor({ date: form.date, meal })}
+            openPhoto={meal => setPhotoEditor({ date: form.date, meal })}
             openFood={() => openPicker('food')} openSport={() => openPicker('sport')} openWeight={() => setWeightOpen(true)}
             eatenKcal={eatenKcal} totalSportKcal={totalSportKcal} recommendedKcal={recommendedKcal}
             kcalDelta={kcalDelta} isOver={isKcalOverTarget} foodFraction={foodFraction}
@@ -705,7 +705,7 @@ export default function HealthPage({ apiBase = '/api/andarun/health', homeHref =
             injectionDue={injectionDueToday} injectionDone={injectionDoneToday} medicationName={medicationName} toggleInjection={toggleInjectionDone} />
         )}
 
-        {tab === 'eintragen' && photoEditor && <FoodPhotoEstimator key={`${photoEditor.date}:${photoEditor.meal?.id || 'new'}`} apiBase={apiBase} date={photoEditor.date} initialMeal={photoEditor.meal} onConfirm={confirmPhotoMeal} onClose={() => setPhotoEditor(null)} />}
+        {tab === 'eintragen' && photoEditor && <FoodPhotoEstimator key={`${photoEditor.date}:${photoEditor.meal?.id || 'new'}`} initialMeal={photoEditor.meal} onConfirm={confirmPhotoMeal} onClose={() => setPhotoEditor(null)} />}
 
         {tab === 'eintragen' && weightOpen && (
           <div className={s.pickerBackdrop} role="dialog" aria-modal="true" aria-label="Gewicht eintragen" onClick={() => setWeightOpen(false)}>

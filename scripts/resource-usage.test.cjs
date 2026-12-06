@@ -199,7 +199,7 @@ test('copy verification is private to the session and emails, expires, and retri
   assert.equal(calls, 6)
 })
 test('health loads the existing calorie plan with a single authenticated API request', async () => {
-  for (const apiBase of ['/api/andarun/health', '/api/fatima/health']) {
+  for (const apiBase of ['/api/fatima/health']) {
     const effects = [], updates = [], requests = []
     const plan = { currentWeight: '75', injectionDay: '4', injectionDoneDates: ['2026-11-05'] }
     const component = load(read('app/admin/health/HealthPage.js'), {

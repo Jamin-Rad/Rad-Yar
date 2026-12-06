@@ -40,7 +40,7 @@ test('cross-app navigation reloads identity while nested tool pages stay togethe
   assert.equal(getAndarunWebAppKey('/andarun/finanz/freunde/print'),'freunde')
   assert.equal(getAndarunWebAppKey('/andarun/finanz/gefangene/edit'),'gefangene')
   assert.equal(getAndarunWebAppKey('/andarun/deutsch/lektion'),'deutsch')
-  assert.equal(getAndarunWebAppKey('/andarun/gesundheit-extra'),'andarun')
+  assert.equal(getAndarunWebAppKey('/andarun/gesundheit'),'andarun')
   assert.equal(getAndarunWebAppKey('/andarun-extra'),null)
   assert.equal(isAndarunAppBoundary('/andarun','/andarun/finanz'),true)
   assert.equal(isAndarunAppBoundary('/andarun/finanz','/andarun/finanz/freunde'),true)
@@ -50,8 +50,9 @@ test('cross-app navigation reloads identity while nested tool pages stay togethe
 })
 
 test('each generated manifest has a scope containing its own launch URL, including the home app',async()=>{
-  const source=readFileSync(new URL('../app/andarun/pwa/[app]/manifest.webmanifest/route.js',import.meta.url),'utf8').replace(/^import .*\r?\n/gm,'').replace('export async function GET','async function GET')
+  const source=readFileSync(new URL('../app/andarun/pwa/[app]/manifest.webmanifest/route.js',import.meta.url),'utf8').replace(/^import .*\r?\n/gm,'').replace(/^export /gm,'')
   const get=new Function('getAndarunWebApp',source+'\nreturn GET;')(key=>ANDARUN_WEB_APPS[key]||null)
+  assert.equal((await get(null,{params:Promise.resolve({app:'gesundheit'})})).status,404)
   for(const [key,app] of Object.entries(ANDARUN_WEB_APPS)){
     const response=await get(null,{params:Promise.resolve({app:key})})
     const manifest=await response.json()

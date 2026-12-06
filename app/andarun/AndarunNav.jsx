@@ -11,7 +11,7 @@ const SECTIONS = [
   ['/andarun/finanz', 'Finanzen'], ['/andarun/urlaub', 'Urlaub'],
   ['/andarun/routine', 'Routine'], ['/andarun/todo', 'ToDos'],
   ['/andarun/termine', 'Termine'], ['/andarun/deutsch', 'Deutsch'],
-  ['/andarun/gesundheit', 'Gesundheit'], ['/andarun/dienste', 'Dienste'],
+  ['/andarun/dienste', 'Dienste'],
   ['/andarun/befundtimer', 'Befundtimer'], ['/andarun/befunde', 'Fallsammlung'], ['/andarun/medikamente', 'Medikamente'],
   ['/andarun/test2', 'Test 2'], ['/andarun/test', 'Test'],
 ]
@@ -23,7 +23,6 @@ const SURFACES = [
   ['/andarun/finanz', 'finance'],
   ['/andarun/medikamente', 'medication'],
   ['/andarun/urlaub', 'vacation'],
-  ['/andarun/gesundheit', 'health'],
   ['/andarun/deutsch', 'german'],
   ['/andarun/dienste', 'work'],
   ['/andarun/befundtimer', 'work'], ['/andarun/befunde', 'collection'],

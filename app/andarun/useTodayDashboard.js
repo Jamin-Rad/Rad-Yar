@@ -1,9 +1,10 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { berlinNow, loadTodaySources } from '@/utils/andarunToday'
+import { berlinNow, loadTodaySources, TODAY_SOURCES } from '@/utils/andarunToday'
 
-const loadingSources = () => Object.fromEntries(['work', 'events', 'health'].map(key => [key, { status: 'loading', data: null }]))
+const sourceKeys = Object.keys(TODAY_SOURCES)
+const loadingSources = () => Object.fromEntries(sourceKeys.map(key => [key, { status: 'loading', data: null }]))
 
 export default function useTodayDashboard(initialNow) {
   const [now, setNow] = useState(initialNow)
@@ -24,7 +25,7 @@ export default function useTodayDashboard(initialNow) {
       controller = new AbortController()
       const request = controller
       const nextNow = berlinNow()
-      const pending = new Set(['work', 'events', 'health'])
+      const pending = new Set(sourceKeys)
       setNow(nextNow)
       if (nextNow.date !== dateRef.current) setSources(loadingSources())
       dateRef.current = nextNow.date

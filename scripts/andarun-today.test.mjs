@@ -1,11 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { berlinNow, todayDuties, todayEvents, todayNutrition, loadTodaySources } from '../utils/andarunToday.js'
+import { berlinNow, todayDuties, todayEvents, loadTodaySources } from '../utils/andarunToday.js'
 import { calculateCaloriePlan } from '../utils/healthCalories.js'
 import { getBadenWuerttembergCalendarEntriesInRange } from '../utils/germanPublicHolidays.js'
 
 const date = '2026-10-13'
-const foods = [{ id: 'rice', kcalPer100g: 130, portionG: 200 }]
 const plan = { currentWeight: '80', targetWeight: '75', height: '180', age: '40', sex: 'male', activity: 'moderate', weeks: '12' }
 
 test('today uses Berlin rather than the server or browser timezone, including DST', () => {
@@ -52,44 +51,6 @@ test('existing BW holidays and school ranges are included without duplicated imp
   assert.ok(events.some(item => item.itemType === 'schoolHoliday'))
 })
 
-test('nutrition sums grams, portions, custom foods and manual calories for today only', () => {
-  const state = {
-    caloriePlan: plan,
-    customFoods: [{ id: 'custom', kcal_per_100g: 100, portion_g: 50 }],
-    records: [
-      { date, foods: [{ id: 'rice', g: 100 }, { id: 'rice', count: 1 }, { id: 'custom', count: 2 }], manual_kcal: '50', sports: [{ id: 'running', min: 60 }] },
-      { date: '2026-10-12', foods: [{ id: 'rice', g: 2000 }], manual_kcal: 100 },
-    ],
-  }
-  const result = todayNutrition(state, date, foods)
-  assert.equal(result.eatenKcal, 540)
-  assert.equal(result.targetKcal, calculateCaloriePlan(plan).recommendedKcal)
-  assert.equal(result.remainingKcal, result.targetKcal - 540)
-  assert.equal(result.complete, true)
-  assert.equal(result.hasRecord, true)
-})
-
-test('missing goal stays unknown, empty records do not fake yesterday intake, over-goal is explicit', () => {
-  const empty = todayNutrition({ records: [{ date: '2026-10-12', manual_kcal: 1800 }] }, date, foods)
-  assert.equal(empty.eatenKcal, 0)
-  assert.equal(empty.remainingKcal, null)
-  assert.equal(empty.hasRecord, false)
-  const over = todayNutrition({ caloriePlan: plan, records: [{ date, manual_kcal: 9999 }] }, date, foods)
-  assert.equal(over.remainingKcal, 0)
-  assert.equal(over.overKcal, 9999 - over.targetKcal)
-})
-
-test('unknown or deleted foods do not silently become a trustworthy zero-calorie budget', () => {
-  for (const state of [
-    { records: [{ date, foods: [{ id: 'missing', g: 100 }] }] },
-    { deletedFoods: ['rice'], records: [{ date, foods: [{ id: 'rice', g: 100 }] }] },
-  ]) {
-    const result = todayNutrition({ ...state, caloriePlan: plan }, date, foods)
-    assert.equal(result.complete, false)
-    assert.equal(result.remainingKcal, null)
-  }
-})
-
 test('shared calorie calculation preserves the existing health-page formula', () => {
   for (const sex of ['male', 'female']) for (const activity of ['low', 'light', 'moderate', 'high']) {
     const input = { ...plan, sex, activity }
@@ -110,17 +71,16 @@ test('source reads start in parallel, use GET/no-store and report partial failur
     started.push(url)
     assert.equal(options.cache, 'no-store')
     assert.equal(options.method, undefined)
-    return new Promise(resolve => pending.push(() => resolve({ ok: !url.includes('health'), json: async () => url.includes('work') ? { shifts: [] } : { todos: [] } })))
+    const isWork = url === '/api/andarun/work?view=shifts'
+    return new Promise(resolve => pending.push(() => resolve({ ok: isWork, json: async () => isWork ? { shifts: [] } : { todos: [] } })))
   }
   const loading = loadTodaySources(fetcher, undefined, (key, result) => { results[key] = result })
-  assert.equal(started.length, 3)
-  assert.ok(started.includes('/api/andarun/work?view=shifts'))
+  assert.deepEqual(started, ['/api/andarun/work?view=shifts', '/api/andarun/todos'])
   pending.forEach(resolve => resolve())
   await loading
   assert.equal(results.work.status, 'ready')
-  assert.equal(results.events.status, 'ready')
-  assert.equal(results.health.status, 'error')
-  assert.equal(results.health.data, null)
+  assert.equal(results.events.status, 'error')
+  assert.equal(results.events.data, null)
 })
 
 test('malformed payloads and rejected requests stay errors; aborted/stale requests cannot update UI', async () => {

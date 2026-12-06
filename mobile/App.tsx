@@ -17,7 +17,6 @@ import {
   DeutschScreen,
   FinanceScreen,
   FindingsScreen,
-  HealthScreen,
   ProfileScreen,
   ReportsScreen,
   RoutinesScreen,
@@ -115,7 +114,6 @@ export default function App() {
     case 'events': content = <TodosScreen {...common} mode="events" />; break
     case 'routines': content = <RoutinesScreen {...common} />; break
     case 'work': content = <WorkScreen {...common} />; break
-    case 'health': content = <HealthScreen {...common} />; break
     case 'deutsch': content = <DeutschScreen {...common} />; break
     case 'findings': content = <FindingsScreen {...common} />; break
     case 'finance': content = <FinanceScreen {...common} />; break

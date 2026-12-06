@@ -5,9 +5,6 @@ export const ANDARUN_HOME_GROUPS = [
     { title: 'Termine', href: '/andarun/termine', icon: 'calendar' },
     { title: 'Dienste', href: '/andarun/dienste', icon: 'briefcase' },
     { title: 'Befundtimer', href: '/andarun/befundtimer', icon: 'timer' },
-  ] },
-  { id: 'gesundheit', title: 'Gesundheit', tone: 'mint', items: [
-    { title: 'Gesundheit', href: '/andarun/gesundheit', icon: 'heart' },
     { title: 'Medikamente', href: '/andarun/medikamente', icon: 'pill' },
     { title: 'همراه سلامت', href: '/hamrah-e-salamat', icon: 'heart', lang: 'fa', prefetch: false },
   ] },

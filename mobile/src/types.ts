@@ -4,7 +4,6 @@ export type ScreenName =
   | 'events'
   | 'routines'
   | 'work'
-  | 'health'
   | 'deutsch'
   | 'findings'
   | 'finance'
@@ -96,15 +95,6 @@ export type WorkState = {
   shifts: Array<Record<string, unknown> & { id: string; date?: string; model?: string; assignment?: string }>
   findings: Array<Record<string, unknown> & { id: string; examDate?: string; question?: string; diagnosis?: string; status?: string }>
   findingTimers: Array<Record<string, unknown>>
-}
-
-export type HealthState = {
-  records: Array<Record<string, unknown> & { id: string; date: string; weight?: number; note?: string }>
-  customSports: Array<Record<string, unknown>>
-  customFoods: Array<Record<string, unknown>>
-  deletedSports: string[]
-  deletedFoods: string[]
-  caloriePlan: Record<string, unknown> | null
 }
 
 export type DeutschState = {

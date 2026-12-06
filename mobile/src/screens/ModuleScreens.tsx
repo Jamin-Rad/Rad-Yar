@@ -9,11 +9,10 @@ import { cacheGet, cacheSet, localId, pendingCount } from '../data/database'
 import { flushQueue, queueMutation } from '../data/sync'
 import { DEFAULT_PROFILE_SETTINGS, loadMedicationState, loadProfileSettings, saveProfileSettings } from '../data/medications'
 import { MEDICATION_CATEGORIES } from '../data/medicationCatalog'
-import type { BudgetEntry, BudgetPayload, DeutschState, HealthState, ProfileSettings, RoutinesPayload, WorkState } from '../types'
+import type { BudgetEntry, BudgetPayload, DeutschState, ProfileSettings, RoutinesPayload, WorkState } from '../types'
 
 const EMPTY_ROUTINES: RoutinesPayload = { routines: [], logs: [] }
 const EMPTY_WORK: WorkState = { shifts: [], findings: [], findingTimers: [] }
-const EMPTY_HEALTH: HealthState = { records: [], customSports: [], customFoods: [], deletedSports: [], deletedFoods: [], caloriePlan: null }
 const EMPTY_DEUTSCH_WRAPPER = { state: { lessons: [], cards: [], reviews: [], writings: [], answers: {} } as DeutschState }
 const EMPTY_BUDGET: BudgetPayload = { store: {}, recurring: [], catBudgets: {}, categories: [] }
 
@@ -161,44 +160,6 @@ export function FindingsScreen(props: CommonProps) {
   )
 }
 
-export function HealthScreen(props: CommonProps) {
-  const resource = useResource('health', '/api/andarun/health', EMPTY_HEALTH, props.online)
-  const [weight, setWeight] = useState('')
-  const [note, setNote] = useState('')
-  const today = new Date().toISOString().slice(0, 10)
-
-  async function saveToday() {
-    if (!weight.trim() && !note.trim()) return
-    const record = { id: `record-andarun-${today}`, date: today, weight: Number(weight) || undefined, note: note.trim(), manual_kcal: 0, sports: [], foods: [], updated_at: new Date().toISOString() }
-    const next = { ...resource.data, records: [record, ...resource.data.records.filter(item => item.date !== today)] }
-    resource.setData(next)
-    await cacheSet('health', next)
-    await queueMutation('/api/andarun/health/records', 'POST', record)
-    setWeight('')
-    setNote('')
-    await settle(props.online, resource.refresh, props.onPendingChange)
-  }
-
-  return (
-    <SectionShell title="سلامت" {...props} error={resource.error}>
-      <View style={styles.formStack}>
-        <Field placeholder="وزن امروز (کیلوگرم)" value={weight} onChangeText={setWeight} keyboardType="decimal-pad" />
-        <Field placeholder="یادداشت امروز" value={note} onChangeText={setNote} multiline />
-        <PrimaryButton label="ثبت امروز" onPress={saveToday} disabled={!weight.trim() && !note.trim()} icon="heart-plus-outline" />
-      </View>
-      {resource.data.records.length ? resource.data.records.map(record => (
-        <View key={record.id} style={styles.dataRow}>
-          <MaterialCommunityIcons name="heart-pulse" size={26} color={colors.gold} />
-          <View style={styles.rowCopy}>
-            <Text style={styles.rowTitle}>{record.weight ? `${Number(record.weight).toLocaleString('fa-IR')} کیلوگرم` : record.note || 'ثبت روزانه'}</Text>
-            <Text style={styles.rowMeta}>{record.date}{record.weight && record.note ? ` · ${record.note}` : ''}</Text>
-          </View>
-        </View>
-      )) : <EmptyState icon="heart-outline" title="هنوز رکوردی نیست" text="وزن یا یادداشت امروز را ثبت کنید؛ اطلاعات آفلاین نیز حفظ می‌شوند." />}
-    </SectionShell>
-  )
-}
-
 export function DeutschScreen(props: CommonProps) {
   const resource = useResource('deutsch', '/api/andarun/deutsch', EMPTY_DEUTSCH_WRAPPER, props.online)
   const state = resource.data.state
@@ -291,7 +252,7 @@ function Stat({ label, value, icon }: { label: string; value: number; icon: Comp
 }
 
 export function ReportsScreen(props: CommonProps) {
-  const [counts, setCounts] = useState({ todos: 0, routines: 0, shifts: 0, findings: 0, health: 0, medications: 0 })
+  const [counts, setCounts] = useState({ todos: 0, routines: 0, shifts: 0, findings: 0, medications: 0 })
   const [medicationCategories, setMedicationCategories] = useState<Array<{ key: string; label: string; count: number }>>([])
 
   useEffect(() => {
@@ -299,9 +260,8 @@ export function ReportsScreen(props: CommonProps) {
       cacheGet<Array<{ done?: boolean }>>('todos', []),
       cacheGet<RoutinesPayload>('routines', EMPTY_ROUTINES),
       cacheGet<WorkState>('work', EMPTY_WORK),
-      cacheGet<HealthState>('health', EMPTY_HEALTH),
       loadMedicationState(),
-    ]).then(([todos, routines, work, health, medicationState]) => {
+    ]).then(([todos, routines, work, medicationState]) => {
       const categoryCounts = medicationState.medicines.reduce<Record<string, number>>((result, medication) => {
         const key = medication.category || 'other'
         result[key] = (result[key] || 0) + 1
@@ -312,7 +272,6 @@ export function ReportsScreen(props: CommonProps) {
         routines: routines.routines.length,
         shifts: work.shifts.length,
         findings: work.findings.length,
-        health: health.records.length,
         medications: medicationState.medicines.length,
       })
       setMedicationCategories(Object.entries(categoryCounts)

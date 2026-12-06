@@ -3,6 +3,9 @@ export const translations = {
   // ── DEUTSCH ───────────────────────────────────
   de: {
     dir: 'ltr',
+    notFoundTitle: 'Diese Seite ist nicht verfügbar.',
+    notFoundDescription: 'Der Link ist möglicherweise veraltet oder die Adresse wurde falsch eingegeben.',
+    notFoundHome: 'Zur Startseite',
     tagline: 'Your Guide in Radiology Education',
     heroSub: 'Radiology Education',
     heroDesc: 'Strukturiertes Wissen, interaktive Fälle und gezielte Prüfungsvorbereitung für Radiologinnen und Radiologen in Weiterbildung – mit kostenloser Registrierung.',
@@ -67,6 +70,9 @@ export const translations = {
   // ── ENGLISH ───────────────────────────────────
   en: {
     dir: 'ltr',
+    notFoundTitle: 'This page is unavailable.',
+    notFoundDescription: 'The link may be out of date or the address may have been entered incorrectly.',
+    notFoundHome: 'Go to the homepage',
     tagline: 'Your Guide in Radiology Education',
     heroSub: 'Radiology Education',
     heroDesc: 'Structured knowledge, interactive cases and targeted exam prep for radiology residents – with free registration.',
@@ -131,6 +137,9 @@ export const translations = {
   // ── FARSI ─────────────────────────────────────
   fa: {
     dir: 'rtl',
+    notFoundTitle: 'این صفحه در دسترس نیست.',
+    notFoundDescription: 'ممکن است لینک قدیمی باشد یا نشانی را اشتباه وارد کرده باشید.',
+    notFoundHome: 'رفتن به صفحهٔ اصلی',
     tagline: 'راهنمای شما در آموزش رادیولوژی',
     heroSub: 'آموزش رادیولوژی',
     heroDesc: 'دانش ساختارمند، موارد بالینی تعاملی و آمادگی هدفمند برای رزیدنت‌های رادیولوژی – با ثبت‌نام رایگان.',

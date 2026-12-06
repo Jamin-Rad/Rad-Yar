@@ -53,12 +53,6 @@
 .navShell[data-surface='aid'] {
   --header-bg: #e3f1ff; --header-ink: #10213a; --header-muted: #31506f; --header-line: #c9daec; --header-accent: #174b89; --header-width: 1500px; --header-gutter: 48px;
 }
-.navShell[data-surface='health'] {
-  --header-bg: #f5f8fa; --header-ink: #172033; --header-muted: #647a88; --header-line: #dfe6eb; --header-accent: #138b70; --header-width: 1100px; --header-gutter: 48px;
-}
-:global(html[data-theme='dark']) .navShell[data-surface='health'] {
-  --header-bg: #0b1420; --header-ink: #f8fafc; --header-muted: #9eb1c2; --header-line: #253345; --header-accent: #3dd6ad;
-}
 .navShell[data-surface='german'] { --header-bg: #061018; --header-line: #213239; --header-accent: #86cbb0; --header-width: 1320px; }
 .navShell[data-surface='work'] { --header-bg: #07111f; --header-line: #24354b; --header-accent: #8ce8fa; }
 .navShell[data-surface='learning'] { --header-bg: #171320; --header-line: #362c40; }

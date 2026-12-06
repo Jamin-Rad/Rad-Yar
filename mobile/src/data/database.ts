@@ -10,6 +10,9 @@ export type QueueRow = {
   attempts: number
 }
 
+// Keep unsynced entries from the retired module on the device.
+const retiredHealthEndpoint = '/api/andarun/health/records'
+
 let databasePromise: ReturnType<typeof SQLite.openDatabaseAsync> | null = null
 
 function database() {
@@ -75,7 +78,7 @@ export async function enqueue(row: Omit<QueueRow, 'attempts'>) {
 
 export async function queued(): Promise<QueueRow[]> {
   const db = await database()
-  return db.getAllAsync<QueueRow>('SELECT * FROM sync_queue ORDER BY created_at ASC')
+  return db.getAllAsync<QueueRow>('SELECT * FROM sync_queue WHERE endpoint <> ? ORDER BY created_at ASC', retiredHealthEndpoint)
 }
 
 export async function removeQueued(id: string) {
@@ -90,7 +93,7 @@ export async function incrementAttempt(id: string) {
 
 export async function pendingCount() {
   const db = await database()
-  const row = await db.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM sync_queue')
+  const row = await db.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM sync_queue WHERE endpoint <> ?', retiredHealthEndpoint)
   return Number(row?.count || 0)
 }
 

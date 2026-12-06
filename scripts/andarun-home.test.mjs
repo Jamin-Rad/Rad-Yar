@@ -4,14 +4,14 @@ import { readFileSync } from 'node:fs'
 import { ANDARUN_HOME_GROUPS } from '../data/andarunHome.js'
 import { ANDARUN_WEB_APPS, getAndarunPwaMetadata } from '../lib/andarunWebApps.js'
 
-test('four groups retain existing modules and expose finance destinations inline', () => {
+test('three groups retain the active modules and expose finance destinations inline', () => {
   const items = ANDARUN_HOME_GROUPS.flatMap(group => group.items)
-  assert.deepEqual(ANDARUN_HOME_GROUPS.map(group => group.title), ['Alltag', 'Gesundheit', 'Lernen', 'Finanzen'])
-  assert.equal(items.length, 19)
-  assert.equal(new Set(items.map(item => item.title)).size, 19)
+  assert.deepEqual(ANDARUN_HOME_GROUPS.map(group => group.title), ['Alltag', 'Lernen', 'Finanzen'])
+  assert.equal(items.length, 18)
+  assert.equal(new Set(items.map(item => item.title)).size, 18)
   assert.deepEqual(items.filter(item => item.href).map(item => item.href).sort(), [
     '/andarun/routine', '/andarun/todo', '/andarun/termine', '/andarun/dienste', '/andarun/befundtimer',
-    '/andarun/gesundheit', '/andarun/medikamente', '/hamrah-e-salamat', '/andarun/deutsch', '/andarun/english', '/andarun/befunde', '/andarun/fallarchiv', '/andarun/test',
+    '/andarun/medikamente', '/hamrah-e-salamat', '/andarun/deutsch', '/andarun/english', '/andarun/befunde', '/andarun/fallarchiv', '/andarun/test',
     '/andarun/investments', '/andarun/finanz', '/andarun/urlaub', '/andarun/finanz/freunde', '/digitda',
   ].sort())
   assert.equal(items.some(item => item.action), false)

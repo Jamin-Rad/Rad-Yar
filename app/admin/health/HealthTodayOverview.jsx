@@ -5,7 +5,6 @@ import s from './HealthTodayOverview.module.css'
 
 export function HealthIcon({ name, ...props }) {
   const paths = {
-    camera: <><path d="m8 5 1.5-2h5L16 5h4a1 1 0 0 1 1 1v13H3V6a1 1 0 0 1 1-1Z" /><circle cx="12" cy="12" r="4" /></>,
     plus: <><circle cx="12" cy="12" r="9" /><path d="M12 8v8m-4-4h8" /></>,
     movement: <><circle cx="15" cy="4" r="2" /><path d="m12 8 4 3 4-1M5 12l4-4 3 1-3 6 4 3v4m-5-7-4 6" /></>,
     weight: <><path d="M6 4h12l3 16H3Z" /><circle cx="12" cy="9" r="2" /></>,
@@ -18,7 +17,7 @@ export function HealthIcon({ name, ...props }) {
 }
 
 export default function HealthTodayOverview({ form, today, saving, saved, formatDate, shiftDate, selectDate,
-  photoEnabled, openPhoto, openFood, openSport, openWeight, eatenKcal, totalSportKcal, recommendedKcal,
+  openPhoto, openFood, openSport, openWeight, eatenKcal, totalSportKcal, recommendedKcal,
   kcalDelta, isOver, foodFraction, macros, targets, activeFoods, activeSports, foodAmountText,
   removePhoto, injectionDue, injectionDone, medicationName, toggleInjection }) {
   const ringC = 2 * Math.PI * 50
@@ -51,7 +50,6 @@ export default function HealthTodayOverview({ form, today, saving, saved, format
       </div>
     </section>
     <section className={s.actions} aria-label="Eintragen">
-      {photoEnabled && <button type="button" className={s.primary} onClick={() => openPhoto(null)}><HealthIcon name="camera" />Essen per Foto</button>}
       <button type="button" onClick={openFood}><HealthIcon name="plus" />Mahlzeit hinzufügen</button>
       <button type="button" onClick={openSport}><HealthIcon name="movement" />Bewegung</button>
       <button type="button" onClick={openWeight}><HealthIcon name="weight" />Gewicht</button>

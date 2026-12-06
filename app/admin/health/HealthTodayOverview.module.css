@@ -41,7 +41,6 @@
 .overText { color: #d64b4b; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .actions button { display: flex; flex: 1; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px; white-space: nowrap; min-height: 56px; }
-.actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 :global(html[data-theme='dark']) .actions button.primary { color: #082b25; }
 .ledger { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 18px; }
 .meals, .activity { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 22px; min-width: 0; }
