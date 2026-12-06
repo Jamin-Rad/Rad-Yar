@@ -384,7 +384,7 @@ export default function TodoPage({ apiBase = '/api/andarun/todos', homeHref = '/
       } catch { /* Keep the last known calendar and any open draft. */ }
       finally { fetching = false }
     }
-    const timer = setInterval(refreshCalendar, 15000)
+    const timer = setInterval(refreshCalendar, 60_000)
     window.addEventListener('focus', refreshCalendar)
     document.addEventListener('visibilitychange', refreshCalendar)
     refreshCalendar()
