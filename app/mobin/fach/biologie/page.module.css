@@ -107,7 +107,16 @@
 .exams h2 { margin: 8px 0; font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.035em; }
 .exams p { margin: 0; color: #e0efe4; }
 .exams .card { border-left-color: #e8b960; }
-.unlocked { color: #ffda8e; font-weight: 800; font-size: .86rem; }
+.practiceEntry, .reviewSection {
+  margin-top: 20px; padding: clamp(16px, 3vw, 26px); border: 1px solid var(--line); border-radius: 15px; background: #fff;
+}
+.practiceEntry { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.practiceEntry h2 { margin: 8px 0 4px; }
+.practiceEntry p, .reviewSection p { margin: 0; color: var(--muted); }
+.practiceEntry .primary { margin: 0; }
+.reviewSection h2 { margin: 0 0 6px; }
+.reviewSection .attempt:hover { background: #f4f8f2; }
+.reviewSection + .exams { margin-top: 20px; }
 .celebration {
   position: fixed; inset: 0; margin: auto; width: min(475px, calc(100vw - 32px)); max-height: calc(100svh - 32px);
   overflow: auto; padding: clamp(22px, 5vw, 46px); text-align: center;

@@ -58,15 +58,17 @@ function score(items, record) {
 export default function BiologyPractice() {
   const {saved: book, status: syncStatus, save: saveProgress, flush} = useBiologyProgress()
   const [active, setActive] = useState(null)
+  const [showPractice, setShowPractice] = useState(false)
   const [lastFeedback, setLastFeedback] = useState(null)
   const heading = useRef(null)
   const input = useRef(null)
-  const examHeading = useRef(null)
+  const practiceEntry = useRef(null)
   const celebration = useRef(null)
   const celebrated = useRef(false)
 
   const [roundId, part] = active?.split('/') ?? []
   const unlocked = Boolean(book && miniTestsUnlocked(book))
+  const showOverview = unlocked && !showPractice
   const round = allBiologyRounds.find(item => item.id === roundId && (!item.exam || unlocked))
   const picturesOnly = part === 'bilder'
   const review = active?.endsWith('/review')
@@ -96,18 +98,18 @@ export default function BiologyPractice() {
 
   useEffect(() => {
     const dialog = celebration.current
-    if (!unlocked || round || !dialog || celebrated.current || dialog.open) return
+    if (!showOverview || round || !dialog || celebrated.current || dialog.open) return
     try { if (localStorage.getItem(celebrationKey)) return } catch {}
     dialog.showModal()
-  }, [round, unlocked])
+  }, [round, showOverview])
 
   function closeCelebration(jump) {
     celebrated.current = true
     try { localStorage.setItem(celebrationKey, '1') } catch {}
     celebration.current.close()
     if (jump) {
-      examHeading.current.focus({preventScroll: true})
-      examHeading.current.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
+      practiceEntry.current.focus({preventScroll: true})
+      practiceEntry.current.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
     }
   }
 
@@ -153,9 +155,22 @@ export default function BiologyPractice() {
     const name = [round?.title, key.includes('/bilder') && 'Bildaufgaben',
       key.endsWith('/review') && 'Fehlerwiederholung'].filter(Boolean).join(' · ')
     return {key, attempt, questions, name, finished: complete(questions, attempt)}
-  }).filter(({questions, key}) => questions.length && !key.startsWith('mini-test-'))
-    .sort((a, b) => b.attempt.updatedAt - a.attempt.updatedAt)
-  const resume = attempts.find(attempt => !attempt.finished)
+  }).filter(({questions}) => questions.length).sort((a, b) => b.attempt.updatedAt - a.attempt.updatedAt)
+  const practiceAttempts = attempts.filter(({key}) => !key.startsWith('mini-test-'))
+  const resume = practiceAttempts.find(attempt => !attempt.finished)
+  const reviews = showOverview ? attempts.flatMap(({key, name, finished}) => {
+    if (!finished || key.endsWith('/review')) return []
+    const reviewKey = key + '/review'
+    const mistakes = itemsForAttempt(reviewKey, book)
+    if (!mistakes.length) return []
+    const record = book[reviewKey]
+    return [{key: reviewKey, name, mistakes, record, finished: complete(mistakes, record)}]
+  }) : []
+
+  function switchPractice(open) {
+    setShowPractice(open)
+    window.scrollTo(0, 0)
+  }
 
   const card = item => {
     const state = book?.[item.id]
@@ -189,20 +204,21 @@ export default function BiologyPractice() {
           </div>
           <div className={styles.heroImage}><Image src="/mobin/biologie/zauneidechse.webp" alt="" fill sizes="(max-width: 700px) 90vw, 55vw" priority /></div>
         </header>
+        {!showOverview && <>
         <nav className={styles.sections} aria-label="Übungsbereiche">
           <a href="#reptilien">Reptilien <span>↓</span></a>
           <a href="#wirbellose">Wirbellose <span>↓</span></a>
           <a href="#gemischt">Gemischt üben <span>↓</span></a>
-          {unlocked && <a href="#mini-tests">Mini-Tests <span>↓</span></a>}
+          {unlocked && <button className={styles.back} type="button" onClick={() => switchPractice(false)}>← Zur Übersicht</button>}
         </nav>
         <section className={styles.learningProgress} aria-labelledby="biology-progress">
           <h2 id="biology-progress">Lernfortschritt</h2>
           <p>{completedRounds} von {biologyRounds.length} Runden abgeschlossen</p>
           <progress className={styles.progress} max={biologyRounds.length} value={completedRounds} aria-labelledby="biology-progress" />
           <p className={styles.syncStatus} role="status">{syncCopy[syncStatus]}</p>
-          {syncStatus !== 'loading' && attempts.length === 0 && <p>Hier sind noch keine Testergebnisse gespeichert.</p>}
-          {attempts.length > 0 && <ul className={styles.attempts} aria-label="Bisherige Übungen">
-            {attempts.map(({key, attempt, questions, name, finished}) => <li key={key}>
+          {syncStatus !== 'loading' && practiceAttempts.length === 0 && <p>Hier sind noch keine Testergebnisse gespeichert.</p>}
+          {practiceAttempts.length > 0 && <ul className={styles.attempts} aria-label="Bisherige Übungen">
+            {practiceAttempts.map(({key, attempt, questions, name, finished}) => <li key={key}>
               <button type="button" className={styles.attempt} onClick={() => setActive(key)}>
                 <span><strong>{name}</strong><small>{finished
                   ? `${score(questions, attempt)}/${questions.length} richtig`
@@ -225,11 +241,33 @@ export default function BiologyPractice() {
           <h2>Gemischt üben</h2>
           <div className={styles.cards} data-mixed="true">{mixedRounds.map(card)}</div>
         </section>
-        {unlocked && <>
+        </>}
+        {showOverview && <>
+          <section className={styles.practiceEntry} aria-labelledby="practice-entry-title">
+            <header>
+              <span className={styles.done}>✓ Alle Übungen abgeschlossen</span>
+              <h2 id="practice-entry-title">Deine Übungen</h2>
+              <p>Öffne die Themen, um deine Antworten und Erklärungen anzusehen.</p>
+            </header>
+            <button type="button" ref={practiceEntry} className={styles.primary} onClick={() => switchPractice(true)}>Übungen ansehen →</button>
+          </section>
+          <section className={styles.reviewSection} aria-labelledby="mistakes-title">
+            <h2 id="mistakes-title">Fehler wiederholen</h2>
+            {reviews.length ? <ul className={styles.attempts}>
+              {reviews.map(({key, name, mistakes, record, finished}) => <li key={key}>
+                <button type="button" className={styles.attempt} onClick={() => setActive(key)}>
+                  <span><strong>{name}</strong><small>{finished
+                    ? `${score(mistakes, record)}/${mistakes.length} richtig`
+                    : record ? `${record.answers.length}/${mistakes.length} bearbeitet`
+                      : mistakes.length === 1 ? '1 falsche Antwort' : `${mistakes.length} falsche Antworten`}</small></span>
+                  <span>{finished ? 'Ergebnis ansehen' : record ? 'Fortsetzen' : 'Wiederholen'} →</span>
+                </button>
+              </li>)}
+            </ul> : <p>Bisher gibt es keine falschen Antworten zum Wiederholen.</p>}
+          </section>
           <section id="mini-tests" className={styles.exams} aria-labelledby="mini-tests-title">
             <header>
-              <span className={styles.unlocked}>✓ Übungen abgeschlossen</span>
-              <h2 id="mini-tests-title" ref={examHeading} tabIndex={-1}>Deine Mini-Tests</h2>
+              <h2 id="mini-tests-title">Deine Mini-Tests</h2>
               <p>Vier kurze Tests mit je fünf Fragen. Lösungen und Erklärungen bekommst du am Ende jedes Tests.</p>
             </header>
             <div className={styles.cards}>{miniTests.map(card)}</div>
@@ -239,8 +277,8 @@ export default function BiologyPractice() {
             <div className={styles.sparkles} aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
             <span className={styles.medal} aria-hidden="true">✓</span>
             <h2 id="celebration-title">Gut gemacht, Mobin!</h2>
-            <p>Du hast alle Übungen geschafft. Jetzt warten vier Mini-Tests mit je fünf Fragen auf dich.</p>
-            <button type="button" className={styles.primary} onClick={() => closeCelebration(true)}>Zu den Mini-Tests →</button>
+            <p>Du hast alle Übungen geschafft. Wiederhole deine Fehler oder starte einen der vier Mini-Tests.</p>
+            <button type="button" className={styles.primary} onClick={() => closeCelebration(true)}>Zur Übersicht →</button>
             <button type="button" className={styles.later} onClick={() => closeCelebration(false)}>Später</button>
           </dialog>
         </>}
