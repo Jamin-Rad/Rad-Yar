@@ -114,6 +114,7 @@ test('source reads start in parallel, use GET/no-store and report partial failur
   }
   const loading = loadTodaySources(fetcher, undefined, (key, result) => { results[key] = result })
   assert.equal(started.length, 3)
+  assert.ok(started.includes('/api/andarun/work?view=shifts'))
   pending.forEach(resolve => resolve())
   await loading
   assert.equal(results.work.status, 'ready')

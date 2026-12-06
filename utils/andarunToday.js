@@ -52,7 +52,7 @@ export function todayNutrition(data, date, baseFoods) {
   }
 }
 
-export const TODAY_SOURCES = { work: '/api/andarun/work', events: '/api/andarun/todos', health: '/api/andarun/health' }
+export const TODAY_SOURCES = { work: '/api/andarun/work?view=shifts', events: '/api/andarun/todos', health: '/api/andarun/health' }
 
 // Three independent reads: one unavailable service must not blank the other panels.
 export async function loadTodaySources(fetcher, signal, onResult) {
