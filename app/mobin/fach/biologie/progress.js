@@ -69,7 +69,9 @@ export function mergeBiologyProgress(previous, incoming) {
     if (!Array.isArray(raw?.answers)) continue
     const saved = merged[key]
     const items = itemsForAttempt(key, {...merged, [key]: saved ?? raw})
-    const {answers, index} = raw
+    const {answers} = raw
+    // Older clients saved the last checked answer before advancing to the result.
+    const index = answers.length === items.length && raw.index === answers.length - 1 ? answers.length : raw.index
     if (!items.length || answers.length > items.length || !Number.isInteger(index) || index < 0 ||
         (index !== answers.length && (index !== answers.length - 1 || answers.length === items.length)) ||
         answers.some((value, i) => !validAnswer(items[i], value))) continue

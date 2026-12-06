@@ -12,7 +12,8 @@ const syncCopy = {
   loading: 'Lernstand wird geladen …',
   saving: 'Lernstand wird mit dem Konto synchronisiert …',
   synced: 'Mit dem Mobin-Konto synchronisiert',
-  offline: 'Kontosync momentan nicht erreichbar',
+  offline: 'Auf diesem Gerät gespeichert. Kontosync momentan nicht erreichbar.',
+  unconfirmed: 'Auf diesem Gerät gespeichert. Das Konto hat den Lernstand noch nicht bestätigt.',
 }
 const labels = {choice: 'Eine Antwort', multi: 'Mehrere Antworten', order: 'Reihenfolge', match: 'Zuordnung', short: 'Kurzantwort'}
 const instructions = {
@@ -248,6 +249,7 @@ export default function BiologyPractice() {
               <span className={styles.done}>✓ Alle Übungen abgeschlossen</span>
               <h2 id="practice-entry-title">Deine Übungen</h2>
               <p>Öffne die Themen, um deine Antworten und Erklärungen anzusehen.</p>
+              <p className={styles.syncStatus} role="status">{syncCopy[syncStatus]}</p>
             </header>
             <button type="button" ref={practiceEntry} className={styles.primary} onClick={() => switchPractice(true)}>Übungen ansehen →</button>
           </section>

@@ -8,6 +8,22 @@ const CACHE = 'mobin-biologie-account-v1'
 const OLD_CACHE = 'mobin-biologie-2026-12-07'
 const API = '/api/mobin/biologie'
 const REFRESH_INTERVAL = 120_000
+const RETRY_INTERVAL = 15_000
+
+async function requestProgress(options = {}) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 8000)
+  try {
+    const response = await fetch(API, {cache: 'no-store', ...options, signal: controller.signal})
+    if (!response.ok) throw new Error('Progress sync failed')
+    return await response.json()
+  } finally { clearTimeout(timer) }
+}
+
+function confirmed(remote, local) {
+  return remote && remote.index >= local.index && remote.answers.length >= local.answers.length &&
+    local.answers.every((answer, index) => JSON.stringify(answer) === JSON.stringify(remote.answers[index]))
+}
 
 export default function useBiologyProgress() {
   const [saved, setSaved] = useState(null)
@@ -25,6 +41,7 @@ export default function useBiologyProgress() {
     let reading = false
     let lastSync = -Infinity
     let lastRefresh = -Infinity
+    let retryTimer
     try {
       const cache = JSON.parse(localStorage.getItem(CACHE))
       const cached = mergeBiologyProgress({}, cache?.saved)
@@ -50,21 +67,33 @@ export default function useBiologyProgress() {
     }
     const writer = createProgressSaveQueue(async (snapshot, onExit) => {
       try {
-        const response = await fetch(API, {
+        const data = await requestProgress({
           method: 'PATCH',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({state: snapshot}),
           keepalive: onExit,
-          signal: AbortSignal.timeout(8000),
         })
-        if (!response.ok) throw new Error('Save failed')
-        const data = await response.json()
+        clearTimeout(retryTimer)
+        retryTimer = undefined
+        let unconfirmed = false
         for (const [key, attempt] of Object.entries(snapshot)) {
-          if (pending.current[key] === attempt) delete pending.current[key]
+          if (pending.current[key] !== attempt) continue
+          if (confirmed(data.state?.[key], attempt)) delete pending.current[key]
+          else unconfirmed = true
+        }
+        if (unconfirmed) {
+          persist()
+          if (live) setStatus('unconfirmed')
+          throw new Error('Progress was not confirmed')
         }
         applyRemote(data)
       } catch (error) {
-        if (live) setStatus('offline')
+        if (live && error.message !== 'Progress was not confirmed') {
+          setStatus('offline')
+          if (retryTimer === undefined && navigator.onLine) {
+            retryTimer = setTimeout(() => { void writer.flush(true) }, RETRY_INTERVAL)
+          }
+        }
         throw error
       }
     })
@@ -72,21 +101,29 @@ export default function useBiologyProgress() {
     const unbind = bindProgressSaveQueue(writer)
 
     async function refresh() {
-      if (reading || Date.now() - Math.max(lastSync, lastRefresh) < REFRESH_INTERVAL) return
-      lastRefresh = Date.now()
       if (Object.keys(pending.current).length) {
-        writer.enqueue({...pending.current})
-        setStatus('saving')
-        void writer.flush()
+        if (Date.now() - lastRefresh < RETRY_INTERVAL) return
+        lastRefresh = Date.now()
+        retryPending()
         return
       }
+      if (reading || Date.now() - Math.max(lastSync, lastRefresh) < REFRESH_INTERVAL) return
+      lastRefresh = Date.now()
       reading = true
       const startedAt = lastSync
       try {
-        const response = await fetch(API, {cache: 'no-store', signal: AbortSignal.timeout(6000)})
-        if (!response.ok) throw new Error('Read failed')
-        const data = await response.json()
-        if (live && lastSync === startedAt) applyRemote(data)
+        const data = await requestProgress()
+        if (live && lastSync === startedAt) {
+          const remote = mergeBiologyProgress({}, data.state)
+          const completed = Object.fromEntries(Object.entries(current.current).filter(([, record]) =>
+            record.answers.length === record.itemCount))
+          const recovered = mergeBiologyProgress(remote, completed)
+          for (const [key, record] of Object.entries(recovered)) {
+            if (remote[key] !== record && !pending.current[key]) pending.current[key] = record
+          }
+          applyRemote(data)
+          if (Object.keys(pending.current).length) retryPending()
+        }
       } catch {
         if (live) setStatus('offline')
       } finally {
@@ -94,11 +131,21 @@ export default function useBiologyProgress() {
       }
     }
 
+    function retryPending() {
+      writer.enqueue({...pending.current})
+      setStatus('saving')
+      void writer.flush(true)
+    }
+
+    function visible() { if (document.visibilityState === 'visible') void refresh() }
     void refresh()
     window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', visible)
     return () => {
       live = false
+      clearTimeout(retryTimer)
       window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', visible)
       unbind()
       queue.current = null
     }
@@ -114,7 +161,7 @@ export default function useBiologyProgress() {
     setSaved(current.current)
     setStatus('saving')
     queue.current?.enqueue({...pending.current})
-    if (urgent) void queue.current?.flush()
+    if (urgent) void queue.current?.flush(true)
     return true
   }
 

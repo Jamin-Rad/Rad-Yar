@@ -6,6 +6,7 @@ export function createProgressSaveQueue(send) {
   let timer = null
   let writing = false
   let urgent = false
+  let keepalive = false
 
   function schedule() {
     if (timer === null && pending !== undefined && !writing) timer = setTimeout(flush, SAVE_INTERVAL)
@@ -16,7 +17,8 @@ export function createProgressSaveQueue(send) {
     timer = null
     if (pending === undefined) return
     if (writing) {
-      urgent ||= onExit
+      urgent = true
+      keepalive ||= onExit
       return
     }
     writing = true
@@ -31,8 +33,10 @@ export function createProgressSaveQueue(send) {
     } finally {
       writing = false
       const flushNow = urgent
+      const finishInBackground = keepalive
       urgent = false
-      if (sent && flushNow) void flush(true)
+      keepalive = false
+      if (flushNow && (sent || pending !== snapshot)) void flush(finishInBackground)
       else if (sent || pending !== snapshot) schedule()
     }
   }
