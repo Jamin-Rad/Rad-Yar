@@ -46,6 +46,107 @@ function load(source, mocks, globals = {}) {
   return module.exports
 }
 const read = name => fs.readFileSync(path.join(root, name), 'utf8')
+test('private English saves edits immediately and polls only while visible', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] })
+  const tsx = require('tsx/cjs/api')
+  const course = tsx.require('../app/andarun/english/courseEngine.js', __filename)
+  const { createEnglishHandlers } = tsx.require('../lib/englishApi.js', __filename)
+  let revision = 0
+  let server = { state: course.emptyState(), revision: null }
+  const api = createEnglishHandlers(async () => ({ ownerId: 'test' }), {
+    available: true, read: async () => structuredClone(server),
+    async write(_owner, state, base) {
+      if (base !== server.revision) return null
+      server = { state, revision: new Date(++revision * 1000).toISOString() }
+      return structuredClone(server)
+    },
+  })
+  async function tick(ms) {
+    t.mock.timers.tick(ms)
+    await new Promise(resolve => setImmediate(resolve))
+  }
+  function device(visibility = 'visible', local = storage()) {
+    const win = emitter(), doc = emitter({ visibilityState: visibility }), network = { onLine: true }
+    const effects = [], ui = [], calls = []
+    let beforePut
+    const hook = load(read('app/andarun/english/useEnglishProgress.js'), {
+      react: {
+        useCallback: fn => fn, useRef: current => ({ current }), useEffect: fn => effects.push(fn),
+        useState: value => { const i = ui.length; ui.push(typeof value === 'function' ? value() : value); return [ui[i], v => { ui[i] = v }] },
+      },
+      './courseEngine': course,
+    }, {
+      window: win, document: doc, navigator: network, localStorage: local, Blob, AbortSignal,
+      setInterval, clearInterval, setTimeout, clearTimeout,
+      async fetch(url, options) {
+        const method = options.method || 'GET'
+        calls.push(method)
+        assert.equal(network.onLine, true)
+        if (method === 'PUT' && beforePut) { const wait = beforePut; beforePut = null; await wait }
+        const result = await api[method](new Request('https://test.local' + url, options))
+        return result
+      },
+    }).default()
+    const stop = effects[0]()
+    return { ...hook, win, doc, network, calls, ui, local, stop, delayPut: promise => { beforePut = promise } }
+  }
+
+  const a = device(), b = device('hidden')
+  await tick(750)
+  assert.deepEqual(a.calls, ['GET'])
+  assert.deepEqual(b.calls, [])
+  for (let i = 0; i < 12; i++) await tick(300000)
+  assert.equal(a.calls.length, 13)
+  assert.equal(b.calls.length, 0)
+  a.doc.visibilityState = 'hidden'; a.doc.emit('visibilitychange')
+  await tick(3600000)
+  assert.equal(a.calls.length, 13)
+  a.doc.visibilityState = 'visible'; a.doc.emit('visibilitychange'); a.win.emit('focus')
+  b.doc.visibilityState = 'visible'; b.doc.emit('visibilitychange')
+  await tick(100)
+  assert.equal(a.calls.length, 14)
+  assert.deepEqual(b.calls, ['GET'])
+
+  const first = 'b1-01-word-0', second = 'b1-02-word-0', third = 'b1-03-word-0'
+  const rate = id => s => course.rateCard(s, id, true, 1000)
+  a.update(rate(first))
+  assert.equal(JSON.parse(a.local.getItem(course.STORAGE_KEY)).cards[first].box, 1)
+  assert.ok(!server.state.cards[first])
+  let resume
+  a.delayPut(new Promise(resolve => { resume = resolve }))
+  await tick(700)
+  a.update(rate(third))
+  b.update(rate(second))
+  await tick(700)
+  assert.ok(server.state.cards[second])
+  resume()
+  await tick(1)
+  assert.deepEqual(Object.keys(server.state.cards).sort(), [first, second, third])
+  assert.deepEqual(a.calls.slice(14), ['PUT','PUT'])
+  assert.equal(a.ui[2], 'saved')
+  b.win.emit('focus')
+  await tick(100)
+  assert.deepEqual(Object.keys(b.ui[0].cards).sort(), [first, second, third])
+
+  b.network.onLine = false
+  b.update(s => course.startSession(s, { lessonId:'b1-01', category:'reading' }, 2000))
+  b.update(s => course.answer(s, 2, 2001))
+  const answerId = b.ui[0].session.ids[0]
+  assert.equal(JSON.parse(b.local.getItem(course.STORAGE_KEY)).session.answers[answerId], 2)
+  b.stop()
+  const reopened = device('visible', b.local)
+  await tick(100)
+  assert.equal(server.state.session.answers[answerId], 2)
+  assert.deepEqual(reopened.calls, ['GET','PUT'])
+  reopened.update(rate('b1-04-word-0'))
+  reopened.doc.visibilityState = 'hidden'
+  reopened.doc.emit('visibilitychange'); reopened.win.emit('pagehide')
+  await tick(1)
+  assert.equal(server.state.cards['b1-04-word-0'].box, 1)
+  assert.deepEqual(reopened.calls, ['GET','PUT','PUT'])
+  reopened.stop(); a.stop()
+})
+
 test('copy permission makes no guest request, retains signed-in verification', async () => {
   for (const signedIn of [false, true]) {
     const effects = [], requests = []
