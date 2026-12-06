@@ -31,7 +31,7 @@ export function todayEvents(todos, date, holidays = []) {
     .sort((a, b) => Number(Boolean(b.allDay)) - Number(Boolean(a.allDay)) || a.startTime.localeCompare(b.startTime) || String(a.title).localeCompare(String(b.title), 'de'))
 }
 
-export const TODAY_SOURCES = { work: '/api/andarun/work?view=shifts', events: '/api/andarun/todos' }
+export const TODAY_SOURCES = { work: '/api/andarun/work?view=shifts', events: '/api/andarun/todos?view=today' }
 
 // Each panel receives its result independently.
 export async function loadTodaySources(fetcher, signal, onResult) {

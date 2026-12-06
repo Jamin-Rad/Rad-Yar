@@ -212,7 +212,7 @@ async function handleMcp(request) {
 }
 
 export function OPTIONS() {
-  return new Response(null, { status: 204, headers: CORS_HEADERS })
+  return new Response(null, { status: 204, headers: { ...CORS_HEADERS, 'Access-Control-Max-Age': '600' } })
 }
 
 export const GET = handleMcp

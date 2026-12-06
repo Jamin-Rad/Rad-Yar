@@ -30,7 +30,9 @@ export async function GET(request){
   const bySource=new Map()
   for(const row of rows){const next=activityRow(row),key=`${next.sourceId}:${next.day}`;bySource.set(key,{...next,...maxActivityDay(bySource.get(key),next)})}
   const sources=[...bySource.values()]
-  return NextResponse.json({version:2,legacyDays,sources,days:aggregateActivity(legacyDays,sources)},{headers:{'Cache-Control':'no-store'}})
+  const result = {version:2,legacyDays,sources}
+  if (request?.headers?.get?.('x-radyar-activity-view') !== 'sources') result.days = aggregateActivity(legacyDays,sources)
+  return NextResponse.json(result,{headers:{'Cache-Control':'private, no-store'}})
  }catch{return unavailable()}
 }
 

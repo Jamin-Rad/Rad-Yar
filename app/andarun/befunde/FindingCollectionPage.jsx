@@ -10,7 +10,7 @@ import Icon from './CollectionIcon'
 import styles from './collection.module.css'
 
 async function requestWork(method = 'GET', finding) {
-  const url = method === 'DELETE' ? `/api/andarun/work?type=finding&id=${encodeURIComponent(finding.id)}` : '/api/andarun/work'
+  const url = method === 'DELETE' ? `/api/andarun/work?view=findings&type=finding&id=${encodeURIComponent(finding.id)}` : '/api/andarun/work?view=findings'
   const response = await fetch(url, {
     method, cache: 'no-store',
     ...(method === 'POST' ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'finding', finding }) } : {}),

@@ -113,7 +113,7 @@ async function reconcile(userId, keepalive, flightKey) {
   }
   if(!isUserCacheCurrent(userId,token))return null
   if (keepalive) return loadActivity(userId)
-  const response=await fetch('/api/progress/activity',{cache:'no-store',headers:{'X-Radyar-User-Id':userId}})
+  const response=await fetch('/api/progress/activity',{cache:'no-store',headers:{'X-Radyar-User-Id':userId,'X-Radyar-Activity-View':'sources'}})
   if(!response.ok)throw new Error('Activity download failed')
   const data=await response.json()
   if(!isUserCacheCurrent(userId,token))return null

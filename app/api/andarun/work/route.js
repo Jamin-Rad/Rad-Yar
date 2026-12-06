@@ -59,15 +59,28 @@ function shiftKey(shift) {
   return `${shift?.date || ''}:${isAbsenceModel(shift?.model) ? shift.model : 'service'}`
 }
 
-async function readState(shiftsOnly = false) {
+const workViews = new Map([
+  ['shifts', ['shifts']],
+  ['schedule', ['shifts', 'findingTimers']],
+  ['findings', ['findings']],
+])
+
+function fieldsFor(request) {
+  return request?.url && workViews.get(new URL(request.url).searchParams.get('view'))
+}
+
+async function readState(fields) {
   const { data, error } = await supabaseAdmin
     .from('admin_budget_state')
-    .select(shiftsOnly ? 'shifts:store->shifts' : 'store')
+    .select(fields ? fields.map(key => `${key}:store->${key}`).join(',') : 'store')
     .eq('id', STATE_ID)
     .maybeSingle()
 
   if (error) throw error
-  if (shiftsOnly) return { shifts: normalizeShifts(data?.shifts) }
+  if (fields) {
+    const state = normalizeState(data)
+    return Object.fromEntries(fields.map(key => [key, state[key]]))
+  }
   return normalizeState(data?.store || EMPTY_STATE)
 }
 
@@ -161,11 +174,16 @@ export async function GET(request) {
   if (access.response) return access.response
 
   try {
-    const shiftsOnly = request && new URL(request.url).searchParams.get('view') === 'shifts'
-    return NextResponse.json(await readState(shiftsOnly))
+    return NextResponse.json(await readState(fieldsFor(request)))
   } catch (error) {
     return NextResponse.json({ error: error.message }, { status: 503 })
   }
+}
+
+async function savedResponse(next, request) {
+  const saved = await writeState(next)
+  const fields = fieldsFor(request)
+  return NextResponse.json(fields ? Object.fromEntries(fields.map(key => [key, saved[key]])) : saved)
 }
 
 export async function POST(request) {
@@ -190,7 +208,7 @@ export async function POST(request) {
         shifts: [shift, ...state.shifts.filter(item => shiftKey(item) !== shiftKey(shift))]
           .sort((a, b) => String(a.date).localeCompare(String(b.date))),
       }
-      return NextResponse.json(await writeState(next))
+      return await savedResponse(next, request)
     }
 
     if (body.type === 'shiftRange') {
@@ -202,7 +220,7 @@ export async function POST(request) {
         shifts: [...shifts, ...state.shifts.filter(item => !keys.has(shiftKey(item)))]
           .sort((a, b) => String(a.date).localeCompare(String(b.date))),
       }
-      return NextResponse.json(await writeState(next))
+      return await savedResponse(next, request)
     }
 
     if (body.type === 'finding') {
@@ -215,7 +233,7 @@ export async function POST(request) {
         findings: [finding, ...state.findings.filter(item => item.id !== finding.id)]
           .sort((a, b) => String(b.examDate || b.createdAt).localeCompare(String(a.examDate || a.createdAt))),
       }
-      return NextResponse.json(await writeState(next))
+      return await savedResponse(next, request)
     }
 
     if (body.type === 'findingTimer') {
@@ -228,7 +246,7 @@ export async function POST(request) {
         findingTimers: [timer, ...state.findingTimers.filter(item => item.id !== timer.id)]
           .sort((a, b) => String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt))),
       }
-      return NextResponse.json(await writeState(next))
+      return await savedResponse(next, request)
     }
 
     return NextResponse.json({ error: 'Unknown type.' }, { status: 400 })
@@ -253,7 +271,7 @@ export async function DELETE(request) {
       : type === 'findingTimer'
         ? { ...state, findingTimers: state.findingTimers.filter(item => item.id !== id) }
         : { ...state, shifts: state.shifts.filter(item => item.id !== id) }
-    return NextResponse.json(await writeState(next))
+    return await savedResponse(next, request)
   } catch (error) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }

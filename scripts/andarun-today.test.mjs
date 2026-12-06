@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { berlinNow, todayDuties, todayEvents, loadTodaySources } from '../utils/andarunToday.js'
 import { calculateCaloriePlan } from '../utils/healthCalories.js'
@@ -41,6 +42,34 @@ test('appointments exclude tasks/completed events, span all-day ranges and sort 
   assert.deepEqual(result.map(item => item.id), ['range', 'early', 'late'])
 })
 
+test('dashboard route pages owner-scoped data and returns only visible event fields', async () => {
+  const source = readFileSync(new URL('../app/api/andarun/todos/route.js', import.meta.url), 'utf8')
+    .replace(/^import .*\r?\n/gm, '').replaceAll('export async function', 'async function')
+  const pages = []
+  const table = {
+    select() { return this },
+    in(key, ids) { assert.deepEqual([key, ids], ['owner_id', ['owner']]); return this },
+    not(key, op, value) { assert.deepEqual([key, op, value], ['done', 'is', true]); return this },
+    lte(key, value) { assert.deepEqual([key, value], ['deadline', date]); return this },
+    or(filter) { assert.ok(filter.includes(date)); return this },
+    order(key) { assert.equal(key, 'id'); return this },
+    range(start) {
+      pages.push(start)
+      const note = '[[andarun:todo-meta:{"itemType":"event","allDay":true,"endDate":"' + date + '"}]]\nprivate'
+      return { data: start === 0 ? Array(500).fill({ item_type: 'todo', deadline: date }) :
+        [{ id: 'event', deadline: '2026-10-11', note, title: 'Meeting' }] }
+    },
+  }
+  const handler = new Function('NextResponse','requireAndarunSession','isSupabaseAdminConfigured','supabaseAdmin','berlinNow','todayEvents', source + '\nreturn GET')(
+    Response, async () => ({ ownerId: 'owner' }), true, { from: () => table }, () => ({ date }), todayEvents)
+  const response = await handler(new Request('https://example.test/api/andarun/todos?view=today'))
+  assert.deepEqual(pages, [0, 500])
+  assert.equal(response.headers.get('cache-control'), 'private, no-store')
+  const { todos } = await response.json()
+  assert.deepEqual(todos.map(item => item.id), ['event'])
+  assert.equal('note' in todos[0], false)
+})
+
 test('existing BW holidays and school ranges are included without duplicated imported holidays', () => {
   const day = '2026-12-25'
   const holidays = getBadenWuerttembergCalendarEntriesInRange(day, day)
@@ -75,7 +104,7 @@ test('source reads start in parallel, use GET/no-store and report partial failur
     return new Promise(resolve => pending.push(() => resolve({ ok: isWork, json: async () => isWork ? { shifts: [] } : { todos: [] } })))
   }
   const loading = loadTodaySources(fetcher, undefined, (key, result) => { results[key] = result })
-  assert.deepEqual(started, ['/api/andarun/work?view=shifts', '/api/andarun/todos'])
+  assert.deepEqual(started, ['/api/andarun/work?view=shifts', '/api/andarun/todos?view=today'])
   pending.forEach(resolve => resolve())
   await loading
   assert.equal(results.work.status, 'ready')

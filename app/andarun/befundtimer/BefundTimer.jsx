@@ -9,7 +9,7 @@ import Icon from './TimerIcon'
 import styles from './timer.module.css'
 import legacy from '../dienste/page.module.css'
 async function workRequest(method = 'GET', timer) {
-  const response = await fetch(method === 'DELETE' ? `/api/andarun/work?type=findingTimer&id=${encodeURIComponent(timer.id)}` : '/api/andarun/work', {
+  const response = await fetch(method === 'DELETE' ? `/api/andarun/work?view=schedule&type=findingTimer&id=${encodeURIComponent(timer.id)}` : '/api/andarun/work?view=schedule', {
     method, cache: 'no-store', ...(method === 'POST' ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'findingTimer', timer }) } : {}),
   })
   const data = await response.json().catch(() => ({}))

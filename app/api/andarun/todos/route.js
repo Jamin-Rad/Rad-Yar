@@ -5,6 +5,8 @@ import { isSupabaseAdminConfigured, supabaseAdmin } from '@/lib/supabase/server'
 
 import { parseCalendarNote, timestamp } from '@/lib/calendarSync.mjs'
 
+import { berlinNow, todayEvents } from '@/utils/andarunToday'
+
 const LANES = new Set(['urgent', 'today', 'watch'])
 const ITEM_TYPES = new Set(['todo', 'event'])
 const META_PREFIX = '[[andarun:todo-meta:'
@@ -127,10 +129,31 @@ function laneFromDeadline(deadline, fallback = 'today') {
   return 'watch'
 }
 
-export async function GET() {
+async function readTodayEvents(identity) {
+  const { date } = berlinNow()
+  const todos = []
+  const pageSize = 500
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await supabaseAdmin.from('andarun_todos').select('*')
+      .in('owner_id', lookupOwnerIds(identity)).not('done', 'is', true)
+      .lte('deadline', date).or(`deadline.eq.${date},note.like.*endDate*`)
+      .order('id').range(offset, offset + pageSize - 1)
+    if (error) return NextResponse.json({ error: error.message }, { status: 503 })
+    for (const event of todayEvents(data.map(toClient), date)) {
+      const { id, title, itemType, deadline, eventTime, endDate, endTime, allDay } = event
+      todos.push({ id, title, itemType, deadline, eventTime, endDate, endTime, allDay })
+    }
+    if (data.length < pageSize) break
+  }
+  return NextResponse.json({ todos }, { headers: { 'Cache-Control': 'private, no-store' } })
+}
+
+export async function GET(request) {
   const identity = await getAndarunIdentity()
   if (identity.error) return NextResponse.json({ error: identity.error }, { status: identity.status })
   if (!isSupabaseAdminConfigured || !supabaseAdmin) return unavailable()
+
+  if (request?.url && new URL(request.url).searchParams.get('view') === 'today') return readTodayEvents(identity)
 
   const { data, error } = await supabaseAdmin
     .from('andarun_todos')

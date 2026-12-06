@@ -180,7 +180,9 @@ function findingTimerServiceDate(nowMs, shifts, findingTimers) {
 }
 
 async function apiRequest(path, method = 'GET', body) {
-  const response = await fetch(`/api/andarun/work${path}`, {
+  const params = new URLSearchParams(path.split('?')[1])
+  params.set('view', 'schedule')
+  const response = await fetch(`/api/andarun/work?${params}`, {
     method,
     cache: 'no-store',
     headers: body ? { 'Content-Type': 'application/json' } : undefined,

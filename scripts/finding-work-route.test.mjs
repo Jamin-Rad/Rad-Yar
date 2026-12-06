@@ -9,8 +9,8 @@ function workRoute(initial, allowed = true) {
   const table = {
     select(columns) { projection = columns; return this }, eq() { return this },
     async maybeSingle() {
-      assert.ok(['store', 'shifts:store->shifts'].includes(projection))
-      return { data: projection === 'store' ? { store } : { shifts: store.shifts } }
+      assert.ok(['store', 'shifts:store->shifts', 'shifts:store->shifts,findingTimers:store->findingTimers', 'findings:store->findings'].includes(projection))
+      return { data: projection === 'store' ? { store } : Object.fromEntries(projection.split(',').map(column => { const key = column.split(':')[0]; return [key, store[key]] })) }
     },
     upsert(payload) { store = structuredClone(payload.store); return this },
     async single() { return { data: { store } } },
@@ -42,6 +42,15 @@ test('calendar reads only shifts and preserves the full view’s legacy shift no
     assert.deepEqual(full.findings, initial.findings)
   }
   assert.equal((await workRoute(initial, false).GET(request)).status, 403)
+})
+
+test('each work screen receives only the selected collections', async () => {
+  const route = workRoute(initial)
+  for (const [view, keys] of [['schedule', ['shifts', 'findingTimers']], ['findings', ['findings']]]) {
+    const request = new Request('https://example.test/api/andarun/work?view=' + view)
+    assert.deepEqual(await (await route.GET(request)).json(), Object.fromEntries(keys.map(key => [key, initial[key]])))
+    assert.equal((await workRoute(initial, false).GET(request)).status, 403)
+  }
 })
 
 test('reference-only control save keeps archived cases, previous controls, shifts and timer history', async () => {
