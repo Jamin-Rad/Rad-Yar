@@ -52,18 +52,35 @@ const cleanPanel = (nodes, unwrap = true) => Children.toArray(nodes).flatMap(nod
 
 const chapterIcons = [
   ['summary', summaryPattern],
-  ['case', /fallbeispiel|fallstud|fallatlas|\bcases?\b|\bfall\b|نمونهٔ بالینی|کیس/iu],
-  ['scan', /bildgebung|imaging|sequenz|protokoll|protocol|\bmrt\b|\bmri\b|\bct\b|تصویربرداری/iu],
-  ['criteria', /diagnos|kriter|criteri|klassifi|classifi|تشخیص|معیار/iu],
-  ['warning', /fallstrick|pitfall|fehler|error|cave|هشدار|خطا/iu],
-  ['report', /befund|report|documentation|گزارش/iu],
-  ['anatomy', /anatom|normal|struktur|structure|variant|آناتومی|ساختار/iu],
+  ['case', /fallbeispiel|fallstud|fallatlas|lernfall|lernfälle|radiopaedia|\bcases?\b|\bfall\b|نمونهٔ بالینی|کیس/iu],
+  ['warning', /fallstrick|pitfall|fehler|error|cave|artefakt|artifact|sicherheit|risiko|risk|هشدار|خطا/iu],
+  ['complication', /komplika|complica|blutungsrisiko|masseneffekt|herniation|عوارض/iu],
+  ['measure', /messung|messwerte|\bmessen\b|measurement|volumetr|ventrikelweite|aspects|اندازه‌گیری/iu],
+  ['fracture', /fraktur|fracture|ruptur|riss|tear|bandkomplex|kreuzband|ligament|dislokation|شکستگی|پارگی/iu],
+  ['tissue', /\bt2\b|diffusion|öd[eö]m|gewebe|morpholog|parenchym|komposition|composition|asymmetri|asymmetr|weichteil|endplattensignal|بافت/iu],
+  ['perfusion', /perfusion|\blge\b|enhancement|kinetik|kinetics|mikrovaskul|microvascul|پرفیوژن/iu],
+  ['lesion', /läsion|lesion|rundherd|rundherde|verkalkung|calcification|\bmass\b|thrombus|ضایعه/iu],
+  ['ultrasound', /sonograph|ultrasound|ultraschall|doppler|سونوگرافی/iu],
+  ['vessels', /angiogra|\bcta\b|\bmra\b|\bdsa\b|gefäßquelle|zirkulation|circulation|supraaortal|vaskuläre ringe|آنژیوگرافی/iu],
+  ['scan', /bildgebung|bildanalyse|bildatlas|bildhinweis|röntgen|radiolog|imaging|sequenz|protokoll|protocol|\bdbt\b|\bcem\b|\bmrt\b|\bmri\b|\bcmr\b|\bhrct\b|\bct\b|\bcine\b|تصویربرداری/iu],
+  ['criteria', /diagnos|kriter|criteri|klassifi|classifi|score|bi[ -]rads|pi[ -]rads|bewertung|merkmale|indikation|wann gilt|staging|تشخیص|معیار/iu],
+  ['report', /befund|report|documentation|anmeldung|گزارش/iu],
+  ['mechanism', /pathophys|pathomechan|ursach|ätiolog|aetiolog|mechanism|پاتوفیزیولوژی/iu],
+  ['clinical', /klinik|klinisch|clinical|symptom|بالینی|علائم/iu],
+  ['timeline', /verlauf|zeitlich|follow up|progression|سیر/iu],
+  ['compare', /vergleich|versus|\bvs\b|compari|مقایسه/iu],
+  ['anatomy', /anatom|normal|struktur|structure|variant|discoid|facetten|آناتومی|ساختار/iu],
+  ['clinical', /phänotyp|phenotyp|takotsubo|spondylitis|scheuermann|instabil|belastung|bandscheiben|engstelle/iu],
   ['treatment', /therap|behandl|treat|management|درمان/iu],
 ]
 
 function chapterIcon(id, label) {
   const topic = id.replace(/[-_]/g, ' ') + ' ' + text(label)
   return chapterIcons.find(([, pattern]) => pattern.test(topic))?.[0] || 'map'
+}
+
+export function LessonChapterIcon({ id, label }) {
+  return <Icon name={chapterIcon(id, label)} />
 }
 
 function summaryItems(nodes, lang) {
@@ -104,6 +121,18 @@ function Icon({name}) {
     report:'M5 4h10l4 4v13H5zM14 4v5h5M8 13h8m-8 4h6',
     anatomy:'M12 4v16m0-14c-3-3-7-2-8 1s1 6 4 5m4-6c3-3 7-2 8 1s-1 6-4 5M8 12v4m8-4v4',
     treatment:'M4 12h4l3-6 3 12 2-6h4',
+    complication:'M11 3h2v7h7v3h-7v8h-2v-8H4v-3h7z',
+    measure:'m3 16 13-13 5 5L8 21zM7 12l2 2m1-5 2 2m1-5 2 2',
+    fracture:'M4 5l7 6-2 2 4 2-1 4m8-14-6 6 2 2-3 2',
+    tissue:'m3 8 9-5 9 5-9 5zm0 4 9 5 9-5m-18 4 9 5 9-5',
+    perfusion:'M3 16c3 0 4-10 8-10s4 10 10 10m-18 4h18',
+    lesion:'M9 4c6-2 10 2 11 7s-2 9-7 9-10-2-9-8c0-4 2-7 5-8zM13 11h.01',
+    ultrasound:'M9 3h6v5l-2 2h-2L9 8zM8 13l-2 5m10-5 2 5M12 13v8',
+    vessels:'M12 21V10m0 4 6-6V3m-6 7L6 4m0 0H3m3 0V2',
+    mechanism:'M6 4h12v5H6zm6 5v5m-6 0h12v6H6z',
+    clinical:'M4 4v5a4 4 0 0 0 8 0V4m-4 9v3a4 4 0 0 0 8 0v-3m0 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0z',
+    timeline:'M12 12V6m0 6 4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+    compare:'M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4',
     infiltrative:'M5 5l3 3m0 0 3-3M8 8v5l-3 3m3-3 4 4 4-4m0 0 3 3m-3-3V8m0 0 3-3m-3 3-3-3',
     mucin:'M12 3c-2 4-6 8-6 12a6 6 0 0 0 12 0c0-4-4-8-6-12z',
     receptors:'M4 5l4 4m0-4L4 9m11-4 4 4m0-4-4 4m-5 5 4 4m0-4-4 4',

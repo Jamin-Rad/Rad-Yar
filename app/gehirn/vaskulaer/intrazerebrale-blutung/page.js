@@ -119,7 +119,7 @@ function CaseCard({ item, lang, openCase, onZoom, zoomLabel }) {
         </div>
         <h3>{localize(item.title, lang)}</h3>
         <p>{localize(item.text, lang)}</p>
-        <small>{item.credit}</small>
+        <small>{localize(item.credit, lang)}</small>
         <a href={item.url} target="_blank" rel="noopener noreferrer" className={styles.caseExternalLink}>{openCase} ↗</a>
       </div>
     </article>
@@ -165,7 +165,7 @@ export default function IntrazerebraleBluturngPage() {
           </div>
           <div className={styles.hero}>
             <div className={styles.heroText}>
-              <span className={styles.sourceBadge}>{ICB_LESSON.sourceLabel}</span>
+              <span className={styles.sourceBadge}>{c(ICB_LESSON.sourceLabel)}</span>
               <LessonHero
                 title={c(ICB_LESSON.title)}
                 titleClassName={icbStyles.heroTitle}
@@ -174,7 +174,7 @@ export default function IntrazerebraleBluturngPage() {
                 lang={lang}
               />
               <div className={styles.actions}>
-                <Link href={withLang(`/ueben/quiz?fach=gehirn&n=15&themen=intrazerebrale-blutung&from=${encodeURIComponent(withLang(lessonPath))}`)} className={styles.actionBtn}>🎯 {ICB_LESSON.actionMcq}</Link>
+                <Link href={withLang(`/ueben/quiz?fach=gehirn&n=15&themen=intrazerebrale-blutung&from=${encodeURIComponent(withLang(lessonPath))}`)} className={styles.actionBtn}>🎯 {c(ICB_LESSON.actionMcq)}</Link>
                 <Link href={withLang(`/flashcards/intrazerebrale-blutung?from=${encodeURIComponent(withLang(lessonPath))}`)} className={styles.actionBtn}>🧠 {c(ICB_LESSON.actionFlash)}</Link>
               </div>
             </div>

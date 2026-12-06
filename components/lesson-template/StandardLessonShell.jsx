@@ -43,7 +43,7 @@ function scrollToLessonSection(id) {
   }))
 }
 
-function Icon({ name }) {
+export function LessonActionIcon({ name }) {
   const paths = {
     check: 'M4 12.5l5 5L20 6.5',
     arrow: 'M5 12h14 M14 7l5 5-5 5',
@@ -59,6 +59,8 @@ function Icon({ name }) {
   }
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{actionIcons[name] || <path d={paths[name]} />}</svg>
 }
+
+const Icon = LessonActionIcon
 
 function Action({ action, className, icon }) {
   if (!action) return null
