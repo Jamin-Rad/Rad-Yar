@@ -302,6 +302,7 @@ export default function TodoPage({ apiBase = '/api/andarun/todos', homeHref = '/
   const importInputRef = useRef(null)
   const pendingMutations = useRef(new Set())
   const syncRevision = useRef(0)
+  const initialListFresh = useRef(false)
   const showWorkPlan = apiBase === '/api/andarun/todos'
   const showTodos = view !== 'events'
   const showEvents = view !== 'todos'
@@ -327,6 +328,7 @@ export default function TodoPage({ apiBase = '/api/andarun/todos', homeHref = '/
         if (!unsyncedTodos.length) {
           clearLocalTodos()
           setTodos(onlineTodos)
+          initialListFresh.current = true
           setStorageMode('online')
           return
         }
@@ -368,7 +370,10 @@ export default function TodoPage({ apiBase = '/api/andarun/todos', homeHref = '/
   }, [])
 
   useEffect(() => {
-    if (!showEvents || loading || saving || detailId || newEventOpen || storageMode !== 'online') return
+    if (loading) return
+    const reuseInitialList = initialListFresh.current
+    initialListFresh.current = false
+    if (!showEvents || saving || detailId || newEventOpen || storageMode !== 'online') return
     let active = true
     let fetching = false
     const controller = new AbortController()
@@ -387,7 +392,7 @@ export default function TodoPage({ apiBase = '/api/andarun/todos', homeHref = '/
     const timer = setInterval(refreshCalendar, 60_000)
     window.addEventListener('focus', refreshCalendar)
     document.addEventListener('visibilitychange', refreshCalendar)
-    refreshCalendar()
+    if (!reuseInitialList) refreshCalendar()
     return () => {
       active = false; controller.abort(); clearInterval(timer)
       window.removeEventListener('focus', refreshCalendar)
