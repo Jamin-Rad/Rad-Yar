@@ -99,6 +99,43 @@
 .result h1 { margin: 0 0 9px; font-size: clamp(1.7rem, 4.5vw, 2.8rem); }
 .result .progress { accent-color: #bcdfb2; }
 .resultActions { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.exams {
+  margin-top: 40px; padding: clamp(18px, 4vw, 36px); scroll-margin-top: 16px;
+  border-radius: 20px; color: #fff; background: radial-gradient(ellipse at 98% 0%, #356956, #173a30 68%);
+}
+.exams header { margin-bottom: 20px; }
+.exams h2 { margin: 8px 0; font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.035em; }
+.exams p { margin: 0; color: #e0efe4; }
+.exams .card { border-left-color: #e8b960; }
+.unlocked { color: #ffda8e; font-weight: 800; font-size: .86rem; }
+.celebration {
+  position: fixed; inset: 0; margin: auto; width: min(475px, calc(100vw - 32px)); max-height: calc(100svh - 32px);
+  overflow: auto; padding: clamp(22px, 5vw, 46px); text-align: center;
+  border: 1px solid #d5e0d4; border-radius: 24px; color: #16392e;
+  background: radial-gradient(ellipse at 50% 0%, #e5f1db, #fbfdf8 74%); box-shadow: 0 22px 75px #112c2580;
+}
+.celebration[open] { animation: celebrate-in .48s cubic-bezier(.2,.8,.25,1) both; }
+.celebration::backdrop { background: #102a24b8; backdrop-filter: blur(5px); }
+.medal {
+  position: relative; display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
+  font-size: 2.4rem; font-weight: 800; color: #16392e; background: #f5ca72; box-shadow: 0 5px 0 #c4934b, 0 10px 24px #a17b4342;
+}
+.celebration h2 { position: relative; margin: 20px 0 8px; font-size: clamp(1.7rem, 6vw, 2.55rem); line-height: 1.15; letter-spacing: -.04em; }
+.celebration p { position: relative; margin: 0; line-height: 1.55; }
+.later { display: block; min-height: 44px; margin: 5px auto -8px; padding: 0 14px; border: 0; background: none; color: #355b4b; font: inherit; cursor: pointer; }
+.sparkles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sparkles i {
+  --dx: 80px; --dy: -30px; position: absolute; top: 72px; left: 50%; width: 10px; height: 10px;
+  border-radius: 3px; background: #ce8b35; animation: celebrate-spark .85s .17s ease-out both;
+}
+.sparkles i:nth-child(2) { --dx: -97px; --dy: -17px; background: #6ea17a; }
+.sparkles i:nth-child(3) { --dx: 58px; --dy: 49px; background: #6ea17a; }
+.sparkles i:nth-child(4) { --dx: -67px; --dy: 44px; }
+.sparkles i:nth-child(5) { --dx: 119px; --dy: 12px; background: #aa6850; }
+.sparkles i:nth-child(6) { --dx: -122px; --dy: 12px; background: #aa6850; }
+@keyframes celebrate-in { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+@keyframes celebrate-spark { from { opacity: 0; transform: scale(.2); } 30% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(145deg); } }
+@media (prefers-reduced-motion: reduce) { .celebration[open] { animation: none; } .sparkles { display: none; } }
 .result .resultCounts { margin: 8px 0 0; font-size: .9rem; }
 .solutions { margin-top: 24px; }
 .solutionCard {

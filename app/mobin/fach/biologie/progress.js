@@ -1,4 +1,4 @@
-import {biologyRounds} from './questions.js'
+import {allBiologyRounds, biologyRounds} from './questions.js'
 
 export const EMPTY = {answers: [], draft: null, index: 0}
 
@@ -17,7 +17,7 @@ export function correct(question, value) {
 }
 
 export function originalAttempt(round, record) {
-  return Boolean(record && (record.itemCount === round.originalLength ||
+  return Boolean(!round.exam && record && (record.itemCount === round.originalLength ||
     !record.itemCount && record.answers.length === round.originalLength))
 }
 
@@ -25,10 +25,19 @@ export function complete(items, record) {
   return Boolean(record && items.length && record.answers.length === items.length)
 }
 
+export function miniTestsUnlocked(book) {
+  return biologyRounds.every(round => {
+    const record = book[round.id]
+    const total = originalAttempt(round, record) ? round.originalLength : round.items.length
+    return record?.answers.length === total
+  })
+}
+
 export function itemsForAttempt(key, book) {
   const [id, part, suffix, extra] = key.split('/')
-  const round = biologyRounds.find(item => item.id === id)
+  const round = allBiologyRounds.find(item => item.id === id)
   if (!round || extra !== undefined) return []
+  if (round.exam && !miniTestsUnlocked(book)) return []
   const pictures = part === 'bilder'
   const review = pictures ? suffix === 'review' : part === 'review'
   if (pictures ? suffix !== undefined && !review : suffix !== undefined || part !== undefined && !review) return []
@@ -54,7 +63,8 @@ function validAnswer(question, value, draft = false) {
 export function mergeBiologyProgress(previous, incoming) {
   const merged = {...previous}
   if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) return merged
-  const entries = Object.entries(incoming).sort(([a], [b]) => a.split('/').length - b.split('/').length)
+  const priority = key => key.split('/').length + (key.startsWith('mini-test-') ? 3 : 0)
+  const entries = Object.entries(incoming).sort(([a], [b]) => priority(a) - priority(b))
   for (const [key, raw] of entries) {
     if (!Array.isArray(raw?.answers)) continue
     const saved = merged[key]

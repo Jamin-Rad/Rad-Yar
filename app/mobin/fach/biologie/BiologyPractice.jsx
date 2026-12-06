@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import {useEffect, useRef, useState} from 'react'
-import {biologyRounds, mixedRounds, topicRounds} from './questions'
-import {complete, correct, EMPTY, itemsForAttempt, originalAttempt} from './progress'
+import {allBiologyRounds, biologyRounds, miniTests, mixedRounds, topicRounds} from './questions'
+import {complete, correct, EMPTY, itemsForAttempt, miniTestsUnlocked, originalAttempt} from './progress'
 import useBiologyProgress from './useBiologyProgress'
 import styles from './page.module.css'
 
@@ -34,6 +34,7 @@ function outcome(question, value) {
 }
 
 const outcomeLabels = {right: '✓ Richtig', partial: 'Richtig, aber unvollständig', wrong: '× Falsch'}
+const celebrationKey = 'mobin-biologie-mini-tests-celebrated'
 
 function answerText(question, value) {
   if (question.type === 'short') return value
@@ -60,11 +61,16 @@ export default function BiologyPractice() {
   const [lastFeedback, setLastFeedback] = useState(null)
   const heading = useRef(null)
   const input = useRef(null)
+  const examHeading = useRef(null)
+  const celebration = useRef(null)
+  const celebrated = useRef(false)
 
   const [roundId, part] = active?.split('/') ?? []
-  const round = biologyRounds.find(item => item.id === roundId)
+  const unlocked = Boolean(book && miniTestsUnlocked(book))
+  const round = allBiologyRounds.find(item => item.id === roundId && (!item.exam || unlocked))
   const picturesOnly = part === 'bilder'
   const review = active?.endsWith('/review')
+  const takingTest = round?.exam && !review
   const unitKey = picturesOnly ? roundId + '/bilder' : roundId
   const reviewKey = unitKey + '/review'
   const original = round && originalAttempt(round, book?.[roundId])
@@ -78,7 +84,7 @@ export default function BiologyPractice() {
   const index = showFinalFeedback ? items.length - 1 : record.index
   const question = finished ? null : items?.[index]
   const checked = Boolean(question && record.answers.length > index)
-  const status = checked ? outcome(question, record.answers[index]) : null
+  const status = checked && !takingTest ? outcome(question, record.answers[index]) : null
   const title = round && [round.title, picturesOnly && 'Bildaufgaben', review && 'Fehlerwiederholung'].filter(Boolean).join(' · ')
 
   useEffect(() => {
@@ -87,6 +93,23 @@ export default function BiologyPractice() {
     if (input.current && !checked) input.current.focus({preventScroll: true})
     else heading.current?.focus({preventScroll: true})
   }, [active, index, finished])
+
+  useEffect(() => {
+    const dialog = celebration.current
+    if (!unlocked || round || !dialog || celebrated.current || dialog.open) return
+    try { if (localStorage.getItem(celebrationKey)) return } catch {}
+    dialog.showModal()
+  }, [round, unlocked])
+
+  function closeCelebration(jump) {
+    celebrated.current = true
+    try { localStorage.setItem(celebrationKey, '1') } catch {}
+    celebration.current.close()
+    if (jump) {
+      examHeading.current.focus({preventScroll: true})
+      examHeading.current.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
+    }
+  }
 
   function save(next) {
     return saveProgress(active, {...next, itemCount: items.length}, complete(items, next))
@@ -101,12 +124,13 @@ export default function BiologyPractice() {
 
   function check(value) {
     const last = index + 1 === items.length
-    const saved = save({...record, draft: value, index: last ? items.length : index, answers: [...record.answers, value]})
-    if (last && saved) setLastFeedback(active)
+    const saved = save({...record, draft: takingTest ? null : value,
+      index: takingTest || last ? index + 1 : index, answers: [...record.answers, value]})
+    if (last && saved && !takingTest) setLastFeedback(active)
   }
 
   function select(value) {
-    if (question.type === 'choice') check(value)
+    if (question.type === 'choice' && !takingTest) check(value)
     else save({...record, draft: value})
   }
 
@@ -125,11 +149,12 @@ export default function BiologyPractice() {
   const attempts = Object.entries(book ?? {}).map(([key, attempt]) => {
     const questions = itemsForAttempt(key, book)
     const [id] = key.split('/')
-    const round = biologyRounds.find(item => item.id === id)
+    const round = allBiologyRounds.find(item => item.id === id)
     const name = [round?.title, key.includes('/bilder') && 'Bildaufgaben',
       key.endsWith('/review') && 'Fehlerwiederholung'].filter(Boolean).join(' · ')
     return {key, attempt, questions, name, finished: complete(questions, attempt)}
-  }).filter(({questions}) => questions.length).sort((a, b) => b.attempt.updatedAt - a.attempt.updatedAt)
+  }).filter(({questions, key}) => questions.length && !key.startsWith('mini-test-'))
+    .sort((a, b) => b.attempt.updatedAt - a.attempt.updatedAt)
   const resume = attempts.find(attempt => !attempt.finished)
 
   const card = item => {
@@ -168,6 +193,7 @@ export default function BiologyPractice() {
           <a href="#reptilien">Reptilien <span>↓</span></a>
           <a href="#wirbellose">Wirbellose <span>↓</span></a>
           <a href="#gemischt">Gemischt üben <span>↓</span></a>
+          {unlocked && <a href="#mini-tests">Mini-Tests <span>↓</span></a>}
         </nav>
         <section className={styles.learningProgress} aria-labelledby="biology-progress">
           <h2 id="biology-progress">Lernfortschritt</h2>
@@ -199,6 +225,25 @@ export default function BiologyPractice() {
           <h2>Gemischt üben</h2>
           <div className={styles.cards} data-mixed="true">{mixedRounds.map(card)}</div>
         </section>
+        {unlocked && <>
+          <section id="mini-tests" className={styles.exams} aria-labelledby="mini-tests-title">
+            <header>
+              <span className={styles.unlocked}>✓ Übungen abgeschlossen</span>
+              <h2 id="mini-tests-title" ref={examHeading} tabIndex={-1}>Deine Mini-Tests</h2>
+              <p>Vier kurze Tests mit je fünf Fragen. Lösungen und Erklärungen bekommst du am Ende jedes Tests.</p>
+            </header>
+            <div className={styles.cards}>{miniTests.map(card)}</div>
+          </section>
+          <dialog ref={celebration} className={styles.celebration} aria-labelledby="celebration-title"
+            onCancel={event => {event.preventDefault(); closeCelebration(false)}}>
+            <div className={styles.sparkles} aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+            <span className={styles.medal} aria-hidden="true">✓</span>
+            <h2 id="celebration-title">Gut gemacht, Mobin!</h2>
+            <p>Du hast alle Übungen geschafft. Jetzt warten vier Mini-Tests mit je fünf Fragen auf dich.</p>
+            <button type="button" className={styles.primary} onClick={() => closeCelebration(true)}>Zu den Mini-Tests →</button>
+            <button type="button" className={styles.later} onClick={() => closeCelebration(false)}>Später</button>
+          </dialog>
+        </>}
       </div>
     </main>
   }
@@ -244,13 +289,13 @@ export default function BiologyPractice() {
               ? `Wähle genau ${question.answer.length} Antworten. ${record.draft?.length ?? 0} von ${question.answer.length} ausgewählt.`
               : instructions[question.type]}</p>
             <AnswerControls question={question} value={checked ? record.answers[index] : record.draft} checked={checked} select={select} input={input} />
-            {checked && <div role="status" className={styles.feedback} data-status={status}>
+            {status && <div role="status" className={styles.feedback} data-status={status}>
               <strong>{outcomeLabels[status]}</strong>
               {status !== 'right' && <p>Lösung · {answerText(question, question.type === 'short' ? question.answer[0] : question.answer)}</p>}
               <p>{question.explanation}</p>
             </div>}
-            {(checked || question.type !== 'choice') && <button type="submit" className={styles.primary} data-mobin-enter disabled={!checked && !ready(question, record.draft)}>
-              {checked ? index + 1 === items.length ? 'Ergebnis anzeigen' : 'Weiter →' : 'Antwort prüfen'}
+            {(takingTest || checked || question.type !== 'choice') && <button type="submit" className={styles.primary} data-mobin-enter disabled={!checked && !ready(question, record.draft)}>
+              {takingTest || checked ? index + 1 === items.length ? 'Ergebnis anzeigen' : 'Weiter →' : 'Antwort prüfen'}
             </button>}
           </div>
         </form>
