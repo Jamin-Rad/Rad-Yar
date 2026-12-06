@@ -207,8 +207,25 @@ export default function LernenFachPage() {
   const [selectedKapitel, setSelectedKapitel] = useState(null)
   const [selectedThema, setSelectedThema] = useState(null)
   const [mounted, setMounted] = useState(false)
-  const [contentFilter, setContentFilter] = useState(isMsk ? 'all' : 'complete')
+  const [savedContentFilter, setSavedContentFilter] = useState(null)
+  const contentFilter = savedContentFilter ?? (isMsk ? 'all' : 'complete')
   const [learningFilter, setLearningFilter] = useState('all')
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('radyar.lessonContentFilter')
+      if (['all', 'complete', 'in_progress', 'planned'].includes(saved)) {
+        setSavedContentFilter(saved)
+      }
+    } catch {}
+  }, [])
+
+  function setContentFilter(value) {
+    setSavedContentFilter(value)
+    try {
+      window.localStorage.setItem('radyar.lessonContentFilter', value)
+    } catch {}
+  }
   const [readArticles, setReadArticles] = useState({})
 
   const visibleKapitel = useMemo(() => {
