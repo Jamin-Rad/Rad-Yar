@@ -122,7 +122,7 @@ export default function BesondereMammakarzinomePage() {
       </aside>
 
       <div className={base.main}>
-        <Section id="warum" eyebrow={tx({ de: '01 · Orientierung', en: '01 · Orientation', fa: '۰۱ · جهت‌گیری' })} title={tx(SECTIONS[0].label)} migrationChapter>
+        <Section id="warum" eyebrow={tx({ de: '01 · Orientierung', en: '01 · Orientation', fa: '۰۱ · جهت‌گیری' })} title={tx(SECTIONS[0].label)} migrationChapter migrationIcon="map">
           <p className={styles.lead}>{tx({
             de: 'Der histologische oder molekulare Subtyp lässt sich nicht sicher aus der MRT ablesen. Er erklärt aber, warum manche Karzinome typische Erwartungen durchbrechen – und genau diese Abweichungen sind diagnostisch wertvoll.',
             en: 'Histological or molecular subtype cannot be determined reliably from MRI alone. It does explain why some cancers break typical expectations, and those deviations are diagnostically valuable.',
@@ -132,14 +132,14 @@ export default function BesondereMammakarzinomePage() {
           <div className={styles.caution}><strong>{tx({ de: 'Leitprinzip', en: 'Guiding principle', fa: 'اصل راهنما' })}</strong><p>{tx({ de: 'Benigne Morphologie schließt aggressive Biologie nicht aus. Umgekehrt ist kein MRT-Zeichen histologiespezifisch.', en: 'Benign morphology does not exclude aggressive biology. Conversely, no MRI sign is histology-specific.', fa: 'مورفولوژی خوش‌خیم، زیست‌شناسی تهاجمی را رد نمی‌کند؛ در مقابل، هیچ علامت MRI اختصاصی یک نوع بافت‌شناختی نیست.' })}</p></div>
         </Section>
 
-        <Section id="ilc" eyebrow="02 · ILC" title={tx(SECTIONS[1].label)} migrationChapter><TumourLesson tumour={TUMOURS.ilc} lang={lang} /></Section>
-        <Section id="muzinoes" eyebrow={tx({ de: '03 · Muzinös', en: '03 · Mucinous', fa: '۰۳ · موسینوس' })} title={tx(SECTIONS[2].label)} migrationChapter><TumourLesson tumour={TUMOURS.muzinoes} lang={lang} /></Section>
-        <Section id="tnbc" eyebrow="04 · TNBC" title={tx(SECTIONS[3].label)} migrationChapter><TumourLesson tumour={TUMOURS.tnbc} lang={lang} /></Section>
-        <Section id="inflammatorisch" eyebrow="05 · IBC" title={tx(SECTIONS[4].label)} migrationChapter><TumourLesson tumour={TUMOURS.inflammatorisch} lang={lang} /></Section>
-        <Section id="paget" eyebrow="06 · Paget" title={tx(SECTIONS[5].label)} migrationChapter><TumourLesson tumour={TUMOURS.paget} lang={lang} /></Section>
-        <Section id="metaplastisch" eyebrow={tx({ de: '07 · Metaplastisch', en: '07 · Metaplastic', fa: '۰۷ · متاپلاستیک' })} title={tx(SECTIONS[6].label)} migrationChapter><TumourLesson tumour={TUMOURS.metaplastisch} lang={lang} /></Section>
+        <Section id="ilc" eyebrow="02 · ILC" title={tx(SECTIONS[1].label)} migrationChapter migrationIcon="infiltrative"><TumourLesson tumour={TUMOURS.ilc} lang={lang} /></Section>
+        <Section id="muzinoes" eyebrow={tx({ de: '03 · Muzinös', en: '03 · Mucinous', fa: '۰۳ · موسینوس' })} title={tx(SECTIONS[2].label)} migrationChapter migrationIcon="mucin"><TumourLesson tumour={TUMOURS.muzinoes} lang={lang} /></Section>
+        <Section id="tnbc" eyebrow="04 · TNBC" title={tx(SECTIONS[3].label)} migrationChapter migrationIcon="receptors"><TumourLesson tumour={TUMOURS.tnbc} lang={lang} /></Section>
+        <Section id="inflammatorisch" eyebrow="05 · IBC" title={tx(SECTIONS[4].label)} migrationChapter migrationIcon="inflammation"><TumourLesson tumour={TUMOURS.inflammatorisch} lang={lang} /></Section>
+        <Section id="paget" eyebrow="06 · Paget" title={tx(SECTIONS[5].label)} migrationChapter migrationIcon="nipple"><TumourLesson tumour={TUMOURS.paget} lang={lang} /></Section>
+        <Section id="metaplastisch" eyebrow={tx({ de: '07 · Metaplastisch', en: '07 · Metaplastic', fa: '۰۷ · متاپلاستیک' })} title={tx(SECTIONS[6].label)} migrationChapter migrationIcon="metaplasia"><TumourLesson tumour={TUMOURS.metaplastisch} lang={lang} /></Section>
 
-        <Section id="vergleich" eyebrow={tx({ de: '08 · Integration', en: '08 · Integration', fa: '۰۸ · جمع‌بندی' })} title={tx(SECTIONS[7].label)} migrationChapter>
+        <Section id="vergleich" eyebrow={tx({ de: '08 · Integration', en: '08 · Integration', fa: '۰۸ · جمع‌بندی' })} title={tx(SECTIONS[7].label)} migrationChapter migrationIcon="report">
           <div className={styles.comparison} role="table" aria-label={tx({ de: 'Vergleich besonderer Mammakarzinome', en: 'Comparison of special breast carcinomas', fa: 'مقایسه کارسینوم‌های ویژه پستان' })}>
             <div className={styles.comparisonHeader} role="row"><strong role="columnheader">{tx({ de: 'Tumortyp', en: 'Tumour type', fa: 'نوع تومور' })}</strong><strong role="columnheader">{tx({ de: 'MRT-Muster', en: 'MRI pattern', fa: 'الگوی MRI' })}</strong><strong role="columnheader">{tx({ de: 'Fallstrick', en: 'Pitfall', fa: 'دام تشخیصی' })}</strong><strong role="columnheader">{tx({ de: 'Merke', en: 'Remember', fa: 'نکته' })}</strong></div>
             {COMPARISON_ROWS.map((row, index) => <div className={styles.comparisonRow} role="row" key={tx(row.tumour)}><span className={styles.rowNumber}>{String(index + 1).padStart(2, '0')}</span><strong role="cell">{tx(row.tumour)}</strong><span role="cell">{tx(row.pattern)}</span><span role="cell">{tx(row.pitfall)}</span><span role="cell">{tx(row.key)}</span></div>)}

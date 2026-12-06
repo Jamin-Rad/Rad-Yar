@@ -104,6 +104,12 @@ function Icon({name}) {
     report:'M5 4h10l4 4v13H5zM14 4v5h5M8 13h8m-8 4h6',
     anatomy:'M12 4v16m0-14c-3-3-7-2-8 1s1 6 4 5m4-6c3-3 7-2 8 1s-1 6-4 5M8 12v4m8-4v4',
     treatment:'M4 12h4l3-6 3 12 2-6h4',
+    infiltrative:'M5 5l3 3m0 0 3-3M8 8v5l-3 3m3-3 4 4 4-4m0 0 3 3m-3-3V8m0 0 3-3m-3 3-3-3',
+    mucin:'M12 3c-2 4-6 8-6 12a6 6 0 0 0 12 0c0-4-4-8-6-12z',
+    receptors:'M4 5l4 4m0-4L4 9m11-4 4 4m0-4-4 4m-5 5 4 4m0-4-4 4',
+    inflammation:'M12 22c-4 0-7-3-7-7 0-3 2-5 4-7 0 2 1 3 2 4 0-3 2-7 4-10 0 4 4 8 4 13 0 4-3 7-7 7z',
+    nipple:'M3 16c3-4 5-6 7-6l1-3h2l1 3c2 0 4 2 7 6M3 19h18',
+    metaplasia:'M3 5h6v6H3zm12 8 4 7h-8zM12 6h6v4M7 14v4h2',
     map:'M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2zM9 3v16M15 5v16',
   }
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]||paths.map}/></svg>
@@ -137,7 +143,7 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
     const localHeading=first(node.props.children,e=>e.type==='h2'||e.type==='strong')
     const label=node.props.title||node.props.section?.title||localHeading?.props.children||id
     const body=cleanPanel(node.props.children,!custom)
-    const chapter={id,label,icon:chapterIcon(id,label),body:<>{node.props.lead?<p>{node.props.lead}</p>:null}{body}</>,summaryBody:body}
+    const chapter={id,label,icon:node.props.migrationIcon||chapterIcon(id,label),body:<>{node.props.lead?<p>{node.props.lead}</p>:null}{body}</>,summaryBody:body}
     if(sourcePattern.test(id))sources.push(chapter);else chapters.push(chapter)
     return false
   })
@@ -187,7 +193,7 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
     breadcrumbs={[{label:'RadYar',href:locale('/')},{label:regionLabel,href:locale(`/lernen/${regionCourse}`)},{label:text(title)}]}
     sections={sections} labels={c} renderIcon={name=><Icon name={name}/>} actions={{mcq:quiz?{href:quiz.props.href,label:text(quiz.props.children)||c.quiz}:null,flashcards:cards?{href:cards.props.href,label:text(cards.props.children)||c.cards}:null}}
     theme={{backgroundImage:'/andarun-galaxy-v3.png',accent:'#417e89',accentStrong:'#24515b',accentSoft:'#e4f1f1',secondary:'#bb8a5b',secondaryStrong:'#785032',heroBase:'#122630'}}>
-    {content.map((chapter,index)=><LessonSection key={chapter.id} id={chapter.id} title={chapter.label} icon={chapter.icon}><div className={styles.content}>{index===0&&headerIntro.length?<div className={styles.intro}>{headerIntro}</div>:null}{index===0&&readControls.length?<div className={styles.legacyRead}>{readControls}</div>:null}{chapter.body}</div></LessonSection>)}
+    {content.map((chapter,index)=><LessonSection key={chapter.id} id={chapter.id} title={chapter.label} icon={chapter.icon}><div className={styles.content}>{index===0&&headerIntro.length?<div className={styles.intro}>{headerIntro}</div>:null}{chapter.body}</div></LessonSection>)}
     {footers.length?<aside className={styles.sources}>{footers}</aside>:null}
     {sources.length?<aside className={styles.sources}>{sources.map(source=><details key={source.id} id={source.id}><summary>{source.label}</summary><div className={styles.content}>{source.body}</div></details>)}</aside>:null}
     <LessonSection id={summaryId} title={c.takeHome} icon="summary">{summaryExtras.length?<div className={styles.summaryPrelude}>{summaryExtras}</div>:null}{points.length?<div data-migration-summary-rules={points.length}><TakeHomeList items={points}/></div>:null}{summary&&!points.length?<div className={styles.content}>{summary.body}</div>:null}</LessonSection>

@@ -12,6 +12,4 @@
 .retainedDiagram { max-width:650px;margin:1.25rem auto;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:var(--paper); }
 .retainedDiagram svg { display:block;width:100%;height:auto; }
 .retainedDiagram figcaption { margin-top:.6rem;color:var(--body);font-size:.9rem;line-height:1.6; }
-.legacyRead { margin:1rem 0;padding:.7rem 0;border-bottom:1px solid var(--line); }
-.legacyRead :is(button[aria-pressed='true'],[class*='readButtonActive']) { color:var(--lesson-accent-strong,#24515b)!important;background:var(--lesson-accent-soft,#e4f1f1)!important;border-color:var(--line,#dcdce4)!important; }
 .summaryPrelude { margin-bottom:1rem;line-height:1.7; }
