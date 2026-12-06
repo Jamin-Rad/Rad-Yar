@@ -147,18 +147,56 @@ test('private English saves edits immediately and polls only while visible', asy
   reopened.stop(); a.stop()
 })
 
-test('copy permission makes no guest request, retains signed-in verification', async () => {
-  for (const signedIn of [false, true]) {
-    const effects = [], requests = []
+test('copy verification is private to the session and emails, expires, and retries failures', async () => {
+  const sessionStorage = storage(), win = emitter(), doc = emitter()
+  let now = 1000, calls = 0, success = true, permission = false, sessionId = 'session-a'
+  let user = null
+  async function mount() {
+    const effects = []
     const component = load(read('components/AdminCopyMode.jsx'), {
-      react: { useEffect: e => effects.push(e), useState: () => [false, () => {}] },
-      '@clerk/nextjs': { useUser: () => ({ isLoaded: true, user: signedIn ? { id: 'user', emailAddresses: [] } : null }) },
+      react: { useEffect: fn => effects.push(fn), useState: () => [null, () => {}] },
+      '@clerk/nextjs': { useUser: () => ({ isLoaded: true, user }), useAuth: () => ({ isLoaded: true, sessionId }) },
       '@/lib/copyPermission': { hasCopyAllowedEmail: () => false },
-    }, { fetch: async url => { requests.push(url); return { json: async () => ({ canCopy: false }) } } }).default
-    component(); effects[0]()
+    }, { window: win, document: doc, sessionStorage, AbortSignal, Date: { now: () => now },
+      setTimeout: () => 1, clearTimeout() {}, fetch: async () => {
+        calls++
+        return { ok: success, json: async () => ({ userId: user?.id, canCopy: permission }) }
+      },
+    }).default
+    component()
+    const cleanup = effects[0]()
     await new Promise(resolve => setImmediate(resolve))
-    assert.equal(requests.length, signedIn ? 1 : 0)
+    cleanup?.()
   }
+  await mount()
+  assert.equal(calls, 0)
+  user = { id: 'a', emailAddresses: [{ emailAddress: 'a@example.test' }] }
+  await mount()
+  now += 299999
+  await mount()
+  assert.equal(calls, 1)
+  now++
+  await mount()
+  assert.equal(calls, 2)
+  user.emailAddresses[0].emailAddress = 'b@example.test'
+  await mount()
+  assert.equal(calls, 3)
+  sessionId = 'session-b'
+  user.id = 'b'
+  permission = true
+  await mount()
+  await mount()
+  assert.equal(calls, 4)
+  user = null
+  await mount()
+  assert.equal(sessionStorage.length, 0)
+  user = { id: 'b', emailAddresses: [] }
+  success = false
+  await mount()
+  assert.equal(sessionStorage.length, 0)
+  success = true
+  await mount()
+  assert.equal(calls, 6)
 })
 test('health loads the existing calorie plan with a single authenticated API request', async () => {
   for (const apiBase of ['/api/andarun/health', '/api/fatima/health']) {

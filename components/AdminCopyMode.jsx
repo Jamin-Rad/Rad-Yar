@@ -1,38 +1,73 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useUser } from '@clerk/nextjs'
+import { useAuth, useUser } from '@clerk/nextjs'
 import { hasCopyAllowedEmail } from '@/lib/copyPermission'
+
+const storageKey = 'radyar.copy-permission.v1'
+const lifetime = 5 * 60_000
 
 export default function AdminCopyMode() {
   const { isLoaded, user } = useUser()
-  const [canCopy, setCanCopy] = useState(false)
+  const { isLoaded: authLoaded, sessionId } = useAuth()
+  const userId = user?.id
+  const emails = (user?.emailAddresses || []).map(entry =>
+    JSON.stringify([entry.emailAddress, entry.verification?.status])).sort()
+  const identity = userId && sessionId ? JSON.stringify([sessionId, userId, emails]) : null
+  const fallback = Boolean(identity && hasCopyAllowedEmail(user?.emailAddresses))
+  const [verified, setVerified] = useState(null)
+  const canCopy = verified && verified.identity === identity && verified.expires > Date.now()
+    ? verified.canCopy : fallback
 
   useEffect(() => {
-    let active = true
-
-    if (!isLoaded) return () => {
-      active = false
+    if (!isLoaded || !authLoaded) return
+    if (!identity) {
+      try { sessionStorage.removeItem(storageKey) } catch {}
+      setVerified(null)
+      return
     }
-
-    setCanCopy(hasCopyAllowedEmail(user?.emailAddresses))
-
-    // Signed-out visitors cannot have a server-side copy permission.
-    if (!user?.id) return () => { active = false }
-
-    fetch('/api/copy-permission', { cache: 'no-store' })
-      .then(response => response.json())
-      .then(data => {
-        if (active) setCanCopy(!!data.canCopy)
-      })
-      .catch(() => {
-        if (active) setCanCopy(hasCopyAllowedEmail(user?.emailAddresses))
-      })
-
+    let active = true
+    let pending = false
+    let cached
+    let expiryTimer
+    try {
+      cached = JSON.parse(sessionStorage.getItem(storageKey))
+      if (cached?.identity !== identity) sessionStorage.removeItem(storageKey)
+    } catch {}
+    function display(entry) {
+      setVerified(entry)
+      clearTimeout(expiryTimer)
+      expiryTimer = setTimeout(() => setVerified(null), entry.expires - Date.now())
+    }
+    async function check() {
+      if (cached?.identity === identity && typeof cached.canCopy === 'boolean' &&
+          cached.expires > Date.now() && cached.expires <= Date.now() + lifetime) {
+        display(cached)
+        return
+      }
+      if (pending) return
+      pending = true
+      try {
+        const response = await fetch('/api/copy-permission', { cache: 'no-store', signal: AbortSignal.timeout(10000) })
+        if (!response.ok) return
+        const data = await response.json()
+        if (!active || data.userId !== userId || typeof data.canCopy !== 'boolean') return
+        cached = { identity, expires: Date.now() + lifetime, canCopy: data.canCopy }
+        try { sessionStorage.setItem(storageKey, JSON.stringify(cached)) } catch {}
+        display(cached)
+      } catch { /* The existing local email rule applies until verification succeeds. */ }
+      finally { pending = false }
+    }
+    check()
+    window.addEventListener('focus', check)
+    document.addEventListener('copy', check)
     return () => {
       active = false
+      clearTimeout(expiryTimer)
+      window.removeEventListener('focus', check)
+      document.removeEventListener('copy', check)
     }
-  }, [isLoaded, user?.id, user?.emailAddresses])
+  }, [isLoaded, authLoaded, identity, userId])
 
   useEffect(() => {
     document.documentElement.classList.toggle('admin-copy-enabled', canCopy)
