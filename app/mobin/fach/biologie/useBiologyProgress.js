@@ -25,6 +25,16 @@ function confirmed(remote, local) {
     local.answers.every((answer, index) => JSON.stringify(answer) === JSON.stringify(remote.answers[index]))
 }
 
+function completed(record) {
+  return record && record.itemCount > 0 && record.answers.length === record.itemCount
+}
+
+function settledElsewhere(remote, local) {
+  return completed(remote) ||
+    Boolean(remote && !completed(local) && !local.answers.slice(0, remote.answers.length)
+      .every((answer, index) => JSON.stringify(answer) === JSON.stringify(remote.answers[index])))
+}
+
 export default function useBiologyProgress() {
   const [saved, setSaved] = useState(null)
   const [status, setStatus] = useState('loading')
@@ -39,6 +49,7 @@ export default function useBiologyProgress() {
   useEffect(() => {
     let live = true
     let reading = false
+    let initialRead = true
     let lastSync = -Infinity
     let lastRefresh = -Infinity
     let retryTimer
@@ -56,13 +67,13 @@ export default function useBiologyProgress() {
       persist()
     } catch {}
     setSaved(current.current)
-    function applyRemote(data) {
+    function applyRemote(data, statusOverride) {
       lastSync = Date.now()
       current.current = mergeBiologyProgress(mergeBiologyProgress({}, data.state), pending.current)
       persist()
       if (live) {
         setSaved(current.current)
-        setStatus(Object.keys(pending.current).length ? 'saving' : 'synced')
+        setStatus(statusOverride ?? (Object.keys(pending.current).length ? 'saving' : 'synced'))
       }
     }
     const writer = createProgressSaveQueue(async (snapshot, onExit) => {
@@ -76,17 +87,21 @@ export default function useBiologyProgress() {
         clearTimeout(retryTimer)
         retryTimer = undefined
         let unconfirmed = false
+        let resolved = false
         for (const [key, attempt] of Object.entries(snapshot)) {
           if (pending.current[key] !== attempt) continue
-          if (confirmed(data.state?.[key], attempt)) delete pending.current[key]
+          const remote = data.state?.[key]
+          if (confirmed(remote, attempt)) delete pending.current[key]
+          else if (settledElsewhere(remote, attempt)) {
+            delete pending.current[key]
+            resolved = true
+          }
           else unconfirmed = true
         }
+        applyRemote(data, unconfirmed ? 'unconfirmed' : resolved ? 'accountResult' : undefined)
         if (unconfirmed) {
-          persist()
-          if (live) setStatus('unconfirmed')
           throw new Error('Progress was not confirmed')
         }
-        applyRemote(data)
       } catch (error) {
         if (live && error.message !== 'Progress was not confirmed') {
           setStatus('offline')
@@ -101,13 +116,14 @@ export default function useBiologyProgress() {
     const unbind = bindProgressSaveQueue(writer)
 
     async function refresh() {
-      if (Object.keys(pending.current).length) {
+      if (!initialRead && Object.keys(pending.current).length) {
         if (Date.now() - lastRefresh < RETRY_INTERVAL) return
         lastRefresh = Date.now()
         retryPending()
         return
       }
       if (reading || Date.now() - Math.max(lastSync, lastRefresh) < REFRESH_INTERVAL) return
+      initialRead = false
       lastRefresh = Date.now()
       reading = true
       const startedAt = lastSync
@@ -115,9 +131,8 @@ export default function useBiologyProgress() {
         const data = await requestProgress()
         if (live && lastSync === startedAt) {
           const remote = mergeBiologyProgress({}, data.state)
-          const completed = Object.fromEntries(Object.entries(current.current).filter(([, record]) =>
-            record.answers.length === record.itemCount))
-          const recovered = mergeBiologyProgress(remote, completed)
+          const finished = Object.fromEntries(Object.entries(current.current).filter(([, record]) => completed(record)))
+          const recovered = mergeBiologyProgress(remote, finished)
           for (const [key, record] of Object.entries(recovered)) {
             if (remote[key] !== record && !pending.current[key]) pending.current[key] = record
           }
@@ -125,7 +140,8 @@ export default function useBiologyProgress() {
           if (Object.keys(pending.current).length) retryPending()
         }
       } catch {
-        if (live) setStatus('offline')
+        if (live && Object.keys(pending.current).length) retryPending()
+        else if (live) setStatus('offline')
       } finally {
         reading = false
       }

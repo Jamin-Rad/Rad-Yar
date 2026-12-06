@@ -12,6 +12,7 @@ const syncCopy = {
   loading: 'Lernstand wird geladen …',
   saving: 'Lernstand wird mit dem Konto synchronisiert …',
   synced: 'Mit dem Mobin-Konto synchronisiert',
+  accountResult: 'Der gespeicherte Stand aus dem Mobin-Konto wurde übernommen.',
   offline: 'Auf diesem Gerät gespeichert. Kontosync momentan nicht erreichbar.',
   unconfirmed: 'Auf diesem Gerät gespeichert. Das Konto hat den Lernstand noch nicht bestätigt.',
 }

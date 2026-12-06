@@ -68,7 +68,11 @@ export function mergeBiologyProgress(previous, incoming) {
   for (const [key, raw] of entries) {
     if (!Array.isArray(raw?.answers)) continue
     const saved = merged[key]
-    const items = itemsForAttempt(key, {...merged, [key]: saved ?? raw})
+    const savedItems = saved ? itemsForAttempt(key, merged) : []
+    if (complete(savedItems, saved)) continue
+    const incomingItems = itemsForAttempt(key, {...merged, [key]: raw})
+    const finishing = complete(incomingItems, raw)
+    const items = finishing || !saved ? incomingItems : savedItems
     const {answers} = raw
     // Older clients saved the last checked answer before advancing to the result.
     const index = answers.length === items.length && raw.index === answers.length - 1 ? answers.length : raw.index
@@ -77,8 +81,9 @@ export function mergeBiologyProgress(previous, incoming) {
         answers.some((value, i) => !validAnswer(items[i], value))) continue
     const basis = key.endsWith('/review') ? JSON.stringify(merged[key.slice(0, -'/review'.length)]?.answers) : undefined
     if (basis && raw.basis !== undefined && raw.basis !== basis) continue
-    if (complete(items, saved)) continue
-    if (saved && (index < saved.index || answers.length < saved.answers.length ||
+    // Completing a set offline wins over a divergent partial copy on another device.
+    // A result already finalized on the server is handled above and stays locked.
+    if (saved && !finishing && (index < saved.index || answers.length < saved.answers.length ||
         saved.answers.some((value, i) => JSON.stringify(value) !== JSON.stringify(answers[i])))) continue
     const checked = index < answers.length
     const draft = checked ? answers[index] : items[index] && validAnswer(items[index], raw.draft, true) ? raw.draft : null
