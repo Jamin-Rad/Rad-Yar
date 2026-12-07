@@ -8,7 +8,7 @@ import { STATION3_MODES } from '@/lib/mobinEnglishStation3'
 import { isTypedAnswerCorrect } from '@/lib/mobinEnglish'
 import { readEnglishHistory, saveEnglishHistory } from '@/lib/mobinEnglishProgress'
 import { loadEnglishHistory, syncEnglishHistory } from '@/lib/mobinEnglishOnline'
-import { mergeEnglishHistory, normalizeEnglishHistory, stampEnglishHistory } from '@/lib/mobinEnglishSync'
+import { mergeEnglishHistory, normalizeEnglishHistory, stampEnglishHistory, verbRunComplete } from '@/lib/mobinEnglishSync'
 import { bindProgressSaveQueue, createProgressSaveQueue } from '../../../progressSaveQueue'
 import base from '../../english.module.css'
 import styles from './november.module.css'
@@ -24,6 +24,7 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
   const [ready, setReady] = useState(false)
   const [saveStatus, setSaveStatus] = useState('Lade deinen Lernstand …')
   const [view, setView] = useState('home')
+  const [lastFeedback, setLastFeedback] = useState(null)
   const input = useRef(null)
   const heading = useRef(null)
 
@@ -62,7 +63,8 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
   const run = entry?.run
   const questions = !mode ? [] : run?.reviewOnly ? mode.questions.filter(q => run.questionIds.includes(q.id)) : mode.questions
   const results = run?.results || []
-  const index = run?.index || 0
+  const showingLastFeedback = irregular && Boolean(run && lastFeedback === run.id)
+  const index = showingLastFeedback ? questions.length - 1 : run?.index || 0
   const finished = Boolean(run && questions.length && results.length === questions.length && index >= questions.length)
   const question = questions[index]
   const feedback = results[index]
@@ -77,19 +79,27 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
     latest.current = next
     setHistory(next)
     const saved = saveEnglishHistory(next)
+    if (irregular && !flush) {
+      setSaveStatus(saved ? 'Auf diesem Gerät gespeichert · Kontosync nach Testende' : 'Lokaler Speicher nicht verfügbar')
+      return
+    }
     setSaveStatus(saved ? 'Auf diesem Gerät gespeichert · Kontosync folgt' : 'Lokaler Speicher nicht verfügbar · Kontosync folgt')
     queue.current?.enqueue(next)
     if (flush) void queue.current?.flush(true)
   }
   function navigate(next) {
     void queue.current?.flush()
+    setLastFeedback(null)
     setView(next)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
   function openMode(m, review = false, restart = false) {
     const old = latest.current[m.id] || {}
     navigate(m.id)
-    if (review || restart || !old.run) persist(m.id, { ...old, run: newRun(review ? old.missedIds : null) })
+    if (review || restart || !old.run) {
+      const finishedRun = irregular && verbRunComplete(old.run) ? old.run : old.finishedRun
+      persist(m.id, { ...old, finishedRun, run: newRun(review ? old.missedIds : null) })
+    }
   }
   function submit(value) {
     if (!question || feedback || !value.trim()) return
@@ -99,15 +109,23 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
     const nextResults = [...results, answer]
     const last = nextResults.length === questions.length
     const instantFeedback = irregular || station3
-    const advance = !instantFeedback && (last || mode.kind === 'test' && !run.reviewOnly)
+    const advance = irregular && last || !instantFeedback && (last || mode.kind === 'test' && !run.reviewOnly)
     const nextIndex = advance ? index + 1 : index
     const next = { ...entry, run: { ...run, results: nextResults, index: nextIndex, draft: '' } }
     if (last) {
+      if (irregular) {
+        next.run.finishedAt = new Date().toISOString()
+        setLastFeedback(run.id)
+      }
       const score = nextResults.filter(r => r.correct).length
       next.missedIds = nextResults.filter(r => !r.correct).map(r => r.id)
       if (!run.reviewOnly) Object.assign(next, { completed: true, last: score, best: Math.max(entry?.best || 0, score), date: new Date().toISOString() })
     }
     persist(mode.id, next, last)
+  }
+  function nextQuestion() {
+    if (showingLastFeedback) setLastFeedback(null)
+    else persist(mode.id, { ...entry, run: { ...run, index: index + 1, draft: '' } }, index + 1 === questions.length)
   }
   const incorrect = results.filter(r => !r.correct)
   const correctCount = results.length - incorrect.length
@@ -164,7 +182,7 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
             <p className={styles.hint}>{irregular ? 'Tippe die Vergangenheitsform ohne „to“. Bei be kannst du in der Formenrunde was oder were eingeben.' : 'Ohne Autokorrektur oder Rechtschreibhilfe. Satzzeichen am Satzende sind bei ganzen Sätzen optional.'}</p>
             {!feedback && <button data-mobin-enter aria-keyshortcuts="Enter" className={styles.primary} disabled={!run.draft?.trim()}>{mode.kind === 'test' && !run.reviewOnly ? 'Antwort speichern →' : 'Antwort prüfen →'}</button>}
           </form>}
-          {feedback && <div className={feedback.correct ? styles.correct : styles.incorrect} role="status"><strong>{feedback.correct ? 'Richtig!' : 'Noch nicht richtig.'}</strong><p>{question.explain}</p><button data-mobin-enter aria-keyshortcuts="Enter" className={styles.primary} onClick={() => persist(mode.id, { ...entry, run: { ...run, index: index + 1, draft: '' } }, index + 1 === questions.length)}>{index + 1 === questions.length ? 'Ergebnis ansehen →' : 'Nächste Frage →'}</button></div>}
+          {feedback && <div className={feedback.correct ? styles.correct : styles.incorrect} role="status"><strong>{feedback.correct ? 'Richtig!' : 'Noch nicht richtig.'}</strong><p>{question.explain}</p><button data-mobin-enter aria-keyshortcuts="Enter" className={styles.primary} onClick={nextQuestion}>{index + 1 === questions.length ? 'Ergebnis ansehen →' : 'Nächste Frage →'}</button></div>}
         </div>
       </section>}
       {mode && finished && <section className={styles.paper}>
