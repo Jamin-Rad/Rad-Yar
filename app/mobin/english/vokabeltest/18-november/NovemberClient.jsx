@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { NOVEMBER_MODES as ALL_MODES, NOVEMBER_WORDS } from '@/lib/mobinEnglishNovember'
 import { IRREGULAR_MODES, IRREGULAR_VERB_COUNT } from '@/lib/mobinEnglishIrregular'
+import { STATION3_MODES } from '@/lib/mobinEnglishStation3'
 import { isTypedAnswerCorrect } from '@/lib/mobinEnglish'
 import { readEnglishHistory, saveEnglishHistory } from '@/lib/mobinEnglishProgress'
 import { loadEnglishHistory, syncEnglishHistory } from '@/lib/mobinEnglishOnline'
@@ -15,7 +16,7 @@ import styles from './november.module.css'
 const NOVEMBER_MODES = ALL_MODES.filter(m => m.id.startsWith('nov18-quick-'))
 const newRun = (reviewIds) => ({ id: crypto.randomUUID(), startedAt: new Date().toISOString(), results: [], index: 0, draft: '', reviewOnly: Boolean(reviewIds), questionIds: reviewIds || [] })
 
-export default function NovemberClient({ irregular = false }) {
+export default function NovemberClient({ irregular = false, station3 = false }) {
   const [history, setHistory] = useState({})
   const latest = useRef({})
   const queue = useRef(null)
@@ -54,7 +55,7 @@ export default function NovemberClient({ irregular = false }) {
     return () => { alive = false; unbind() }
   }, [])
 
-  const modes = irregular ? IRREGULAR_MODES : NOVEMBER_MODES
+  const modes = station3 ? STATION3_MODES : irregular ? IRREGULAR_MODES : NOVEMBER_MODES
   const mode = modes.find(m => m.id === view)
   const entry = mode ? history[mode.id] : null
   const run = entry?.run
@@ -77,7 +78,7 @@ export default function NovemberClient({ irregular = false }) {
     const saved = saveEnglishHistory(next)
     setSaveStatus(saved ? 'Auf diesem Gerät gespeichert · Kontosync folgt' : 'Lokaler Speicher nicht verfügbar · Kontosync folgt')
     queue.current?.enqueue(next)
-    if (flush) void queue.current?.flush()
+    if (flush) void queue.current?.flush(true)
   }
   function navigate(next) {
     void queue.current?.flush()
@@ -111,15 +112,25 @@ export default function NovemberClient({ irregular = false }) {
     <div className={base.page}>
       <nav className={base.topbar} aria-label="Navigation">
         {view === 'home' ? <Link className={base.backLink} href="/mobin/fach/englisch">← English</Link> : <button className={styles.back} onClick={() => navigate('home')}>{irregular ? '← Verbtraining' : '← Testvorbereitung'}</button>}
-        <span className={base.dateTicket}>{irregular ? '9. DEZEMBER 2026' : '18. NOVEMBER 2026'}</span>
+        <span className={base.dateTicket}>{irregular || station3 ? '9. DEZEMBER 2026' : '18. NOVEMBER 2026'}</span>
       </nav>
       <p className={styles.sync} role="status">{saveStatus}</p>
       {view === 'home' && <>
         <header className={base.hero}>
-          <div className={base.heroCopy}>{irregular ? <><span className={base.heroEyebrow}>ENGLISCH · KLASSE 6</span><h1>Simple Past<span>.</span></h1><p>Unregelmäßige Verben für Mittwoch, den 9. Dezember, und die nächsten Vokabeltests.</p></> : <><span className={base.heroEyebrow}>UNIT 2 · LONDON · KLASSE 6</span><h1>Ready for<br />your test<span>?</span></h1><p>Wortschatz, Rechtschreibung und Grammatik für den 18. November.</p></>}</div>
+          <div className={base.heroCopy}>
+            {station3 ? <><span className={base.heroEyebrow}>UNIT 2 · STATION 3</span><h1>Vokabeltest<span>.</span></h1><p>Die blauen Wörter aus Station 3 für Mittwoch, den 9. Dezember.</p></>
+              : irregular ? <><span className={base.heroEyebrow}>ENGLISCH · KLASSE 6</span><h1>Simple Past<span>.</span></h1><p>Unregelmäßige Verben für Mittwoch, den 9. Dezember, und die nächsten Vokabeltests.</p></>
+              : <><span className={base.heroEyebrow}>UNIT 2 · LONDON · KLASSE 6</span><h1>Ready for<br />your test<span>?</span></h1><p>Wortschatz, Rechtschreibung und Grammatik für den 18. November.</p></>}
+          </div>
           <div className={base.skyline} aria-hidden="true" />
         </header>
-        <section className={styles.section} aria-labelledby="tests-title"><h2 id="tests-title">{irregular ? 'Unregelmäßige Verben üben' : 'Bereit für einen Probetest?'}</h2><p>{irregular ? `${IRREGULAR_VERB_COUNT} Verben aus beiden Lernblättern. Tippe das Simple Past in kurzen Runden und setze die Verben danach in Sätze ein.` : 'Zwei gemischte Tests mit je 30 Fragen und ein mittelschwerer Rechtschreibtest mit 15 Fragen. Immer vier Antwortmöglichkeiten; die Auswertung erscheint am Ende.'}</p><div className={styles.testCards}>{modes.map(m => <ModeCard key={m.id} mode={m} entry={history[m.id]} ready={ready} onOpen={() => openMode(m)} />)}</div></section>
+        <section className={styles.section} aria-labelledby="tests-title">
+          <h2 id="tests-title">{irregular ? 'Unregelmäßige Verben üben' : 'Bereit für einen Probetest?'}</h2>
+          <p>{station3 ? 'Zwei Probetests mit je 30 Fragen und 15 Schreibaufgaben zu schwierigen Wörtern. Nach jeder Runde kannst du deine Fehler gezielt wiederholen.'
+            : irregular ? `${IRREGULAR_VERB_COUNT} Verben aus beiden Lernblättern. Tippe das Simple Past in kurzen Runden und setze die Verben danach in Sätze ein.`
+            : 'Zwei gemischte Tests mit je 30 Fragen und ein mittelschwerer Rechtschreibtest mit 15 Fragen. Immer vier Antwortmöglichkeiten; die Auswertung erscheint am Ende.'}</p>
+          <div className={styles.testCards}>{modes.map(m => <ModeCard key={m.id} mode={m} entry={history[m.id]} ready={ready} onOpen={() => openMode(m)} />)}</div>
+        </section>
       </>}
       {view === 'words' && <section className={styles.paper}>
         <span className={styles.eyebrow}>DEINE BEIDEN WORTSCHATZSEITEN</span><h1 ref={heading} tabIndex={-1}>Wörter zum Nachschlagen</h1><p>Britisches Englisch · Bedeutung und Schreibweise gehören zusammen. Die zusätzlichen Formen „fought“ und die Themenüberschriften werden mitgeübt.</p>
