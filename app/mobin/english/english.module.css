@@ -65,6 +65,7 @@
 .dateModal h2 { margin: 10px 0 26px; font-family: Arial, Helvetica, sans-serif; font-size: clamp(34px, 5vw, 48px); letter-spacing: -.045em; }
 .dateRow { display: flex; align-items: center; gap: 18px; min-height: 100px; padding: 14px; border: 1px solid #b6c4ce; border-radius: 8px; color: #142b47; text-decoration: none; }
 .dateRow:hover { border-color: #255cb4; background: #f1f6fe; }
+.upcomingPractice { margin-top: 20px; background: #fffdf8; }
 .dateBlock { display: grid; place-items: center; width: 72px; height: 71px; flex: none; border-radius: 5px; background: #c4513c; color: white; }
 .dateBlock strong { font-family: Arial, Helvetica, sans-serif; font-size: 35px; line-height: 1; }.dateBlock small { font-size: 10px; font-weight: 950; }
 .dateRow > span:nth-child(2) { display: grid; gap: 6px; }.dateRow > span:nth-child(2) b { font-size: 16px; }.dateRow > span:nth-child(2) small { color: #52657b; font-size: 13px; }

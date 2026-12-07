@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { NOVEMBER_MODES as ALL_MODES, NOVEMBER_WORDS } from '@/lib/mobinEnglishNovember'
+import { IRREGULAR_MODES, IRREGULAR_VERB_COUNT } from '@/lib/mobinEnglishIrregular'
 import { isTypedAnswerCorrect } from '@/lib/mobinEnglish'
 import { readEnglishHistory, saveEnglishHistory } from '@/lib/mobinEnglishProgress'
 import { loadEnglishHistory, syncEnglishHistory } from '@/lib/mobinEnglishOnline'
@@ -14,7 +15,7 @@ import styles from './november.module.css'
 const NOVEMBER_MODES = ALL_MODES.filter(m => m.id.startsWith('nov18-quick-'))
 const newRun = (reviewIds) => ({ id: crypto.randomUUID(), startedAt: new Date().toISOString(), results: [], index: 0, draft: '', reviewOnly: Boolean(reviewIds), questionIds: reviewIds || [] })
 
-export default function NovemberClient() {
+export default function NovemberClient({ irregular = false }) {
   const [history, setHistory] = useState({})
   const latest = useRef({})
   const queue = useRef(null)
@@ -53,7 +54,8 @@ export default function NovemberClient() {
     return () => { alive = false; unbind() }
   }, [])
 
-  const mode = NOVEMBER_MODES.find(m => m.id === view)
+  const modes = irregular ? IRREGULAR_MODES : NOVEMBER_MODES
+  const mode = modes.find(m => m.id === view)
   const entry = mode ? history[mode.id] : null
   const run = entry?.run
   const questions = mode ? run?.reviewOnly ? mode.questions.filter(q => run.questionIds.includes(q.id)) : mode.questions : []
@@ -89,6 +91,8 @@ export default function NovemberClient() {
   }
   function submit(value) {
     if (!question || feedback || !value.trim()) return
+    const currentRun = latest.current[mode.id]?.run
+    if (currentRun?.id !== run.id || currentRun.results.length !== results.length) return
     const answer = { id: question.id, chosen: value.trim(), correct: isTypedAnswerCorrect(question, value) }
     const nextResults = [...results, answer]
     const last = nextResults.length === questions.length
@@ -106,16 +110,16 @@ export default function NovemberClient() {
   return <main className={base.shell} lang="de">
     <div className={base.page}>
       <nav className={base.topbar} aria-label="Navigation">
-        {view === 'home' ? <Link className={base.backLink} href="/mobin/fach/englisch">← English</Link> : <button className={styles.back} onClick={() => navigate('home')}>← Testvorbereitung</button>}
-        <span className={base.dateTicket}>18. NOVEMBER 2026</span>
+        {view === 'home' ? <Link className={base.backLink} href="/mobin/fach/englisch">← English</Link> : <button className={styles.back} onClick={() => navigate('home')}>{irregular ? '← Verbtraining' : '← Testvorbereitung'}</button>}
+        <span className={base.dateTicket}>{irregular ? '9. DEZEMBER 2026' : '18. NOVEMBER 2026'}</span>
       </nav>
       <p className={styles.sync} role="status">{saveStatus}</p>
       {view === 'home' && <>
         <header className={base.hero}>
-          <div className={base.heroCopy}><span className={base.heroEyebrow}>UNIT 2 · LONDON · KLASSE 6</span><h1>Ready for<br />your test<span>?</span></h1><p>Wortschatz, Rechtschreibung und Grammatik für den 18. November.</p></div>
+          <div className={base.heroCopy}>{irregular ? <><span className={base.heroEyebrow}>ENGLISCH · KLASSE 6</span><h1>Simple Past<span>.</span></h1><p>Unregelmäßige Verben für Mittwoch, den 9. Dezember, und die nächsten Vokabeltests.</p></> : <><span className={base.heroEyebrow}>UNIT 2 · LONDON · KLASSE 6</span><h1>Ready for<br />your test<span>?</span></h1><p>Wortschatz, Rechtschreibung und Grammatik für den 18. November.</p></>}</div>
           <div className={base.skyline} aria-hidden="true" />
         </header>
-        <section className={styles.section} aria-labelledby="tests-title"><h2 id="tests-title">Bereit für einen Probetest?</h2><p>Zwei gemischte Tests mit je 30 Fragen und ein mittelschwerer Rechtschreibtest mit 15 Fragen. Immer vier Antwortmöglichkeiten; die Auswertung erscheint am Ende.</p><div className={styles.testCards}>{NOVEMBER_MODES.filter(m => m.kind === 'test').map(m => <ModeCard key={m.id} mode={m} entry={history[m.id]} ready={ready} onOpen={() => openMode(m)} />)}</div></section>
+        <section className={styles.section} aria-labelledby="tests-title"><h2 id="tests-title">{irregular ? 'Unregelmäßige Verben üben' : 'Bereit für einen Probetest?'}</h2><p>{irregular ? `${IRREGULAR_VERB_COUNT} Verben aus beiden Lernblättern. Tippe das Simple Past in kurzen Runden und setze die Verben danach in Sätze ein.` : 'Zwei gemischte Tests mit je 30 Fragen und ein mittelschwerer Rechtschreibtest mit 15 Fragen. Immer vier Antwortmöglichkeiten; die Auswertung erscheint am Ende.'}</p><div className={styles.testCards}>{modes.map(m => <ModeCard key={m.id} mode={m} entry={history[m.id]} ready={ready} onOpen={() => openMode(m)} />)}</div></section>
       </>}
       {view === 'words' && <section className={styles.paper}>
         <span className={styles.eyebrow}>DEINE BEIDEN WORTSCHATZSEITEN</span><h1 ref={heading} tabIndex={-1}>Wörter zum Nachschlagen</h1><p>Britisches Englisch · Bedeutung und Schreibweise gehören zusammen. Die zusätzlichen Formen „fought“ und die Themenüberschriften werden mitgeübt.</p>
@@ -134,8 +138,8 @@ export default function NovemberClient() {
         <div className={styles.questionBody}><span className={styles.tag}>{question.group}</span><h1 ref={heading} tabIndex={-1}>{question.prompt}</h1>
           {question.options ? <div className={styles.options}>{question.options.map((option, optionIndex) => <button data-mobin-option={optionIndex + 1} aria-keyshortcuts={String(optionIndex + 1)} key={option} disabled={Boolean(feedback)} aria-pressed={feedback?.chosen === option} onClick={() => submit(option)}><b>{optionIndex + 1} · </b>{option}</button>)}</div> : <form onSubmit={event => {event.preventDefault(); submit(run.draft || '')}}>
             <label htmlFor="november-answer">Deine Antwort</label>
-            <input ref={input} id="november-answer" type="text" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} maxLength={500} disabled={Boolean(feedback)} value={feedback?.chosen ?? run.draft ?? ''} onChange={event => persist(mode.id, { ...entry, run: { ...run, draft: event.target.value } })} />
-            <p className={styles.hint}>Ohne Autokorrektur oder Rechtschreibhilfe. Satzzeichen am Satzende sind bei ganzen Sätzen optional.</p>
+            <input ref={input} id="november-answer" lang="en" type="text" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} maxLength={500} disabled={Boolean(feedback)} value={feedback?.chosen ?? run.draft ?? ''} onChange={event => persist(mode.id, { ...entry, run: { ...run, draft: event.target.value } })} />
+            <p className={styles.hint}>{irregular ? 'Tippe die Vergangenheitsform ohne „to“. Bei be kannst du in der Formenrunde was oder were eingeben.' : 'Ohne Autokorrektur oder Rechtschreibhilfe. Satzzeichen am Satzende sind bei ganzen Sätzen optional.'}</p>
             {!feedback && <button data-mobin-enter aria-keyshortcuts="Enter" className={styles.primary} disabled={!run.draft?.trim()}>{mode.kind === 'test' && !run.reviewOnly ? 'Antwort speichern →' : 'Antwort prüfen →'}</button>}
           </form>}
           {feedback && <div className={feedback.correct ? styles.correct : styles.incorrect} role="status"><strong>{feedback.correct ? 'Richtig!' : 'Noch nicht richtig.'}</strong><p>{question.explain}</p><button data-mobin-enter aria-keyshortcuts="Enter" className={styles.primary} onClick={() => persist(mode.id, { ...entry, run: { ...run, index: index + 1, draft: '' } })}>Nächste Frage →</button></div>}
@@ -145,7 +149,7 @@ export default function NovemberClient() {
         <span className={styles.eyebrow}>{run.reviewOnly ? 'FEHLERRUNDE ABGESCHLOSSEN' : `${mode.title.toUpperCase()} · ABGESCHLOSSEN`}</span>
         <h1 ref={heading} tabIndex={-1}>Geschafft<span className={styles.accent}>.</span></h1><p className={styles.score}>{results.filter(r => r.correct).length}<span> / {questions.length} richtig</span></p><p>{incorrect.length === 1 ? 'Eine Antwort kannst du gezielt wiederholen.' : incorrect.length ? `${incorrect.length} Antworten kannst du gezielt wiederholen.` : 'Alle Antworten richtig. Sehr gut!'}</p>
         <div className={styles.actions}>{incorrect.length > 0 && <button className={styles.primary} onClick={() => openMode(mode, true)}>Fehler wiederholen ({incorrect.length})</button>}<button className={styles.secondary} onClick={() => navigate('home')}>Zur Übersicht</button><button className={styles.secondary} onClick={() => openMode(mode, false, true)}>Neue Runde starten</button></div>
-        <h2>Deine Antworten</h2><div className={styles.answerList}>{results.map((r, i) => <details key={r.id} open={!r.correct}><summary><span className={r.correct ? styles.ok : styles.bad}>{r.correct ? '✓' : '×'}</span><span>{i + 1}. {questions[i].prompt}</span></summary><div><p><strong>Deine Antwort:</strong> {r.chosen}</p><p><strong>Lösung:</strong> {questions[i].answer}</p><p>{questions[i].explain}</p></div></details>)}</div>
+        <h2>Deine Antworten</h2><div className={styles.answerList}>{results.map((r, i) => <details key={r.id} open={!r.correct}><summary><span className={r.correct ? styles.ok : styles.bad}>{r.correct ? '✓' : '×'}</span><span>{i + 1}. {questions[i].prompt}</span></summary><div><p><strong>Deine Antwort:</strong> {r.chosen}</p><p><strong>Lösung:</strong> {irregular ? [questions[i].answer, ...questions[i].accept].join(' / ') : questions[i].answer}</p><p>{questions[i].explain}</p></div></details>)}</div>
       </section>}
     </div>
   </main>

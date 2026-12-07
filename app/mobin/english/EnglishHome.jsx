@@ -20,6 +20,11 @@ export default function EnglishHome() {
         <div className={styles.heroCopy}><span className={styles.heroEyebrow}>DEIN ENGLISCH-STUDIO</span><h1>English<span>.</span></h1><p>Wähle aus, wofür du lernen möchtest.</p></div>
         <div className={styles.skyline} aria-hidden="true" />
       </header>
+      <Link className={`${styles.dateRow} ${styles.upcomingPractice}`} href="/mobin/english/irregular-verbs">
+        <span className={styles.dateBlock}><strong>9</strong><small>DEZ 2026</small></span>
+        <span><b>Unregelmäßige Verben</b><small>Simple Past · Formen und Lückensätze</small></span>
+        <span className={styles.dateArrow} aria-hidden="true">→</span>
+      </Link>
       <div className={styles.sectionIntro}><h2>Was möchtest du üben?</h2><p>Bereich auswählen · Testtermin öffnen · Loslegen</p></div>
       <section className={styles.categorySection} aria-label="Englisch lernen">
         <button type="button" className={styles.categoryCard} onClick={() => setOpen('vocabulary')}>
