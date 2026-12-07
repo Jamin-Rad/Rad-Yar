@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { NOVEMBER_MODES as ALL_MODES, NOVEMBER_WORDS } from '@/lib/mobinEnglishNovember'
-import { IRREGULAR_MODES, IRREGULAR_VERB_COUNT } from '@/lib/mobinEnglishIrregular'
+import { IRREGULAR_MIXED, IRREGULAR_VERB_COUNT, irregularMixedQuestions, nextIrregularRound } from '@/lib/mobinEnglishIrregular'
 import { STATION3_MODES } from '@/lib/mobinEnglishStation3'
 import { isTypedAnswerCorrect } from '@/lib/mobinEnglish'
 import { readEnglishHistory, saveEnglishHistory } from '@/lib/mobinEnglishProgress'
@@ -14,7 +14,7 @@ import base from '../../english.module.css'
 import styles from './november.module.css'
 
 const NOVEMBER_MODES = ALL_MODES.filter(m => m.id.startsWith('nov18-quick-'))
-const newRun = (reviewIds) => ({ id: crypto.randomUUID(), startedAt: new Date().toISOString(), results: [], index: 0, draft: '', reviewOnly: Boolean(reviewIds), questionIds: reviewIds || [] })
+const newRun = (reviewIds, questionIds) => ({ id: crypto.randomUUID(), startedAt: new Date().toISOString(), results: [], index: 0, draft: '', reviewOnly: Boolean(reviewIds), questionIds: reviewIds || questionIds || [] })
 
 export default function NovemberClient({ irregular = false, station3 = false }) {
   const [history, setHistory] = useState({})
@@ -55,11 +55,12 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
     return () => { alive = false; unbind() }
   }, [])
 
-  const modes = station3 ? STATION3_MODES : irregular ? IRREGULAR_MODES : NOVEMBER_MODES
+  const modes = station3 ? STATION3_MODES : irregular ? [IRREGULAR_MIXED] : NOVEMBER_MODES
   const mode = modes.find(m => m.id === view)
   const entry = mode ? history[mode.id] : null
   const run = entry?.run
-  const questions = mode ? run?.reviewOnly ? mode.questions.filter(q => run.questionIds.includes(q.id)) : mode.questions : []
+  const questions = !mode ? [] : irregular ? irregularMixedQuestions(run?.questionIds, run?.reviewOnly) :
+    run?.reviewOnly ? mode.questions.filter(q => run.questionIds.includes(q.id)) : mode.questions
   const results = run?.results || []
   const index = run?.index || 0
   const finished = Boolean(run && questions.length && results.length === questions.length && index >= questions.length)
@@ -88,7 +89,10 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
   function openMode(m, review = false, restart = false) {
     const old = latest.current[m.id] || {}
     navigate(m.id)
-    if (review || restart || !old.run) persist(m.id, { ...old, run: newRun(review ? old.missedIds : null) })
+    if (review || restart || !old.run) {
+      const questionIds = irregular && !review ? nextIrregularRound(old.run?.questionIds) : undefined
+      persist(m.id, { ...old, run: newRun(review ? old.missedIds : null, questionIds) })
+    }
   }
   function submit(value) {
     if (!question || feedback || !value.trim()) return
@@ -97,7 +101,9 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
     const answer = { id: question.id, chosen: value.trim(), correct: isTypedAnswerCorrect(question, value) }
     const nextResults = [...results, answer]
     const last = nextResults.length === questions.length
-    const nextIndex = last || mode.kind === 'test' && !run.reviewOnly ? index + 1 : index
+    const instantFeedback = irregular || station3
+    const advance = !instantFeedback && (last || mode.kind === 'test' && !run.reviewOnly)
+    const nextIndex = advance ? index + 1 : index
     const next = { ...entry, run: { ...run, results: nextResults, index: nextIndex, draft: '' } }
     if (last) {
       const score = nextResults.filter(r => r.correct).length
@@ -125,9 +131,9 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
           <div className={base.skyline} aria-hidden="true" />
         </header>
         <section className={styles.section} aria-labelledby="tests-title">
-          <h2 id="tests-title">{irregular ? 'Unregelmäßige Verben üben' : 'Bereit für einen Probetest?'}</h2>
-          <p>{station3 ? 'Zwei Probetests mit je 30 Fragen und 15 Schreibaufgaben zu schwierigen Wörtern. Nach jeder Runde kannst du deine Fehler gezielt wiederholen.'
-            : irregular ? `${IRREGULAR_VERB_COUNT} Verben aus beiden Lernblättern. Tippe das Simple Past in kurzen Runden und setze die Verben danach in Sätze ein.`
+          <h2 id="tests-title">{station3 ? 'Übungen und Tests' : irregular ? 'Unregelmäßige Verben üben' : 'Bereit für einen Probetest?'}</h2>
+          <p>{station3 ? 'Drei Übungen mit je 15 Fragen und zwei schwierige Tests mit je 7 Auswahlfragen. Die Lösung zu jeder Antwort erscheint sofort.'
+            : irregular ? `${IRREGULAR_VERB_COUNT} Verben aus beiden Lernblättern. Jede Runde mischt zehn Formen und Lückensätze. Nach jeder Antwort erscheint sofort die Lösung.`
             : 'Zwei gemischte Tests mit je 30 Fragen und ein mittelschwerer Rechtschreibtest mit 15 Fragen. Immer vier Antwortmöglichkeiten; die Auswertung erscheint am Ende.'}</p>
           <div className={styles.testCards}>{modes.map(m => <ModeCard key={m.id} mode={m} entry={history[m.id]} ready={ready} onOpen={() => openMode(m)} />)}</div>
         </section>
@@ -153,7 +159,7 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
             <p className={styles.hint}>{irregular ? 'Tippe die Vergangenheitsform ohne „to“. Bei be kannst du in der Formenrunde was oder were eingeben.' : 'Ohne Autokorrektur oder Rechtschreibhilfe. Satzzeichen am Satzende sind bei ganzen Sätzen optional.'}</p>
             {!feedback && <button data-mobin-enter aria-keyshortcuts="Enter" className={styles.primary} disabled={!run.draft?.trim()}>{mode.kind === 'test' && !run.reviewOnly ? 'Antwort speichern →' : 'Antwort prüfen →'}</button>}
           </form>}
-          {feedback && <div className={feedback.correct ? styles.correct : styles.incorrect} role="status"><strong>{feedback.correct ? 'Richtig!' : 'Noch nicht richtig.'}</strong><p>{question.explain}</p><button data-mobin-enter aria-keyshortcuts="Enter" className={styles.primary} onClick={() => persist(mode.id, { ...entry, run: { ...run, index: index + 1, draft: '' } })}>Nächste Frage →</button></div>}
+          {feedback && <div className={feedback.correct ? styles.correct : styles.incorrect} role="status"><strong>{feedback.correct ? 'Richtig!' : 'Noch nicht richtig.'}</strong><p>{question.explain}</p><button data-mobin-enter aria-keyshortcuts="Enter" className={styles.primary} onClick={() => persist(mode.id, { ...entry, run: { ...run, index: index + 1, draft: '' } }, index + 1 === questions.length)}>{index + 1 === questions.length ? 'Ergebnis ansehen →' : 'Nächste Frage →'}</button></div>}
         </div>
       </section>}
       {mode && finished && <section className={styles.paper}>
@@ -168,6 +174,7 @@ export default function NovemberClient({ irregular = false, station3 = false }) 
 
 function ModeCard({ mode, entry, ready, onOpen }) {
   const answered = entry?.run?.results?.length || 0
-  const finished = entry?.run && answered === (entry.run.reviewOnly ? entry.run.questionIds.length : mode.questions.length) && entry.run.index >= answered
-  return <article className={styles.card}><span className={styles.eyebrow}>{mode.questions.length} AUFGABEN</span><h3>{mode.title}</h3><p>{mode.description}</p><div className={styles.cardBottom}><span>{finished ? `Letzte Runde: ${entry.run.results.filter(r => r.correct).length} / ${answered}` : answered ? `${answered} beantwortet · gespeichert` : 'Noch nicht begonnen'}</span><button disabled={!ready} onClick={onOpen}>{finished ? 'Ergebnis ansehen' : entry?.run ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></button></div></article>
+  const total = mode.roundSize ?? mode.questions.length
+  const finished = entry?.run && answered === (entry.run.reviewOnly ? entry.run.questionIds.length : total) && entry.run.index >= answered
+  return <article className={styles.card}><span className={styles.eyebrow}>{total} AUFGABEN</span><h3>{mode.title}</h3><p>{mode.description}</p><div className={styles.cardBottom}><span>{finished ? `Letzte Runde: ${entry.run.results.filter(r => r.correct).length} / ${answered}` : answered ? `${answered} beantwortet · gespeichert` : 'Noch nicht begonnen'}</span><button disabled={!ready} onClick={onOpen}>{finished ? 'Ergebnis ansehen' : entry?.run ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></button></div></article>
 }
