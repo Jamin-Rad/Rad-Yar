@@ -7,21 +7,20 @@ import { ANDARUN_WEB_APPS, getAndarunPwaMetadata } from '../lib/andarunWebApps.j
 test('three groups retain the active modules and expose finance destinations inline', () => {
   const items = ANDARUN_HOME_GROUPS.flatMap(group => group.items)
   assert.deepEqual(ANDARUN_HOME_GROUPS.map(group => group.title), ['Alltag', 'Lernen', 'Finanzen'])
-  assert.equal(items.length, 18)
-  assert.equal(new Set(items.map(item => item.title)).size, 18)
+  assert.equal(items.length, 15)
+  assert.equal(new Set(items.map(item => item.title)).size, 15)
   assert.deepEqual(items.filter(item => item.href).map(item => item.href).sort(), [
     '/andarun/routine', '/andarun/todo', '/andarun/termine', '/andarun/dienste', '/andarun/befundtimer',
-    '/andarun/medikamente', '/hamrah-e-salamat', '/andarun/deutsch', '/andarun/english', '/andarun/befunde', '/andarun/fallarchiv', '/andarun/test',
+    '/andarun/deutsch', '/andarun/befunde', '/andarun/fallarchiv', '/andarun/test',
     '/andarun/investments', '/andarun/finanz', '/andarun/urlaub', '/andarun/finanz/freunde', '/digitda',
   ].sort())
   assert.equal(items.some(item => item.action), false)
   assert.equal(items.some(item => /kaenguru|kang/i.test(item.href || item.title)), false)
 })
 
-test('module titles retain German labels and the Persian health companion brand', () => {
+test('module titles retain German labels', () => {
   const items = ANDARUN_HOME_GROUPS.flatMap(group => group.items)
-  assert.equal(items.filter(item => item.href !== '/hamrah-e-salamat').some(item => /[\u0600-\u06ff]|ToDos/.test(item.title)), false)
-  assert.deepEqual(items.find(item => item.href === '/hamrah-e-salamat'), { title: 'همراه سلامت', href: '/hamrah-e-salamat', icon: 'heart', lang: 'fa', prefetch: false })
+  assert.equal(items.some(item => /[\u0600-\u06ff]|ToDos/.test(item.title)), false)
   assert.deepEqual(items.filter(item => item.disabled), [{ title: 'Hilfe für Gefangene', icon: 'people', disabled: true }])
   assert.equal(items.some(item => item.href === '/andarun/finanz/gefangene'), false)
 })

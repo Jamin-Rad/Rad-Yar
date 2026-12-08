@@ -19,7 +19,6 @@
     "test:technik-contrast-hero": "node --import tsx scripts/test-technik-contrast-hero-render.mjs",
     "test:technik-pregnancy-p131": "node --import tsx scripts/test-technik-pregnancy-p131.mjs",
     "start": "next start",
-    "test:english": "node --import tsx --test app/andarun/english/courseEngine.test.mjs",
     "android:sync": "cap sync android",
     "android:apk": "cd android && ./gradlew assembleDebug",
     "test:resources": "node --test scripts/resource-usage.test.cjs"

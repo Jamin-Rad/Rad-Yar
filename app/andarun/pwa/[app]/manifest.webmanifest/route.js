@@ -15,7 +15,7 @@ export async function GET(_request, { params }) {
     return Response.json({ error: 'Unknown Andarun app' }, { status: 404 })
   }
 
-  const isPersian = ['gefangene', 'medikamente', 'freunde'].includes(appKey)
+  const isPersian = ['gefangene', 'freunde'].includes(appKey)
 
   return Response.json({
     id: app.startUrl,

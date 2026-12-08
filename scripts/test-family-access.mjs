@@ -25,7 +25,7 @@ test('logout removes owner access and empty secrets never match',()=>{
  assert.equal(sameFamilySession('secret',undefined),false)
 })
 test('menu contains only the existing family profile destinations',()=>{
- assert.deepEqual(FAMILY_SPACES.map(member=>member.href),['/fatima','/mobin','/mobina','/maman'])
- assert.equal(new Set(FAMILY_SPACES.map(member=>member.id)).size,4)
+ assert.deepEqual(FAMILY_SPACES.map(member=>member.href),['/fatima','/mobin','/mobina'])
+ assert.equal(new Set(FAMILY_SPACES.map(member=>member.id)).size,3)
  assert.ok(FAMILY_SPACES.every(member=>!member.href.includes('?')&&!member.href.includes('login')))
 })

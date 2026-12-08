@@ -5,12 +5,9 @@ export const ANDARUN_HOME_GROUPS = [
     { title: 'Termine', href: '/andarun/termine', icon: 'calendar' },
     { title: 'Dienste', href: '/andarun/dienste', icon: 'briefcase' },
     { title: 'Befundtimer', href: '/andarun/befundtimer', icon: 'timer' },
-    { title: 'Medikamente', href: '/andarun/medikamente', icon: 'pill' },
-    { title: 'همراه سلامت', href: '/hamrah-e-salamat', icon: 'heart', lang: 'fa', prefetch: false },
   ] },
   { id: 'lernen', title: 'Lernen', tone: 'blue', items: [
     { title: 'Deutsch', href: '/andarun/deutsch', icon: 'book' },
-    { title: 'English', href: '/andarun/english', icon: 'book' },
     { title: 'Fallsammlung', href: '/andarun/befunde', icon: 'file' },
     { title: 'Fallarchiv', href: '/andarun/fallarchiv', icon: 'file' },
     { title: 'Test', href: '/andarun/test', icon: 'test' },

@@ -12,7 +12,7 @@ const SECTIONS = [
   ['/andarun/routine', 'Routine'], ['/andarun/todo', 'ToDos'],
   ['/andarun/termine', 'Termine'], ['/andarun/deutsch', 'Deutsch'],
   ['/andarun/dienste', 'Dienste'],
-  ['/andarun/befundtimer', 'Befundtimer'], ['/andarun/befunde', 'Fallsammlung'], ['/andarun/medikamente', 'Medikamente'],
+  ['/andarun/befundtimer', 'Befundtimer'], ['/andarun/befunde', 'Fallsammlung'],
   ['/andarun/test2', 'Test 2'], ['/andarun/test', 'Test'],
 ]
 
@@ -21,7 +21,6 @@ const SURFACES = [
   ['/andarun/finanz/freunde', 'friends'],
   ['/andarun/finanz/gefangene', 'aid'],
   ['/andarun/finanz', 'finance'],
-  ['/andarun/medikamente', 'medication'],
   ['/andarun/urlaub', 'vacation'],
   ['/andarun/deutsch', 'german'],
   ['/andarun/dienste', 'work'],
@@ -35,8 +34,6 @@ export default function AndarunNav() {
   const pathname = usePathname() || ''
   // The learning preview belongs to RadYar and uses its original site navbar.
   if (matchesPath(pathname, '/andarun/test')) return null
-  // The English app provides its own navigation and return link.
-  if (matchesPath(pathname, '/andarun/english')) return null
   // The private case archive has its own navigation and return link.
   if (matchesPath(pathname, '/andarun/fallarchiv')) return null
   // To Do provides the same quiet navigation as the iPhone app.

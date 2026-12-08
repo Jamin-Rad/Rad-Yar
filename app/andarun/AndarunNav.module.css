@@ -41,9 +41,6 @@
 .navShell[data-surface='vacation'] {
   --header-bg: #f5f3ed; --header-ink: #07152d; --header-muted: #536174; --header-line: #d9d7d0; --header-accent: #2458ed; --header-width: 1380px; --header-gutter: 48px;
 }
-.navShell[data-surface='medication'] {
-  --header-bg: #fff; --header-ink: #102b4e; --header-muted: #4d6276; --header-line: #e9eeec; --header-accent: #27624f; --header-width: 1120px; --header-gutter: 52px;
-}
 .navShell[data-surface='finance'] {
   --header-bg: #fafaff; --header-ink: #182238; --header-muted: #737a96; --header-line: #e8e6f2; --header-accent: #7953b9; --header-width: 1600px; --header-gutter: 68px;
 }
