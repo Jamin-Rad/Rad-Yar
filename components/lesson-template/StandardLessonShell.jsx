@@ -400,7 +400,7 @@ function LessonShell({
           <button type="button" className={styles.allChapters} aria-pressed={showAll} onClick={() => { setShowAll(value => !value); setSummaryOpen(false) }}>
             {lang === 'fa' ? (showAll ? 'فقط فصل انتخاب‌شده' : 'نمایش همهٔ فصل‌ها') : lang === 'en' ? (showAll ? 'Selected chapter only' : 'Show all chapters') : (showAll ? 'Nur aktuelles Kapitel' : 'Alle Kapitel anzeigen')}
           </button>
-          <button type="button" className={styles.pathContinue} onClick={() => openSection(trackedSections[activeIndex]?.id || trackedIds[0])}>{lang === 'de' ? 'Weiterlernen' : labels.continue}<Icon name="arrow" /></button>
+          <button type="button" className={styles.pathContinue} onClick={advance} disabled={isAtLastTrackedSection}>{lang === 'de' ? 'Nächstes Kapitel' : lang === 'fa' ? 'فصل بعد' : 'Next chapter'}<Icon name="arrow" /></button>
         </> : <>
         <div className={styles.progressTrack} role="progressbar" aria-label={labels.progress} aria-valuemin={0} aria-valuemax={trackedIds.length} aria-valuenow={readSections.size}><i style={{ width: `${progress}%` }} /></div>
         <span><bdi dir="ltr">{readSections.size} / {trackedIds.length}</bdi> {labels.progress}</span>

@@ -319,7 +319,7 @@
   --wash: color-mix(in srgb,var(--lesson-accent) 8%,var(--paper));
   --key: color-mix(in srgb,var(--lesson-accent) 65%,var(--ink));
   display: grid;
-  grid-template-columns: auto minmax(max-content,1fr) minmax(0,540px) auto auto;
+  grid-template-columns: auto auto minmax(0,1fr) auto auto;
   align-items: center;
   gap: 14px;
   position: relative;
@@ -369,7 +369,7 @@
 .picker nav a { border-top: 1px solid var(--line); margin-top: 5px; border-radius: 0; }
 .picker nav :is(a,button[aria-pressed]) { color: var(--body); font-size: 13px; }
 .integratedPath :is(a,button):focus-visible { outline: 2px solid var(--key); outline-offset: -2px; }
-@media(max-width:680px) {
+@media(max-width:940px) {
   .integratedPath { grid-template-columns: auto 1fr auto; gap: 10px; padding: 12px; }
   .pathRing { width: 38px; height: 38px; }
   .pathRing bdi { width: 32px; height: 32px; font-size: 12px; }
@@ -381,8 +381,9 @@
 .integratedPath .allChapters { min-height: 42px; border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; background: var(--paper); }
 .picker nav button[data-read] { background: color-mix(in srgb,#598c68 12%,var(--paper)); }
 .pathToggle strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-@media(max-width:680px) { .integratedPath .allChapters { grid-row:3; grid-column:1/-1; } }
+@media(max-width:940px) { .integratedPath .allChapters { grid-row:3; grid-column:1/-1; } }
 .chapterHeading { display:flex; align-items:center; gap:14px; padding:16px 22px; margin:0; color:var(--ink); font:700 clamp(21px,2.3vw,31px)/1.2 var(--font-display,Georgia,serif); }
 .nextChapter { display:flex; align-items:center; gap:10px; margin:14px 0 0 auto; padding:11px 16px; border:0; border-radius:7px; color:white; background:var(--lesson-accent-strong); cursor:pointer; font:inherit; font-weight:650; }
 .nextChapter svg { width:18px; height:18px; }
 .picker nav button span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.integratedPath .pathContinue:disabled { opacity:.45; cursor:default; }
