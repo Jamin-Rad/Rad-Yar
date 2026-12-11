@@ -60,11 +60,6 @@
 .breadcrumb a { color: #f1e7ee; font-weight: 800; text-decoration: none; }
 .breadcrumb strong { color: #e5dfe8; font-weight: 700; }
 .author { color: #f1e7ee; font-family: var(--font-newsreader,Georgia,serif); font-size: 15px; font-weight: 700; white-space: nowrap; }
-.headerControls { display:flex; flex:none; align-items:center; gap:10px; }
-.themeToggle { display:grid; place-items:center; width:40px; height:40px; border:1px solid #827687; border-radius:50%; background:#261f2e; color:#fff; font:20px/1 system-ui,sans-serif; cursor:pointer; }
-.themeToggle:hover { background:#40334a; }
-.themeToggle:focus-visible { outline:2px solid #fff; outline-offset:3px; }
-@media print { .themeToggle { display:none; } }
 .hero { min-height: 260px; overflow: visible; position: relative; display: flex; align-items: center; padding-block: 24px 44px; }
 .heroCopy { min-width: 0; position: relative; z-index: 1; }
 .semanticHero { position: relative; }
@@ -137,6 +132,18 @@
 .page[data-lesson-shell='/thorax/kardio/arvc'] .toggleOpen::before { content:'−'; }
 .sectionBody { padding: 24px 24px 26px 82px; border-top: 1px solid var(--line); }
 .sectionBody[hidden] { display: none; }
+@media screen {
+  .page .sectionBody :where(table) :is(th,td) {
+    color: var(--ink);
+    background-color: var(--paper);
+    border-color: var(--line);
+  }
+  .page .sectionBody :where(table > thead) th {
+    color: var(--lesson-accent-strong);
+    background-color: var(--lesson-accent-soft);
+  }
+  .page .sectionBody :where(table) :is(th,td) a { color: var(--lesson-accent-strong); }
+}
 .readButton { order: 999; min-height: 48px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; border: 1px solid var(--lesson-accent-strong); border-radius: 8px; background: transparent; color: var(--lesson-accent-strong); font: 800 14px/1 var(--font-inter,system-ui,sans-serif); cursor: pointer; }
 .readButton svg { width: 20px; height: 20px; }
 .readButtonDone { background: var(--lesson-accent-strong); color: #fff; }

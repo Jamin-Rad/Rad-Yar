@@ -104,7 +104,7 @@ export default function IleusVolvulusPage() {
         <figure style={figureStyle}><img src="/abdomen/volvulus/sigmoid-ct-p78.png" alt={v.ctAlt} style={imageStyle} loading="lazy" /><figcaption style={captionStyle}>{v.ctCaption}</figcaption></figure>
         <h3>{v.reportTitle}</h3><ol>{v.report.map(item => <li key={item}>{item}</li>)}</ol>
         <div className={styles.callout}><strong>!</strong><p>{v.cave}</p></div>
-        <small>{v.source}</small><p><a href={v.reference} target="_blank" rel="noopener noreferrer">WSES consensus guidance (2023)</a> · <a href={v.reference2} target="_blank" rel="noopener noreferrer">ASCRS clinical practice guideline (2021)</a></p>
+        <p><a href={v.reference} target="_blank" rel="noopener noreferrer">WSES consensus guidance (2023)</a> · ASCRS clinical practice guideline (2021)</p>
       </section>
     </LessonReferenceShell>
   </main>

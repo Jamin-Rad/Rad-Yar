@@ -287,6 +287,17 @@
 :global(html[data-theme='dark']) .progressBar,
 :global(html[data-theme='dark']) .sidebar,
 :global(html[data-theme='dark']) .section { background: rgba(34,31,39,.94); }
+@media screen {
+  .page .sectionBody :where(table) :is(th,td) {
+    color: var(--ink);
+    background-color: var(--paper);
+    border-color: var(--line);
+  }
+  .page .sectionBody :where(table > thead) th {
+    color: var(--ink);
+    background-color: var(--plum-100);
+  }
+}
 :global(html[data-theme='dark']) .secondaryAction { border-color: #615669; background: #27222b; color: #f2e7f3; }
 :global(html[data-theme='dark']) .takeHomeJump { border-color: rgba(207,100,140,.42); background: linear-gradient(120deg,rgba(71,30,49,.9),rgba(47,28,43,.88)); color: #ffdce9; }
 :global(html[data-theme='dark']) .sectionHeader:hover { background: rgba(113,53,116,.14); }

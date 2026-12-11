@@ -55,7 +55,7 @@ export const WRIST_EXTENSOR_COMPARTMENTS_LESSON = {
         L('Die proximale Reihe liegt weiter proximal; in der dargestellten dorsalen Ansicht sind Scaphoideum, Lunatum und Triquetrum beschriftet.', 'The proximal row lies farther proximally; scaphoid, lunate and triquetrum are labelled in this dorsal view.', 'ردیف پروگزیمال در بالاتر قرار دارد؛ در نمای پشتی تصویر، اسکافوئید، لونیت و تری‌کوئتروم برچسب‌گذاری شده‌اند.'),
         L('Radius und Ulna liegen proximal des Radiokarpalgelenks, nicht direkt neben den Metakarpalia.', 'The radius and ulna lie proximal to the radiocarpal joint, not directly next to the metacarpals.', 'رادیوس و اولنا در سمت پروگزیمال مفصل رادیوکارپی قرار دارند و مستقیماً کنار متاکارپ‌ها نیستند.'),
       ],
-      source: L('MSK.pdf, PDF-S. 40 / Druck-S. 39.', 'MSK.pdf, PDF p. 40 / printed p. 39.', 'MSK.pdf، صفحهٔ PDF ۴۰ / چاپی ۳۹.'),
+      source: null,
     },
     {
       id: 'axial-orientation', icon: 'orientation',
@@ -76,7 +76,7 @@ export const WRIST_EXTENSOR_COMPARTMENTS_LESSON = {
         'MSK.pdf, PDF p.41 (printed p.40), axial MRI for compartment orientation. This is an anatomic map, not a pathology case.',
         'MSK.pdf، صفحهٔ PDF ۴۱ (چاپی ۴۰)، MRI محوری برای جهت‌یابی کمپارتمان‌ها. این تصویر نقشهٔ آناتومیک است، نه کیس پاتولوژیک.'
       ),
-      source: L('MSK.pdf, PDF-S. 41 / Druck-S. 40.', 'MSK.pdf, PDF p. 41 / printed p. 40.', 'MSK.pdf، صفحهٔ PDF ۴۱ / چاپی ۴۰.'),
+      source: null,
     },
     {
       id: 'tendon-map', icon: 'map',
@@ -150,7 +150,7 @@ export const WRIST_EXTENSOR_COMPARTMENTS_LESSON = {
     "fa": "EDC و EIP در کمپارتمان مرکزی و بزرگ‌تر IV قرار دارند، نه در شیار پشتی‌اولنار تک‌تاندونی توصیف‌شده."
   }
 ],
-      source: L('MSK.pdf, PDF-S. 41 / Druck-S. 40.', 'MSK.pdf, PDF p. 41 / printed p. 40.', 'MSK.pdf، صفحهٔ PDF ۴۱ / چاپی ۴۰.'),
+      source: null,
     },
   ],
   summary: [

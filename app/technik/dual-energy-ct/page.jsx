@@ -55,7 +55,7 @@ export default function DualEnergyCTPage() {
     >
       <LessonSection id={lesson.id} icon="spectrum" title={t(lesson.title)} bodyClassName={styles.body}>
         <p className={styles.lead}>{t(lesson.lead)}</p>
-        <p className={styles.pageRef}>{lang==='fa'?'صفحهٔ PDF: ۴۹–۵۰':lang==='en'?'PDF pages: 49–50':'PDF-Seiten: 49–50'}</p>
+        <p className={styles.pageRef}>{lang==='fa'?"":lang==='en'?"":""}</p>
         <div className={styles.tableWrap}>
           <table className={styles.table}><thead><tr><th>{t(L('Technik / Anwendung','Technique / application','روش / کاربرد'))}</th><th>{t(L('Was liefert sie – und was begrenzt sie?','What does it add—and what limits it?','چه چیزی می‌افزاید و چه محدودیتی دارد؟'))}</th></tr></thead>
             <tbody>{lesson.rows.map(([term,detail],index)=><tr key={index}><th scope="row">{t(term)}</th><td>{t(detail)}</td></tr>)}</tbody>

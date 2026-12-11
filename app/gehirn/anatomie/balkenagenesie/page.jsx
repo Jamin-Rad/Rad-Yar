@@ -70,7 +70,7 @@ export default function CallosalAgenesisPage() {
             <img src={`/educational/callosal/${frame.src}`} alt={`${value(frame.label, lang)}. ${value(frame.task, lang)}`} />
             <figcaption><strong>{value(frame.label, lang)}</strong><span>{value(frame.task, lang)}</span></figcaption>
           </figure>)}</div>
-          <p className={styles.gallerySource}>{lang === 'fa' ? 'منبع: Gehirn.pdf، ص. ۸۶؛ تصویرها در PDF با rID 10662 مشخص شده‌اند. شناسنامه و محدودیت انتساب در بخش منابع آمده است.' : lang === 'en' ? 'Source: Gehirn.pdf, p. 86; the image set is marked rID 10662 in the PDF. Attribution limits are documented in the sources.' : 'Quelle: Gehirn.pdf, S. 86; der Bildsatz ist dort mit rID 10662 gekennzeichnet. Grenzen der Zuordnung sind bei den Quellen dokumentiert.'}</p>
+          <p className={styles.gallerySource}>{lang === 'fa' ? "۸۶ شناسنامه و محدودیت انتساب در بخش منابع آمده است." : lang === 'en' ? "Attribution limits are documented in the sources." : "der Bildsatz ist dort mit rID 10662 gekennzeichnet. Grenzen der Zuordnung sind bei den Quellen dokumentiert."}</p>
         </figure> : null}
         {index === lesson.chapters.length - 1 ? <><aside className={styles.note}><strong>{lang === 'fa' ? 'دامنه و محدودیت منبع' : lang === 'en' ? 'Source scope' : 'Quellenumfang'}</strong><p>{text.scope}</p><p>{text.conflict}</p><p>{text.note}</p><p>{value(lesson.media, lang)}</p></aside><SelfCheck lang={lang} /></> : null}
       </LessonSection>)}

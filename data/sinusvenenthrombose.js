@@ -181,7 +181,7 @@ export const SVT_SOURCES = [
   {
     href: 'https://professional.heart.org/en/guidelines-statements/diagnosis-and-management-of-cerebral-venous-thrombosis-a-scientific-statementstr0000000000000456',
     label: L('AHA/ASA: Diagnosis and Management of Cerebral Venous Thrombosis (2024)', 'AHA/ASA: Diagnosis and Management of Cerebral Venous Thrombosis (2024)', 'AHA/ASA: تشخیص و مدیریت ترومبوز وریدی مغز (۲۰۲۴)'),
-    note: L('Ergänzender Kontext zu Diagnose und Management; Inhalte über PDF S. 39–40 hinaus werden diesen Seiten nicht zugeschrieben.', 'Supplemental context for diagnosis and management; material beyond PDF pp.39–40 is not attributed to those pages.', 'منبع تکمیلی برای تشخیص و مدیریت؛ مطالب فراتر از صفحات ۳۹–۴۰ PDF به آن صفحات نسبت داده نمی‌شوند.'),
+    note: L('Ergänzender Kontext zu Diagnose und Management.', 'Supplemental context for diagnosis and management.', 'منبع تکمیلی برای تشخیص و مدیریت.'),
   },
   {
     href: 'https://academic.oup.com/esj/article/2/3/195/8275513',

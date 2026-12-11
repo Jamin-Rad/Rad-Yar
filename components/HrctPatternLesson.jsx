@@ -40,7 +40,7 @@ function ImageCard({ image, lang, copy }) {
       <span>{caption}</span>
       {(source || image.radiopaediaUrl) && <details className={localStyles.imageSource}>
         <summary>{copy.provenance}</summary>
-        {source && <p>{copy.pdf} {source.page} ({copy.printed} {source.printedPage}); {copy.case} {source.radiopaediaId}. {copy.provenanceNote}</p>}
+        {source?.radiopaediaId && <p>{copy.case} {source.radiopaediaId}.</p>}
         {image.radiopaediaUrl && <a href={image.radiopaediaUrl} target="_blank" rel="noopener noreferrer">{copy.source} ↗</a>}
       </details>}
     </figcaption>

@@ -366,7 +366,7 @@ export default function KavernomPage() {
 
       <footer className={styles.infoCard}>
         <h2>{c({ de:'Quellen und Vertiefung', en:'Sources and further reading', fa:'منابع و مطالعهٔ بیشتر' })}</h2>
-        <p>{c({ de:'Dr. Zia: Gehirn.pdf, PDF-Seiten 31–32.', en:'Dr. Zia: Gehirn.pdf, PDF pages 31–32.', fa:'دکتر ضیا: Gehirn.pdf، صفحات PDF ۳۱–۳۲.' })}</p>
+
         <ul>
           <li><a href="https://doi.org/10.1227/neu.0000000000003459" target="_blank" rel="noreferrer">Akers et al. — CCM consensus update (2025 online)</a></li>
           <li><a href="https://doi.org/10.1016/S1474-4422(15)00303-8" target="_blank" rel="noreferrer">Horne et al. — Untreated clinical course (2016)</a></li>

@@ -77,7 +77,7 @@ export default function CTBasicsPage() {
     sources={<LessonSources title={t(labels.sources)} items={sources}/>}
   >
     {CT_BASICS_SECTIONS.map(section=><LessonSection key={section.id} id={section.id} icon={section.id==='ct-grundprinzip-aufbau'?'ct':'spiral'} title={t(section.title)} bodyClassName={styles.body}>
-      <p className={styles.lead}>{t(section.lead)}</p><p className={styles.pageRef}>{lang==='fa'?`صفحه‌های PDF: ${section.pages.replace('44','۴۴').replace('45','۴۵').replace('46','۴۶').replace('47','۴۷').replace('48','۴۸')}`:lang==='en'?`PDF pages: ${section.pages}`:`PDF-Seiten: ${section.pages}`}</p>
+      <p className={styles.lead}>{t(section.lead)}</p>
       <div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>{t(L('Baustein','Component','بخش'))}</th><th>{t(L('Funktion / Bedeutung','Function / meaning','کارکرد / معنا'))}</th></tr></thead><tbody>{section.rows.map(([term,detail],index)=><tr key={index}><th scope="row">{t(term)}</th><td>{t(detail)}</td></tr>)}</tbody></table></div>
       <figure className={styles.figure}><img src={section.visual.src} alt={t(section.visual.alt)} loading="lazy"/><figcaption>{t(section.visual.caption)}</figcaption><p>{t(section.visual.legend)}</p></figure>
       <aside className={styles.note}><strong>{t(L('Einordnung','Interpretation','توضیح'))}</strong><p>{t(section.note)}</p></aside>

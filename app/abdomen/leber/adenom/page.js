@@ -93,9 +93,8 @@ const C = {
     "clinicalTitle": "Klinische Faktoren verändern die Konsequenz",
     "clinical": "Die ältere Managementgrafik im PDF wird nicht als aktuelle Empfehlung übernommen. Die ACG-Leitlinie 2024 ordnet die Entscheidung nach Geschlecht, Größe, Wachstum, Subtyp, Malignitätsmerkmalen und Schwangerschaft: Bei Frauen mit asymptomatischen Läsionen <5 cm werden Hormonabsetzen, Gewichtsreduktion falls angezeigt und kontrastverstärkte Kontrollen alle 6 Monate für 2 Jahre, danach jährlich, vorgeschlagen. Bei Frauen mit Läsionen ≥5 cm sind zunächst 6–12 Monate Beobachtung und Risikofaktor-Anpassung vertretbar, sofern keine bildgebenden Malignitätsmerkmale vorliegen und kein β-Catenin-aktivierter Subtyp bekannt ist; bei Malignitätsverdacht soll sofort behandelt werden. Bleibt die Läsion danach ≥5 cm, soll eine definitive Behandlung erfolgen. β-Catenin-mutierte Adenome sollen unabhängig von der Größe reseziert werden; bei Männern soll eine Resektion unabhängig von der Größe erwogen werden. In der Schwangerschaft wird eine regelmäßige Überwachung empfohlen; bei Wachstum auf >6,5 cm oder hohem Rupturrisiko soll die Läsion behandelt werden. Das ist ein Lernüberblick und keine individuelle Therapieanweisung.",
     "sourcesTitle": "Quellen und Bildherkunft",
-    "source": "Bildgebungsmerkmale: Abdomen.pdf, physische Seiten 16–18. Aktuelle diagnostische und klinische Einordnung: ACG Clinical Guideline: Focal Liver Lesions (2024).",
+    "source": "Aktuelle diagnostische und klinische Einordnung: ACG Clinical Guideline: Focal Liver Lesions (2024).",
     "guideline": "ACG-Leitlinie 2024 öffnen",
-    "imageProvenance": "Bild aus dem vom Nutzer bereitgestellten Abdomen.pdf, physische Seite 17. Beitragende/Autorenschaft im PDF nicht ausgewiesen; Wiederverwendung im RadYar durch den Nutzer ausdrücklich genehmigt.",
     "check": {
       "question": "Welches dynamische Muster ist bei einem HCA mit extrazellulärem Kontrastmittel häufig?",
       "options": [
@@ -200,9 +199,8 @@ const C = {
     "clinicalTitle": "Clinical factors change management",
     "clinical": "The older management diagram in the PDF is not carried forward as current advice. The 2024 ACG guideline frames decisions by sex, size, growth, subtype, malignant features and pregnancy: for women with asymptomatic lesions <5 cm, it suggests stopping exogenous hormones, weight reduction when appropriate and contrast-enhanced surveillance every 6 months for 2 years, then annually. For women with lesions ≥5 cm, 6–12 months of observation and risk-factor modification may be considered when there are no imaging features concerning for malignancy and no known β-catenin-activated subtype; concerning features call for immediate treatment. Definitive treatment should be pursued if size remains ≥5 cm. β-catenin-mutated adenomas should be resected regardless of size; resection should be considered for men regardless of size. During pregnancy, regular monitoring is recommended; if the lesion grows beyond 6.5 cm or has high-risk features for rupture, it should be treated. This is an educational overview, not individual treatment advice.",
     "sourcesTitle": "Sources and image provenance",
-    "source": "Imaging features: Abdomen.pdf, physical pages 16–18. Current diagnostic and clinical context: ACG Clinical Guideline: Focal Liver Lesions (2024).",
+    "source": "Current diagnostic and clinical context: ACG Clinical Guideline: Focal Liver Lesions (2024).",
     "guideline": "Open the 2024 ACG guideline",
-    "imageProvenance": "Image from the user-supplied Abdomen.pdf, physical page 17. The PDF does not identify the contributor/author; the user explicitly authorised its reuse in RadYar.",
     "check": {
       "question": "Which dynamic pattern is common in HCA with an extracellular contrast agent?",
       "options": [
@@ -307,9 +305,8 @@ const C = {
     "clinicalTitle": "عوامل بالینی بر پیامد اثر می‌گذارند",
     "clinical": "نمودار مدیریت قدیمی PDF به‌عنوان توصیه جاری منتقل نشده است. راهنمای ACG سال ۲۰۲۴ تصمیم را بر اساس جنس، اندازه، رشد، زیرگروه، نشانه‌های بدخیمی و بارداری تنظیم می‌کند: برای زنان با ضایعات بدون علامت و کوچک‌تر از ۵ سانتی‌متر، قطع هورمون، کاهش وزن در صورت لزوم و پایش با تصویربرداری تزریقی هر ۶ ماه به‌مدت ۲ سال و سپس سالانه پیشنهاد می‌شود. برای زنان با ضایعات ۵ سانتی‌متر یا بزرگ‌تر، در نبود نشانهٔ تصویری بدخیمی و زیرگروه شناخته‌شدهٔ فعال‌شده با β-catenin، مشاهدهٔ ۶ تا ۱۲ماهه همراه با اصلاح عوامل خطر قابل‌بررسی است؛ وجود نشانهٔ بدخیمی نیازمند درمان فوری است. اگر ضایعه پس از مشاهده همچنان حداقل ۵ سانتی‌متر باشد، درمان قطعی باید پیگیری شود. آدنوم‌های جهش‌یافتهٔ β-catenin باید مستقل از اندازه برداشته شوند؛ برای مردان نیز رزکسیون مستقل از اندازه باید مدنظر باشد. در بارداری پایش منظم توصیه می‌شود و در صورت رشد بیش از ۶٫۵ سانتی‌متر یا وجود ویژگی‌های پرخطر پارگی، ضایعه باید درمان شود. این مرور آموزشی است، نه توصیه درمانی فردی.",
     "sourcesTitle": "منابع و منشأ تصویر",
-    "source": "ویژگی‌های تصویری: Abdomen.pdf، صفحات فیزیکی ۱۶ تا ۱۸. چارچوب تشخیصی و بالینی جاری: راهنمای بالینی ACG درباره ضایعات کانونی کبد (۲۰۲۴).",
+    "source": "چارچوب تشخیصی و بالینی جاری: راهنمای بالینی ACG درباره ضایعات کانونی کبد (۲۰۲۴).",
     "guideline": "بازکردن راهنمای ACG سال ۲۰۲۴",
-    "imageProvenance": "تصویر از Abdomen.pdf ارائه‌شده توسط کاربر، صفحهٔ فیزیکی ۱۷. نام مشارکت‌کننده/نویسنده در PDF ذکر نشده است؛ کاربر استفاده مجدد از تصویر در رادیار را صریحاً مجاز دانسته است.",
     "check": {
       "question": "کدام الگوی دینامیک در HCA با مادهٔ حاجب خارج‌سلولی شایع است؟",
       "options": [
@@ -360,7 +357,7 @@ export default function HepaticAdenomaPage() {
       </section>
       <section className={styles.section}><h3>{c.ddTitle}</h3><p>{c.dd}</p></section>
       <section className={styles.callout}><h3>{c.clinicalTitle}</h3><p>{c.clinical}</p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">{c.guideline}</a></section>
-      <section className={styles.sources}><h3>{c.sourcesTitle}</h3><p>{c.source}</p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">{c.guideline}</a><p>{c.imageProvenance}</p></section>
+      <section className={styles.sources}><h3>{c.sourcesTitle}</h3><p>{c.source}</p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">{c.guideline}</a></section>
     </main>
   </LessonReferenceShell>
 }

@@ -75,7 +75,7 @@ export const DISSECTION_LESSON = {
     sourceNote: L('Leitlinienkontext für die Stent- und Antithrombotikaussagen:', 'Guideline context for stenting and antithrombotic statements:', 'مبنای راهنماهای بالینی برای مطالب استنت‌گذاری و درمان ضدترومبوتیک:'),
     references: [
       { label: L('AHA Scientific Statement (2024)', 'AHA Scientific Statement (2024)', 'بیانیهٔ علمی AHA (۲۰۲۴)'), href: 'https://www.ahajournals.org/doi/10.1161/STR.0000000000000457' },
-      { label: L('ESO-Leitlinie (2021)', 'ESO guideline (2021)', 'راهنمای ESO (۲۰۲۱)'), href: 'https://eso-stroke.org/wp-content/uploads/ESO_Dissection_Guideline_03092021.pdf' },
+
     ],
     cave: L('Intrakranielle und extrakranielle Dissektion sind therapeutisch nicht gleichzusetzen: Das SAB-Risiko verändert die Risiko-Nutzen-Abwägung antithrombotischer Behandlung.', 'Intracranial and extracranial dissections are not therapeutically equivalent: SAH risk changes the antithrombotic risk-benefit balance.', 'دیسکسیون داخل و خارج جمجمه از نظر درمان یکسان نیستند؛ خطر SAH موازنه سود و زیان درمان ضدترومبوتیک را تغییر می‌دهد.'),
   },

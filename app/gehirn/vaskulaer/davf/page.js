@@ -267,7 +267,7 @@ export default function DavfPage() {
 
           <footer>
             <h2>{c({ de: 'Quellen', en: 'Sources', fa: 'منابع' })}</h2>
-            <ul>{DAVF_LESSON.sources.map((source, index) => <li key={index}>{source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> : c({ de: 'Gehirn.pdf · PDF-Seiten 35–36 (gedruckt 34–35)', en: 'Gehirn.pdf · PDF pages 35–36 (printed 34–35)', fa: 'Gehirn.pdf · صفحات ۳۵–۳۶ PDF (شمارهٔ چاپی ۳۴–۳۵)' })}</li>)}</ul>
+            <ul>{DAVF_LESSON.sources.filter(source => source.url).map((source, index) => <li key={index}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>
           </footer>
 
           <div className={styles.readBarBottom}>

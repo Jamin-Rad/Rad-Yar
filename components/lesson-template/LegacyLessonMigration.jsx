@@ -6,6 +6,7 @@ import styles from './LegacyLessonMigration.module.css'
 import LessonHero from '@/components/LessonHero'
 import LessonTakeHome from '@/components/LessonTakeHome'
 import LessonKeyPoints from '@/components/LessonKeyPoints'
+import { isLessonPdfLink } from '@/lib/lessonSourceText'
 
 const COPY = {
   de: { contents:'Inhalte', path:'Lernpfad', progress:'gelesen', continue:'Weiterlernen', close:'Schließen', complete:'Abschnitt als gelesen markieren', completed:'Als gelesen markiert', completeLesson:'Ganze Lektion als gelesen markieren', lessonCompleted:'Ganze Lektion gelesen', takeHome:'Take Home Message', quiz:'Wissen prüfen', cards:'Karteikarten', source:'Quellen' },
@@ -158,6 +159,7 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
     if(node.props.migrationReadControl || Object.hasOwn(node.props,'data-migration-read-control') || /readControl|readBar/.test(node.props.className||'')) {if(!readControls.length)readControls.push(node);return false}
     if(/visualIntro|pillarLab|questionLab/.test(node.props.className||'')) {retainedIntro.push(node);return false}
     if(node.type==='section' && /source|reference|further-reading/i.test(node.props['aria-labelledby']||'')) {footers.push(node);return false}
+    if(isLessonPdfLink(node.props.href)) return false
     if(/^https?:/.test(node.props.href||'')) {footers.push(node);return false}
     if(node.type==='p' && first(node.props.children,e=>/^https?:/.test(e.props.href||''))) {footers.push(node);return false}
     if(node.type==='details' && /source|reference/i.test(node.props.className||'')) {footers.push(node);return false}

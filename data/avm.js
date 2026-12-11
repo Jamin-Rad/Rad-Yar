@@ -936,7 +936,7 @@ export const AVM_LESSON = {
   ],
   "references": [
     {
-      "label": "Gehirn.pdf · 37–38",
+      "label": "",
       "url": null
     },
     {

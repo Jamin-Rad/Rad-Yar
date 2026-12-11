@@ -113,7 +113,7 @@ const references = [
   { label: 'Cardiac MR assessment of microvascular obstruction', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4651190/' },
   { label: 'CMR imaging for assessment of cardiac thrombus', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3782319/' },
   { label: 'Clinical CMR patterns in cardiomyopathies', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9902331/' },
-  { label: 'SCMR: standardized CMR image interpretation and post-processing', href: 'https://events.scmr.org/wp-content/uploads/2024/08/Post-processing.pdf' },
+
 ]
 
 const lessonSections = [...sections, { id: 'decision', number: '08', title: copy.rule }, { id: 'sources', number: '09', title: copy.sources }]

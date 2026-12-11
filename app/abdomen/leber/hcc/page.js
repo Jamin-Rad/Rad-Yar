@@ -890,7 +890,7 @@ export default function HccPage() {
             <Callout type="cave" label={copy.caveLabel}>{copy.mri.cave}</Callout>
             <Callout label={copy.keyLabel}>{copy.mri.key}</Callout>
             <TopicAssessment question={hccPhaseCheck[lang] || hccPhaseCheck.de} topic="hcc" lang={lang} returnTo="/abdomen/leber/hcc#mrt" fach="abdomen" />
-            <p className={styles.source}><a href="https://geiselmed.dartmouth.edu/radiology/wp-content/uploads/sites/47/2019/04/LI-RADS_Core.pdf" target="_blank" rel="noopener noreferrer">ACR CT/MRI LI-RADS v2018 · 20–21, 24</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20663969/" target="_blank" rel="noopener noreferrer">Kitao et al. 2010 · OATP8</a></p>
+            <p className={styles.source}><span>ACR CT/MRI LI-RADS v2018 · 20–21, 24</span> · <a href="https://pubmed.ncbi.nlm.nih.gov/20663969/" target="_blank" rel="noopener noreferrer">Kitao et al. 2010 · OATP8</a></p>
           </Section>
           <Section id="infiltrativ" title={copy.infiltrative.title} lead={copy.infiltrative.lead} migrationChapter>
             <Table headers={copy.infiltrative.headers} rows={copy.infiltrative.rows} />
@@ -907,7 +907,7 @@ export default function HccPage() {
           </Section>
           <Section id="therapieplanung" title={HCC_PLANNING.title[lang]} lead={HCC_PLANNING.intro[lang]} migrationChapter>
             <div className={styles.cardsGrid}>{HCC_PLANNING.rows.map(([title, text], i) => <div className={styles.infoCard} key={i}><h3>{title[lang]}</h3><p>{text[lang]}</p></div>)}</div>
-            <p>{HCC_PLANNING.note[lang]}</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10663390/" target="_blank" rel="noopener noreferrer">AASLD2023</a> · <a href="https://easlcampus.eu/sites/default/files/2025-02/EASL_CPG_Management_HCC.pdf" target="_blank" rel="noopener noreferrer">EASL2025</a></p>
+            <p>{HCC_PLANNING.note[lang]}</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10663390/" target="_blank" rel="noopener noreferrer">AASLD2023</a> · <span>EASL2025</span></p>
             <Link href={withLang('/abdomen/leber/fibrolamellaeres-karzinom')}>{({de:'Eigenständige Lektion: Fibrolamelläres Karzinom',en:'Separate lesson: fibrolamellar carcinoma',fa:'درس جداگانه: کارسینوم فیبرولاملار'})[lang]}</Link>
           </Section>
           <Section id="takehome" title={copy.takehome.title} lead={copy.takehome.lead} migrationChapter>

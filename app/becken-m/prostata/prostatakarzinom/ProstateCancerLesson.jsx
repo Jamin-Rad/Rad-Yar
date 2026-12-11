@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { LessonActionIcon, LessonThemeToggle } from '@/components/lesson-template/StandardLessonShell'
+import { LessonActionIcon } from '@/components/lesson-template/StandardLessonShell'
 import { LessonChapterIcon } from '@/components/lesson-template/LegacyLessonMigration'
+import { isLessonPdfLink } from '@/lib/lessonSourceText'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress'
@@ -46,6 +47,7 @@ function Check() {
 function SourceLinks({ ids, lang }) {
   return <div className={styles.citations}><span>{pick(COPY.sources, lang)}:</span>{ids.map(id => {
     const source = PROSTATE_SOURCES.find(s => s.id === id)
+    if (isLessonPdfLink(source.url)) return <span key={id} lang="en" dir="ltr">{source.title}</span>
     return <a key={id} href={source.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">{source.title}</a>
   })}</div>
 }
@@ -91,7 +93,7 @@ function LessonContent({ section, lang, withLang }) {
   const c = value => pick(value, lang)
   if (section.kind === 'training') return <><CasePractice lang={lang} /><MiniQuiz lang={lang} /></>
   if (section.kind === 'take-home') return <ol className={styles.takeHome}>{section.points.map((point, i) => <li key={i}><span>{String(i + 1).padStart(2, '0')}</span><strong>{c(point)}</strong></li>)}</ol>
-  if (section.kind === 'sources') return <><p className={styles.lead}>{c(L('Stand der Quellenprüfung: 2. November 2026. Die Jahreszahl der jeweiligen Leitlinie bleibt sichtbar; ein neues Abrufdatum bedeutet keine neue Leitlinienversion. Protokoll und Fallbeispiele sind eine didaktische Synthese, kein validierter Entscheidungsrechner.', 'Sources checked on 2 November 2026. Each guideline retains its publication year; a new access date does not imply a new edition. The protocol and cases are educational synthesis, not a validated decision calculator.', 'منابع در ۲ نوامبر ۲۰۲۶ بررسی شدند. سال انتشار هر راهنما مشخص است؛ تاریخ بازبینی جدید به معنی نسخه جدید راهنما نیست. پروتکل و کیس‌ها جمع‌بندی آموزشی‌اند، نه ابزار تصمیم‌گیری اعتبارسنجی‌شده.'))}</p><ol className={styles.sourceList}>{PROSTATE_SOURCES.map(source => <li key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">{source.title}<Arrow /></a><p>{c(source.note)}</p></li>)}</ol></>
+  if (section.kind === 'sources') return <><p className={styles.lead}>{c(L('Stand der Quellenprüfung: 2. November 2026. Die Jahreszahl der jeweiligen Leitlinie bleibt sichtbar; ein neues Abrufdatum bedeutet keine neue Leitlinienversion. Protokoll und Fallbeispiele sind eine didaktische Synthese, kein validierter Entscheidungsrechner.', 'Sources checked on 2 November 2026. Each guideline retains its publication year; a new access date does not imply a new edition. The protocol and cases are educational synthesis, not a validated decision calculator.', 'منابع در ۲ نوامبر ۲۰۲۶ بررسی شدند. سال انتشار هر راهنما مشخص است؛ تاریخ بازبینی جدید به معنی نسخه جدید راهنما نیست. پروتکل و کیس‌ها جمع‌بندی آموزشی‌اند، نه ابزار تصمیم‌گیری اعتبارسنجی‌شده.'))}</p><ol className={styles.sourceList}>{PROSTATE_SOURCES.map(source => <li key={source.id}>{isLessonPdfLink(source.url) ? <span lang="en" dir="ltr">{source.title}</span> : <a href={source.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">{source.title}<Arrow /></a>}<p>{c(source.note)}</p></li>)}</ol></>
   return <>
     {section.lead ? <p className={styles.lead}>{c(section.lead)}</p> : null}
     {section.id === 'grundlagen' ? <div className={styles.goals}><h3>{c(COPY.goalsTitle)}</h3><ul>{COPY.goals.map((g, i) => <li key={i}>{c(g)}</li>)}</ul></div> : null}
@@ -146,7 +148,7 @@ export default function ProstateCancerLesson() {
   return <main className={styles.page} data-lesson-progress-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
     <div className={styles.shell}>
       <header className={styles.header}>
-        <nav className={styles.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/becken-m')}>{c(COPY.head)}</Link><span>/</span><span>{c(COPY.chapter)}</span><span>/</span><strong>{c(PROSTATE_TITLE)}</strong><LessonThemeToggle lang={lang}/></nav>
+        <nav className={styles.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/becken-m')}>{c(COPY.head)}</Link><span>/</span><span>{c(COPY.chapter)}</span><span>/</span><strong>{c(PROSTATE_TITLE)}</strong></nav>
         <div className={styles.hero}>
           <div className={styles.heroCopy}><p className={styles.eyebrow}>{c(COPY.eyebrow)}</p><h1>{c(PROSTATE_TITLE)}</h1><p className={styles.subtitle}>{c(COPY.subtitle)}</p><div className={styles.actions}><Link className={styles.primaryButton} href={withLang(`/ueben/quiz?fach=becken-m&n=12&themen=prostatakarzinom&from=${encodeURIComponent(withLang(PROSTATE_PATH))}`)}><LessonActionIcon name="quiz" />{c(COPY.mcq)}</Link><Link className={styles.secondaryButton} href={withLang(`/flashcards/prostatakarzinom?from=${encodeURIComponent(withLang(PROSTATE_PATH))}`)}><LessonActionIcon name="cards" />{c(COPY.cards)}</Link></div><div className={styles.meta}><span>{c(COPY.duration)}</span><span>{c(COPY.updated)}</span></div></div>
         </div>

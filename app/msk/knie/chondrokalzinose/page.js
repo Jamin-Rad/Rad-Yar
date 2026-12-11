@@ -53,7 +53,7 @@ export default function ChondrokalzinosePage() {
     {id:'take-home',label:ui.summary,icon:'summary',emphasis:true},
   ],[ui])
   const refs=[
-    {tag:'MSK.pdf · PDF p. 56 / printed p. 55',title:'Source image · rID 22147',citation:c(lesson.radiograph.caption)},
+    {tag:"",title:'Source image · rID 22147',citation:c(lesson.radiograph.caption)},
     {tag:'EULAR · 2023',title:'Imaging recommendations for crystal-induced arthropathies',href:'https://pmc.ncbi.nlm.nih.gov/articles/PMC11103298/',citation:c(L('Leitlinienquelle zur Einordnung von Röntgen, Ultraschall und klinischem Kontext.','Guideline reference for radiography, ultrasound and clinical context.','منبع راهنما برای رادیوگرافی، سونوگرافی و زمینهٔ بالینی.'))},
     {tag:'AJR · 2001;177(4):905–909 · PMID 11566703',title:'Kaushik et al. · Effect of chondrocalcinosis on the MR imaging of knee menisci',href:'https://doi.org/10.2214/ajr.177.4.1770905',citation:c(L('Primärstudie zum Einfluss der Chondrokalzinose auf die MRT-Beurteilung von Meniskusrissen.','Primary study on the effect of chondrocalcinosis on MRI assessment of meniscal tears.','مطالعهٔ اولیه دربارهٔ تأثیر کندروکلسی‌نوز بر ارزیابی پارگی منیسک در MRI.'))},
     {tag:'AJR · 2002',title:'Resnick & Kang · The Meniscus: Recent Advances in MR Imaging of the Knee',href:'https://doi.org/10.2214/ajr.179.5.1791115',citation:c(L('Übersichtsarbeit zu MRT-Signal und Meniskusrisskriterien.','Review of MRI signal and meniscal tear criteria.','مقالهٔ مروری دربارهٔ سیگنال MRI و معیارهای پارگی منیسک.'))},

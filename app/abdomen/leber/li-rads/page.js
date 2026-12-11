@@ -81,7 +81,7 @@ const C = {
     "caution": "Ancillary Features können die Kategorie nach ACR-Regeln höchstens bis LR-4 hochstufen; sie dürfen nicht zu LR-5 führen. Wenn Merkmale für Malignität und Benignität zugleich vorliegen, wird nicht angepasst. LR-5 bedeutet innerhalb der geeigneten Zielgruppe „sicher HCC“; das ist keine Aussage über Patienten außerhalb dieser Zielgruppe.",
     "reportTitle": "Was gehört in den Bericht?",
     "report": "Beobachtung einzeln lokalisieren und messen, relevante Major Features nennen und die Kategorie mit der verwendeten CT/MRT- und LI-RADS-Version angeben. Bei LR-M die wahrscheinliche Ätiologie nennen, falls möglich; bei LR-TIV betroffene Vene und wahrscheinlichen Ursprung beschreiben. Empfehlungen zu Verlauf, Biopsie oder Therapie hängen vom klinischen Kontext und multidisziplinärer Entscheidung ab.",
-    "source": "Quellen: Abdomen.pdf, PDF-Seiten 20–23 (Druckseiten 19–22); ACR LI-RADS CT/MRI v2018 Core, Diagnostic Algorithm / Getting Started / Diagnostic Table / Ancillary Features. Die nächsten Schritte sind mit AASLD2023 ergänzt; die Therapieplanung ist separat verlinkt.",
+    "source": "ACR LI-RADS CT/MRI v2018 Core, Diagnostic Algorithm / Getting Started / Diagnostic Table / Ancillary Features. Die nächsten Schritte sind mit AASLD2023 ergänzt. Die Therapieplanung ist separat verlinkt.",
     "checkQ": "Zirrhose, geeignete Mehrphasen-MRT mit extrazellulärem Kontrastmittel: zwei unbehandelte 15-mm-Beobachtungen, beide mit nonrim APHE, ohne LR-M-Merkmale oder Tumor in vein. X zeigt nicht-peripheres portalvenöses Wash-out; Y eine anreichernde Kapsel, aber kein Wash-out und kein Schwellenwachstum. Welche Kategorien gelten nach v2018?",
     "options": [
       "X: LR-5; Y: LR-5",
@@ -172,7 +172,7 @@ const C = {
     "caution": "Under ACR rules, ancillary features may upgrade a category only as far as LR-4; they cannot produce LR-5. If features favouring malignancy and benignity are both present, do not adjust. LR-5 means “definitely HCC” within the eligible target population; it does not apply to patients outside that population.",
     "reportTitle": "What belongs in the report?",
     "report": "Localise and measure each observation, state relevant major features, and give the category together with the CT/MRI and LI-RADS version used. For LR-M, name the likely aetiology if possible; for LR-TIV, describe the involved vein and likely origin. Follow-up, biopsy, or treatment recommendations depend on clinical context and multidisciplinary discussion.",
-    "source": "Sources: Abdomen.pdf, PDF pp.20–23 (printed pp.19–22); ACR LI-RADS CT/MRI v2018 Core, Diagnostic Algorithm / Getting Started / Diagnostic Table / Ancillary Features. Next-step guidance is supplemented by AASLD2023; treatment planning is linked separately.",
+    "source": "ACR LI-RADS CT/MRI v2018 Core, Diagnostic Algorithm / Getting Started / Diagnostic Table / Ancillary Features. Next-step guidance is supplemented by AASLD2023. Treatment planning is linked separately.",
     "checkQ": "Cirrhosis and adequate multiphasic extracellular-agent MRI: two untreated 15-mm observations, both with nonrim APHE, no LR-M features or tumour in vein. X has nonperipheral portal venous washout; Y has an enhancing capsule but no washout or threshold growth. Which v2018 categories apply?",
     "options": [
       "X: LR-5; Y: LR-5",
@@ -263,7 +263,7 @@ const C = {
     "caution": "طبق قواعد ACR، ویژگی کمکی می‌تواند رده را حداکثر تا LR-4 بالا ببرد و نمی‌تواند LR-5 ایجاد کند. اگر هم ویژگی به نفع بدخیمی و هم ویژگی به نفع خوش‌خیمی وجود دارد، رده را تغییر ندهید. LR-5 در گروه هدف واجد شرایط به معنای «قطعاً HCC» است؛ این رده برای افراد خارج از گروه هدف کاربرد ندارد.",
     "reportTitle": "چه مواردی در گزارش بیاید؟",
     "report": "هر ضایعه را مکان‌یابی و اندازه‌گیری کنید، ویژگی‌های اصلی مرتبط را بنویسید و رده را همراه نسخه CT/MRI و LI-RADS ذکر کنید. برای LR-M در صورت امکان منشأ محتمل را بنویسید؛ در LR-TIV ورید درگیر و منشأ احتمالی را توصیف کنید. توصیه پیگیری، نمونه‌برداری یا درمان به زمینه بالینی و تصمیم چندتخصصی وابسته است.",
-    "source": "منابع: Abdomen.pdf، صفحات PDF ۲۰–۲۳ (صفحات چاپی ۱۹–۲۲)؛ ACR LI-RADS CT/MRI v2018 Core، الگوریتم تشخیصی / گروه هدف / جدول تشخیصی / ویژگی‌های کمکی. اقدام بعدی با AASLD2023 تکمیل شده است؛ برنامه‌ریزی درمان در پیوند جداگانه آمده است.",
+    "source": "ACR LI-RADS CT/MRI v2018 Core، الگوریتم تشخیصی / گروه هدف / جدول تشخیصی / ویژگی‌های کمکی. اقدام بعدی با AASLD2023 تکمیل شده است. برنامه‌ریزی درمان در پیوند جداگانه آمده است.",
     "checkQ": "در سیروز و MRI چندفازی مناسب با حاجب خارج‌سلولی، دو ضایعهٔ درمان‌نشدهٔ ۱۵ میلی‌متری هر دو APHE غیرحاشیه‌ای دارند و فاقد ویژگی LR-M یا تومور داخل وریدند. X واش‌اوت غیرمحیطی پورتال دارد؛ Y کپسول دارای جذب دارد، ولی واش‌اوت و رشد آستانه‌ای ندارد. طبق نسخهٔ ۲۰۱۸ رده‌ها کدام‌اند؟",
     "options": [
       "X: LR-5؛ Y: LR-5",
@@ -304,7 +304,7 @@ export default function LiRadsPage() {
       <aside className={styles.cave}><h2>{c.cautionTitle}</h2><p>{c.caution}</p></aside>
       <section className={styles.panel}><h2>{c.reportTitle}</h2><p>{c.report}</p></section>
       <section className={styles.panel}><h2>{t(LIRADS_NEXT.title)}</h2><dl className={styles.categories}>{LIRADS_NEXT.rows.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{t(text)}</dd></div>)}</dl><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10663390/" target="_blank" rel="noopener noreferrer">AASLD2023 · 19–21</a><p><a href={`${local('/abdomen/leber/hcc')}#therapieplanung`}>{t({de:'Zur HCC-Therapieplanung',en:'HCC treatment planning',fa:'برنامه‌ریزی درمان HCC'})}</a></p></section>
-      <small className={styles.source}>{c.source} <a href="https://geiselmed.dartmouth.edu/radiology/wp-content/uploads/sites/47/2019/04/LI-RADS_Core.pdf" target="_blank" rel="noopener noreferrer">ACR CT/MRI LI-RADS v2018 Core</a></small>
+      <small className={styles.source}>{c.source} <span>ACR CT/MRI LI-RADS v2018 Core</span></small>
     </main>
   </LessonReferenceShell>
 }

@@ -34,12 +34,12 @@ export const GEHIRN_CHIARI_LESSON = {
   },
   references: [
     { label: 'Diagnostic utility of parasagittal measurements of tonsillar herniation in Chiari I malformation.', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9130617/' },
-    { label: 'Gehirn.pdf, PDF pp.87–88 (printed pp.86–87)', href: null },
+    { label: "", href: null },
     { label: 'Ciaramitaro P, et al. Diagnosis and treatment of Chiari malformation and syringomyelia in adults: international consensus document. Neurol Sci. 2022;43:1327–1342.', href: 'https://pubmed.ncbi.nlm.nih.gov/34129128/' },
     { label: 'Massimi L, et al. Diagnosis and treatment of Chiari malformation type 1 in children: the International Consensus Document. Neurol Sci. 2021;42:1311–1326.', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8789635/' },
     { label: 'Congress of Neurological Surgeons. Systematic Guidelines for Chiari Malformation: Diagnosis (2023).', href: 'https://www.cns.org/guidelines/browse-guidelines-detail/1-imaging' },
   ],
-  media: L('Code-native sagittales Schema mit McRae-Linie, keine diagnostische MRT. Abbildungen aus Gehirn.pdf pp.87–88 wurden nicht übernommen, weil Provenienz und Nutzungsrechte ungeklärt sind.', 'Code-native sagittal schematic with McRae’s line, not a diagnostic MRI. Figures from Gehirn.pdf pp.87–88 were not reused because provenance and rights are unresolved.', 'شماتیک ساژیتالِ خط مک‌ری با کد ساخته شده و MRI تشخیصی نیست. تصاویر صفحات ۸۷–۸۸ Gehirn.pdf به‌دلیل نامشخص‌بودن منشأ و حقوق استفاده نشده‌اند.'),
+  media: L("Code-native sagittales Schema mit McRae-Linie, keine diagnostische MRT.", "Code-native sagittal schematic with McRae’s line, not a diagnostic MRI.", "شماتیک ساژیتالِ خط مک‌ری با کد ساخته شده و MRI تشخیصی نیست."),
   reviewStatus: L('Entwurf: unabhängige Quellen-/Lektionsprüfung abgeschlossen; Browser-/RTL-Prüfung und klinische Fachfreigabe stehen aus.', 'Draft: independent source/lesson review is complete; browser/RTL review and clinical specialist sign-off remain pending.', 'پیش‌نویس: بازبینی مستقل منبع و درس انجام شده؛ بررسی مرورگر/راست‌به‌چپ و تأیید متخصص بالینی باقی مانده است.'),
 }
 

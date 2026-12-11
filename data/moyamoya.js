@@ -969,9 +969,9 @@ export const MOYAMOYA_LESSON = {
     24
   ],
   "sourceScope": {
-    "de": "Gehirn.pdf-Seite24 enthält nur den Titel. Die klinischen Inhalte dieser Lektion sind ergänzend und auf die unten genannten Fachquellen gestützt.",
-    "en": "Gehirn.pdf page24 contains only the title. The clinical content in this lesson is supplemental and supported by the specialist sources below.",
-    "fa": "صفحهٔ ۲۴ Gehirn.pdf فقط عنوان را دارد. محتوای بالینی این درس تکمیلی و متکی بر منابع تخصصی زیر است."
+    "de": "Die klinischen Inhalte dieser Lektion sind ergänzend und auf die unten genannten Fachquellen gestützt.",
+    "en": "The clinical content in this lesson is supplemental and supported by the specialist sources below.",
+    "fa": "محتوای بالینی این درس تکمیلی و متکی بر منابع تخصصی زیر است."
   },
   "learningObjectives": [
     {

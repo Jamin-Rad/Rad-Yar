@@ -34,8 +34,8 @@ export default function ThumbUclLessonPage() {
   const langHref = href => lang === 'de' ? href : `${href}${href.includes('?') ? '&' : '?'}lang=${lang}`
   const sections = [...lesson.sections.map(section => ({ id: section.id, label: pick(section.title, lang), icon: section.id })), { id: 'take-home', label: t('Vier Muster merken', 'Remember four patterns', 'چهار الگو را به خاطر بسپارید'), icon: 'summary', emphasis: true }]
   const sources = [
-    { tag: 'MSK.pdf · PDF S.22', title: t('Daumen-UCL und Stener-Läsion', 'Thumb UCL and Stener lesion', 'UCL شست و ضایعهٔ استنر'), citation: t('PDF-S.22 (gedruckte S.21), Text und schematische Abbildungen geprüft.', 'PDF p.22 (printed p.21), text and schematic illustrations inspected.', 'صفحهٔ PDF ۲۲ (چاپی ۲۱)، متن و تصاویر شماتیک بررسی شدند.') },
-    { tag: 'MSK.pdf · PDF S.23', title: t('MRT-Beispiel einer Stener-Läsion', 'MRI example of a Stener lesion', 'نمونهٔ MRI ضایعهٔ استنر'), citation: pick(lesson.sections[2].imageCaption, lang) },
+    { tag: "", title: t('Daumen-UCL und Stener-Läsion', 'Thumb UCL and Stener lesion', 'UCL شست و ضایعهٔ استنر'), citation: t('PDF-S.22 (gedruckte S.21), Text und schematische Abbildungen geprüft.', 'PDF p.22 (printed p.21), text and schematic illustrations inspected.', 'صفحهٔ PDF ۲۲ (چاپی ۲۱)، متن و تصاویر شماتیک بررسی شدند.') },
+    { tag: "", title: t('MRT-Beispiel einer Stener-Läsion', 'MRI example of a Stener lesion', 'نمونهٔ MRI ضایعهٔ استنر'), citation: pick(lesson.sections[2].imageCaption, lang) },
     ...lesson.references.map(item => ({ tag: 'Imaging evidence', title: pick(item.label, lang), href: item.url, citation: pick(item.label, lang) })),
   ]
   return <StandardLessonShell lessonId={lesson.id} lang={lang} title={pick(lesson.title, lang)} author="Dr. Zia"

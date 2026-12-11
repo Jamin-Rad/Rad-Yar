@@ -82,7 +82,7 @@ export default function AvnHueftePage() {
   }
   const langHref = path => lang === 'de' ? path : `${path}?lang=${lang}`
   const sources = [{
-    tag: 'MSK.pdf · pp. 120–121',
+    tag: "",
     title: t(L('Avaskuläre Nekrose (AVN)', 'Avascular necrosis (AVN)', 'نکروز آواسکولار (AVN)')),
     citation: t(L('PDF S. 120–121; Druck S. 119–120. Text und Seitendarstellung geprüft. Keine Patienten- oder MRT-Fallbilder. Die AVN-Seite nennt das MRT als Goldstandard (Quellaussage).', 'PDF pp. 120–121; printed pp. 119–120. Text and page images reviewed; no patient or MRI case images. The AVN page calls MRI the gold standard (source statement).', 'صفحات PDF ۱۲۰–۱۲۱؛ صفحات چاپی ۱۱۹–۱۲۰. متن و تصویر صفحه بررسی شد؛ تصویر بیمار یا کیس MRI ندارد. صفحهٔ AVN، MRI را «استاندارد طلایی» می‌نامد (بیان منبع).')),
   }, {

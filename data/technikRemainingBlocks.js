@@ -19,7 +19,7 @@ export const GRID_BLOCK = {
     caption: L('Originales Lehrschema ohne Maßstab: Richtungsselektion, keine vollständige Trennung. Auch Primärstrahlung geht verloren.', 'Original schematic, not to scale: direction selection, not complete separation. Some primary radiation is also lost.', 'شماتیک آموزشی اصیل و بدون مقیاس: انتخاب جهت، نه جداسازی کامل. بخشی از پرتو اولیه نیز از دست می‌رود.'),
   },
   references: [
-    { href: 'https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1564webNew-74666420.pdf', label: L('IAEA · Diagnostic Radiology Physics, Kapitel 6', 'IAEA · Diagnostic Radiology Physics, chapter 6', 'IAEA · فیزیک رادیولوژی تشخیصی، فصل ۶') },
+
     { href: 'https://www.rhd.gov.hk/en/pdf/Pub1_english.pdf', label: L('Radiation Health Division · Guidance Notes, Abschnitt 8.9', 'Radiation Health Division · Guidance Notes, section 8.9', 'ادارهٔ سلامت پرتویی هنگ‌کنگ · راهنما، بخش ۸.۹') },
   ],
 }

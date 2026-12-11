@@ -152,13 +152,7 @@ const DISTRIBUTION_CONTEXT={
   segmental:L('duktales Muster besonders relevant','ductal pattern is especially relevant','الگوی مجرایی اهمیت ویژه دارد'),
 }
 const REFERENCES=[
-  {
-    tag:L('Leitlinie & Lexikon','Guideline & lexicon','راهنما و واژه‌نامه'),
-    title:'ACR BI-RADS® v2025 – Mammography Summary Form',
-    citation:'American College of Radiology; 2025. Official mammography summary form.',
-    scope:L('Aktuelle standardisierte Terminologie, Befundstruktur, Kategorien und Managementempfehlungen.','Current standardized terminology, report structure, assessment categories, and management recommendations.','اصطلاحات استاندارد فعلی، ساختار گزارش، دسته‌بندی‌ها و توصیه‌های مدیریتی.'),
-    href:"https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BI-RADS-Summary-Form-Mammography.pdf",
-  },
+
   {
     tag:L('Übersicht','Review','مرور'),
     title:'Microcalcification on mammography: approaches to interpretation and biopsy',
@@ -481,7 +475,7 @@ function LessonContent({lang}){const t=value=>translateLesson(value,lang);return
         {['4A','4B','4C','5'].map(category=><tr key={category}><th scope="row"><span className={caseStyles[CALC_CLASS[category]]}>{category}</span></th><td data-label={t("Malignitätsrisiko vor MRT")}>{t(CALC_META[category].risk)}</td><td>{t("Biopsieindikation bleibt bei bestätigter mammographischer BI-RADS-Kategorie 4 oder 5 bestehen; eine negative MRT hebt sie nicht automatisch auf.")}</td></tr>)}
       </tbody></table></div>
       <p className={caseStyles.biradsCaption}>{t("Fueger2021 modellierte bei reinem Mikrokalk ohne Begleitbefund eine mögliche Risikoreduktion nach negativer MRT. Die 22-%-Prätestschwelle ist ein Modellergebnis und keine Grenze zwischen 4A und 4B. Die Autoren schlugen für ausgewählte Fälle 6–12 Monate Überwachung vor; das ist kein prospektiv validiertes Biopsieersatz-Protokoll. Eine belastbare gepoolte Regel für 4A/4B/4C wurde nicht gezeigt. Bei bestätigter Kategorie 4/5 bleibt Gewebediagnostik Standard.")}</p>
-      <p className={caseStyles.biradsCaption}>{t("Quellen:")}{" "}<a href="https://edge.sitecorecloud.io/americancoldf5f-acrorgf92a-productioncb02-3650/media/ACR/Files/RADS/BI-RADS/BI-RADS-Summary-Form-Mammography.pdf" target="_blank" rel="noreferrer">{t("ACR: Kategorien und Management")}</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7907894/" target="_blank" rel="noreferrer">{t("Fueger et al., The Breast 2021 – Metaanalyse zur ergänzenden MRT")}</a>.</p>
+      <p className={caseStyles.biradsCaption}>{t("Quellen:")}{" "}<span>{t("ACR: Kategorien und Management")}</span> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7907894/" target="_blank" rel="noreferrer">{t("Fueger et al., The Breast 2021 – Metaanalyse zur ergänzenden MRT")}</a>.</p>
     </div>
   </Section>
 
