@@ -1947,8 +1947,8 @@ export default function MeniskusPage() {
       className={styles.page}
       dir={isRTL ? 'rtl' : 'ltr'}
       lang={lang}
-     lessonSources={<footer className={contentStyles.lessonCredits}>
-            <h2>{sourceLabels.title}</h2>
+     lessonSources={<details className={contentStyles.lessonCredits}>
+            <summary>{sourceLabels.title}</summary>
             <ol >
               {SOURCES.map(source => (
                 <li key={source.href}>
@@ -1956,7 +1956,7 @@ export default function MeniskusPage() {
                 </li>
               ))}
             </ol>
-          </footer>}
+          </details>}
      lessonRoute="/msk/knie/meniskus" lessonId={'meniskus'}>
       <header className={styles.header}>
         <div className={styles.topline}>

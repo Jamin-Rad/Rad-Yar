@@ -183,8 +183,9 @@
 :global(html[data-theme='dark']) .paperCallout.paperCallout .paperCalloutLabel { color:#0b5361; }
 :global(html[data-theme='dark']) .paperCallout.paperCallout .paperCalloutBody { color:#31515b; }
 
-.lessonCredits { margin-block:18px; padding-block:16px; border-top:1px solid #91a7ab; color:#f4f8fa; background:#142935; padding-inline:clamp(14px,2vw,26px); }
-.lessonCredits h2 { margin:0 0 10px; font-size:1.15rem; }
-.lessonCredits ol { margin:0; padding-inline-start:1.5em; }
-.lessonCredits li { padding-block:3px; }
-.lessonCredits a { color:#b9e8ee; text-underline-offset:3px; }
+.lessonCredits { margin: 8px 4px 18px; color: #e6edf2; font-size: .9rem; }
+.lessonCredits summary { width: fit-content; padding-block: 6px; cursor: pointer; font-weight: 400; }
+.lessonCredits summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lessonCredits ol { margin: 6px 0 0; padding-inline-start: 1.5em; }
+.lessonCredits li { padding-block: 3px; }
+.lessonCredits a { color: inherit; text-underline-offset: 3px; }
