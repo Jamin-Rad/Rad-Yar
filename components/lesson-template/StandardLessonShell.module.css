@@ -319,7 +319,7 @@
   --wash: color-mix(in srgb,var(--lesson-accent) 8%,var(--paper));
   --key: color-mix(in srgb,var(--lesson-accent) 65%,var(--ink));
   display: grid;
-  grid-template-columns: auto minmax(max-content,1fr) minmax(210px,360px) minmax(max-content,1fr);
+  grid-template-columns: auto minmax(max-content,1fr) minmax(0,360px) auto auto;
   align-items: center;
   gap: 14px;
   position: relative;
@@ -378,3 +378,7 @@
   .integratedPath .pathContinue { grid-row: 1; grid-column: 3; padding-inline: 10px; font-size: 13px; }
 }
 @media print { .integratedPath { display: none; } }
+.integratedPath .allChapters { min-height: 42px; border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; background: var(--paper); }
+.picker nav button[data-read] { background: color-mix(in srgb,#598c68 12%,var(--paper)); }
+.pathToggle strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media(max-width:680px) { .integratedPath .allChapters { grid-row:3; grid-column:1/-1; } }
