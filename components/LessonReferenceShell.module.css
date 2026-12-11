@@ -1,4 +1,4 @@
-.page { --plum: var(--lesson-accent-strong); --teal: var(--lesson-secondary-strong); }
+.page { --plum: var(--lesson-accent-strong); --teal: var(--lesson-secondary-strong); --reference-ink:var(--ink); --reference-body:var(--body); --reference-paper:var(--paper); --reference-canvas:var(--canvas); --reference-line:var(--line); }
 .goals { margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-inline-start: 3px solid var(--lesson-accent); border-radius: 9px; background: color-mix(in srgb, var(--lesson-accent-soft) 35%, var(--paper)); }
 .goals h3 { margin: 0 0 .6rem; color: var(--ink); font-size: 1rem; }
 .goals ul { margin: 0; padding-inline-start: 1.2rem; color: var(--body); line-height: 1.75; }
@@ -19,36 +19,34 @@
 .correct { background: #e8f7f2; color: #145b49; border-color: #a0d5c8; }
 .incorrect { background: #fff3e5; color: #81500b; border-color: #e4c8a3; }
 @media (max-width: 600px) { .goals { padding: .9rem; } .options { padding: .7rem; } }
-/* Legacy teaching blocks are embedded in the CAA-style white reading surface.
-   Pair their old app tokens locally, rather than inheriting the app dark canvas. */
 .legacyContent,
 .legacyContent :global([data-lesson-legacy]) {
-  --ink: #181522;
-  --body: #505264;
-  --muted: #505264;
-  --paper: #fff;
-  --canvas: #f5f4f7;
-  --line: #dcdce4;
-  --text: #505264;
-  --text-strong: #181522;
-  --text-soft: #505264;
-  --text-muted: #505264;
-  --foreground: #181522;
-  --background: #fff;
-  --surface: #fff;
-  --surface-soft: #f5f4f7;
-  --bg: #fff;
-  --bg-card: #fff;
-  --border: #dcdce4;
-  color: #505264;
+  --ink: var(--reference-ink);
+  --body: var(--reference-body);
+  --muted: var(--reference-body);
+  --paper: var(--reference-paper);
+  --canvas: var(--reference-canvas);
+  --line: var(--reference-line);
+  --text: var(--reference-body);
+  --text-strong: var(--reference-ink);
+  --text-soft: var(--reference-body);
+  --text-muted: var(--reference-body);
+  --foreground: var(--reference-ink);
+  --background: var(--reference-paper);
+  --surface: var(--reference-paper);
+  --surface-soft: var(--reference-canvas);
+  --bg: var(--reference-paper);
+  --bg-card: var(--reference-paper);
+  --border: var(--reference-line);
+  color: var(--reference-body);
 }
-.legacyContent table { background: #fff !important; color: #505264 !important; }
-.legacyContent table :is(th,td) { border-color: #dcdce4 !important; }
-.legacyContent table th { background: #e6f1f3 !important; color: #24515b !important; }
-.legacyContent table td { background: #fff !important; color: #505264 !important; }
-.legacyContent :is(a:has(> img),a:has(h3),a:has(h4)) { background: #fff !important; color: #181522 !important; border-color: #dcdce4 !important; }
-.legacyContent :is(a:has(h3),a:has(h4)) :is(h3,h4) { color: #181522 !important; }
-.legacyContent :is(a:has(h3),a:has(h4)) :is(p,small) { color: #505264 !important; }
-.legacyContent :global([data-lesson-legacy]) button { background: #fff !important; color: #24515b !important; border-color: #cbd5dd !important; }
-.legacyContent :global([data-lesson-legacy]) button:is([aria-pressed='true'],[aria-selected='true']) { background: #e6f1f3 !important; color: #24515b !important; border-color: #477e85 !important; }
+.legacyContent table { background: var(--reference-paper) !important; color: var(--reference-body) !important; }
+.legacyContent table :is(th,td) { border-color: var(--reference-line) !important; }
+.legacyContent table th { background: var(--lesson-accent-soft) !important; color: var(--lesson-accent-strong) !important; }
+.legacyContent table td { background: var(--reference-paper) !important; color: var(--reference-body) !important; }
+.legacyContent :is(a:has(> img),a:has(h3),a:has(h4)) { background: var(--reference-paper) !important; color: var(--reference-ink) !important; border-color: var(--reference-line) !important; }
+.legacyContent :is(a:has(h3),a:has(h4)) :is(h3,h4) { color: var(--reference-ink) !important; }
+.legacyContent :is(a:has(h3),a:has(h4)) :is(p,small) { color: var(--reference-body) !important; }
+.legacyContent :global([data-lesson-legacy]) button { background: var(--reference-paper) !important; color: var(--lesson-accent-strong) !important; border-color: var(--reference-line) !important; }
+.legacyContent :global([data-lesson-legacy]) button:is([aria-pressed='true'],[aria-selected='true']) { background: var(--lesson-accent-soft) !important; color: var(--lesson-accent-strong) !important; border-color: #477e85 !important; }
 .legacyContent :global([data-lesson-legacy]) [role='alert'] { background: #fff1f2 !important; color: #7f1d1d !important; border-color: #e6bbc1 !important; }

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { LessonActionIcon } from '@/components/lesson-template/StandardLessonShell'
+import { LessonActionIcon, LessonThemeToggle } from '@/components/lesson-template/StandardLessonShell'
 import { LessonChapterIcon } from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -146,7 +146,7 @@ export default function ProstateCancerLesson() {
   return <main className={styles.page} data-lesson-progress-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
     <div className={styles.shell}>
       <header className={styles.header}>
-        <nav className={styles.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/becken-m')}>{c(COPY.head)}</Link><span>/</span><span>{c(COPY.chapter)}</span><span>/</span><strong>{c(PROSTATE_TITLE)}</strong></nav>
+        <nav className={styles.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/becken-m')}>{c(COPY.head)}</Link><span>/</span><span>{c(COPY.chapter)}</span><span>/</span><strong>{c(PROSTATE_TITLE)}</strong><LessonThemeToggle lang={lang}/></nav>
         <div className={styles.hero}>
           <div className={styles.heroCopy}><p className={styles.eyebrow}>{c(COPY.eyebrow)}</p><h1>{c(PROSTATE_TITLE)}</h1><p className={styles.subtitle}>{c(COPY.subtitle)}</p><div className={styles.actions}><Link className={styles.primaryButton} href={withLang(`/ueben/quiz?fach=becken-m&n=12&themen=prostatakarzinom&from=${encodeURIComponent(withLang(PROSTATE_PATH))}`)}><LessonActionIcon name="quiz" />{c(COPY.mcq)}</Link><Link className={styles.secondaryButton} href={withLang(`/flashcards/prostatakarzinom?from=${encodeURIComponent(withLang(PROSTATE_PATH))}`)}><LessonActionIcon name="cards" />{c(COPY.cards)}</Link></div><div className={styles.meta}><span>{c(COPY.duration)}</span><span>{c(COPY.updated)}</span></div></div>
         </div>

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { lessonAssessmentActions } from '@/lib/lessonAssessmentLinks'
 import { getLessonTopicId } from '@/data/curriculum'
 import { useLanguage } from '@/providers/LanguageProvider'
+import { useTheme } from '@/providers/ThemeProvider'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress'
 import { useLessonReadStatus } from '@/hooks/useLessonReadStatus'
@@ -18,6 +19,21 @@ import { observeLessonHash } from '@/lib/lessonHashNavigation'
 import styles from './StandardLessonShell.module.css'
 
 const LessonShellContext = createContext(null)
+
+const THEME_LABELS = {
+  de: ['Dunkles Design einschalten', 'Helles Design einschalten'],
+  en: ['Switch to dark mode', 'Switch to light mode'],
+  fa: ['تغییر به حالت تاریک', 'تغییر به حالت روشن'],
+}
+
+export function LessonThemeToggle({ lang }) {
+  const { theme, toggleTheme } = useTheme()
+  const dark = theme === 'dark'
+  const label = (THEME_LABELS[lang] || THEME_LABELS.de)[dark ? 1 : 0]
+  return <button type="button" className={styles.themeToggle} onClick={toggleTheme} aria-label={label} title={label}>
+    <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+  </button>
+}
 
 const SIGN_IN_LABELS = {
   de: ['Melde dich an, um die Lektion in deinem Lernfortschritt zu speichern.', 'Anmelden'],
@@ -342,7 +358,7 @@ function LessonShell({
     <header className={styles.header}>
       <div className={styles.topline}>
         <nav className={styles.breadcrumb} aria-label={labels.contents}>{breadcrumbs.map((item, index) => <span key={`${item.label}-${index}`}>{index ? <i aria-hidden="true">/</i> : null}{item.href ? <Link href={item.href}>{item.label}</Link> : <strong>{item.label}</strong>}</span>)}</nav>
-        <span className={styles.author}>{author}</span>
+        <div className={styles.headerControls}><span className={styles.author}>{author}</span><LessonThemeToggle lang={lang}/></div>
       </div>
       <div className={styles.semanticHero}><LessonHero lessonId={heroLessonId} title={title} imageSrc={heroImageSrc || theme.heroImage} imageAlt={heroImageAlt || title} visual={heroVisual} lang={lang} /></div>
       <div className={styles.actions}>

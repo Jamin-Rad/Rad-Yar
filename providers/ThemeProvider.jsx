@@ -24,7 +24,8 @@ export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState('dark')
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
+    let stored
+    try { stored = window.localStorage.getItem(STORAGE_KEY) } catch {}
     const resolved = normalize(stored || 'dark')
     setThemeState(resolved)
     applyTheme(resolved)

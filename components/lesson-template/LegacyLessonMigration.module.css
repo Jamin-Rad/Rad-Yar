@@ -1,4 +1,4 @@
-.content { --bg-card:var(--paper,#fff);--bg:var(--paper,#fff);--surface:var(--paper,#fff);--surface-soft:#f4f6f7;--text:var(--ink,#181522);--text-strong:var(--ink,#181522);--text-muted:var(--body,#505264);--text-soft:var(--body,#505264);--border:var(--line,#dcdce4);color:var(--ink,#181522);line-height:1.75;min-width:0; }
+.content { --bg-card:var(--paper,#fff);--bg:var(--paper,#fff);--surface:var(--paper,#fff);--surface-soft:var(--canvas,#f4f6f7);--text:var(--ink,#181522);--text-strong:var(--ink,#181522);--text-muted:var(--body,#505264);--text-soft:var(--body,#505264);--border:var(--line,#dcdce4);color:var(--ink,#181522);line-height:1.75;min-width:0; }
 .content p { margin:.65rem 0 1rem; }
 .content img { max-width:100%;height:auto; }
 .content table { max-width:100%; }
