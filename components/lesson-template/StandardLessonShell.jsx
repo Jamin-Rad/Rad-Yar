@@ -115,19 +115,22 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
   const emphasis = Boolean(section?.emphasis)
   const summaryTitle = context.lang === 'fa' ? 'پیام نهایی' : 'Take Home Message'
   const open = book || lehrMode || context.showAll || (emphasis ? summaryOpen : openId === id)
+  const nextId = trackedIds[trackedIds.indexOf(id) + 1]
+  const staticHeading = context.integratedPath && !book
   const isRead = readSections.has(id)
 
   if (context.integratedPath && (!open || (context.summaryOpen && !emphasis && !context.showAll && !book && !lehrMode))) return null
 
   return <section id={id} data-book-section={presentationEnabled ? '' : undefined} data-book-question={presentationEnabled && presentationQuestion ? id : undefined} className={`${styles.section} ${open ? styles.sectionOpen : ''} ${emphasis ? styles.takeHomeSection : ''}`}>
-    <button type="button" data-book-heading={presentationEnabled ? '' : undefined} className={styles.sectionHeader} onClick={() => { if (!lehrMode && !book) (emphasis ? toggleSummary() : openSection(id)) }} aria-expanded={open} aria-controls={`${id}-panel`} data-lehr-section-managed>
+    {staticHeading ? <h2 className={styles.chapterHeading}><span className={styles.sectionIcon}>{renderIcon(icon || section?.icon || id)}</span>{emphasis ? summaryTitle : (title || section?.label)}</h2> : <button type="button" data-book-heading={presentationEnabled ? '' : undefined} className={styles.sectionHeader} onClick={() => { if (!lehrMode && !book) (emphasis ? toggleSummary() : openSection(id)) }} aria-expanded={open} aria-controls={`${id}-panel`} data-lehr-section-managed>
       <span className={styles.sectionIcon}>{renderIcon(icon || section?.icon || id)}</span>
       <span><strong>{emphasis ? summaryTitle : (title || section?.label)}</strong></span>
       <span className={`${styles.toggle} ${open ? styles.toggleOpen : ''}`} aria-hidden="true"><Icon name="chevron" /></span>
-    </button>
+    </button>}
     <div id={`${id}-panel`} data-book-body={presentationEnabled ? '' : undefined} hidden={!open} className={`${styles.sectionBody} ${bodyClassName}`}>
       {children}
       {!book && trackedIds.includes(id) ? <button type="button" className={`${styles.readButton} ${isRead ? styles.readButtonDone : ''}`} aria-pressed={isRead} onClick={() => toggleSectionRead(id)}><Icon name="check" />{isRead ? labels.completed : labels.complete}</button> : null}
+      {staticHeading && !context.showAll && !emphasis && nextId && <button className={styles.nextChapter} type="button" onClick={() => openSection(nextId)}>{context.lang === 'fa' ? 'فصل بعد' : context.lang === 'en' ? 'Next chapter' : 'Nächstes Kapitel'}<Icon name="arrow" /></button>}
     </div>
     {presentationEnabled && context.presentationQuestions ? <BookCheckpoint questions={context.presentationQuestions} questionIds={questionIdsForSection(context.lessonId, id, context.lang)} lang={context.lang} /> : null}
   </section>
@@ -287,7 +290,7 @@ function LessonShell({
     if (integratedPath) { setShowAll(false); setSummaryOpen(false) }
     setOpenId(id)
     replaceLessonHash(id)
-    scrollToLessonSection(id)
+    if (!integratedPath) scrollToLessonSection(id)
   }
 
   const openSummary = () => {
