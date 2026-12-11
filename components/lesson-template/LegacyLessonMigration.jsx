@@ -147,7 +147,7 @@ function Icon({name}) {
 
 // A declarative bridge for preserved authored JSX, never a DOM rewrite. Chapters,
 // questions and clinical figures remain React children inside the maintained shell.
-export default function LegacyLessonMigration({children, lessonRoute, lessonId, lang='de', summaryFallback=[], summarySectionId, lessonRead=false, ...original}) {
+export default function LegacyLessonMigration({children, lessonRoute, lessonId, lang='de', lessonSources, summaryFallback=[], summarySectionId, lessonRead=false, ...original}) {
   const c=COPY[lang]||COPY.de
   const header=first(children,node=>node.type==='header')
   const heading=first(header?.props.children||children,node=>node.type==='h1'||node.type===LessonHero)
@@ -220,7 +220,7 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
   // Headings can contain styled React fragments; navigation needs a text label
   // because the shared shell also uses it in the accessible button name.
   const sections=[...content.map(({id,label,icon})=>({id,label:text(label),icon})),{id:summaryId,label:c.takeHome,icon:'summary',emphasis:true}]
-  return <StandardLessonShell integratedPath={lessonRoute === '/msk/knie/meniskus'} lessonRead={serverRead} lessonId={lessonId||lessonRoute} heroLessonId={lessonRoute} lang={lang} title={title} author="Dr. Zia" heroImageAlt={text(title)} syncHashNavigation
+  return <StandardLessonShell sources={lessonSources} integratedPath={lessonRoute === '/msk/knie/meniskus'} lessonRead={serverRead} lessonId={lessonId||lessonRoute} heroLessonId={lessonRoute} lang={lang} title={title} author="Dr. Zia" heroImageAlt={text(title)} syncHashNavigation
     breadcrumbs={[{label:'RadYar',href:locale('/')},{label:regionLabel,href:locale(`/lernen/${regionCourse}`)},{label:text(title)}]}
     sections={sections} labels={c} renderIcon={name=><Icon name={name}/>} actions={{mcq:quiz?{href:quiz.props.href,label:text(quiz.props.children)||c.quiz}:null,flashcards:cards?{href:cards.props.href,label:text(cards.props.children)||c.cards}:null}}
     theme={{backgroundImage:'/andarun-galaxy-v3.png',accent:'#417e89',accentStrong:'#24515b',accentSoft:'#e4f1f1',secondary:'#bb8a5b',secondaryStrong:'#785032',heroBase:'#122630'}}>

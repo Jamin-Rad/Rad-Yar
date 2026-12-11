@@ -1947,6 +1947,16 @@ export default function MeniskusPage() {
       className={styles.page}
       dir={isRTL ? 'rtl' : 'ltr'}
       lang={lang}
+     lessonSources={<footer className={contentStyles.lessonCredits}>
+            <h2>{sourceLabels.title}</h2>
+            <ol >
+              {SOURCES.map(source => (
+                <li key={source.href}>
+                  <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                </li>
+              ))}
+            </ol>
+          </footer>}
      lessonRoute="/msk/knie/meniskus" lessonId={'meniskus'}>
       <header className={styles.header}>
         <div className={styles.topline}>
@@ -2199,16 +2209,7 @@ export default function MeniskusPage() {
             <TakeHomeItems items={takeHomeItems} />
           </Section>
 
-          <details className={styles.sourcesDetails}>
-            <summary>{sourceLabels.title}</summary>
-            <ol className={styles.sourcesList}>
-              {SOURCES.map(source => (
-                <li key={source.href}>
-                  <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
-                </li>
-              ))}
-            </ol>
-          </details>
+
         </article>
       </div>
 
