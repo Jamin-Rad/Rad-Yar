@@ -16,7 +16,7 @@ const GROUPS = [
       { id: 't2', label: L('T2-w / PD-fs', 'T2-w / PD-fs', 'T2-w / PD-fs'), category: L('Flüssigkeitssensitive Sequenzen', 'Fluid-sensitive sequences', 'سکانس‌های حساس به مایع'), text: L('Nachweis von Rissen, Knochenödemen und Kontinuitätsunterbrechungen der Bänder.', 'Detection of tears, bone marrow edema and ligament discontinuity.', 'تشخیص پارگی، ادم استخوان و قطع‌شدگی رباط‌ها.') },
     ],
     noteTitle: L('Normalbefund', 'Normal appearance', 'نمای طبیعی'),
-    note: L('Normaler Meniskus ist überwiegend signalarm. Die Hörner erscheinen sagittal dreieckig, der Corpus auf peripheren Schichten als Bow-tie; die Gesamtform wird in mehreren Ebenen geprüft.', 'Normal meniscus is predominantly low signal. The horns appear triangular sagittally and the body forms a bowtie on peripheral slices; assess overall shape in multiple planes.', 'منیسک طبیعی عمدتاً کم‌سیگنال است. شاخ‌ها در ساژیتال مثلثی و تنه در برش‌های محیطی شبیه bow-tie دیده می‌شود؛ شکل کلی در چند صفحه بررسی شود.'),
+    note: L('Normaler Meniskus ist überwiegend signalarm. Die Hörner erscheinen sagittal dreieckig, der Corpus auf peripheren Schichten als Bow-tie.', 'Normal meniscus is predominantly low signal. The horns appear triangular sagittally and the body forms a bowtie on peripheral slices.', 'منیسک طبیعی عمدتاً کم‌سیگنال است. شاخ‌ها در ساژیتال مثلثی و تنه در برش‌های محیطی شبیه bow-tie دیده می‌شود.'),
   },
   {
     id: 'criteria',

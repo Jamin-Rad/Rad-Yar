@@ -191,7 +191,7 @@ const CONTENT = {
     },
     "vascular": {
       "title": "Vaskularisation und Heilungspotenzial",
-      "lead": "Die Durchblutung nimmt von der peripheren zur inneren Meniskuszone ab. Die Einteilung in Rot-Rot, Rot-Weiß und Weiß-Weiß ist ein klinisches Orientierungsmodell; Gefäßversorgung und Heilungspotenzial lassen sich nicht durch eine feste Distanz oder Zone allein bestimmen.",
+      "lead": "Die Durchblutung nimmt von der peripheren zur inneren Meniskuszone ab.",
       "zones": [
         {
           "name": "Rote Zone · periphere Zone",
@@ -252,7 +252,7 @@ const CONTENT = {
         }
       ],
       "normalTitle": "Normalbefund",
-      "normalText": "Normaler Meniskus ist überwiegend signalarm. Die Hörner erscheinen sagittal dreieckig, der Corpus auf peripheren Schichten als Bow-tie; die Gesamtform wird in mehreren Ebenen geprüft."
+      "normalText": "Normaler Meniskus ist überwiegend signalarm. Die Hörner erscheinen sagittal dreieckig, der Corpus auf peripheren Schichten als Bow-tie."
     },
     "grading": {
       "title": "Lotysch-Klassifikation",
@@ -712,7 +712,7 @@ const CONTENT = {
     },
     "vascular": {
       "title": "Vascular supply and healing potential",
-      "lead": "Vascularity decreases from the peripheral to the inner meniscal zone. The red-red, red-white and white-white scheme is a clinical orientation model; vascularity and healing potential cannot be determined by a fixed distance or zone alone.",
+      "lead": "Vascularity decreases from the peripheral to the inner meniscal zone.",
       "zones": [
         {
           "name": "Red zone · peripheral zone",
@@ -773,7 +773,7 @@ const CONTENT = {
         }
       ],
       "normalTitle": "Normal appearance",
-      "normalText": "Normal meniscus is predominantly low signal. The horns appear triangular sagittally and the body forms a bowtie on peripheral slices; assess overall shape in multiple planes."
+      "normalText": "Normal meniscus is predominantly low signal. The horns appear triangular sagittally and the body forms a bowtie on peripheral slices."
     },
     "grading": {
       "title": "Lotysch classification",
@@ -1233,7 +1233,7 @@ const CONTENT = {
     },
     "vascular": {
       "title": "خون‌رسانی و پتانسیل ترمیم",
-      "lead": "خون‌رسانی از ناحیه محیطی به سمت بخش داخلی منیسک کاهش می‌یابد. تقسیم‌بندی قرمز-قرمز، قرمز-سفید و سفید-سفید یک الگوی بالینی کلی است؛ خون‌رسانی و پتانسیل ترمیم را نمی‌توان فقط با فاصله ثابت یا یک ناحیه تعیین کرد.",
+      "lead": "خون‌رسانی از ناحیه محیطی به سمت بخش داخلی منیسک کاهش می‌یابد.",
       "zones": [
         {
           "name": "ناحیه قرمز · ناحیه محیطی",
@@ -1294,7 +1294,7 @@ const CONTENT = {
         }
       ],
       "normalTitle": "نمای طبیعی",
-      "normalText": "منیسک طبیعی عمدتاً کم‌سیگنال است. شاخ‌ها در ساژیتال مثلثی و تنه در برش‌های محیطی شبیه bow-tie دیده می‌شود؛ شکل کلی در چند صفحه بررسی شود."
+      "normalText": "منیسک طبیعی عمدتاً کم‌سیگنال است. شاخ‌ها در ساژیتال مثلثی و تنه در برش‌های محیطی شبیه bow-tie دیده می‌شود."
     },
     "grading": {
       "title": "طبقه‌بندی Lotysch",
