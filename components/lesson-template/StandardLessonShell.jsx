@@ -145,7 +145,7 @@ export function TakeHomeList({ items }) {
   })
 
   return <ol className={styles.takeHomeList}>{items.map((item, index) => {
-    const open = book || lehrMode || context.showAll || openItems.has(index)
+    const open = book || lehrMode || openItems.has(index)
     const genericTitle = /^(?:Regel|Rule|قاعده[ٔ‌]*)\s*[0-9۰-۹٠-٩]+[.:]?$/iu.test(String(item.title).trim())
     if (genericTitle && item.detail) return <li key={`${index}-${item.title}`}><div className={styles.takeHomeStatic}><span className={styles.takeHomeNumber}>{String(index + 1).padStart(2, '0')}</span><strong>{item.detail}</strong></div></li>
     if (!item.detail || item.detail === item.title) return <li key={`${index}-${item.title}`}><div className={styles.takeHomeStatic}><span className={styles.takeHomeNumber}>{String(index + 1).padStart(2, '0')}</span><strong>{item.title}</strong></div></li>
