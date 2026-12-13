@@ -66,7 +66,7 @@ export default function useLatinProgress() {
     }
     try {
       const response = await fetch(endpoint, {
-        method: 'POST', keepalive: true, signal: AbortSignal.timeout(8000),
+        method: 'POST', keepalive: true, signal: AbortSignal.timeout?.(8000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ results, drafts }),
       })
@@ -88,7 +88,7 @@ export default function useLatinProgress() {
 
   const refresh = useCallback(async () => {
     try {
-      const response = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(6000) })
+      const response = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout?.(6000) })
       if (!response.ok) throw new Error('Load failed')
       const remote = await response.json()
       const local = current.current

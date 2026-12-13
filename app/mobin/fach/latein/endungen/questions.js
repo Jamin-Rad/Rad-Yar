@@ -1,6 +1,7 @@
-import { expandGermanLetters } from '@/lib/mobinAnswerText'
+import { expandGermanLetters } from '../../../../../lib/mobinAnswerText'
 
 import { probeRounds } from './probeQuestions'
+import { decemberRounds } from './decemberQuestions'
 const present = 'Personalendungen'
 const esse = 'esse'
 const cases = 'Nominativ & Akkusativ'
@@ -91,6 +92,7 @@ const quick = [
 
 export const rounds = {
   ...probeRounds,
+  ...decemberRounds,
   training: { kind: 'training', title: 'Endungen trainieren', questions: training, detail: '20 Aufgaben · 10 mittel, 10 schwer', description: 'Übe mit Merkhilfe und einer Erklärung nach jeder Antwort.' },
   extra: { kind: 'training', title: 'Endungen vertiefen', questions: extraTraining, detail: '20 neue Aufgaben · 10 mittel, 10 schwer', description: 'Wechsle die Person und bestimme die Rolle eines Worts im Satz.' },
   quick: { title: 'Kurztest · Endungen', questions: quick, detail: '5 Aufgaben', description: 'Prüfe in einer kurzen Runde, welche Endungen du schon sicher kannst.' },
@@ -105,6 +107,7 @@ function normalize(answer) {
 
 export function isCorrect(question, answer) {
   const normalized = normalize(answer)
+  if (question.accept?.some(value => normalize(value) === normalized)) return true
   if (question.answer === 'servae dona apportant') {
     return ['servae dona apportant', 'servae apportant dona', 'dona servae apportant',
       'dona apportant servae', 'apportant servae dona', 'apportant dona servae'].includes(normalized)
