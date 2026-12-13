@@ -11,7 +11,8 @@ export function mergeProbeDraft(previous, incoming) {
  if(!incoming?.draft)return previous
  const a=previous.draft,b=incoming.draft
  const winner=b.index>a.index?b:b.index<a.index?a:incoming.modifiedAt>previous.modifiedAt?b:a
- const answers={...a.answers,...b.answers},checked={...a.checked,...b.checked}
+ const answers=winner===b?{...a.answers,...b.answers}:{...b.answers,...a.answers}
+ const checked={...a.checked,...b.checked}
  for(const [key,value]of Object.entries(a.answers))if(Number(key)<a.index||a.checked[key])answers[key]=value
  for(const [key,value]of Object.entries(b.answers))if((Number(key)<b.index||b.checked[key])&&!(Number(key)<a.index||a.checked[key]))answers[key]=value
  return {modifiedAt:Math.max(previous.modifiedAt,incoming.modifiedAt),draft:{index:winner.index,answers,checked}}

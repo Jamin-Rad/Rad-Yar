@@ -19,6 +19,8 @@ test('stale device cannot rewind answers or checked feedback',()=>{
  assert.equal(merged.draft.index,3);assert.equal(merged.draft.answers[0],'first')
  const checked=mergeProbeDraft(entry(0,{0:'locked'},{0:true}),b)
  assert.equal(checked.draft.answers[0],'locked')
+ const sameQuestion=mergeProbeDraft(entry(3,{3:'recent'},{},20),entry(3,{3:'older'},{},10))
+ assert.equal(sameQuestion.draft.answers[3],'recent')
  assert.deepEqual(mergeProbeDraft(a,{draft:null,modifiedAt:1000}),a)
 })
 test('server derives first and review scores; a review requires the original and all required answers',()=>{

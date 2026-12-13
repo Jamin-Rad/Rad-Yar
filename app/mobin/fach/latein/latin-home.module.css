@@ -56,7 +56,6 @@
 }
 
 .topic:hover { background-color: #123c61f2; }
-.topic.upcoming { border-inline-start: 5px solid #edc58e; }
 .home a:focus-visible { outline: 3px solid #e0efff; outline-offset: 4px; }
 .topic strong { display: block; font-size: clamp(1.65rem, 3vw, 3rem); line-height: 1.2; letter-spacing: -.025em; }
 .topic small { display: block; margin-top: .35em; font-size: clamp(1rem, 1.65vw, 1.5rem); line-height: 1.5; }

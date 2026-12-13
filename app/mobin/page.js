@@ -90,7 +90,6 @@ function MobinHome() {
                 <span className={styles.homeArrow} aria-hidden="true">›</span>
               </Link>
               <nav className={styles.subjectLinks} aria-label="Schulfächer">
-                <Link className={`${styles.subjectLink} ${styles.subjectRoyal}`} href="/mobin/fach/latein/klassenarbeit-15-dezember">Latein-KA · 15.12.</Link>
                 {subjects.map(([title, href, tone]) => (
                   <Link className={`${styles.subjectLink} ${styles[tone]}`} href={href} key={title}>{title}</Link>
                 ))}
