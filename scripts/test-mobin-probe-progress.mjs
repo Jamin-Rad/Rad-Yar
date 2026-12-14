@@ -26,14 +26,18 @@ test('stale device cannot rewind answers or checked feedback',()=>{
 })
 test('December lists only its own rounds, with a separate saved attempt and review',()=>{
  const ids=decemberSections.flatMap(([, , sectionIds])=>sectionIds)
- assert.equal(new Set(ids).size,8)
+ assert.equal(new Set(ids).size,11)
  const novemberIds=new Set(Object.keys(probeRounds).map(probeId))
  const decemberIds=Object.keys(decemberRounds).map(probeId)
- assert.equal(new Set(decemberIds).size,16)
+ assert.equal(new Set(decemberIds).size,22)
  assert.ok(decemberIds.every(id=>id&&!novemberIds.has(id)))
- assert.equal(ids.flatMap(id=>decemberRounds[id].questions).length,72)
+ assert.equal(ids.flatMap(id=>decemberRounds[id].questions).length,112)
  for(const mode of ids){
   const {questions}=decemberRounds[mode]
+  if(ids.slice(8).includes(mode)){
+   assert.equal(questions.length,mode==='ka26-dec-11'?10:15)
+   assert.ok(questions.every(question=>question.options?.length===4))
+  }
   for(const question of questions){
    assert.ok(question.explanation)
    if(question.options){

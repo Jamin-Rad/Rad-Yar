@@ -10,6 +10,7 @@ import ui from './probe.module.css'
 export default function Probe({december=false}){
  const p=useLatinProgress(),[mode,setMode]=useState(null),[feedback,setFeedback]=useState(false)
  const form=useRef(null)
+ const solution=useRef(null)
  const hasAttempt = id => Boolean(p.drafts[id]?.draft || p.results.some(r=>r.mode===id))
  const practice = [13,14,15,16,17].map(number=>'probe24-'+number)
  const previous = [1,2,3,4,5,6,7].map(number=>'probe24-'+number).filter(hasAttempt)
@@ -24,7 +25,7 @@ export default function Probe({december=false}){
  ]
  const original=mode?.replace('-review',''), first=p.results.find(r=>r.mode===original), second=p.results.find(r=>r.mode===`${original}-review`)
  const review=mode?.endsWith('-review'), round=bank[mode], result=review?second:first
- const showsFeedback=round?.kind==='training'&&!review
+ const showsFeedback=round?.kind==='training'&&(!review||round.showAllSolutions)
  const date=december?'15. Dezember':'24. November'
  const title=december?'Klassenarbeit':'Probe-KA'
  const indices=round?(review?first?.mistakes||[]:round.questions.map((_,i)=>i)):[]
@@ -47,6 +48,10 @@ export default function Probe({december=false}){
  })
  useEffect(()=>{
   if(p.status==='loading'||result||!question)return
+   if(round.showAllSolutions && draft.checked[draft.index]){
+    solution.current?.scrollIntoView({block:'nearest'})
+    return
+   }
   const frame=requestAnimationFrame(()=>{
    const input=form.current?.querySelector('input[type=text]')
    if(input&&!input.disabled)input.focus({preventScroll:true})
@@ -66,14 +71,14 @@ export default function Probe({december=false}){
  <nav aria-label="Latein"><Link href="/mobin/fach/latein">← Latein</Link></nav>
  <header className={ui.hero}><div><span>DEIN LATEIN-STUDIO</span><h1>{mode?title+' · '+date:<>Bereit für die<br/>{title}?</>}</h1><p>{date} · {december?'Lektion 3 + 4 · Wortschatz, Grammatik und römische Welt':'Wortschatz · Endungen · Römisches Reich'}</p></div><aside><strong>Einmal lösen.<br/>Gezielt verbessern.</strong><p>Dein Lernstand und beide Ergebnisse bleiben in deinem Konto.</p></aside></header><p>Jede Runde: ein Versuch und eine Fehlerwiederholung. Danach bleiben beide Ergebnisse sichtbar.</p><p role="status">{p.status==='offline'?'Lokal gespeichert · Kontosync momentan nicht erreichbar':p.status==='saving'?'Lokal gespeichert · Kontosync folgt':'Im Mobin-Konto gespeichert'}</p>
  {p.status==='offline'&&<button type="button" onClick={()=>void p.refresh()}>Erneut synchronisieren</button>}
- {!mode?<div className={ui.overview}>{sections.map(([title,detail,list])=><section key={title} data-section={title==='Prüfungen'?'tests':title.startsWith('Extra')?'extra':'practice'}><h2>{title}</h2><p>{detail}</p><div className={ui.cards}>{list.map(id=>{
+ {!mode?<div className={ui.overview}>{sections.map(([title,detail,list,layout])=><section key={title} data-section={layout || (title==='Prüfungen'?'tests':title.startsWith('Extra')?'extra':'practice')}><h2>{title}</h2>{detail&&<p>{detail}</p>}<div className={ui.cards}>{list.map(id=>{
  const r=bank[id],done=p.results.find(x=>x.mode===id),again=p.results.find(x=>x.mode===id+'-review'),d=p.drafts[id]?.draft
- return <button className={ui.roundCard} key={id} onClick={()=>open(id)}><span className={ui.cardMeta}>{r.questions.length} Aufgaben · {done?'Abgeschlossen':d?'In Bearbeitung':'Bereit'}</span><strong>{r.title}</strong><span>{done?'Ergebnis 1: '+(r.questions.length-done.mistakes.length)+'/'+r.questions.length:r.kind==='training'?'Mit Erklärungen nach jeder Antwort':'Ohne Hinweise während der Prüfung'}</span>{again&&<span>Ergebnis 2: {done.mistakes.length-again.mistakes.length}/{done.mistakes.length}</span>}<b>{done?'Ergebnisse ansehen':d?'Fortsetzen':'Starten'} →</b></button>
+ return <button className={ui.roundCard} key={id} onClick={()=>open(id)}><span className={ui.cardMeta}>{r.questions.length} Aufgaben · {done?'✓ Abgeschlossen':d?'In Bearbeitung':'Bereit'}</span><strong>{r.title}</strong>{(done||layout!=='compact')&&<span>{done?'Ergebnis 1: '+(r.questions.length-done.mistakes.length)+'/'+r.questions.length:r.kind==='training'?'Mit Erklärungen nach jeder Antwort':'Ohne Hinweise während der Prüfung'}</span>}{again&&<span>Ergebnis 2: {done.mistakes.length-again.mistakes.length}/{done.mistakes.length}</span>}<b>{done?'Ergebnisse ansehen':d?'Fortsetzen':'Starten'} →</b></button>
  })}</div></section>)}</div>:<section className={s.panel}><button onClick={()=>{void p.flush();open(null)}}>← Übersicht</button><h2>{round.title}</h2>
  {result?<><h3>Ergebnis 1: {round.questions.length-first.mistakes.length}/{round.questions.length}</h3>{second&&<h3>Ergebnis 2 · Fehlerwiederholung: {first.mistakes.length-second.mistakes.length}/{first.mistakes.length}</h3>}
  {!second&&first.mistakes.length>0&&<button onClick={()=>open(`${original}-review`)}>Fehler einmal wiederholen</button>}<p>Der erste Versuch ist abgeschlossen und gesperrt.{second?' Auch die Fehlerwiederholung ist abgeschlossen.':''}</p>
- {(review?second:first).mistakes.map(i=><article key={i}><h3>{round.questions[i].prompt}</h3><p>{round.questions[i].example}</p><p>Deine Antwort: {result.answers?.[i]}</p><strong>Richtig: {round.questions[i].answer}</strong><p>{round.questions[i].explanation}</p></article>)}</>:question&&<form ref={form} onSubmit={submit} className={ui.quiz}><div className={ui.quizTop}><span>{question.topic}</span><strong>Aufgabe {at+1} / {indices.length}</strong></div><progress max={indices.length} value={at} aria-label="Fortschritt"/><div className={ui.questionIntro}><span>{question.options?'Auswahlfrage':'Schreibaufgabe'}</span><h3>{question.prompt}</h3><p>{question.example}</p><small>{review?'Fehlerwiederholung · ein Versuch':round.kind==='training'?'Prüfe deine Antwort und lies die Erklärung.':'Die Lösungen erscheinen nach der Abgabe.'}</small></div><div className={ui.answerArea}>{question.options?<fieldset disabled={feedback||draft.checked[draft.index]}><legend>Deine Antwort · Taste 1–4 zum Auswählen</legend>{question.options.map((o,i)=><label key={o} className={answer===o?ui.selected:undefined}><kbd>{i+1}</kbd><input type="radio" name="answer" checked={answer===o} onChange={()=>save(o)}/>{o}</label>)}</fieldset>:<label>Deine Antwort<input key={`${mode}-${draft.index}`} type="text" autoFocus value={answer} disabled={feedback||draft.checked[draft.index]} onChange={e=>save(e.target.value)} maxLength={240} autoComplete="off" autoCorrect="off" spellCheck={false}/></label>}
- {(feedback||draft.checked[draft.index])&&<div className={isCorrect(question,answer)?ui.correct:ui.incorrect} role="status"><strong>{isCorrect(question,answer)?'Richtig!':'Noch nicht richtig.'}</strong>{!isCorrect(question,answer)&&<p>Richtige Antwort · {question.answer}</p>}<p>{question.explanation}</p></div>}
+ {(round.showAllSolutions?indices:result.mistakes).map(i=><article key={i}>{round.showAllSolutions&&<strong>Aufgabe {i+1} · {result.mistakes.includes(i)?'Falsch':'Richtig'}</strong>}<h3>{round.questions[i].prompt}</h3><p>{round.questions[i].example}</p><p>Deine Antwort: {result.answers?.[i]}</p><strong>Richtig: {round.questions[i].answer}</strong><p>{round.questions[i].explanation}</p></article>)}</>:question&&<form ref={form} onSubmit={submit} className={ui.quiz}><div className={ui.quizTop}><span>{question.topic}</span><strong>Aufgabe {at+1} / {indices.length}</strong></div><progress max={indices.length} value={at} aria-label="Fortschritt"/><div className={ui.questionIntro}><span>{question.options?'Auswahlfrage':'Schreibaufgabe'}</span><h3>{question.prompt}</h3><p>{question.example}</p><small>{review?'Fehlerwiederholung · ein Versuch':round.kind==='training'?'Prüfe deine Antwort und lies die Erklärung.':'Die Lösungen erscheinen nach der Abgabe.'}</small></div><div className={ui.answerArea}>{question.options?<fieldset disabled={feedback||draft.checked[draft.index]}><legend>Deine Antwort · Taste 1–4 zum Auswählen</legend>{question.options.map((o,i)=><label key={o} className={answer===o?ui.selected:undefined}><kbd>{i+1}</kbd><input type="radio" name="answer" checked={answer===o} onChange={()=>save(o)}/>{o}</label>)}</fieldset>:<label>Deine Antwort<input key={`${mode}-${draft.index}`} type="text" autoFocus value={answer} disabled={feedback||draft.checked[draft.index]} onChange={e=>save(e.target.value)} maxLength={240} autoComplete="off" autoCorrect="off" spellCheck={false}/></label>}
+ {(feedback||draft.checked[draft.index])&&<div ref={solution} className={isCorrect(question,answer)?ui.correct:ui.incorrect} role="status"><strong>{isCorrect(question,answer)?'Richtig!':'Noch nicht richtig.'}</strong>{(round.showAllSolutions||!isCorrect(question,answer))&&<p>Richtige Antwort · {question.answer}</p>}<p>{question.explanation}</p></div>}
  <p className={ui.keyboardHint}>{question.options?'1–4 · Auswählen   ':''}Enter · {showsFeedback&&!draft.checked[draft.index]?'Antwort prüfen':at===indices.length-1?'Abgeben':'Weiter'}</p><button className={ui.primary} disabled={!answer.trim()} onClick={()=>{if(draft.checked[draft.index])setFeedback(true)}}>{showsFeedback&&!feedback&&!draft.checked[draft.index]?'Antwort prüfen':at===indices.length-1?'Ergebnis anzeigen':'Weiter'}</button></div></form>}
  </section>}</div></main>
 }
