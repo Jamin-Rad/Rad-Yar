@@ -26,6 +26,7 @@ export default function Probe({december=false}){
  const review=mode?.endsWith('-review'), round=bank[mode], result=review?second:first
  const showsFeedback=round?.kind==='training'&&!review
  const date=december?'15. Dezember':'24. November'
+ const title=december?'Klassenarbeit':'Probe-KA'
  const indices=round?(review?first?.mistakes||[]:round.questions.map((_,i)=>i)):[]
  const draft=p.drafts[mode]?.draft||{index:indices[0]??0,answers:{},checked:{}}
  const at=indices.indexOf(draft.index),question=round?.questions[draft.index],answer=draft.answers[draft.index]||''
@@ -62,9 +63,8 @@ export default function Probe({december=false}){
  }
  function open(id){setMode(id);setFeedback(false)}
  return <main className={`${ui.root} ${mode?ui.inSession:''}`}><div className={s.wrap} lang="de">
- <nav className={ui.navigation} aria-label="Latein und Prüfungstermine"><Link href="/mobin/fach/latein">← Latein</Link>
- {!mode&&<Link href={december?'/mobin/fach/latein/probe-ka?termin=24-11':'/mobin/fach/latein/probe-ka'}>{december?'Früherer Termin · 24. November':'Aktueller Termin · 15. Dezember'} →</Link>}</nav>
- <header className={ui.hero}><div><span>DEIN LATEIN-STUDIO</span><h1>{mode?'Probe-KA · '+date:<>Bereit für die<br/>Probe-KA?</>}</h1><p>{date} · {december?'Lektion 3 + 4 · Wortschatz, Grammatik und römische Welt':'Wortschatz · Endungen · Römisches Reich'}</p></div><aside><strong>Einmal lösen.<br/>Gezielt verbessern.</strong><p>Dein Lernstand und beide Ergebnisse bleiben in deinem Konto.</p></aside></header><p>Jede Runde: ein Versuch und eine Fehlerwiederholung. Danach bleiben beide Ergebnisse sichtbar.</p><p role="status">{p.status==='offline'?'Lokal gespeichert · Kontosync momentan nicht erreichbar':p.status==='saving'?'Lokal gespeichert · Kontosync folgt':'Im Mobin-Konto gespeichert'}</p>
+ <nav aria-label="Latein"><Link href="/mobin/fach/latein">← Latein</Link></nav>
+ <header className={ui.hero}><div><span>DEIN LATEIN-STUDIO</span><h1>{mode?title+' · '+date:<>Bereit für die<br/>{title}?</>}</h1><p>{date} · {december?'Lektion 3 + 4 · Wortschatz, Grammatik und römische Welt':'Wortschatz · Endungen · Römisches Reich'}</p></div><aside><strong>Einmal lösen.<br/>Gezielt verbessern.</strong><p>Dein Lernstand und beide Ergebnisse bleiben in deinem Konto.</p></aside></header><p>Jede Runde: ein Versuch und eine Fehlerwiederholung. Danach bleiben beide Ergebnisse sichtbar.</p><p role="status">{p.status==='offline'?'Lokal gespeichert · Kontosync momentan nicht erreichbar':p.status==='saving'?'Lokal gespeichert · Kontosync folgt':'Im Mobin-Konto gespeichert'}</p>
  {p.status==='offline'&&<button type="button" onClick={()=>void p.refresh()}>Erneut synchronisieren</button>}
  {!mode?<div className={ui.overview}>{sections.map(([title,detail,list])=><section key={title} data-section={title==='Prüfungen'?'tests':title.startsWith('Extra')?'extra':'practice'}><h2>{title}</h2><p>{detail}</p><div className={ui.cards}>{list.map(id=>{
  const r=bank[id],done=p.results.find(x=>x.mode===id),again=p.results.find(x=>x.mode===id+'-review'),d=p.drafts[id]?.draft
