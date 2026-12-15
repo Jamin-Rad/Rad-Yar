@@ -17,6 +17,7 @@ export default clerkMiddleware(async (auth, request) => {
 
     if (!familyCookiesAllowAccess(request.cookies, MOBIN_COOKIE, secret, ownerSecret)) {
       const loginUrl = new URL('/mobin/login', request.url)
+      if (pathname === '/mobin/english/klassenarbeit/16-dezember') loginUrl.searchParams.set('next', pathname)
       return NextResponse.redirect(loginUrl)
     }
   }
