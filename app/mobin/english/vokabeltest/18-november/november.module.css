@@ -36,3 +36,6 @@
 .town span:nth-child(2) {background:#b4e4cc}
 .letter {width:100%;min-height:16rem;font:inherit;line-height:1.7;padding:16px;border:1px solid #96afbb;border-radius:12px;background:white;color:#163b50;box-sizing:border-box;resize:vertical}
 .model {white-space:pre-line}
+details.taskInfo {margin:0 0 20px;border:1px solid #bdd6e6;border-radius:12px;background:#eff7fc;color:#174e77}
+details.taskInfo > summary {display:list-item;padding:12px 16px;cursor:pointer;font-size:.95rem;font-weight:700;line-height:1.45}
+details.taskInfo > p {margin:0;padding:0 16px 14px;line-height:1.6;color:#193e56}

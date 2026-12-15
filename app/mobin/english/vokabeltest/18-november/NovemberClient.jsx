@@ -192,6 +192,7 @@ export default function NovemberClient({ irregular = false, station3 = false, cl
           <span>{results.length ? `${correctCount} von ${results.length} bisherigen Antworten richtig` : 'Trefferquote nach der ersten Antwort'}</span>
         </div>}
         <div className={styles.questionBody}><span className={styles.tag}>{question.group}</span><QuestionContext question={question} /><h1 ref={heading} tabIndex={-1}>{question.prompt}</h1>
+          <TaskInfo key={question.id} text={question.info} />
           {question.options ? <div className={styles.options}>{question.options.map((option, optionIndex) => {
             const verdict = (classwork || irregular) && feedback && (option === question.answer ? 'correct' : option === feedback.chosen ? 'incorrect' : undefined)
             return <button data-mobin-option={optionIndex + 1} data-verdict={verdict || undefined} aria-keyshortcuts={String(optionIndex + 1)} key={option} disabled={Boolean(feedback)} aria-pressed={feedback?.chosen === option} onClick={() => submit(option)}><b>{optionIndex + 1} · </b>{option}{verdict && <span>{verdict === 'correct' ? ' ✓' : ' ×'}</span>}</button>
@@ -208,7 +209,7 @@ export default function NovemberClient({ irregular = false, station3 = false, cl
         <span className={styles.eyebrow}>{run.reviewOnly ? 'FEHLERRUNDE ABGESCHLOSSEN' : `${mode.title.toUpperCase()} · ABGESCHLOSSEN`}</span>
         <h1 ref={heading} tabIndex={-1}>Geschafft<span className={styles.accent}>.</span></h1><p className={styles.score}>{irregular ? `${percentCorrect(correctCount, questions.length)} %` : correctCount}<span>{irregular ? ` · ${correctCount} von ${questions.length} richtig` : ` / ${questions.length} richtig`}</span></p><p>{incorrect.length === 1 ? 'Eine Antwort kannst du gezielt wiederholen.' : incorrect.length ? `${incorrect.length} Antworten kannst du gezielt wiederholen.` : 'Alle Antworten richtig. Sehr gut!'}</p>
         <div className={styles.actions}>{incorrect.length > 0 && <button className={styles.primary} onClick={() => openMode(mode, true)}>Fehler wiederholen ({incorrect.length})</button>}<button className={styles.secondary} onClick={() => navigate('home')}>Zur Übersicht</button><button className={styles.secondary} onClick={() => openMode(mode, false, true)}>Neue Runde starten</button></div>
-        <h2>Deine Antworten</h2><div className={styles.answerList}>{results.map((r, i) => <details key={r.id} open={!r.correct}><summary><span className={r.correct ? styles.ok : styles.bad}>{r.correct ? '✓' : '×'}</span><span>{i + 1}. {questions[i].prompt}</span></summary><div><QuestionContext question={questions[i]} /><p><strong>Deine Antwort:</strong> {r.chosen}</p><p><strong>Lösung:</strong> {irregular ? [questions[i].answer, ...questions[i].accept].join(' / ') : questions[i].answer}</p><p>{questions[i].explain}</p></div></details>)}</div>
+        <h2>Deine Antworten</h2><div className={styles.answerList}>{results.map((r, i) => <details key={r.id} open={!r.correct}><summary><span className={r.correct ? styles.ok : styles.bad}>{r.correct ? '✓' : '×'}</span><span>{i + 1}. {questions[i].prompt}</span></summary><div><QuestionContext question={questions[i]} /><TaskInfo text={questions[i].info} /><p><strong>Deine Antwort:</strong> {r.chosen}</p><p><strong>Lösung:</strong> {irregular ? [questions[i].answer, ...questions[i].accept].join(' / ') : questions[i].answer}</p><p>{questions[i].explain}</p></div></details>)}</div>
       </section>}
     </div>
   </main>
@@ -221,6 +222,14 @@ function ModeCard({ mode, entry, ready, showPercent, onOpen }) {
   return <article className={styles.card}><span className={styles.eyebrow}>{total} AUFGABEN</span><h3>{mode.title}</h3><p>{mode.description}</p>{showPercent && entry?.completed && <div className={styles.cardScore}>
     <strong>{percentCorrect(entry.last, total)} %</strong><span>Letztes Testergebnis</span>
   </div>}<div className={styles.cardBottom}><span>{finished ? `Letzte Runde: ${entry.run.results.filter(r => r.correct).length} / ${answered}` : answered ? `${answered} beantwortet · gespeichert` : 'Noch nicht begonnen'}</span><button disabled={!ready} onClick={onOpen}>{finished ? 'Ergebnis ansehen' : entry?.run ? 'Fortsetzen' : 'Starten'} <span aria-hidden="true">→</span></button></div></article>
+}
+
+function TaskInfo({ text }) {
+  if (!text) return null
+  return <details className={styles.taskInfo} lang="de">
+    <summary>Info · Aufgabe auf Deutsch</summary>
+    <p>{text}</p>
+  </details>
 }
 
 function QuestionContext({ question }) {
@@ -238,7 +247,7 @@ function Writing({ task, draft, save, flush }) {
   useEffect(() => { if (show) example.current?.focus() }, [show])
   return <section className={styles.paper}>
     <span className={styles.eyebrow}>SCHREIBWERKSTATT · SELBSTKONTROLLE</span>
-    <h1>{task.title}</h1><p>{task.task}</p>
+    <h1>{task.title}</h1><p>{task.task}</p><TaskInfo text={task.info} />
     <QuestionContext question={task} />
     <p className={styles.passage} lang="en">{task.notes}</p>
     <textarea autoFocus aria-label="Dein englischer Text" className={styles.letter} lang="en" spellCheck={false} autoCorrect="off" maxLength={2000}
