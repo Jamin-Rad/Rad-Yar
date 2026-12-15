@@ -29,3 +29,10 @@
 .liveScore span,.cardScore span {font-size:.85rem;color:#52657b}
 .options button[data-verdict=correct] {background:#e2f2e5;color:#164923;border-color:#528767;opacity:1}
 .options button[data-verdict=incorrect] {background:#fae3e1;color:#762d27;border-color:#b86d67;opacity:1}
+.passage,.town {margin:16px 0;padding:16px;border-radius:14px;background:#edf4f5;line-height:1.65;color:#173b53}
+.town figcaption {font-size:.85rem;font-weight:700;margin-bottom:10px}
+.town div {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:#516782;padding:8px;border-radius:12px}
+.town span {background:#fff5da;border-radius:7px;text-align:center;padding:15px 0;font-size:clamp(.75rem,2.7vw,1rem);font-weight:700}
+.town span:nth-child(2) {background:#b4e4cc}
+.letter {width:100%;min-height:16rem;font:inherit;line-height:1.7;padding:16px;border:1px solid #96afbb;border-radius:12px;background:white;color:#163b50;box-sizing:border-box;resize:vertical}
+.model {white-space:pre-line}

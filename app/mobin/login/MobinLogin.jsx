@@ -24,7 +24,7 @@ export default function MobinLogin() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Fehler beim Anmelden')
       const next = new URLSearchParams(window.location.search).get('next')
-      router.push(next === '/mobin/kaenguru' ? next : '/mobin')
+      router.push(['/mobin/kaenguru', '/mobin/english/klassenarbeit/16-dezember'].includes(next) ? next : '/mobin')
       router.refresh()
     } catch (err) {
       setError(err.message)
