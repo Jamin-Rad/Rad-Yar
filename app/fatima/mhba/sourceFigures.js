@@ -1,5 +1,6 @@
 import {lesson9Figures,lesson9AnswerFigures} from './lesson9Figures.js';
 import {lesson10Figures,lesson10AnswerFigures} from './lesson10Figures.js';
+import {lesson11Figures,lesson11AnswerFigures} from './lesson11Figures.js';
 import {lesson8Figures,lesson8CalculationFigure} from './lesson8Figures.js';
 import {lesson7Figures} from './lesson7Figures.js';
 import {lesson6Figures} from './lesson6Figures.js';
@@ -223,7 +224,9 @@ Object.assign(answerFigures,Object.fromEntries(Object.entries({'8.2':'figure-8-1
 answerFigures['8.5']=lesson8CalculationFigure;
 sourceFigures[9]=lesson9Figures;
 sourceFigures[10]=lesson10Figures;
+sourceFigures[11]=lesson11Figures;
 Object.assign(answerFigures,lesson10AnswerFigures);
+Object.assign(answerFigures,lesson11AnswerFigures);
 Object.assign(answerFigures,Object.fromEntries(Object.entries({'9.1':'figure-9-3','9.5':'figure-9-6','9.9':'table-9-1'}).map(([id,figure])=>[id,{...lesson9Figures.find(f=>f.id===figure),pdf:'Text_09_Marketing_2026.pdf'}])));
 export const sourceFigureFiles=new Set([...Object.values(sourceFigures).flat(),...Object.values(answerFigures)].map(f=>f.file));
 export function figuresForRow(lessonId,page,row){return (sourceFigures[lessonId]||[]).filter(f=>f.page===page&&f.anchor>=row.de.start&&f.anchor<row.de.end);}

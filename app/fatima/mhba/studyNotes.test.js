@@ -13,3 +13,14 @@ test('legacy bilingual notes without source lists remain readable when all offic
  const linked={...note,id:'linked',sources:[{title:'Source',url:'https://example.com/source'}]};
  assert.match(renderToStaticMarkup(React.createElement(StudyNotes,{notes:[linked]})),/href="https:\/\/example.com\/source"/);
 });
+
+import PersianExplanation from './PersianExplanation.jsx';
+test('Persian clarifications are parenthesized and kept outside the selectable source',()=>{
+ const render=text=>renderToStaticMarkup(React.createElement(PersianExplanation,{text}));
+ assert.equal(render(undefined),'');
+ const html=render('پول فروش زودتر می‌رسد.');
+ assert.match(html,/role="note"/);
+ assert.match(html,/class="mhba-persian-explanation"/);
+ assert.match(html,/\(پول فروش زودتر می‌رسد\.\)/);
+ assert.doesNotMatch(html,/data-highlight-root/);
+});

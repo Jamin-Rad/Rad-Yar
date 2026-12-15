@@ -9,8 +9,15 @@ export async function GET() {
     return Response.json({ error: 'Not allowed for Fatima' }, { status: 403 })
   }
   try {
-    const materials = await downloadFatimaMhbaMaterial('materials-bilingual-v9.json')
-    const content = validateFatimaMhbaMaterials(JSON.parse(await materials.text()))
+    let content
+    try {
+      const current = await downloadFatimaMhbaMaterial('materials-bilingual-v10.json')
+      content = validateFatimaMhbaMaterials(JSON.parse(await current.text()), true)
+    } catch {
+      // Keep module one available while the new private bundle is being staged.
+      const previous = await downloadFatimaMhbaMaterial('materials-bilingual-v9.json')
+      content = validateFatimaMhbaMaterials(JSON.parse(await previous.text()))
+    }
     return new Response(JSON.stringify(content), {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',

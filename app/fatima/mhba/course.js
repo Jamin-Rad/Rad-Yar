@@ -1,3 +1,5 @@
+import {lesson11Chapters,lesson11Vocabulary} from './lesson11.js';
+import {lesson11QuestionNotes} from './lesson11Audit.js';
 import {lesson9Chapters,lesson9Vocabulary} from './lesson9.js';
 import {lesson9QuestionNotes} from './lesson9Audit.js';
 import {lesson10Chapters,lesson10Vocabulary} from './lesson10.js';
@@ -19,7 +21,7 @@ import {chapters,extraVocabulary,buildCards} from './studyContent.js';
 
 export const catalog = [
  [1,'Wirtschaftswissenschaften','مبانی اقتصاد'],[2,'Verträge','قراردادها و حقوق تجارت'],[3,'Arbeitsrecht','حقوق کار'],[4,'Unternehmensphasen','مراحل عمر بنگاه'],[5,'Unternehmensrechtsformen','اشکال حقوقی بنگاه'],[6,'Zielsetzungen','هدف‌گذاری'],[7,'Beschaffung und Logistik','تأمین و لجستیک'],[8,'Produktion','تولید'],[9,'Marketing','بازاریابی'],[10,'Investition','سرمایه‌گذاری'],[11,'Finanzierung','تأمین مالی'],[12,'Personalwesen','منابع انسانی'],[13,'Bilanzen','ترازنامه‌ها'],[14,'Kostenrechnung','حسابداری بهای تمام‌شده'],[15,'Steuer','مالیات'],[16,'Entscheidungstheorie','نظریهٔ تصمیم‌گیری'],[17,'Unternehmensführung','مدیریت بنگاه'],[18,'Organisation','سازمان‌دهی'],[19,'Kommunikation','ارتباطات'],[20,'Globalisierung','جهانی‌شدن']
-].map(([id,de,fa])=>({id,de,fa,module:id<=10?1:2,ready:[1,2,4,5,6,7,8,9,10].includes(id)}));
+].map(([id,de,fa])=>({id,de,fa,module:id<=10?1:2,ready:[1,2,4,5,6,7,8,9,10,11].includes(id)}));
 
 const s = (id,title,fa,de,explanation,example,vocab,questionIds=[])=>({id,title,fa,de,explanation,example,vocab,questionIds});
 const one = [
@@ -159,6 +161,22 @@ if(materials[7])lessons[7]={...catalog[6],title:'Beschaffung und Logistik',subti
 if(materials[8])lessons[8]={...catalog[7],title:'Produktion',subtitle:'تولید، برنامه‌ریزی و کنترل فرایندها',pages:materials[8].pages,tables:materials[8].tables,legacySections:[{vocab:lesson8Vocabulary.map(([word,meaning])=>[word.split('|')[0],meaning])}],sections:lesson8Chapters,chapters:lesson8Chapters,vocabulary:[...lesson8Vocabulary,...extraVocabulary],questions:materials[8].questions.map(q=>({...q,figure:answerFigures[q.id],answerTable:materials[8].tables?.[({'8.2':'figure-8-1','8.5':'table-8-answer-5','8.9':'figure-8-9','8.10':'figure-8-10'})[q.id]],studyNotes:lesson8QuestionNotes(q.id),model:q.officialAnswer,modelFa:q.officialAnswerFa,rubric:'تعریف، مقایسه، مراحل کار و محاسبه یا نمودار مرتبط را توضیح بده.'})),pdf:'Text_08_Produktion_2026.pdf',solutions:'Text_08_Loesungen_Kontrollfragen_2026.pdf'};
 if(materials[9])lessons[9]={...catalog[8],title:'Marketing',subtitle:'بازار، مشتری و آمیختهٔ بازاریابی',pages:materials[9].pages,tables:materials[9].tables,legacySections:[{vocab:lesson9Vocabulary.map(([word,meaning])=>[word.split('|')[0],meaning])}],sections:lesson9Chapters,chapters:lesson9Chapters,vocabulary:[...lesson9Vocabulary,...extraVocabulary],questions:materials[9].questions.map(q=>({...q,figure:answerFigures[q.id],answerTable:materials[9].tables?.[({'9.7':'table-9-answer-7','9.9':'table-9-1'})[q.id]],studyNotes:lesson9QuestionNotes(q.id),model:q.officialAnswer,modelFa:q.officialAnswerFa,rubric:'تعریف، مقایسه، مراحل و محاسبه یا نمودار مرتبط را توضیح بده.'})),pdf:'Text_09_Marketing_2026.pdf',solutions:'Text_09_Loesungen_Kontrollfragen_2026.pdf'};
 if(materials[10])lessons[10]={...catalog[9],title:'Investition',subtitle:'محاسبات سرمایه‌گذاری، نقدینگی و ارزش‌گذاری',pages:materials[10].pages,tables:materials[10].tables,legacySections:[{vocab:lesson10Vocabulary.map(([word,meaning])=>[word.split('|')[0],meaning])}],sections:lesson10Chapters,chapters:lesson10Chapters,vocabulary:[...lesson10Vocabulary,...extraVocabulary],questions:materials[10].questions.map(q=>({...q,figure:answerFigures[q.id],questionTable:q.id==='10.10'?materials[10].tables?.['table-10-question']:undefined,answerTable:materials[10].tables?.[({'10.3':'table-10-answer-3','10.4':'table-10-answer-4','10.7':'table-10-answer-7','10.10':'table-10-answer-10'})[q.id]],studyNotes:lesson10QuestionNotes(q.id),model:q.officialAnswer,modelFa:q.officialAnswerFa,rubric:'تعریف، مقایسه، مراحل و محاسبه یا نمودار مرتبط را توضیح بده.'})),pdf:'Text_10_Investition_2026.pdf',solutions:'Text_10_Loesungen_Kontrollfragen_2026.pdf'};
+if(materials[11]){
+ const {pages,questions,tables}=materials[11];
+ lessons[11]={
+  ...catalog[10],title:'Finanzierung (Kapitalbeschaffung)',subtitle:'تأمین مالی، ساختار سرمایه و جریان‌های نقدی',
+  pages,tables,chapters:lesson11Chapters,legacySections:[{vocab:lesson11Vocabulary}],
+  vocabulary:[...lesson11Vocabulary,...extraVocabulary],
+  questions:questions.map(q=>({
+   ...q,figure:answerFigures[q.id],studyNotes:lesson11QuestionNotes(q.id),
+   questionTable:q.id==='11.9'?tables['table-11-question']:undefined,
+   answerTable:tables[{'11.1':'table-11-3','11.9':'table-11-answer-9'}[q.id]],
+   model:q.officialAnswer,modelFa:q.officialAnswerFa,
+   rubric:'منبع پول، زمان دریافت و پرداخت و اثر آن بر شرکت را توضیح بده. در سؤال‌های محاسباتی، مراحل و معنای نتیجه را هم بنویس.'
+  })),
+  pdf:'Text_11_Finanzierung_2026.pdf',solutions:'Text_11_Loesungen_Kontrollfragen_2026.pdf'
+ };
+}
 Object.values(lessons).forEach(lesson=>{lesson.chapters=createSourceChapters(lesson.pages,lesson.chapters);lesson.sections=lesson.chapters;lesson.chunks=lesson.chapters.flatMap(c=>c.chunks);lesson.cards=buildCards(lesson);lesson.flashcards=buildFlashcards(lesson)});
 return lessons;
 }

@@ -1,3 +1,4 @@
+import PersianExplanation from './PersianExplanation.jsx';
 import SourceTable from './SourceTable.jsx';
 import React,{useEffect,useReducer,useRef,useState} from 'react';
 import {useCourse} from './CourseContext';
@@ -68,7 +69,7 @@ function CardSession({cards,data,patch,showAll}){
     </article>
     <article className="recall-face recall-back" aria-hidden={!state.revealed} inert={!state.revealed}>
      <div className="recall-meta"><span>پاسخ کوتاه</span><span>{source}</span></div>
-     <div className="recall-face-body recall-answer"><p lang="de" dir="ltr">{card.model}</p><span className="recall-divider"/><p lang="fa" dir="rtl">{card.modelFa}</p></div>
+     <div className="recall-face-body recall-answer"><p lang="de" dir="ltr">{card.model}</p><span className="recall-divider"/><p lang="fa" dir="rtl">{card.modelFa}</p><PersianExplanation text={card.explanationFa}/></div>
      <span className="recall-face-hint"><StudioIcon name="flip" size={16}/>لمس برای برگشت به سؤال</span>
     </article>
    </div>

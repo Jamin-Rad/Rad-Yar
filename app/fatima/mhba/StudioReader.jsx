@@ -1,5 +1,7 @@
+import PersianExplanation from './PersianExplanation.jsx';
 import {lesson9PageNotes} from './lesson9Audit.js';
 import {lesson10PageNotes} from './lesson10Audit.js';
+import {lesson11PageNotes} from './lesson11Audit.js';
 import SourceTable from './SourceTable.jsx';
 import StudyNotes from './StudyNotes.jsx';
 import {lesson4PageNotes} from './lesson4Audit.js';
@@ -38,9 +40,9 @@ export default function StudioReader({lesson,chapter,current,position,data,patch
     <div key={current.key} className="source-content">
     {rows.map(row=><div className={`parallel-row ${row.de.margin?'source-margin-row':''}`} key={row.de.start}>
      <section className="parallel-de" lang="de" dir="ltr" aria-label="متن اصلی آلمانی">{figuresForRow(lesson.id,current.page,row).map(figure=><SourceFigure key={figure.id} figure={figure} pdf={lesson.pdf}/>)}<SourceParagraphs collapsed={figuresForRow(lesson.id,current.page,row).some(f=>lesson.tables?.[f.id])} part={row.de} blockId={`original-${lesson.id}-${current.page}`} sourceLength={original.text.length} data={data} vocabulary={lesson.vocabulary} official={official}/></section>
-     {showPersian?<section className="parallel-fa" lang="fa" dir="rtl" aria-label="ترجمهٔ همان بند">{figuresForRow(lesson.id,current.page,row).filter(f=>lesson.tables?.[f.id]).map(f=><SourceTable key={f.id} table={lesson.tables[f.id]} label={f.label}/>)}<SourceParagraphs collapsed={figuresForRow(lesson.id,current.page,row).some(f=>lesson.tables?.[f.id])} part={row.fa} blockId={`original-${lesson.id}-${current.page}-fa`} sourceLength={original.fa.length} data={data} official={official}/></section>:null}
+     {showPersian?<section className="parallel-fa" lang="fa" dir="rtl" aria-label="ترجمهٔ همان بند">{figuresForRow(lesson.id,current.page,row).filter(f=>lesson.tables?.[f.id]).map(f=><SourceTable key={f.id} table={lesson.tables[f.id]} label={f.label}/>)}<SourceParagraphs collapsed={lesson.id!==11&&figuresForRow(lesson.id,current.page,row).some(f=>lesson.tables?.[f.id])} part={row.fa} explanations={original.explanations} blockId={`original-${lesson.id}-${current.page}-fa`} sourceLength={original.fa.length} data={data} official={official}/></section>:null}
     </div>)}
-    {[4,5,7,8,9,10].includes(lesson.id)?<StudyNotes compact notes={({4:lesson4PageNotes,5:lesson5PageNotes,7:lesson7PageNotes,8:lesson8PageNotes,9:lesson9PageNotes,10:lesson10PageNotes})[lesson.id](current.page)}/>:null}
+    {[4,5,7,8,9,10,11].includes(lesson.id)?<StudyNotes compact notes={({4:lesson4PageNotes,5:lesson5PageNotes,7:lesson7PageNotes,8:lesson8PageNotes,9:lesson9PageNotes,10:lesson10PageNotes,11:lesson11PageNotes})[lesson.id](current.page)}/>:null}
     </div>
     <div ref={previewRef} className="reader-pen-preview" aria-hidden="true"/>
    </div>
@@ -51,9 +53,10 @@ export default function StudioReader({lesson,chapter,current,position,data,patch
  </div>;
 }
 
-function SourceParagraphs({part,blockId,sourceLength,data,vocabulary,official,collapsed=false}){
+function SourceParagraphs({part,explanations,blockId,sourceLength,data,vocabulary,official,collapsed=false}){
  // Keep all source characters and offsets, but distinguish headings and list items visually.
- const boundaries=[0];for(const m of part.text.matchAll(/\n[ \t]*\n+|\n(?=[ \t]*[*•]\s)/g))boundaries.push(m.index+m[0].length);boundaries.push(part.text.length);
- const paragraphs=boundaries.slice(0,-1).map((start,i)=>{const text=part.text.slice(start,boundaries[i+1]);if(!text.length)return null;const heading=/^\s*(?:[\d۰-۹]+(?:\.[\d۰-۹]+)+\.?\s|[a-z]\)\s)/.test(text)&&text.trim().length<180;return <div key={start} className={`source-paragraph ${heading?'source-heading':''} ${/^\s*[*•]/.test(text)?'source-list-item':''}`}><HighlightText text={text} strong={official||heading} blockId={blockId} offset={part.start+start} sourceLength={sourceLength} data={data} vocabulary={vocabulary}/></div>;});
+ const breaks=blockId.startsWith('original-11-') ? /\n+/g : /\n[ \t]*\n+|\n(?=[ \t]*[*•]\s)/g;
+ const boundaries=[0];for(const m of part.text.matchAll(breaks))boundaries.push(m.index+m[0].length);boundaries.push(part.text.length);
+ const paragraphs=boundaries.slice(0,-1).map((start,i)=>{const text=part.text.slice(start,boundaries[i+1]);if(!text.length)return null;const heading=/^\s*(?:[\d۰-۹]+(?:\.[\d۰-۹]+)+\.?\s|[a-z]\)\s)/.test(text)&&text.trim().length<180;return <div key={start} className={`source-paragraph ${heading?'source-heading':''} ${/^\s*[*•]/.test(text)?'source-list-item':''}`}><HighlightText text={text} strong={official||heading} blockId={blockId} offset={part.start+start} sourceLength={sourceLength} data={data} vocabulary={vocabulary}/><PersianExplanation text={explanations?.[part.start+start]}/></div>;});
  return collapsed?<details className="source-table-transcript"><summary>متن قابل انتخاب جدول</summary>{paragraphs}</details>:paragraphs;
 }

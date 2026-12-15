@@ -1,5 +1,6 @@
 import {lesson9Practice} from './lesson9Practice.js';
 import {lesson10Practice} from './lesson10Practice.js';
+import {lesson11Practice} from './lesson11Practice.js';
 import {lesson8Practice} from './lesson8Practice.js';
 import {lesson7Practice} from './lesson7Practice.js';
 import {lesson6Practice} from './lesson6Practice.js';
@@ -196,4 +197,6 @@ statementTranslations[9]=lesson9Practice.map(p=>p.fa);
 explanationsDe[9]=lesson9Practice.map(p=>p.whyDe);
 
 statementTranslations[10]=lesson10Practice.map(p=>p.fa);
+statementTranslations[11]=lesson11Practice.map(p=>p.fa);
 explanationsDe[10]=lesson10Practice.map(p=>p.whyDe);
+explanationsDe[11]=lesson11Practice.map(p=>p.whyDe);
