@@ -422,16 +422,16 @@
   --sheet: #f6e5cf;
   --type: #280f2c;
   position: relative;
-  padding: .62em .78em;
+  padding: 7px 12px;
   padding-inline-start: 2.85em;
   gap: .85em;
   color: var(--type);
-  font: 400 clamp(16px,1.85vw,24px)/1.2 Georgia,"Times New Roman",serif;
+  font: 400 clamp(15px,1.24vw,17px)/1.2 Georgia,"Times New Roman",serif;
   border: 1px solid #b78a54;
   border-radius: .62em;
   background: var(--grain),linear-gradient(100deg,#a6703926,transparent 13%,transparent 93%,#96652f26),var(--sheet);
   box-shadow: inset 0 2px 1px #fff9,inset 0 -2px 4px #72421444,
-    0 1px #673a21,0 3px #ffe9ba,0 4px #391c30,0 6px #ebce9f,0 7px #805a38,0 12px 14px #0007;
+    0 1px #673a21,0 2px #ffe9ba,0 3px #391c30,0 4px #ebce9f,0 5px #805a38,0 7px 10px #0005;
 }
 .integratedPath::before,.chapterActions::before {
   content: "";
@@ -454,7 +454,7 @@
     linear-gradient(90deg,#032829,#4a9297 10%,#104349 19%,#146169 62%,#022d32 91%,#38767a);
 }
 .integratedPath .pathRing {
-  width: 3.8em; height: 3.8em;
+  width: 46px; height: 46px;
   border: 1px solid #89551b;
   box-shadow: inset 0 0 0 1px #ffe7b0,0 0 0 1px #fff8,0 1px 5px #592b0088;
   background: repeating-conic-gradient(#78582070 0deg 1deg,#fff9 1deg 2deg,transparent 2deg 10deg),
@@ -463,12 +463,12 @@
 .pathRing bdi {
   width: 75%; height: 75%; border: 1px solid #905619;
   background: var(--grain),var(--sheet); color: var(--type);
-  font-size: 1.1em; font-weight: 400; box-shadow: 0 0 0 1px #ffecbb,inset 0 1px 3px #885b3066;
+  font-size: 15px; font-weight: 400; box-shadow: 0 0 0 1px #ffecbb,inset 0 1px 3px #885b3066;
 }
 .pathTitle strong { font: 600 1.23em/1.2 Georgia,"Times New Roman",serif; }
 .page[dir="ltr"] .pathTitle strong { font-style: italic; }
 .integratedPath .pathToggle {
-  min-height: max(44px,2.25em); padding: .25em .75em; border-radius: .44em;
+  min-height: 38px; padding: .25em .75em; border-radius: .44em;
   color: inherit; background: transparent; border: 1px solid #80521e;
   box-shadow: inset 0 0 0 1px #fff2cc,inset 0 0 0 2px #ad8149,inset 0 2px 5px #65330052,0 1px 2px #60310077;
 }
@@ -478,7 +478,7 @@
 .integratedPath .allChapters { border:0; background:transparent; padding-inline:4px; }
 .integratedPath .allChapters:hover { text-decoration:underline; text-underline-offset:4px; }
 .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter) {
-  justify-content:center; min-height:max(44px,2.32em); padding:.32em .82em; gap:.45em;
+  justify-content:center; min-height:38px; padding:.32em .82em; gap:.45em;
   font: inherit; white-space:nowrap; color:#ffefd6; text-shadow:0 1px 2px #000;
   border:2px solid transparent; border-radius:.55em;
   background:var(--grain) padding-box,linear-gradient(167deg,#155354,#003332 80%,#002423) padding-box,var(--metal) border-box;
@@ -487,7 +487,7 @@
 .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter) svg { width:1.04em; height:1.04em; }
 .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter):enabled:hover { filter:brightness(1.18); }
 .chapterActions .readButton {
-  border:0; padding-inline:0; color:var(--type); background:transparent; font:inherit; text-align:start;
+  border:0; min-height:38px; padding:4px 0; color:var(--type); background:transparent; font:inherit; text-align:start;
 }
 .chapterActions .readButton svg {
   flex:none; width:1.2em; height:1.2em; border:1.5px solid #74421e; border-radius:.2em; padding:2px; color:transparent;
@@ -506,20 +506,25 @@
   .pathTitle,.integratedPath .allChapters { padding-inline:.55em; }
 }
 @media(max-width:940px) {
-  .page[data-lesson-shell="/msk/knie/meniskus"] :is(.integratedPath,.chapterActions) { padding:10px 12px; gap:7px; font-size:16px; }
+  .page[data-lesson-shell="/msk/knie/meniskus"] :is(.integratedPath,.chapterActions) { padding:6px 10px; gap:5px 8px; font-size:15px; }
   .integratedPath::before,.chapterActions::before { width:13px; inset-inline-start:10px; height:36px; }
   .integratedPath .pathRing { width:38px; height:38px; margin-inline-start:20px; }
   .pathRing bdi { font-size:13px; }
   .pathTitle strong { font-size:18px; }
-  .chapterActions .readButton { margin-inline-start:22px; }
+  .chapterActions .readButton { margin-inline-start:20px; flex:1; justify-content:flex-start; gap:6px; }
+  .integratedPath .allChapters { grid-row:1; grid-column:3; min-height:38px; padding:0; }
+  .integratedPath .pathContinue { grid-row:2; justify-self:stretch; }
+  .integratedPath .picker { grid-column:1 / 3; position:static; }
+  .integratedPath .pathToggle { min-height:42px; }
   .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter) { font-size:15px; padding-inline:9px; gap:6px; }
 }
 @media(max-width:540px) {
-  .chapterActions .nextChapter { width:100%; }
+  .chapterActions .readButton,.integratedPath .allChapters { font-size:14px; }
+  .integratedPath .pathToggle strong { white-space:normal; overflow-wrap:anywhere; }
   .integratedPath .pathToggle { padding-inline:12px; gap:6px; }
 }
 @media(max-width:370px) {
-  .integratedPath .pathContinue svg { display:none; }
+  .integratedPath .pathContinue svg,.chapterActions .nextChapter svg { display:none; }
   .pathTitle strong { font-size:15px; }
 }
 @media(min-width:761px) {
