@@ -454,6 +454,13 @@
 .page[data-lesson-shell="/msk/knie/meniskus"][lang="fa"] :is(.semanticHero h1,.actions button,.actions a,.pathTitle strong,.pathContinue,.nextChapter,.integratedPath,.chapterActions) {
   font-family:var(--font-persian,Vazirmatn,Tahoma,sans-serif); letter-spacing:normal; line-height:1.55;
 }
+.page[data-lesson-shell="/msk/knie/meniskus"][lang="fa"] .semanticHero h1 {
+  line-height: 1.15;
+}
+.page[data-lesson-shell="/msk/knie/meniskus"][lang="fa"] .semanticHero h1::after {
+  margin-block-start: .1em;
+  transform: scaleX(-1);
+}
 .page[data-lesson-shell="/msk/knie/meniskus"][dir="rtl"] :is(.pathContinue,.nextChapter) svg { transform:scaleX(-1); }
 :global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] { --atlas-paper:#192d39; --atlas-rule:#425563; }
 :global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter,.chapterActions .readButtonDone) { background:#98d7e5; color:#112934; }
@@ -462,4 +469,10 @@
   .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero :global([data-lesson-hero]) { min-height:225px; }
   .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1 { margin-block-start:12px; font-size:clamp(50px,5.6vw,78px); }
   .page[data-lesson-shell="/msk/knie/meniskus"] .actions { margin-block:-96px 46px; }
+  .page[data-lesson-shell="/msk/knie/meniskus"][lang="fa"] .semanticHero h1 {
+    margin-block-end: 84px;
+  }
+  .page[data-lesson-shell="/msk/knie/meniskus"][lang="fa"] .actions {
+    margin-block: -82px 32px;
+  }
 }
