@@ -4,6 +4,9 @@ import css from './reader.module.css'
 
 export function Icon({ name }) {
   const paths = {
+    focus:'M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
+    redo:'m15 5 6 6-6 6M21 11H10a6 6 0 0 0-6 6v2',
+    fold:'M3 4h18v16H3z M15 4v16 M7 12h5m-3-3 3 3-3 3',
     down:'m6 9 6 6 6-6', book:'M12 5Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 1z M12 5v15',
     stack:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
     saved:'M5 3h14v18l-7-4-7 4z M9 8h6M9 12h5',
@@ -11,7 +14,7 @@ export function Icon({ name }) {
     file:'M6 2h8l5 5v15H5V2z M14 2v6h5 M9 12h6 M9 16h4',
     mark:'m14 3 7 7-10 10-7-7z M6 15l-3 4v2h4l2-3 M14 21h7 M10 7l7 7',
     pen:'M4 20h4L21 7l-4-4L4 16z M14 6l4 4',
-    note:'M4 3h16v13l-5 5H4z M8 8h8 M8 12h6 M14 21v-6h6',
+    note:'M4 3h16v13l-5 5H4z M8 10h8 M12 6v8 M14 21v-6h6',
     close:'m6 6 12 12M18 6 6 18', bin:'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
     undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2', back:'M20 12H4m7-7-7 7 7 7', check:'m5 12 4 4L19 6',
   }
@@ -32,13 +35,45 @@ export function MarkOptions({ t, color, style, setColor, setStyle }) {
   </>
 }
 
-export default function ReaderTools({ t, count, mode, enabled, setEnabled, defaults, setDefaults, changeView, disabled, undo }) {
-  const [menu,setMenu] = useState(null)
+export function HistoryButtons({t,undo,redo}) {
+  return <div className={css.history}>
+    <button type="button" disabled={!undo} title={t.undoLast} aria-label={t.undo} onClick={undo}><Icon name="undo"/></button>
+    <button type="button" disabled={!redo} title={t.redo} aria-label={t.redo} onClick={redo}><Icon name="redo"/></button>
+  </div>
+}
+
+export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,focus,exitFocus,disabled,folded,setFolded,hasNotes,empty}) {
+  if (!enabled && !focus) return null
+  const choose = changes=>setDefaults(prev=>({...prev,...changes}))
+  const foldLabel = folded?t.unfold:t.fold
+  return <div className={css.dock} data-reader-dock="" data-print-exclude="">
+    <div className={css.bar} role="group" aria-label={enabled?t.marks:t.focus} aria-description={enabled?t.select:undefined}>
+      {focus && <button className={css.focusButton} aria-label={t.exitFocus} title={t.exitFocus} onClick={exitFocus}>
+        <Icon name="focus"/><span>{t.focus}</span><Icon name="close"/></button>}
+      {focus && empty && !enabled && <button className={css.startMark} onClick={()=>setEnabled(true)}>
+        <Icon name="mark"/>{t.enable}</button>}
+      {enabled && <>
+        <MarkOptions t={t} color={defaults.color} style={defaults.style}
+          setColor={color=>choose({color})} setStyle={style=>choose({style})}/>
+        <button className={css.withNote} aria-label={t.withNote} title={t.withNote} aria-pressed={defaults.withNote}
+          onClick={()=>choose({withNote:!defaults.withNote})}><Icon name="note"/></button>
+      </>}
+      {hasNotes && <button className={css.fold} title={foldLabel} aria-label={foldLabel} aria-pressed={folded}
+        onClick={()=>setFolded(!folded)}><Icon name="fold"/></button>}
+      {enabled && <>
+        <HistoryButtons {...{t,undo,redo}}/>
+        <button className={css.end} aria-label={t.close} title={t.close} disabled={disabled}
+          onClick={()=>setEnabled(false)}><Icon name="close"/></button>
+      </>}
+    </div>
+  </div>
+}
+
+export default function ReaderTools({ t, count, mode, enabled, setEnabled, changeView, disabled }) {
+  const [menu,setMenu] = useState(false)
   const id = useId()
   const root = useRef(null)
-  const marker = useRef(null)
   const view = useRef(null)
-
   useEffect(() => {
     if (!menu) return
     const panel = document.getElementById(id)
@@ -46,13 +81,12 @@ export default function ReaderTools({ t, count, mode, enabled, setEnabled, defau
       panel.scrollIntoView({block:'nearest',behavior:'instant'})
     }
     const outside = event => {
-      if (!root.current?.contains(event.target)) setMenu(null)
+      if (!root.current?.contains(event.target)) setMenu(false)
     }
     const escape = event => {
       if (event.key !== 'Escape') return
-      setMenu(null)
-      const trigger = menu==='mark' ? marker : view
-      trigger.current?.focus({preventScroll:true})
+      setMenu(false)
+      view.current?.focus({preventScroll:true})
     }
     document.addEventListener('keydown',escape)
     document.addEventListener('pointerdown',outside,true)
@@ -64,47 +98,23 @@ export default function ReaderTools({ t, count, mode, enabled, setEnabled, defau
     }
   },[menu,id])
 
-  function toggle(target) {
-    if (menu===target) return setMenu(null)
-    if (target==='mark') setEnabled(true)
-    setMenu(target)
-  }
-  function choose(changes) {
-    setEnabled(true)
-    setDefaults(prev=>({...prev,...changes}))
-  }
-  const options = [['single',t.single,'book'],['all',t.expand,'stack'],['review',t.title,'saved']]
+  const options = [['single',t.single,'book'],['all',t.expand,'stack'],['focus',t.focus,'focus'],['review',t.title,'saved']]
   return <div ref={root} className={css.readerTools} data-reader-tools="">
-    {[
-      ['mark',t.marks,marker,'mark',enabled],
-      ['view',t.view,view,'stack',mode!=='single'],
-    ].map(([key,title,ref,art,active])=>
-      <button key={key} type="button" ref={ref} title={title} aria-label={title} className={css.key}
-        aria-pressed={key==='mark'?enabled:undefined} aria-expanded={menu===key} aria-controls={menu===key?id:undefined} disabled={disabled}
-        data-active={active || undefined} onClick={()=>toggle(key)}>
-        <Icon name={art}/><span>{title}</span><Icon name="down"/>
-      </button>)}
-    {menu==='mark' && <div className={css.popover} id={id} role="group" aria-label={t.marks}>
-      <div className={css.menuHead}>
-        <button className={css.switchRow} role="switch" aria-checked={enabled} onClick={()=>setEnabled(!enabled)}>
-          <Icon name="mark"/>{t.enable}<i className={css.switch} />
-        </button>
-        <button aria-label={t.close} onClick={()=>{setMenu(null); marker.current?.focus({preventScroll:true})}}><Icon name="close"/></button>
-      </div>
-      <MarkOptions t={t} color={defaults.color} style={defaults.style}
-        setColor={color=>choose({color})} setStyle={style=>choose({style})}/>
-      <button className={css.withNote} aria-pressed={defaults.withNote}
-        onClick={()=>{choose({withNote:!defaults.withNote}); setMenu(null)}}>
-        <Icon name="note"/>{t.withNote}<i>{defaults.withNote && <Icon name="check"/>}</i>
-      </button>
-      {undo && <button className={css.undo} onClick={()=>{setMenu(null);undo()}}><Icon name="undo"/>{t.undoLast}</button>}
-      <p className={css.hint}>{enabled?t.select:t.off}</p>
-    </div>}
-    {menu==='view' && <div className={css.popover+' '+css.modes} id={id} role="group" aria-label={t.view}>
+    <button type="button" title={t.marks} aria-label={t.marks} className={css.key}
+      aria-pressed={enabled} disabled={disabled} data-active={enabled || undefined}
+      onClick={()=>{setMenu(false);setEnabled(!enabled)}}>
+      <Icon name="mark"/><span>{t.marks}</span>
+    </button>
+    <button type="button" ref={view} title={t.view} aria-label={t.view} className={css.key}
+      aria-expanded={menu} aria-controls={menu?id:undefined} disabled={disabled}
+      data-active={mode!=='single' || undefined} onClick={()=>setMenu(!menu)}>
+      <Icon name={mode==='focus'?'focus':mode==='review'?'saved':'stack'}/><span>{t.view}</span><Icon name="down"/>
+    </button>
+    {menu && <div className={css.popover+' '+css.modes} id={id} role="group" aria-label={t.view}>
       <strong>{t.view}</strong>
       {options.map(([key,label,icon])=>
         <button key={key} aria-label={label} aria-pressed={mode===key}
-          onClick={()=>{changeView(key); setMenu(null); view.current?.focus({preventScroll:true})}}>
+          onClick={()=>{changeView(key);setMenu(false);view.current?.focus({preventScroll:true})}}>
           <Icon name={icon}/>{label}{key==='review' && <b>{count}</b>}
           {mode===key && <i><Icon name="check"/></i>}
         </button>)}

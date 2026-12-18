@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { historyReducer, emptyHistory } from '../lib/caaHistory.mjs'
 import assert from 'node:assert/strict'
 import { colors, styles, parseMark, locate, matchingMark, undoRequest } from '../lib/caaMarks.mjs'
 
@@ -75,4 +76,33 @@ test('Undo a deletion recreates the note and anchors without reusing its id', ()
   assert.equal(method,'POST')
   assert.deepEqual(body,mark)
   assert.deepEqual(parseMark(method,body),mark)
+})
+
+
+test('Undo and redo across an edit and a restored deletion use the live id and revision', () => {
+  const saved = {...identity,...mark}
+  const edited = {...saved,note:'changed',revision:2}
+  let h = emptyHistory
+  for (const step of [{kind:'add',mark:saved},{kind:'edit',mark:edited,before:saved},{kind:'delete',mark:edited}]) {
+    h = historyReducer(h,{type:'record',step})
+  }
+  const restored = {...edited,id:'e7a5a892-59c4-4622-8923-37d22ba8bf4f',revision:1}
+  h = historyReducer(h,{type:'undo',row:restored})
+  assert.deepEqual(h.undo.at(-1).mark,restored)
+  const original = {...restored,note:mark.note,revision:2}
+  h = historyReducer(h,{type:'undo',row:original})
+  assert.deepEqual(h.undo.at(-1).mark,original)
+  const step = h.redo.at(-1)
+  assert.equal(undoRequest(step.kind,step.mark,step.before).body.note,'changed')
+  h = historyReducer(h,{type:'redo',row:{...restored,revision:3}})
+  assert.equal(h.redo.at(-1).mark.revision,3)
+  h = historyReducer(h,{type:'record',step:{kind:'add',mark:saved}})
+  assert.equal(h.redo.length,0)
+})
+test('Concurrent additions keep selection order and failed additions leave no history', () => {
+  let h = emptyHistory
+  for (const id of ['a','b','c']) h = historyReducer(h,{type:'record',step:{kind:'add',mark:{...mark,id}}})
+  h = historyReducer(h,{type:'resolve',id:'b',row:identity})
+  h = historyReducer(h,{type:'resolve',id:'a',row:null})
+  assert.deepEqual(h.undo.map(s=>s.mark.id),[identity.id,'c'])
 })

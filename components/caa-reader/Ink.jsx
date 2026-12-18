@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { readBlocks, rectsFor, selectionMark } from './ranges'
+import { dimUnmarked, readBlocks, rectsFor, selectionMark } from './ranges'
 import css from './reader.module.css'
 
-function NoteSlip({block, mark, edit, editing, label}) {
+function NoteSlip({block, mark, edit, editing, label, top, paper, folded}) {
   // Interactive figures can replace the paragraph's entire textContent on tab
   // change. Keep React's portal target independent of those reconciliations.
   const [host] = useState(()=>document.createElement('span'))
@@ -13,39 +13,68 @@ function NoteSlip({block, mark, edit, editing, label}) {
     return ()=>host.remove()
   },[host])
   useLayoutEffect(()=>{
-    if (host.parentNode!==block) block.append(host)
+    if (top==null && host.parentNode!==block) block.append(host)
   })
-  return createPortal(
-    <button type="button" className={css.slip} aria-label={label+' · '+mark.note.slice(0,90)}
+  const button = <button data-paper={paper} data-folded={folded||undefined} style={{top}} type="button" className={css.slip} aria-label={label+' · '+mark.note.slice(0,90)}
       aria-haspopup="dialog" disabled={editing} onClick={event=>{
         event.stopPropagation()
         edit(mark,event.currentTarget.getBoundingClientRect(),true)
       }}>
       {/* Generated text keeps the lesson's headings and quote anchors unchanged. */}
       <span dir="auto" data-preview={mark.note.slice(0,140)}/>
-    </button>,host)
+    </button>
+  return top==null ? createPortal(button,host) : button
 }
 
-export default function Ink({ enabled, root, marks, edit, apply, invalid, label, editing }) {
+export default function Ink({ enabled, root, marks, edit, apply, invalid, label, editing, activeNote, focus, paper, folded }) {
   const [lines, setLines] = useState([])
   const layer = useRef(null)
+  const [wide,setWide] = useState(false)
+  useLayoutEffect(()=>{
+    const media = matchMedia('(min-width:1100px)')
+    const update = ()=>setWide(media.matches)
+    update()
+    media.addEventListener('change',update)
+    return ()=>media.removeEventListener('change',update)
+  },[])
+  const slips = lines.filter(line=>line.noteBlock).sort((a,b)=>a.y-b.y)
+  const margin = wide && slips.length>0
+  let bottom = 0
+  const notes = slips.map(({mark,noteBlock,y})=>{
+    const top = Math.max(bottom,y-8)
+    bottom = top+(folded?50:96)
+    return <NoteSlip key={mark.id} block={noteBlock} top={margin?top:undefined} {...{mark,edit,editing,label,paper,folded}}/>
+  })
+  useLayoutEffect(()=>{
+    if (!margin) return
+    root.style.minHeight = bottom+'px'
+    return ()=>{root.style.minHeight=''}
+  },[root,margin,bottom])
 
   useEffect(() => {
     if (!marks.length) { setLines([]); return }
-    let frame
+    let frame, clearFocus
     function paint() {
       const parent = root.getBoundingClientRect()
       const chapters = new Map()
+      const coverage = focus ? new Map() : null
       const result = []
       for (const mark of marks) {
         const chapter = document.getElementById(mark.chapter)
         if (!chapter || chapter.hidden || !root.contains(chapter)) continue
         if (!chapters.has(chapter)) chapters.set(chapter, readBlocks(chapter))
-        const rects = mark.anchors.flatMap(a => rectsFor(a, chapters.get(chapter)))
+        const rects = mark.anchors.flatMap(a => rectsFor(a, chapters.get(chapter),coverage))
         rects.forEach((rect,i) => result.push({
           mark, noteBlock: !i && mark.note && rect.block,
           x: rect.left-parent.left, y: rect.top-parent.top, width: rect.width, height: rect.height,
         }))
+      }
+      if (focus) {
+        clearFocus?.()
+        for (const chapter of root.querySelectorAll('[data-lesson-chapter]:not([hidden])')) {
+          if (!chapters.has(chapter)) chapters.set(chapter,readBlocks(chapter))
+        }
+        clearFocus = dimUnmarked(chapters,coverage)
       }
       setLines(result)
     }
@@ -67,6 +96,7 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
     window.addEventListener('resize',schedule)
     schedule()
     return () => {
+      clearFocus?.()
       observer.disconnect()
       resize.disconnect()
       cancelAnimationFrame(frame)
@@ -75,7 +105,7 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
       document.fonts?.removeEventListener('loadingdone',schedule)
       window.removeEventListener('resize',schedule)
     }
-  },[root,marks])
+  },[root,marks,focus,margin,folded])
 
   // Keep the gesture intact while an earlier mark finishes saving or reflows.
   const current = useRef(null)
@@ -147,12 +177,12 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
   },[root,editing])
 
   return <>
-    {createPortal(<div data-ink={marks.length || undefined} ref={layer} className={css.layer} data-print-exclude="">
+    {createPortal(<div data-ink={marks.length || undefined} ref={layer} className={css.layer} data-margin={margin||undefined} data-folded={folded||undefined} data-print-exclude="">
       {lines.map(({mark,x,y,width,height},index) =>
-        <div key={index} data-color={mark.color} className={css.stroke} data-style={mark.style}
+        <div key={index} data-current={activeNote===mark.id||undefined} data-color={mark.color} className={css.stroke} data-style={mark.style}
           style={{left:x,top:y,width,height}}/>)}
+      {margin && notes}
     </div>,root)}
-    {lines.map(({mark,noteBlock}) => noteBlock &&
-      <NoteSlip key={mark.id} block={noteBlock} {...{mark,edit,editing,label}}/>)}
+    {!margin && notes}
   </>
 }

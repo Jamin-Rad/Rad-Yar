@@ -89,7 +89,7 @@ export function selectionMark(root, range, marks) {
   return matchingMark(mark,marks,blocks) || mark
 }
 
-export function rectsFor(anchor, blocks) {
+export function rectsFor(anchor, blocks, coverage) {
   const hit = locate(anchor, blocks)
   if (!hit) return []
   const end = hit.at + anchor.quote.length
@@ -99,6 +99,10 @@ export function rectsFor(anchor, blocks) {
     const range = document.createRange()
     range.setStart(node, Math.max(0,hit.at-start))
     range.setEnd(node, Math.min(node.length,end-start))
+    if (coverage) {
+      if (!coverage.has(node)) coverage.set(node,[])
+      coverage.get(node).push([range.startOffset,range.endOffset])
+    }
     for (const rect of range.getClientRects()) {
       if (rect.width && rect.height) rects.push({
         left:rect.left, top:rect.top, width:rect.width, height:rect.height,
@@ -138,4 +142,41 @@ export async function reveal(root, mark) {
   if (hit && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     target.animate([{backgroundColor:'var(--lesson-accent-soft)'},{backgroundColor:'transparent'}],{duration:1200})
   return !!hit
+}
+
+// Dimming whole paragraphs would also dim their marked words. Paint just the
+// unmarked gaps in each text node without changing the saved offsets.
+export function dimUnmarked(chapters, coverage) {
+  const muted = []
+  const highlight = window.CSS?.highlights && window.Highlight ? new Highlight() : null
+  for (const blocks of chapters.values()) for (const {el,nodes} of blocks) {
+    if (el.matches('h2,h3,h4,h5')) continue
+    if (!highlight) {
+      if (!nodes.some(({node})=>coverage.has(node))) {
+        el.setAttribute('data-caa-muted','')
+        muted.push(el)
+      }
+      continue
+    }
+    for (const {node} of nodes) {
+      let cursor = 0
+      function gap(until) {
+        if (until<=cursor) return
+        const range = document.createRange()
+        range.setStart(node,cursor)
+        range.setEnd(node,until)
+        highlight.add(range)
+      }
+      for (const [left,right] of (coverage.get(node)||[]).sort((a,b)=>a[0]-b[0])) {
+        gap(left)
+        cursor = Math.max(cursor,right)
+      }
+      gap(node.length)
+    }
+  }
+  if (highlight) CSS.highlights.set('caa-muted',highlight)
+  return ()=>{
+    if (highlight) CSS.highlights.delete('caa-muted')
+    for (const el of muted) el.removeAttribute('data-caa-muted')
+  }
 }

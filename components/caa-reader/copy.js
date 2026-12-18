@@ -2,7 +2,9 @@ export const copy = {
   de: {
     marks:'Markierungen', enable:'Markieren', view:'Ansicht', single:'Kapitel für Kapitel', expand:'Alle Kapitel öffnen',
     off:'Markieren ist ausgeschaltet', withNote:'Nächste Markierung mit Notiz', close:'Schließen', undo:'Rückgängig', erased:'Markierung entfernt', erasedNote:'Markierung und Notiz entfernt', add:'Notiz hinzufügen', private:'Nur für dich',
-    title:'Nur meine Markierungen', all:'Zurück zur Lektion', empty:'Noch keine Markierungen',
+    focus:'Fokusmodus', exitFocus:'Fokus beenden', redo:'Wiederholen', filters:['Alle','Markierungen','Notizen'],
+    noNotes:'Noch keine Notizen', fold:'Notizen einklappen', unfold:'Notizen ausklappen', paper:'Papierfarbe', papers:['Pergament','Salbei','Eisblau'],
+    title:'Mein Lernbuch', all:'Zurück zur Lektion', empty:'Noch keine Markierungen',
     hint:'Aktiviere „Markieren“ und wähle eine Textstelle im Kapitel aus. Du kannst sie farbig markieren, unterstreichen oder eine persönliche Notiz ergänzen.',
     note:'Notiz', placeholder:'Was möchtest du dir merken?', save:'Speichern', remove:'Löschen', edit:'Bearbeiten',
     cancel:'Abbrechen', original:'Im Kapitel zeigen', loading:'Laden …', saved:'Gespeichert', retry:'Erneut versuchen',
@@ -15,7 +17,9 @@ export const copy = {
   en: {
     marks:'Markings', enable:'Mark text', view:'View', single:'One chapter at a time', expand:'Open all chapters',
     off:'Marking is off', withNote:'Add a note to the next mark', close:'Close', undo:'Undo', erased:'Mark removed', erasedNote:'Mark and note removed', add:'Add note', private:'Only you can see this',
-    title:'Only my markings', all:'Back to lesson', empty:'No markings yet',
+    focus:'Focus mode', exitFocus:'Exit focus', redo:'Redo', filters:['All','Markings','Notes'],
+    noNotes:'No notes yet', fold:'Fold notes', unfold:'Unfold notes', paper:'Paper colour', papers:['Parchment','Sage','Ice blue'],
+    title:'My notebook', all:'Back to lesson', empty:'No markings yet',
     hint:'Enable “Mark text” and select a passage in the chapter to highlight it, underline it or add a personal note.',
     note:'Note', placeholder:'What would you like to remember?', save:'Save', remove:'Delete', edit:'Edit',
     cancel:'Cancel', original:'Show in chapter', loading:'Loading …', saved:'Saved', retry:'Retry',
@@ -28,7 +32,9 @@ export const copy = {
   fa: {
     marks:'علامت‌گذاری', enable:'انتخاب متن', view:'نوع نمایش', single:'فصل به فصل', expand:'نمایش همهٔ فصل‌ها',
     off:'انتخاب متن غیرفعال است', withNote:'برای علامت بعدی یادداشت بنویس', close:'بستن', undo:'بازگردانی', erased:'علامت پاک شد', erasedNote:'علامت و یادداشت پاک شدند', add:'افزودن یادداشت', private:'فقط برای تو',
-    title:'فقط علامت‌های من', all:'بازگشت به درس', empty:'هنوز چیزی علامت نزده‌ای',
+    focus:'حالت تمرکز', exitFocus:'خروج از تمرکز', redo:'انجام دوباره', filters:['همه','علامت‌ها','یادداشت‌ها'],
+    noNotes:'هنوز یادداشتی نداری', fold:'تا کردن یادداشت‌ها', unfold:'باز کردن یادداشت‌ها', paper:'رنگ کاغذ', papers:['کاهی','سبز ملایم','آبی یخی'],
+    title:'جزوهٔ من', all:'بازگشت به درس', empty:'هنوز چیزی علامت نزده‌ای',
     hint:'«انتخاب متن» را فعال کن و بخشی از متن درس را انتخاب کن تا آن را هایلایت کنی، زیرش خط بکشی یا یادداشت شخصی بنویسی.',
     note:'یادداشت', placeholder:'چه نکته‌ای را می‌خواهی به خاطر بسپاری؟', save:'ذخیره', remove:'حذف', edit:'ویرایش',
     cancel:'انصراف', original:'نمایش در سرفصل', loading:'در حال بارگذاری…', saved:'ذخیره شد', retry:'تلاش دوباره',
