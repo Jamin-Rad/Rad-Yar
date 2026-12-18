@@ -43,6 +43,6 @@ export default function FacetArthropathyPage() {
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}
-    sources={<details className={styles.sources}><summary>{c(COPY.sources)}</summary><ul>{[['30796571', 'Berg et al. · 2019 · CT / MRI'], ['18923337', 'Kalichman et al. · 2008 · Facet OA / pain']].map(([id, label]) => <li key={id}><a href={`https://pubmed.ncbi.nlm.nih.gov/${id}/`} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul><Link href={withLang('/wirbelsaeule/degenerative')}>{c(COPY.related)}</Link></details>}
+    sources={<><ul>{[['30796571', 'Berg et al. · 2019 · CT / MRI'], ['18923337', 'Kalichman et al. · 2008 · Facet OA / pain']].map(([id, label]) => <li key={id}><a href={`https://pubmed.ncbi.nlm.nih.gov/${id}/`} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul><Link href={withLang('/wirbelsaeule/degenerative')}>{c(COPY.related)}</Link></>}
   />
 }

@@ -101,11 +101,18 @@ export default function LowerGIBleedingPage() {
   const lessonPath = '/abdomen/gi/untere-gi-blutung'
   const lessonReturn = lang === 'de' ? lessonPath : `${lessonPath}?lang=${lang}`
   const withLang = href => lang === 'de' ? href : `${href}${href.includes('?') ? '&' : '?'}lang=${lang}`
-  return <LessonReferenceShell lessonId="abdomen-lower-gi-bleeding" lang={lang} title={c.title} diagram="gi-bleed" copy={c} goals={lowerGiCoverage.learningGoals.map(goal => goal.text)} check={check} summary={c.finalSummary} mainLandmark quizHref={withLang(`/ueben/quiz?fach=abdomen&n=3&themen=untere-gi-blutung&from=${encodeURIComponent(lessonReturn)}`)} flashcardsHref={withLang(`/flashcards/untere-gi-blutung?from=${encodeURIComponent(lessonReturn)}`)}>
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+      <p><a href="https://acsearch.acr.org/docs/69457/Narrative/" target="_blank" rel="noreferrer">ACR Appropriateness Criteria: Lower GI Bleeding ↗</a></p>
+      <p><a href="https://www.esge.com/diagnosis-and-management-of-acute-lower-gastrointestinal-bleeding-esge-guideline" target="_blank" rel="noreferrer">ESGE Guideline 2021 ↗</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/36735555/" target="_blank" rel="noreferrer">ACG Guideline 2023 ↗</a></p>
+      <p><a href="https://www.giejournal.org/article/S0016-5107%2826%2906857-4/fulltext" target="_blank" rel="noreferrer">ASGE Guideline 2026 ↗</a></p>
+    </>} lessonId="abdomen-lower-gi-bleeding" lang={lang} title={c.title} diagram="gi-bleed" copy={c} goals={lowerGiCoverage.learningGoals.map(goal => goal.text)} check={check} summary={c.finalSummary} mainLandmark quizHref={withLang(`/ueben/quiz?fach=abdomen&n=3&themen=untere-gi-blutung&from=${encodeURIComponent(lessonReturn)}`)} flashcardsHref={withLang(`/flashcards/untere-gi-blutung?from=${encodeURIComponent(lessonReturn)}`)}>
     <div className={styles.page} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
       <div className={styles.main} style={{ maxWidth: 1080, margin: '2rem auto', padding: '0 1rem' }}>
         <section className={styles.section}><p className={styles.lead}>{c.intro}</p><h2>{c.phasesTitle}</h2><div className={styles.cardsGrid}>{c.phases.map(([title, text]) => <article className={styles.infoCard} key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section>
-        <section className={styles.section}><h2>{c.reportTitle}</h2><ol>{c.report.map(item => <li key={item}>{item}</li>)}</ol><h2>{c.contextTitle}</h2><p>{c.context}</p><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div><small>{c.source}</small><p><a href="https://acsearch.acr.org/docs/69457/Narrative/" target="_blank" rel="noreferrer">ACR Appropriateness Criteria: Lower GI Bleeding ↗</a></p><p><a href="https://www.esge.com/diagnosis-and-management-of-acute-lower-gastrointestinal-bleeding-esge-guideline" target="_blank" rel="noreferrer">ESGE Guideline 2021 ↗</a></p><p><a href="https://pubmed.ncbi.nlm.nih.gov/36735555/" target="_blank" rel="noreferrer">ACG Guideline 2023 ↗</a></p><p><a href="https://www.giejournal.org/article/S0016-5107%2826%2906857-4/fulltext" target="_blank" rel="noreferrer">ASGE Guideline 2026 ↗</a></p></section>
+        <section className={styles.section}><h2>{c.reportTitle}</h2><ol>{c.report.map(item => <li key={item}>{item}</li>)}</ol><h2>{c.contextTitle}</h2><p>{c.context}</p><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div></section>
         <section className={styles.section}><h2>{c.angioTitle}</h2><p>{c.angioIntro}</p><div className={styles.cardsGrid}>{c.angioSteps.map(([title, text]) => <article className={styles.infoCard} key={title}><h3>{title}</h3><p>{text}</p></article>)}</div><div className={styles.callout}><strong>⚠</strong><p>{c.surgery}</p></div></section>
       </div>
     </div>

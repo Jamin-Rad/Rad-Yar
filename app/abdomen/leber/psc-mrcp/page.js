@@ -38,7 +38,12 @@ export default function PscMrcpPage() {
     : `/flashcards/psc-pbc?from=%2Fabdomen%2Fleber%2Fpsc-mrcp&lang=${lang}`
   const backHref = lang === 'de' ? '/lernen/abdomen' : `/lernen/abdomen?lang=${lang}`
 
-  return <LessonReferenceShell lessonId="abdomen-psc-mrcp" lang={lang} title={c.title} diagram="psc" copy={{ ...c, labels: SECTION_LABELS }} quizHref={quizHref} flashcardsHref={flashcardsHref} summary={c.summary} check={check} goals={[{"de":"Das typische multifokale Perlschnurmuster von konkurrierenden Gangmustern unterscheiden.","en":"Distinguish multifocal beading from competing ductal patterns.","fa":"الگوی مهره‌مهرهٔ چندکانونی را از الگوهای رقیب مجاری افتراق دهید."},{"de":"Eine technisch unzureichende MRCP von einem hochwertigen Normalbefund trennen und den nächsten diagnostischen Schritt begründen.","en":"Distinguish inadequate MRCP from a high-quality normal examination and justify the next diagnostic step.","fa":"MRCP ناکافی را از بررسی طبیعی و باکیفیت تفکیک کنید و گام تشخیصی بعدی را توضیح دهید."},{"de":"Morphologische Strikturschwere von klinischer Relevanz mit obstruktiver Cholestase oder Cholangitis unterscheiden.","en":"Distinguish morphological stricture severity from clinical relevance with obstructive cholestasis or cholangitis.","fa":"شدت مورفولوژیک تنگی را از اهمیت بالینی همراه کلستاز انسدادی یا کلانژیت تفکیک کنید."}]}>
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+      <p><a href={c.url} target="_blank" rel="noreferrer">AASLD Practice Guidance 2022 ↗</a></p>
+      <p><a href={c.reportingUrl} target="_blank" rel="noreferrer">IPSCSG MRCP reporting recommendations ↗</a></p>
+    </>} lessonId="abdomen-psc-mrcp" lang={lang} title={c.title} diagram="psc" copy={{ ...c, labels: SECTION_LABELS }} quizHref={quizHref} flashcardsHref={flashcardsHref} summary={c.summary} check={check} goals={[{"de":"Das typische multifokale Perlschnurmuster von konkurrierenden Gangmustern unterscheiden.","en":"Distinguish multifocal beading from competing ductal patterns.","fa":"الگوی مهره‌مهرهٔ چندکانونی را از الگوهای رقیب مجاری افتراق دهید."},{"de":"Eine technisch unzureichende MRCP von einem hochwertigen Normalbefund trennen und den nächsten diagnostischen Schritt begründen.","en":"Distinguish inadequate MRCP from a high-quality normal examination and justify the next diagnostic step.","fa":"MRCP ناکافی را از بررسی طبیعی و باکیفیت تفکیک کنید و گام تشخیصی بعدی را توضیح دهید."},{"de":"Morphologische Strikturschwere von klinischer Relevanz mit obstruktiver Cholestase oder Cholangitis unterscheiden.","en":"Distinguish morphological stricture severity from clinical relevance with obstructive cholestasis or cholangitis.","fa":"شدت مورفولوژیک تنگی را از اهمیت بالینی همراه کلستاز انسدادی یا کلانژیت تفکیک کنید."}]}>
     <div className={`${styles.main} ${theme.content}`} style={{ maxWidth: 1080, margin: '0 auto', padding: '0 1rem' }}>
       <nav aria-label={c.actionBack} style={{ margin: '0 0 1rem', display: 'flex', justifyContent: lang === 'fa' ? 'flex-end' : 'flex-start' }}>
         <Link href={backHref}>{c.actionBack}</Link>
@@ -55,9 +60,7 @@ export default function PscMrcpPage() {
         <h2>{c.reportTitle}</h2>
         <ol>{c.report.map(item => <li key={item}>{item}</li>)}</ol>
         <div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div>
-        <small>{c.source}</small>
-        <p><a href={c.url} target="_blank" rel="noreferrer">AASLD Practice Guidance 2022 ↗</a></p>
-        <p><a href={c.reportingUrl} target="_blank" rel="noreferrer">IPSCSG MRCP reporting recommendations ↗</a></p>
+
       </section>
     </div>
   </LessonReferenceShell>

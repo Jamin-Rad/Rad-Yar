@@ -38,6 +38,6 @@ export default function HivEncephalopathyPage() {
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <LessonContent id={chapter.id} lang={lang} />}
-    sources={<details className={styles.sources}><summary>{c(COPY.sources, lang)}</summary><p>{lang === 'de' ? 'Gehirn.pdf · PDF-S. 63–64.' : lang === 'en' ? 'Gehirn.pdf · PDF pp. 63–64.' : 'Gehirn.pdf · صفحات PDF ۶۳–۶۴.'}</p><ul><li><a href="https://link.springer.com/article/10.1186/s42466-026-00519-y" target="_blank" rel="noopener noreferrer">Hahn et al. · DGN-Leitlinie HIV-1-assoziierte neurologische Erkrankungen · 2026</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5619320/" target="_blank" rel="noopener noreferrer">Haziot et al. · Neuroimaging of HIV-associated neurocognitive disorders · 2015</a></li></ul></details>}
+    sources={<><p>{lang === 'de' ? 'Gehirn.pdf · PDF-S. 63–64.' : lang === 'en' ? 'Gehirn.pdf · PDF pp. 63–64.' : 'Gehirn.pdf · صفحات PDF ۶۳–۶۴.'}</p><ul><li><a href="https://link.springer.com/article/10.1186/s42466-026-00519-y" target="_blank" rel="noopener noreferrer">Hahn et al. · DGN-Leitlinie HIV-1-assoziierte neurologische Erkrankungen · 2026</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5619320/" target="_blank" rel="noopener noreferrer">Haziot et al. · Neuroimaging of HIV-associated neurocognitive disorders · 2015</a></li></ul></>}
   />
 }

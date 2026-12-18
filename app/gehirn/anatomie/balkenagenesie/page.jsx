@@ -54,7 +54,7 @@ export default function CallosalAgenesisPage() {
     { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3932574/', title: 'Kazi AZ, et al. MRI evaluation of pathologies affecting the corpus callosum: a pictorial essay.', citation: 'Indian J Radiol Imaging. 2013;23(4):321–332.', scope: lang === 'fa' ? 'مرور تصویربرداری بیماری‌های جسم پینه‌ای.' : lang === 'en' ? 'Imaging review of corpus-callosum pathologies.' : 'Bildgebungsübersicht zu Pathologien des Corpus callosum.' },
     { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3763572/', title: 'Krupa K, Bekiesinska-Figatowska M. Congenital and acquired abnormalities of the corpus callosum: a pictorial essay.', citation: 'Biomed Res Int. 2013;2013:265619.', scope: lang === 'fa' ? 'مرور ناهنجاری‌های مادرزادی و اکتسابی جسم پینه‌ای.' : lang === 'en' ? 'Review of congenital and acquired callosal abnormalities.' : 'Übersicht angeborener und erworbener Balkenfehlbildungen.' },
   ]
-  return <StandardLessonShell lessonId="balkenfehlbildung" lang={lang} title={value(lesson.title, lang)} author="Dr. Zia"
+  return <StandardLessonShell sources={<LessonSources title={t('sources')} items={sources} note={text.note} />} lessonId="balkenfehlbildung" lang={lang} title={value(lesson.title, lang)} author="Dr. Zia"
     breadcrumbs={[{ label: 'RadYar', href: path('/') }, { label: text.crumb, href: path('/lernen/gehirn') }, { label: value(lesson.title, lang) }]}
     sections={[...(sections),{id:'takehome',label:lang==='fa'?'پیام نهایی':'Take Home Message',icon:'summary',emphasis:true}]} labels={Object.fromEntries(Object.entries(labels).map(([key, localized]) => [key, value(localized, lang)]))} actions={{}}
     renderIcon={id => icons[id] || icons.planes}
@@ -75,7 +75,6 @@ export default function CallosalAgenesisPage() {
         {index === lesson.chapters.length - 1 ? <><aside className={styles.note}><strong>{lang === 'fa' ? 'دامنه و محدودیت منبع' : lang === 'en' ? 'Source scope' : 'Quellenumfang'}</strong><p>{text.scope}</p><p>{text.conflict}</p><p>{text.note}</p><p>{value(lesson.media, lang)}</p></aside><SelfCheck lang={lang} /></> : null}
       </LessonSection>)}
     </div>
-    <LessonSources title={t('sources')} items={sources} note={text.note} />
 
 <LessonSection id="takehome" icon="summary"><TakeHomeList items={lesson.chapters.map(chapter=>({title:value(chapter.title,lang),detail:value(chapter.text,lang).split('\n\n')[0]}))}/></LessonSection>
 </StandardLessonShell>

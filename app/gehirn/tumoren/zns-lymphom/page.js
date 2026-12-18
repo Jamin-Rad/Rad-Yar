@@ -55,6 +55,6 @@ export default function PrimaryCnsLymphomaPage() {
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}
-    sources={<details className={styles.sources}><summary>{c(COPY.sources)}</summary><ul>{[['https://link.springer.com/article/10.1186/1470-7330-14-22', 'Mansour et al. · 2014 · PCNSL MRI'], ['https://pubmed.ncbi.nlm.nih.gov/22697326/', 'Sutherland et al. · 2012 · MRI variability'], ['https://pubmed.ncbi.nlm.nih.gov/16947010/', 'Schroeder et al. · 2006 · ADC overlap']].map(([url, label]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></details>}
+    sources={<><ul>{[['https://link.springer.com/article/10.1186/1470-7330-14-22', 'Mansour et al. · 2014 · PCNSL MRI'], ['https://pubmed.ncbi.nlm.nih.gov/22697326/', 'Sutherland et al. · 2012 · MRI variability'], ['https://pubmed.ncbi.nlm.nih.gov/16947010/', 'Schroeder et al. · 2006 · ADC overlap']].map(([url, label]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></>}
   />
 }

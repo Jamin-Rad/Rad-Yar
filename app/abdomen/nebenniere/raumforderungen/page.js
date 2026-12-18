@@ -180,6 +180,10 @@ export default function AdrenalMassesPage() {
   const headings = c.tableHeaders
 
   return <LessonReferenceShell
+    sources={<>
+      <p>{c.reference} <a href="https://academic.oup.com/jcem/article/99/6/1915/2537399" target="_blank" rel="noreferrer">{lang === 'fa' ? 'منبع راهنمای PPGL' : lang === 'en' ? 'PPGL guideline source' : 'PPGL-Leitlinie'}</a></p>
+      <a href="https://www.ese-hormones.org/publications/directory/ese-clinical-practice-guideline-on-the-management-of-adrenal-incidentalomas-in-collaboration-with-the-european-network-for-the-study-of-adrenal-tumors/" target="_blank" rel="noreferrer">ESE/ENSAT adrenal incidentaloma guideline 2023 ↗</a>
+    </>}
     lessonId="abdomen-adrenal-masses"
     lang={lang}
     title={c.title}
@@ -246,8 +250,7 @@ export default function AdrenalMassesPage() {
 
       <section className={styles.section}>
         <h3>{lang === 'fa' ? 'منبع و چارچوب جاری' : lang === 'en' ? 'Source and current framework' : 'Quelle und aktueller Rahmen'}</h3>
-        <p>{c.reference} <a href="https://academic.oup.com/jcem/article/99/6/1915/2537399" target="_blank" rel="noreferrer">{lang === 'fa' ? 'منبع راهنمای PPGL' : lang === 'en' ? 'PPGL guideline source' : 'PPGL-Leitlinie'}</a></p>
-        <a href="https://www.ese-hormones.org/publications/directory/ese-clinical-practice-guideline-on-the-management-of-adrenal-incidentalomas-in-collaboration-with-the-european-network-for-the-study-of-adrenal-tumors/" target="_blank" rel="noreferrer">ESE/ENSAT adrenal incidentaloma guideline 2023 ↗</a>
+
       </section>
     </div>
   </LessonReferenceShell>

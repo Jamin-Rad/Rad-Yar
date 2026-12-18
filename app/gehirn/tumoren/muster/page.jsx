@@ -53,9 +53,9 @@ export default function BrainPatternsPage() {
   return <StandardLessonShell lessonId={route} heroLessonId={route} lang={lang} title={pick(lesson.title, lang)} author="Dr. Zia" sections={sections} labels={labels} syncHashNavigation renderIcon={icon} heroImageAlt={pick(lesson.title, lang)}
     breadcrumbs={[{ label: 'RadYar', href: url('/') }, { label: lang === 'fa' ? 'مغز' : lang === 'en' ? 'Brain' : 'Gehirn', href: url('/lernen/gehirn') }, { label: pick(lesson.title, lang) }]}
     actions={{}} theme={{ backgroundImage: '/andarun-galaxy-v3.png', accent: '#658c9b', accentStrong: '#31596d', accentSoft: '#e5f0f5', secondary: '#ab87a4', secondaryStrong: '#69506b', heroBase: '#132533' }}
-    sources={<aside className={design.sources}><h2>{lang === 'fa' ? 'منبع و محدودیت‌ها' : lang === 'en' ? 'Source and limits' : 'Quelle und Grenzen'}</h2>
+    sources={<>
       <p>{pick(lesson.limitations, lang)}</p><p>{pick(lesson.verification, lang)}</p><p>{lang === 'fa' ? 'این پیش‌نویس هنوز ترجمه و رفتار مرورگر مستقل بازبینی نشده است؛ تصویر Radiopaedia هم بازنشر نشده است.' : lang === 'en' ? 'This draft has not had independent translation or browser review; no Radiopaedia image has been republished.' : 'Dieser Entwurf wurde noch nicht unabhängig sprachlich oder im Browser geprüft; Radiopaedia-Bilder wurden nicht erneut veröffentlicht.'}</p><ul>{lesson.references.map(ref => <li key={ref.href}><a href={ref.href} target="_blank" rel="noopener noreferrer">{ref.label}</a></li>)}</ul>
-    </aside>}>
+    </>}>
     <LessonSection id="orientation" bodyClassName={design.content}><p className={design.lead}>{pick(lesson.intro, lang)}</p>
       <PatternPath lang={lang} />
     </LessonSection>

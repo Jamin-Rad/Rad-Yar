@@ -5,7 +5,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import StandardLessonShell, { LessonSection, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
-import { useLessonReadStatus } from '@/hooks/useLessonReadStatus'
 import { CONTRAST_GROUPS, CONTRAST_QUESTIONS, getContrastGroup } from '@/data/contrastMedia'
 import { CONTRAST_LESSONS, CONTRAST_UI, localizeContrast } from '@/data/contrastLessons'
 import styles from './page.module.css'
@@ -17,17 +16,6 @@ const SOURCES = [
   { label: 'EMA: Gadolinium contrast agents', href: 'https://www.ema.europa.eu/en/medicines/human/referrals/gadolinium-containing-contrast-agents' },
 ]
 
-function ReadButton({ isRead, toggleRead, authError, ui, withLang }) {
-  return (
-    <div className={styles.readControl} data-book-ignore>
-      <button type="button" className={`${styles.readButton} ${isRead ? styles.readButtonActive : ''}`} onClick={toggleRead}>
-        <span className={styles.readCheck} aria-hidden="true">{isRead ? '✓' : ''}</span>
-        <span>{isRead ? ui.read : ui.mark}</span>
-      </button>
-      {authError && <div className={styles.authError} role="alert"><span>{ui.auth}</span><Link href={withLang('/sign-in')}>{ui.signIn}</Link></div>}
-    </div>
-  )
-}
 
 function TableBlock({ block, lang }) {
   return (
@@ -141,7 +129,6 @@ export default function ContrastGroupPage({ groupId }) {
   const ui = CONTRAST_UI[lang] || CONTRAST_UI.de
   const isRTL = lang === 'fa'
   const [lightbox, setLightbox] = useState(null)
-  const { isRead, toggleRead, authError } = useLessonReadStatus(group.readId)
   const pagePath = `/technik/kontrastmittel/${group.id}`
   const topicIds = group.topicIds.join(',')
   const withLang = href => lang === 'de' ? href : (href.includes('?') ? `${href}&lang=${lang}` : `${href}?lang=${lang}`)
@@ -194,7 +181,11 @@ export default function ContrastGroupPage({ groupId }) {
       breadcrumbs={[{ label: 'RadYar', href: withLang('/') }, { label: ui.breadcrumb, href: withLang('/lernen/technik') }, { label: localizeContrast(lesson.title, lang) }]}
       actions={{ mcq: { label: ui.mcq, href: withLang(`/ueben/quiz?fach=technik&n=10&themen=${topicIds}&from=${encodeURIComponent(pagePath)}`) }, flashcards: { label: ui.flashcards, href: withLang(`/flashcards/${group.flashcardId}?from=${encodeURIComponent(pagePath)}`) } }}
       theme={{ backgroundImage: '/andarun-galaxy-v3.png', accent: '#8c6a9b', accentStrong: '#573763', accentSoft: '#efe5f3', secondary: '#68a5ac', secondaryStrong: '#2f6670', heroBase: '#201829' }}
-      sources={<aside className={design.sources}><h2>{ui.sources}</h2><p>{ui.sourceNote}</p>{SOURCES.map(source => <p key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a></p>)}<h3>{ui.otherLessons}</h3><nav aria-label={ui.otherLessons}>{CONTRAST_GROUPS.filter(item => item.id !== group.id).map(item => <Link href={withLang(`/technik/kontrastmittel/${item.id}`)} key={item.id}>{localizeContrast(item.title, lang)} →</Link>)}</nav><ReadButton isRead={isRead} toggleRead={toggleRead} authError={authError} ui={ui} withLang={withLang} /></aside>}>
+      lessonTopicId={group.readId}
+      learningPathLinks={CONTRAST_GROUPS.filter(item => item.id !== group.id).map(item => ({
+        href: withLang(`/technik/kontrastmittel/${item.id}`), label: localizeContrast(item.title, lang), icon: 'arrow',
+      }))}
+      sources={<><p>{ui.sourceNote}</p>{SOURCES.map(source => <p key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a></p>)}</>}>
       {lesson.sections.map((section, index) => <LessonSection id={section.id} key={section.id} bodyClassName={design.content}>
         {index === 0 ? <><dl className={design.orientation} data-book-overview>{lesson.stats.map(stat => <div key={localizeContrast(stat.value, lang)}><dt>{localizeContrast(stat.value, lang)} · {localizeContrast(stat.label, lang)}</dt><dd>{localizeContrast(stat.text, lang)}</dd></div>)}</dl>{heroImage ? <figure className={design.diagram}><Image src={heroImage.src} alt={localizeContrast(heroImage.alt, lang)} width={heroImage.width} height={heroImage.height} /><figcaption>{localizeContrast(heroImage.caption, lang)}</figcaption><div className={styles.heroVisualLegend}>{heroImage.legend}</div></figure> : null}</> : null}
         {section.lead ? <p className={design.lead}>{localizeContrast(section.lead, lang)}</p> : null}

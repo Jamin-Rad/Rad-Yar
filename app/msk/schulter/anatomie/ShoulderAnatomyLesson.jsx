@@ -98,7 +98,7 @@ export default function ShoulderAnatomyLesson() {
   ],[lang])
   const href=path=>lang==='de'?path:`${path}?lang=${lang}`
   return <StandardLessonShell lessonId="schulter-anatomie" lang={lang} title={t(copy.title)} author="RadYar" sections={sections} syncHashNavigation
-    heroImageSrc={media.overview.src} heroImageAlt={t(copy.heroAlt)} renderIcon={name=><Icon name={name}/>}
+    generatedHero heroImageSrc={media.overview.src} heroImageAlt={t(copy.heroAlt)} renderIcon={name=><Icon name={name}/>}
     breadcrumbs={[{label:'RadYar',href:href('/')},{label:lang==='fa'?'اسکلتی‌عضلانی':'MSK',href:href('/lernen/msk')},{label:lang==='fa'?'شانه':lang==='en'?'Shoulder':'Schulter',href:href('/lernen/msk')+'#msk-schulter'},{label:lang==='fa'?'آناتومی':lang==='en'?'Anatomy':'Anatomie'}]}
     actions={{mcq:{label:t(copy.quiz),onClick:()=>{window.location.hash='quiz'}}}}
     theme={{backgroundImage:'/andarun-galaxy-v3.png',heroImage:media.overview.src,heroImageOpacity:.28,accent:'#5baea4',accentStrong:'#245f5d',accentSoft:'#e1f1ec',secondary:'#d4a864',secondaryStrong:'#84612c',heroBase:'#122c2d'}}

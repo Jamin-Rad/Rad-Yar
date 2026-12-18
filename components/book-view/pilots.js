@@ -1,16 +1,10 @@
 // Presentation flags and reviewed ID mappings only. No lesson or question copy.
 // A future lesson opts in here and wraps its existing live content in BookView.
 export const BOOK_VIEW_PILOTS = new Set([
-  'caa', 'kontrastmittel-roentgen', 'kontrastmittel-mrt',
+  'kontrastmittel-roentgen', 'kontrastmittel-mrt',
   'kontrastmittel-nierenfunktion', 'kontrastmittel-schwangerschaft', 'ref-kontrastmittel-ultraschall',
 ])
 export const BOOK_QUESTION_MAPPINGS = {
-  caa: {
-    grundlagen: ['caa-01'], // Lobar distribution / affected vessels.
-    klinik: ['caa-04'], // Existing TFNE clinical question.
-    'mrt-diagnostik': ['caa-02', 'caa-03', 'caa-05'], // Boston, cSS, PVS.
-    differenzial: ['caa-16', 'caa-17'], // Existing RCVS / cavernoma cases.
-  },
   'kontrastmittel-roentgen': {
     arten: ['km-jod-typen-{lang}-1'],
     applikation: ['km-jod-typen-{lang}-2', 'km-jod-typen-{lang}-3'],

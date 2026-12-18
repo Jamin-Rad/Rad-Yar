@@ -38,7 +38,7 @@ function QuickCheck({ lang }) {
 }
 
 function Sources({ sources, lang }) {
-  return <details className={styles.sources}><summary>{L({de:'Quellen & Einordnung',en:'Sources & context',fa:'منابع و محدوده درس'}, lang)}</summary><ul>{sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{L(source.label, lang)}</a><p>{L(source.note, lang)}</p></li>)}</ul></details>
+  return <ul>{sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{L(source.label, lang)}</a><p>{L(source.note, lang)}</p></li>)}</ul>
 }
 
 export default function SinusvenenthrombosePage() {
@@ -54,11 +54,11 @@ export default function SinusvenenthrombosePage() {
     pathophysiologie: <><Cards items={SVT_LESSON.pathophysiologie.items} lang={lang} /></>,
     ct: <><Table headers={SVT_LESSON.ct.headers.map(c)} rows={rows(SVT_LESSON.ct.rows)} /><Callout label={c(SVT_LESSON.caveLabel)} cave>{c(SVT_LESSON.ct.cave)}</Callout></>,
     mrt: <><h3 className={styles.tableHeading}>{c(SVT_LESSON.mrt.stageTitle)}</h3><Table headers={SVT_LESSON.mrt.headers.map(c)} rows={rows(SVT_LESSON.mrt.rows)} /><h3 className={styles.tableHeading}>{c(SVT_LESSON.mrt.sequenceTitle)}</h3><Table headers={SVT_LESSON.mrt.sequenceHeaders.map(c)} rows={rows(SVT_LESSON.mrt.sequenceRows)} /><Callout label={c(SVT_LESSON.caveLabel)} cave>{c(SVT_LESSON.mrt.signalCave)}</Callout><Callout label={c(SVT_LESSON.keyLabel)}>{c(SVT_LESSON.mrt.key)}</Callout></>,
-    fallstricke: <><Table headers={SVT_LESSON.fallstricke.headers.map(c)} rows={rows(SVT_LESSON.fallstricke.rows)} /><Callout label={c(SVT_LESSON.caveLabel)} cave>{c(SVT_LESSON.fallstricke.cave)}</Callout><QuickCheck lang={lang} /><Sources sources={SVT_SOURCES} lang={lang} /></>,
+    fallstricke: <><Table headers={SVT_LESSON.fallstricke.headers.map(c)} rows={rows(SVT_LESSON.fallstricke.rows)} /><Callout label={c(SVT_LESSON.caveLabel)} cave>{c(SVT_LESSON.fallstricke.cave)}</Callout><QuickCheck lang={lang} /></>,
     therapie: <><Cards items={SVT_LESSON.therapie.items} lang={lang} /><Callout label={c(SVT_LESSON.caveLabel)} cave>{c(SVT_LESSON.therapie.cave)}</Callout></>,
     takehome: <><LessonTakeHome points={SVT_LESSON.takehome.items.map(item => ({title:item.title,detail:item.text}))} lang={lang} idPrefix="svt-take-home" /></>,
   }
-  return <ChapterLesson
+  return <ChapterLesson sources={<Sources sources={SVT_SOURCES} lang={lang} />}
     lessonId="sinusvenenthrombose" lang={lang} className={styles.page}
     title={c(SVT_LESSON.title)} heroImageSrc="/sinusvenenthrombose/hero-generated-v2.webp" heroImageAlt={c(L({de:'Nichtdiagnostische schematische Darstellung der zerebralen Venensinus und des venösen Abflusses',en:'Non-diagnostic schematic of cerebral venous sinuses and venous drainage',fa:'نمای شماتیک غیرتشخیصی از سینوس‌های وریدی مغز و مسیر تخلیه وریدی'}, lang))}
     subject={c({de:'Kopf',en:'Head',fa:'سر'})} subjectHref={withLang('/lernen/gehirn')}

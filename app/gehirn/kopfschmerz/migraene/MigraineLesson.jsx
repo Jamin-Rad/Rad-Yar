@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { useLessonSectionScroll } from '@/hooks/useLessonSectionScroll'
-import { useLehrModeActive } from '@/hooks/useLehrModeActive'
 import LessonTakeHome from '@/components/LessonTakeHome'
 import { TeachingGroup, TeachingGroups } from '@/components/lesson-template/InteractiveTeachingGroups'
 import { MIGRAINE_CHAPTERS, MIGRAINE_PROGRESS_VERSION, MIGRAINE_TAKE_HOME, resolveMigraineChapter } from '@/data/migraineLayout'
@@ -154,13 +153,10 @@ export default function MigraineLesson() {
   const { lang } = useLanguage()
   const withLang = path => lang === 'de' ? path : `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`
   const c = value => pick(value, lang)
-  const [sourcesOpen, setSourcesOpen] = useState(false)
-  const lehrMode = useLehrModeActive()
   const scrollToSection = useLessonSectionScroll()
   useEffect(() => {
     const syncHash = () => {
       const hash = window.location.hash.slice(1)
-      if (hash === 'quellen') { setSourcesOpen(true); scrollToSection('quellen'); return }
       if (aliases[hash] && aliases[hash] !== hash && topic(hash)) scrollToSection(`migraine-${hash}-heading`)
     }
     syncHash()
@@ -178,6 +174,6 @@ export default function MigraineLesson() {
     hashAliases={aliases} migrateProgress={migrateStoredProgress}
     chapters={MIGRAINE_CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <ChapterContent chapter={chapter} lang={lang} withLang={withLang} />}
-    sources={<details id="quellen" className={styles.sources} open={sourcesOpen || lehrMode} onToggle={event => setSourcesOpen(event.currentTarget.open)}><summary>{c(COPY.sources)} · {c(COPY.updated)}</summary><LessonContent section={topic('quellen')} lang={lang} withLang={withLang} /></details>}
+    sources={<><p>{c(COPY.updated)}</p><LessonContent section={topic('quellen')} lang={lang} withLang={withLang} /></>}
   />
 }

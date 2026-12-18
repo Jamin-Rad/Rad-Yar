@@ -60,11 +60,14 @@ export default function FocalLiverLesionsPage() {
   const { lang } = useLanguage()
   const copy = C[lang] || C.de
   const rtl = lang === 'fa'
-  return <LessonReferenceShell lessonId="abdomen-focal-liver" lang={lang} title={copy.title} diagram="liver" copy={copy}><main className={styles.page} dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
+  return <LessonReferenceShell
+    sources={<>
+      <p>{copy.source}</p>
+    </>} lessonId="abdomen-focal-liver" lang={lang} title={copy.title} diagram="liver" copy={copy}><main className={styles.page} dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
     <header className={styles.header}><div className={styles.breadcrumb}><Link href="/">RadYar</Link><span>›</span><Link href="/lernen/abdomen">Abdomen</Link><span>›</span><span>{copy.title}</span></div><div className={styles.hero}><div className={styles.heroText}><h1>{copy.title}</h1><p>{copy.subtitle}</p></div></div></header>
     <div className={styles.main} style={{maxWidth:1100,margin:'2rem auto',padding:'0 1rem'}}><section className={styles.section}><p className={styles.lead}>{copy.intro}</p><div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>{lang==='fa'?'الگو':'Pattern'}</th><th>{lang==='fa'?'نکته تصویربرداری':'Imaging cue'}</th><th>{lang==='fa'?'منبع':'Source'}</th></tr></thead><tbody>{copy.rows.map(row=><tr key={row[0]}>{row.map(cell=><td key={cell}>{cell}</td>)}</tr>)}</tbody></table></div></section>
       <section className={styles.section}><h2>{copy.planTitle}</h2><ol>{copy.plan.map(step=><li key={step}>{step}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{copy.cave}</p></div></section>
-      <section className={styles.section}><h2>{copy.linksTitle}</h2><ul>{copy.links.map(([label,path])=><li key={path}><Link href={path}>{label}</Link></li>)}</ul><small>{copy.source}</small></section>
+      <section className={styles.section}><h2>{copy.linksTitle}</h2><ul>{copy.links.map(([label,path])=><li key={path}><Link href={path}>{label}</Link></li>)}</ul></section>
     </div>
   </main></LessonReferenceShell>
 }

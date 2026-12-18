@@ -1,7 +1,6 @@
 'use client';
 
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
-import { CAA_QUESTIONS } from '@/data/caaStudyBank';
 import CAACaseGallery from '@/components/CAACaseGallery';
 import LessonTakeHome from '@/components/LessonTakeHome';
 import { VesselExplorer, MarkerAtlas, WhiteMatterMarkers, BostonCountingGuide, BostonCategories } from '@/components/CAALearningTools';
@@ -152,13 +151,12 @@ export default function CAAPage() {
       flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/caa?mode=practice&from=${encodeURIComponent(withLang(PATH))}`) }
     }}
     hashAliases={ALIASES} migrateProgress={migrateCAAProgress}
-    presentationQuestions={CAA_QUESTIONS[lang] || CAA_QUESTIONS.de}
     learningPathLinks={[
       { href: bostonHref(lang), label: c(L('Boston-Rechner', 'Boston calculator', 'محاسبه‌گر Boston')), icon: 'chart' },
       { href: withLang('/faelle/pruefung?fach=gehirn&themen=caa&n=3'), label: c(L('3 Fallprüfungen', '3 case exams', '۳ آزمون کیس')), icon: 'case' },
     ]}
     chapters={CAA_CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <ChapterContent id={chapter.id} lang={lang} />}
-    sources={<details className={styles.sources}><summary>{c(COPY.sources)}</summary>{CAA_SOURCES.map(source => <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>)}</details>}
+    sources={<>{CAA_SOURCES.map(source => <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>)}</>}
   />
 }

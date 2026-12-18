@@ -66,10 +66,17 @@ export default function HepaticAngiomyolipomaPage() {
   const { lang } = useLanguage()
   const c = C[lang] || C.de
   const rtl = lang === 'fa'
-  return <LessonReferenceShell lessonId="abdomen-hepatic-aml" lang={lang} title={c.title} diagram="hepatic-aml" copy={c} goals={hepaticAmlCoverage.learningGoals.map(g => g.text)} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&amp;n=4&amp;themen=hepatisches-angiomyolipom" flashcardsHref="/flashcards/hepatisches-angiomyolipom"><main className={styles.page} dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+      <p><a href={c.sourceUrl} target="_blank" rel="noreferrer">{SOURCE_LINKS[lang][0]}</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/28809731/" target="_blank" rel="noreferrer">{SOURCE_LINKS[lang][1]}</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/25231411/" target="_blank" rel="noreferrer">{SOURCE_LINKS[lang][2]}</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/27248975/" target="_blank" rel="noreferrer">{SOURCE_LINKS[lang][3]}</a></p>
+    </>} lessonId="abdomen-hepatic-aml" lang={lang} title={c.title} diagram="hepatic-aml" copy={c} goals={hepaticAmlCoverage.learningGoals.map(g => g.text)} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&amp;n=4&amp;themen=hepatisches-angiomyolipom" flashcardsHref="/flashcards/hepatisches-angiomyolipom"><main className={styles.page} dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
     <div className={styles.main} style={{ maxWidth: 1080, margin: '0 auto', padding: '0 1rem' }}>
       <section className={styles.section}><p className={styles.lead}>{c.lead}</p><div className={styles.cardsGrid}>{c.cards.map(([title, text]) => <article className={styles.infoCard} key={title}><h2>{title}</h2><p>{text}</p></article>)}</div></section>
-      <section className={styles.section}><h2>{c.reportTitle}</h2><ol>{c.report.map(item => <li key={item}>{item}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div><p>{c.evidence}</p><small>{c.source}</small><p><a href={c.sourceUrl} target="_blank" rel="noreferrer">{SOURCE_LINKS[lang][0]}</a></p><p><a href="https://pubmed.ncbi.nlm.nih.gov/28809731/" target="_blank" rel="noreferrer">{SOURCE_LINKS[lang][1]}</a></p><p><a href="https://pubmed.ncbi.nlm.nih.gov/25231411/" target="_blank" rel="noreferrer">{SOURCE_LINKS[lang][2]}</a></p><p><a href="https://pubmed.ncbi.nlm.nih.gov/27248975/" target="_blank" rel="noreferrer">{SOURCE_LINKS[lang][3]}</a></p></section>
+      <section className={styles.section}><h2>{c.reportTitle}</h2><ol>{c.report.map(item => <li key={item}>{item}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div><p>{c.evidence}</p></section>
     </div>
   </main></LessonReferenceShell>
 }

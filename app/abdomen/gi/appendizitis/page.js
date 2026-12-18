@@ -97,11 +97,17 @@ const C = {
 export default function AppendicitisPage() {
   const { lang } = useLanguage()
   const c = C[lang] || C.de
-  return <LessonReferenceShell lessonId="abdomen-appendizitis" lang={lang} title={c.title} diagram="appendix" copy={c} goals={appendixCoverage.learningGoals.map(goal => goal.text[lang])} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&n=1&themen=appendizitis" flashcardsHref="/flashcards/appendizitis">
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/41604201/" target="_blank" rel="noreferrer">WSES Jerusalem Guidelines 2025 ↗</a></p>
+      <p><a href="https://acsearch.acr.org/docs/69357/narrative/" target="_blank" rel="noreferrer">ACR Appropriateness Criteria: Right Lower Quadrant Pain ↗</a></p>
+      <p><a href="https://acsearch.acr.org/docs/3105874/Narrative/" target="_blank" rel="noreferrer">ACR Appropriateness Criteria: Suspected Appendicitis—Child ↗</a></p>
+    </>} lessonId="abdomen-appendizitis" lang={lang} title={c.title} diagram="appendix" copy={c} goals={appendixCoverage.learningGoals.map(goal => goal.text[lang])} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&n=1&themen=appendizitis" flashcardsHref="/flashcards/appendizitis">
       <div className={styles.main} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'} style={{ maxWidth: 1080, margin: '2rem auto', padding: '0 1rem' }}>
         <section className={styles.section}><h2>{c.usTitle}</h2><p className={styles.lead}>{c.intro}</p><p>{c.mechanism}</p><div className={styles.cardsGrid}>{c.us.map(([title, text]) => <article className={styles.infoCard} key={title}><h3>{title}</h3><p>{text}</p></article>)}</div><figure style={{ maxWidth: 630, margin: '1.5rem auto', padding: '0.75rem', border: '1px solid var(--border)', borderRadius: 16, background: 'var(--bg-card)' }}><img src={appendixImage} width="630" height="386" alt={c.caseAlt} loading="lazy" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 10 }} /><figcaption style={{ padding: '0.75rem 0.25rem 0.1rem', color: 'var(--text-soft)', lineHeight: 1.6 }}>{c.caseCaption}<br /><a href="https://radiopaedia.org/cases/acute-appendicitis-on-ultrasound-3?lang=us" target="_blank" rel="noreferrer">{c.caseCredit} ↗</a><br /><a href="https://radiopaedia.org/articles/cases-4?lang=us" target="_blank" rel="noreferrer">{c.caseLicense}</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noreferrer">{c.caseCc}</a></figcaption></figure></section>
         <section className={styles.section}><h2>{c.ctTitle}</h2><div className={styles.cardsGrid}>{c.ct.map(([title, text]) => <article className={styles.infoCard} key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section>
-        <section className={styles.section}><h2>{c.pathwayTitle}</h2><ol>{c.pathway.map(item => <li key={item}>{item}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div><small>{c.source}</small><p><a href="https://pubmed.ncbi.nlm.nih.gov/41604201/" target="_blank" rel="noreferrer">WSES Jerusalem Guidelines 2025 ↗</a></p><p><a href="https://acsearch.acr.org/docs/69357/narrative/" target="_blank" rel="noreferrer">ACR Appropriateness Criteria: Right Lower Quadrant Pain ↗</a></p><p><a href="https://acsearch.acr.org/docs/3105874/Narrative/" target="_blank" rel="noreferrer">ACR Appropriateness Criteria: Suspected Appendicitis—Child ↗</a></p></section>
+        <section className={styles.section}><h2>{c.pathwayTitle}</h2><ol>{c.pathway.map(item => <li key={item}>{item}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div></section>
       </div>
   </LessonReferenceShell>
 }

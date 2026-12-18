@@ -1,9 +1,9 @@
 import styles from './content.module.css'
 
 const COPY = {
-  de: { open: 'Bild in voller Größe öffnen', note: 'KI-Lehrbild · keine Patienten-MRT', alt: 'MRI-ähnliche Lehrrekonstruktion und gezeichnete Darstellung' },
-  en: { open: 'Open full-size image', note: 'AI teaching image · not a patient MRI', alt: 'MRI-like educational reconstruction and painted illustration' },
-  fa: { open: 'نمایش تصویر در اندازهٔ اصلی', note: 'تصویر آموزشی هوش مصنوعی · MRI بیمار نیست', alt: 'بازسازی آموزشی شبیه MRI همراه با نقاشی' },
+  de: { open: 'Bild in voller Größe öffnen', note: 'Mit KI erstellt', alt: 'MRI-ähnliche Lehrrekonstruktion und gezeichnete Darstellung' },
+  en: { open: 'Open full-size image', note: 'Created with AI', alt: 'MRI-like educational reconstruction and painted illustration' },
+  fa: { open: 'نمایش تصویر در اندازهٔ اصلی', note: 'ساخته‌شده با هوش مصنوعی', alt: 'بازسازی آموزشی شبیه MRI همراه با نقاشی' },
 }
 
 export default function TearSchematic({ item, lang }) {

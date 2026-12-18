@@ -62,19 +62,19 @@ const C = {
 
 export default function ImpingementLessonPage(){
   const { lang='de' } = useLanguage(); const c=C[lang]||C.de
-  return <LessonReferenceShell lessonId="impingement-kalkschulter" lang={lang} title={c.title} contentTitle={c.contentTitle} heroVisual={<ShoulderImpingementDiagram lang={lang}/>} goals={c.goals} check={c.check} summary={c.summary} copy={{contentTitle:c.contentTitle}} quizHref="/ueben/quiz?fach=msk&n=8&themen=impingement-kalkschulter" flashcardsHref="/flashcards/impingement-kalkschulter">
+  return <LessonReferenceShell sources={<><p>{c.sources}</p><p>{c.scopeNote}</p><ul>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/16357410/" target="_blank" rel="noreferrer">Giaroli et al. · Coracohumeral interval (AJR, 2006)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/33323679/" target="_blank" rel="noreferrer">Tashjian et al. · Subcoracoid impingement (JAAOS, 2021)</a></li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK570161/" target="_blank" rel="noreferrer">Tuite &amp; Pfirrmann · MRI of the shoulder (2021)</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7000014/" target="_blank" rel="noreferrer">Gulledge et al. · Bigliani classification reliability (CORR, 2020)</a></li>
+      </ul><p><Link href="/msk/schulter/rotatorenmanschette">{lang==='fa'?'درس روتاتور کاف':'Rotatorenmanschette / Rotator cuff lesson'}</Link></p></>} lessonId="impingement-kalkschulter" lang={lang} title={c.title} contentTitle={c.contentTitle} heroVisual={<ShoulderImpingementDiagram lang={lang}/>} goals={c.goals} check={c.check} summary={c.summary} copy={{contentTitle:c.contentTitle}} quizHref="/ueben/quiz?fach=msk&n=8&themen=impingement-kalkschulter" flashcardsHref="/flashcards/impingement-kalkschulter">
     <div className={styles.content} lang={lang} dir={lang==='fa'?'rtl':'ltr'}>
       <p className={styles.lead}>{c.intro}</p>
       <section><h2>{c.xrayTitle}</h2><p>{c.xrayLead}</p></section>
       <section><h2>{c.acromionTitle}</h2><p>{c.acromionLead}</p><figure><img src="/msk/shoulder/source-pdf-page-36.jpg" alt={c.figureAlt}/><figcaption>{c.figureCaption}</figcaption></figure></section>
       <section><h2>{c.subTitle}</h2><p>{c.subLead}</p><aside><strong>CAVE</strong><p>{c.subCave}</p></aside></section>
       <section><h2>{c.internalTitle}</h2><p>{c.internalLead}</p><h3>{c.asiTitle}</h3><p>{c.asiLead}</p><aside><strong>CAVE</strong><p>{c.cave}</p></aside></section>
-      <section className={styles.sources}><h2>{lang==='fa'?'منابع و محدودیت شواهد':lang==='en'?'Sources and evidence limits':'Quellen und Evidenzgrenzen'}</h2><p>{c.sources}</p><p>{c.scopeNote}</p><ul>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/16357410/" target="_blank" rel="noreferrer">Giaroli et al. · Coracohumeral interval (AJR, 2006)</a></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/33323679/" target="_blank" rel="noreferrer">Tashjian et al. · Subcoracoid impingement (JAAOS, 2021)</a></li>
-        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK570161/" target="_blank" rel="noreferrer">Tuite &amp; Pfirrmann · MRI of the shoulder (2021)</a></li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7000014/" target="_blank" rel="noreferrer">Gulledge et al. · Bigliani classification reliability (CORR, 2020)</a></li>
-      </ul><p><Link href="/msk/schulter/rotatorenmanschette">{lang==='fa'?'درس روتاتور کاف':'Rotatorenmanschette / Rotator cuff lesson'}</Link></p></section>
+
     </div>
   </LessonReferenceShell>
 }

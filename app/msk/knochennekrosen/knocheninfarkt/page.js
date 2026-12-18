@@ -42,6 +42,6 @@ export default function BoneInfarctPage() {
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}
-    sources={<details className={styles.sources}><summary>{c(COPY.sources)}</summary><p>Radiopaedia · rID 99068</p><ul>{[['8508844', 'Duda et al. · 1993 · Double-line sign'], ['10745133', 'Umans et al. · 2000 · Infarct / osteomyelitis'], ['9754342', 'Champsaur & Laredo · 1997 · Infarct / chondroma'], ['30944730', 'Barakat et al. · 2019 · Early MRI appearance']].map(([id, label]) => <li key={id}><a href={`https://pubmed.ncbi.nlm.nih.gov/${id}/`} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></details>}
+    sources={<><p>Radiopaedia · rID 99068</p><ul>{[['8508844', 'Duda et al. · 1993 · Double-line sign'], ['10745133', 'Umans et al. · 2000 · Infarct / osteomyelitis'], ['9754342', 'Champsaur & Laredo · 1997 · Infarct / chondroma'], ['30944730', 'Barakat et al. · 2019 · Early MRI appearance']].map(([id, label]) => <li key={id}><a href={`https://pubmed.ncbi.nlm.nih.gov/${id}/`} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></>}
   />
 }

@@ -164,7 +164,7 @@ function ArvcSources({ lang }) {
       citation: t(item.title),
     })),
   ]
-  return <div id="quellen">
+  return <div>
     <LessonSources lang={lang} title={t('Quellen & Bildnachweise')} items={items}
       note={t('Die MRT-Bilder und das Cine sind Originalaufnahmen. Einblendbare Orientierungspunkte von RadYar liegen separat über den unveränderten Bildern.')} />
   </div>

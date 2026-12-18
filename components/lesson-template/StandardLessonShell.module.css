@@ -167,13 +167,36 @@
 .takeHomeDetail[hidden] { display: none; }
 .takeHomeDetail p { margin: 0; color: color-mix(in srgb,var(--lesson-accent-strong) 62%,#5f5964); font-size: 15px; line-height: 1.76; }
 
-.sources { margin: 1px 8px 0; border-top: 1px solid rgba(234,226,237,.34); color: #e8e0eb; }
-.sourcesToggle { width: 100%; min-height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 7px 2px; border: 0; background: transparent; color: #d0c7d3; cursor: pointer; font-family: inherit; text-align: start; }
-.sourcesToggle span:first-child { font-size: 12px; font-weight: 700; }
-.sourcesToggle span:last-child { display: grid; place-items: center; transition: transform .18s ease; }
-.sourcesToggle svg { width: 17px; height: 17px; }
-.sourcesChevronOpen { transform: rotate(180deg); }
-.sourcesPanel[hidden] { display: none; }
+.page.atlas .sources {
+  margin: 4px 8px 0;
+  padding: 0;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #e8e4ed;
+  scroll-margin-top: 96px;
+}
+.sourcesToggle {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.sourcesToggle::-webkit-details-marker { display: none; }
+.sourcesToggle svg { width: 16px; height: 16px; transition: transform .18s ease; }
+.sources[open] > .sourcesToggle svg { transform: rotate(180deg); }
+.creditsBody { overflow-wrap: anywhere; font-size: 14px; line-height: 1.7; padding-block-end: 12px; }
+.creditsBody :is(ul,ol) { padding-inline-start: 1.4em; }
+.creditsBody [data-authored-sources] > a { display: block; margin-block: 6px; }
+.page.atlas .creditsBody :is(a,p,li,small,em,strong,span) { color: inherit; }
+.creditsBody a { text-decoration: underline; text-underline-offset: 3px; }
+.creditsBody [data-ai-credit] { margin: 8px 0; }
 .sourcesPanel ol { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .sourcesPanel li { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 12px; padding: 16px 2px; border-top: 1px solid rgba(234,226,237,.22); }
 .sourceNumber { color: var(--lesson-secondary); font: 800 11px/1.5 var(--font-inter,system-ui,sans-serif); }
@@ -724,11 +747,3 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 }
 
 .page.atlas .section[hidden] { display: none !important; }
-.page.atlas :is(.lessonColumn,.presentationSources) > details {
-  background: var(--paper);
-  color: var(--body);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 8px 20px;
-  overflow-wrap: anywhere;
-}

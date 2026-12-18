@@ -293,7 +293,11 @@ export default function LiRadsPage() {
   const from = encodeURIComponent(local('/abdomen/leber/li-rads'))
   const q = (LIRADS_QUESTIONS[lang] || LIRADS_QUESTIONS.de).find(item => item.id.endsWith('-major-rule'))
   const check = { question:q.question, options:q.options.map(o => o.text), answer:'ABCD'.indexOf(q.correct), explanation:q.explanation, wrongFeedback:q.options.map(o => q.wrongExplanations[o.id] || q.explanation), diagramCaption:c.flowCaption }
-  return <LessonReferenceShell lessonId="li-rads" lang={lang} title={c.title} quizHref={local(`/ueben/quiz?fach=abdomen&n=5&themen=li-rads&from=${from}`)} flashcardsHref={local(`/flashcards/li-rads?from=${from}`)} diagram="liver" goals={c.goals} check={check} summary={c.summary} copy={{ contentTitle:{ de:'Die diagnostische Kategorie sicher anwenden', en:'Applying the diagnostic category safely', fa:'کاربرد ایمن رده تشخیصی' } }}>
+  return <LessonReferenceShell
+    sources={<>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10663390/" target="_blank" rel="noopener noreferrer">AASLD2023 · 19–21</a>
+      <p>{c.source} <span>ACR CT/MRI LI-RADS v2018 Core</span></p>
+    </>} lessonId="li-rads" lang={lang} title={c.title} quizHref={local(`/ueben/quiz?fach=abdomen&n=5&themen=li-rads&from=${from}`)} flashcardsHref={local(`/flashcards/li-rads?from=${from}`)} diagram="liver" goals={c.goals} check={check} summary={c.summary} copy={{ contentTitle:{ de:'Die diagnostische Kategorie sicher anwenden', en:'Applying the diagnostic category safely', fa:'کاربرد ایمن رده تشخیصی' } }}>
     <main className={styles.content}>
       <p className={styles.lead}>{c.intro}</p>
       <section className={styles.panel}><h2>{c.flowTitle}</h2><DecisionFlow c={c}/><p className={styles.caption}>{c.flowCaption}</p></section>
@@ -303,8 +307,7 @@ export default function LiRadsPage() {
       <section className={styles.decision}><h2>{c.lr5Title}</h2><ol>{c.lr5.map(point=><li key={point}>{point}</li>)}</ol></section>
       <aside className={styles.cave}><h2>{c.cautionTitle}</h2><p>{c.caution}</p></aside>
       <section className={styles.panel}><h2>{c.reportTitle}</h2><p>{c.report}</p></section>
-      <section className={styles.panel}><h2>{t(LIRADS_NEXT.title)}</h2><dl className={styles.categories}>{LIRADS_NEXT.rows.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{t(text)}</dd></div>)}</dl><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10663390/" target="_blank" rel="noopener noreferrer">AASLD2023 · 19–21</a><p><a href={`${local('/abdomen/leber/hcc')}#therapieplanung`}>{t({de:'Zur HCC-Therapieplanung',en:'HCC treatment planning',fa:'برنامه‌ریزی درمان HCC'})}</a></p></section>
-      <small className={styles.source}>{c.source} <span>ACR CT/MRI LI-RADS v2018 Core</span></small>
+      <section className={styles.panel}><h2>{t(LIRADS_NEXT.title)}</h2><dl className={styles.categories}>{LIRADS_NEXT.rows.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{t(text)}</dd></div>)}</dl><p><a href={`${local('/abdomen/leber/hcc')}#therapieplanung`}>{t({de:'Zur HCC-Therapieplanung',en:'HCC treatment planning',fa:'برنامه‌ریزی درمان HCC'})}</a></p></section>
     </main>
   </LessonReferenceShell>
 }

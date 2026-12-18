@@ -138,7 +138,7 @@ export default function ShoulderLesson({ index, content }) {
     ]}
     renderIcon={renderIcon}
     theme={impingement ? impingementTheme : theme}
-    heroImageAlt={impingement ? text.impingementHeroAlt : text.heroAlt}
+    generatedHero heroImageAlt={impingement ? text.impingementHeroAlt : text.heroAlt}
     syncHashNavigation
     sources={<LessonSources lang={lang} title={text.sources} items={sources} />}
   >

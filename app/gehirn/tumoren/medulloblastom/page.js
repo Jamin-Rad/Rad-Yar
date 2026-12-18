@@ -42,6 +42,6 @@ export default function MedulloblastomaPage() {
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}
-    sources={<details className={styles.sources}><summary>{c(COPY.sources)}</summary><ul>{[['https://pubmed.ncbi.nlm.nih.gov/24831600/', 'Perreault et al. · 2014 · DOI 10.3174/ajnr.A3990'], ['https://pubmed.ncbi.nlm.nih.gov/23521467/', 'Yeom et al. · 2013 · DOI 10.2214/AJR.12.9249'], ['https://pubmed.ncbi.nlm.nih.gov/29545246/', 'Mata-Mbemba et al. · 2018 · DOI 10.3174/ajnr.A5578'], ['https://pubmed.ncbi.nlm.nih.gov/34185076/', 'Louis et al. · 2021 · WHO CNS5']].map(([url,label]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></details>}
+    sources={<><ul>{[['https://pubmed.ncbi.nlm.nih.gov/24831600/', 'Perreault et al. · 2014 · DOI 10.3174/ajnr.A3990'], ['https://pubmed.ncbi.nlm.nih.gov/23521467/', 'Yeom et al. · 2013 · DOI 10.2214/AJR.12.9249'], ['https://pubmed.ncbi.nlm.nih.gov/29545246/', 'Mata-Mbemba et al. · 2018 · DOI 10.3174/ajnr.A5578'], ['https://pubmed.ncbi.nlm.nih.gov/34185076/', 'Louis et al. · 2021 · WHO CNS5']].map(([url,label]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></>}
   />
 }

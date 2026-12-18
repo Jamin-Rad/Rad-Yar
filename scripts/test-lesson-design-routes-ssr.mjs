@@ -68,6 +68,10 @@ for(const lang of ['de','en','fa']){
       if(!html.includes('class="signature"') || !html.includes('class="integratedPath"')) failures.push('missing shared header or learning path')
       if((html.match(/class="chapterLink"/g)||[]).length!==sections.length-1) failures.push('chapter menu does not match lesson')
       if(sections.filter(match=>!/\bhidden=/.test(match[1])).length!==1) failures.push('expected one visible chapter on entry')
+      const credits = html.match(/<details[^>]*data-lesson-credits=""[^>]*>[\s\S]*?<\/details>/g) || []
+      const heading = {de:'Quellen und Bildnachweise', en:'Sources and image credits', fa:'منابع و اعتبار تصاویر'}[record.renderedLang]
+      if(credits.length !== 1 || html.indexOf(credits[0]) < last?.index || !credits[0].includes(heading) ||
+        /^<details[^>]* open/.test(credits[0]) || credits[0].includes('<details', 1) || clean(credits[0]) === heading) failures.push('expected one populated collapsed credits disclosure after the chapters')
       if(record.h1Count!==1)failures.push('expected one h1')
       if(!record.sharedHero)failures.push('missing maintained topic hero')
       if(record.hasNotice)failures.push('in-progress notice remains')

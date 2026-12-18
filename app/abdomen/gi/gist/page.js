@@ -71,14 +71,14 @@ export default function GistLessonPage() {
     ['/educational/gist/pdf-p68-axial-2.png', c.labels[1], c.alts[1]],
     ['/educational/gist/pdf-p68-coronal.png', c.labels[2], c.alts[2]],
   ]
-  return <LessonReferenceShell lang={lang} lessonId="abdomen-gist" title={c.title} diagram="gist" goals={c.goals} check={check} lessonCopy={{ contentTitle: c.contentTitle }} summary={c.takeHome} quizHref="/ueben/quiz?fach=abdomen&n=10&themen=gist" flashcardsHref="/flashcards/gist?topic=gist">
+  return <LessonReferenceShell sources={<><p>{c.ref}</p><p><strong>{c.excludedTitle}:</strong> {c.excluded}</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10467260/" target="_blank" rel="noreferrer">GEIS 2023 guideline (full text)</a></>} lang={lang} lessonId="abdomen-gist" title={c.title} diagram="gist" goals={c.goals} check={check} lessonCopy={{ contentTitle: c.contentTitle }} summary={c.takeHome} quizHref="/ueben/quiz?fach=abdomen&n=10&themen=gist" flashcardsHref="/flashcards/gist?topic=gist">
     <div className={styles.lesson}>
       <p className={styles.lead}>{c.lead}</p>
       <section className={styles.section}><h3>{c.patternTitle}</h3><ul>{c.bullets.map(x => <li key={x}>{x}</li>)}</ul></section>
       <section className={styles.section}><h3>{c.figureTitle}</h3><p>{c.figureNote}</p><div className={styles.imageGrid}>{images.map(([src, label, alt]) => <figure key={src}><img src={src} alt={alt} /><figcaption>{label}</figcaption></figure>)}</div><p className={styles.credit}>{c.ref}</p></section>
       <section className={styles.section}><h3>{c.ddTitle}</h3><p>{c.ddIntro}</p><ul>{c.ddItems.map(x => <li key={x}>{x}</li>)}</ul></section>
       <aside className={styles.cave}><h3>{c.caveTitle}</h3><p>{c.cave}</p></aside>
-      <section className={styles.section}><h3>{c.refTitle}</h3><p>{c.ref}</p><p><strong>{c.excludedTitle}:</strong> {c.excluded}</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10467260/" target="_blank" rel="noreferrer">GEIS 2023 guideline (full text)</a></section>
+
     </div>
   </LessonReferenceShell>
 }

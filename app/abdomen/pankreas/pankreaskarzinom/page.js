@@ -36,7 +36,7 @@ export default function PancreaticAdenocarcinomaPage() {
   const quizHref = `/ueben/quiz?fach=abdomen&n=3&themen=pdac&from=${encodeURIComponent('/abdomen/pankreas/pankreaskarzinom')}`
   const flashcardsHref = `/flashcards/pdac?from=${encodeURIComponent('/abdomen/pankreas/pankreaskarzinom')}`
 
-  return <LessonReferenceShell
+  return <LessonReferenceShell sources={<><p>{c.source}</p><a href={c.url} target="_blank" rel="noopener noreferrer">SAR/APA reporting consensus ↗</a></>}
     lessonId="pdac"
     lang={lang}
     title={c.title}
@@ -71,8 +71,6 @@ export default function PancreaticAdenocarcinomaPage() {
         <h2>{c.reportTitle}</h2>
         <ol className={styles.report}>{c.report.map(item => <li key={item}>{item}</li>)}</ol>
         <p className={styles.notice}>{c.cave}</p>
-        <small>{c.source}</small>
-        <div className={styles.sources}><a href={c.url} target="_blank" rel="noopener noreferrer">SAR/APA reporting consensus ↗</a></div>
       </section>
     </div>
   </LessonReferenceShell>

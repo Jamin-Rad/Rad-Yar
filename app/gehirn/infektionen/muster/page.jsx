@@ -32,9 +32,9 @@ export default function BrainPatternsPage() {
   return <StandardLessonShell lessonId={route} heroLessonId={route} lang={lang} title={pick(lesson.title, lang)} author="Dr. Zia" sections={sections} labels={labels} syncHashNavigation renderIcon={icon} heroImageAlt={pick(lesson.title, lang)}
     breadcrumbs={[{ label: 'RadYar', href: url('/') }, { label: lang === 'fa' ? 'مغز' : lang === 'en' ? 'Brain' : 'Gehirn', href: url('/lernen/gehirn') }, { label: pick(lesson.title, lang) }]}
     actions={{}} theme={{ backgroundImage: '/andarun-galaxy-v3.png', accent: '#658c9b', accentStrong: '#31596d', accentSoft: '#e5f0f5', secondary: '#ab87a4', secondaryStrong: '#69506b', heroBase: '#132533' }}
-    sources={<aside className={design.sources}><h2>{lang === 'fa' ? 'منبع و محدودیت‌ها' : lang === 'en' ? 'Source and limits' : 'Quelle und Grenzen'}</h2>
+    sources={<>
       <p>{pick(lesson.source, lang)}</p><p>{lang === 'fa' ? 'این پیش‌نویس هنوز به بازبینی مستقل علمی، زبانی و مرورگر نیاز دارد.' : lang === 'en' ? 'This draft still requires independent scientific, language and browser review.' : 'Dieser Entwurf benötigt noch eine unabhängige wissenschaftliche, sprachliche und Browser-Prüfung.'}</p>
-    </aside>}>
+    </>}>
     <LessonSection id="orientation" bodyClassName={design.content}><p className={design.lead}>{pick(lesson.intro, lang)}</p>
       <div className={design.path}>{readingPath.map(item => <strong key={item}>{item}</strong>)}</div>
     </LessonSection>

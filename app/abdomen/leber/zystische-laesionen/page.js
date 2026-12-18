@@ -86,14 +86,19 @@ const C = {
 export default function CysticLiverLesionsPage() {
   const { lang } = useLanguage()
   const c = C[lang] || C.de
-  return <LessonReferenceShell lessonId="abdomen-cystic-liver-lesions" lang={lang} title={c.title} diagram="hydatid" copy={c} flashcardsHref="/flashcards/leberzyste">
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+      <p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">ACG Clinical Guideline: Focal Liver Lesions ↗</a></p>
+      <p><a href="https://www.who.int/publications/i/item/9789240110472" target="_blank" rel="noreferrer">WHO Guidelines for Cystic Echinococcosis ↗</a></p>
+    </>} lessonId="abdomen-cystic-liver-lesions" lang={lang} title={c.title} diagram="hydatid" copy={c} flashcardsHref="/flashcards/leberzyste">
     <main className={styles.page} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
       <div className={styles.main}>
         <section className={styles.section}><p className={styles.lead}>{c.intro}</p>
           <div className={styles.cardsGrid}>{c.simple.map(([title, text]) => <article className={styles.infoCard} key={title}><h2>{title}</h2><p>{text}</p></article>)}</div>
         </section>
         <section className={styles.section}><h2>{c.hydatidTitle}</h2><figure className={styles.weberFigure}><Image src="/educational/hydatid-liver/source-mri-p7.jpg" alt={c.figureAlt} width={758} height={283} sizes="(max-width: 760px) 100vw, 760px" /><figcaption>{c.figureCaption}</figcaption></figure><figure className={styles.weberFigure}><Image src="/educational/hydatid-liver/source-ct-phases-p6.png" alt={c.ctFigureAlt} width={604} height={262} sizes="(max-width: 760px) 100vw, 760px" /><figcaption>{c.ctFigureCaption}</figcaption></figure><div className={styles.cardsGrid}>{c.hydatid.map(([title, text]) => <article className={styles.infoCard} key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section>
-        <section className={styles.section}><h2>{c.workflowTitle}</h2><ol>{c.workflow.map(item => <li key={item}>{item}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div><small>{c.source}</small><p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">ACG Clinical Guideline: Focal Liver Lesions ↗</a></p><p><a href="https://www.who.int/publications/i/item/9789240110472" target="_blank" rel="noreferrer">WHO Guidelines for Cystic Echinococcosis ↗</a></p></section>
+        <section className={styles.section}><h2>{c.workflowTitle}</h2><ol>{c.workflow.map(item => <li key={item}>{item}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div></section>
       </div>
     </main>
   </LessonReferenceShell>

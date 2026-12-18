@@ -1,7 +1,7 @@
 const L = (de, en, fa) => ({ de, en, fa })
 const base = '/educational/shoulder-anatomy/'
 export const SHOULDER_MEDIA = {
-  overview: { src: base+'orientation.webp', width:1536, height:1024, kind:'illustration', label:L('Vorderansicht · linke Schulter farbig','Anterior view · left shoulder in colour','نمای روبه‌رو · شانهٔ چپ رنگی'), credit:L('Erklärende KI-Illustration; keine diagnostische Aufnahme.','AI explanatory illustration; not a diagnostic scan.','تصویر توضیحی ساخته‌شده با هوش مصنوعی؛ تصویر تشخیصی نیست.') },
+  overview: { src: base+'orientation.webp', width:1536, height:1024, kind:'illustration', label:L('Vorderansicht · linke Schulter farbig','Anterior view · left shoulder in colour','نمای روبه‌رو · شانهٔ چپ رنگی'), credit:L('Mit KI erstellt','Created with AI','ساخته‌شده با هوش مصنوعی') },
   boneA: { src:base+'bones-im1.webp', width:745,height:793,kind:'ct',label:L('Knochenmodell · Vorderansicht','Bone model · anterior view','مدل استخوانی · نمای روبه‌رو'),credit:'Kadi et al. 2017 · Supplement Fig. 1A · CC BY 4.0' },
   boneB: { src:base+'bones-im2.webp', width:596,height:795,kind:'ct',label:L('Knochenmodell · Seitenansicht','Bone model · lateral view','مدل استخوانی · نمای جانبی'),credit:'Kadi et al. 2017 · Supplement Fig. 1B · CC BY 4.0' },
   boneC: { src:base+'bones-im3.webp', width:621,height:800,kind:'ct',label:L('Glenoid nach Ausblenden des Humeruskopfes','Glenoid with humeral head removed','گلنوئید پس از حذف سر بازو از بازسازی'),credit:'Kadi et al. 2017 · Supplement Fig. 1C · CC BY 4.0' },

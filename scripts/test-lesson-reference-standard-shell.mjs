@@ -36,6 +36,7 @@ const standard = compile('components/lesson-template/StandardLessonShell.jsx', {
   '@/hooks/useLehrModeActive': { useLehrModeActive: () => false },
   '@/lib/lessonHashNavigation': { observeLessonHash },
   '@/components/LessonHero': Hero,
+  '@/data/lessonDesignHeroes': { LESSON_DESIGN_HEROES: {} },
   './StandardLessonShell.module.css': styles,
 })
 const Reference = compile('components/LessonReferenceShell.jsx', {

@@ -71,7 +71,10 @@ function Figure({ src, alt, caption, width, height }) {
 export default function KidneyAnatomyPage() {
   const { lang } = useLanguage()
   const c = C[lang] || C.de
-  return <LessonReferenceShell lang={lang} lessonId="niere-anatomie" title={c.title} diagram="renal-anatomy" goals={c.goals} check={{ question: c.check, options: c.options, answer: 0, explanation: c.rationale, diagramCaption: { de: 'Schematische Lernhilfe; keine Patientendarstellung.', en: 'Teaching schematic; not a patient image.', fa: 'نمای شماتیک آموزشی؛ تصویر بیمار نیست.' } }} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&n=1&themen=niere-anatomie" flashcardsHref="/flashcards/niere-anatomie">
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+    </>} lang={lang} lessonId="niere-anatomie" title={c.title} diagram="renal-anatomy" goals={c.goals} check={{ question: c.check, options: c.options, answer: 0, explanation: c.rationale, diagramCaption: { de: 'Schematische Lernhilfe; keine Patientendarstellung.', en: 'Teaching schematic; not a patient image.', fa: 'نمای شماتیک آموزشی؛ تصویر بیمار نیست.' } }} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&n=1&themen=niere-anatomie" flashcardsHref="/flashcards/niere-anatomie">
     <p>{c.intro}</p>
     <Figure src="/educational/renal-anatomy/kidney-cross-section-p44.jpg" alt={c.imageAltKidney} caption={c.kidneyCap} width={565} height={490} />
     <p>{c.parenchyma}</p>
@@ -83,6 +86,5 @@ export default function KidneyAnatomyPage() {
     <p>{c.ureter}</p>
     <h3>{c.fatTitle}</h3>
     <p>{c.fat}</p>
-    <aside aria-label={c.sourceLabel} style={{ marginTop: '1.5rem', fontSize: '.9em' }}><strong>{c.sourceLabel}:</strong> {c.source}</aside>
   </LessonReferenceShell>
 }

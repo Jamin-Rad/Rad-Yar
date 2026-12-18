@@ -83,7 +83,7 @@ const CONTENT = {
     "actionFlash": "Flashcards",
     "openCase": "Bild direkt in Radiopaedia öffnen",
     "zoomImage": "Bild vergrößern",
-    "aiImageNotice": "KI-generierte Orientierungsgrafik. Einzelne Details können ungenau sein; nicht als diagnostische Quelle verwenden.",
+    "aiImageNotice": "Mit KI erstellt",
     "closePreview": "Vorschau schließen",
     "sections": [
       {
@@ -604,7 +604,7 @@ const CONTENT = {
     "actionFlash": "Flashcards",
     "openCase": "Open image directly in Radiopaedia",
     "zoomImage": "Enlarge image",
-    "aiImageNotice": "AI-generated orientation graphic. Some details may be inaccurate; do not use it as a diagnostic source.",
+    "aiImageNotice": "Created with AI",
     "closePreview": "Close preview",
     "sections": [
       {
@@ -1125,7 +1125,7 @@ const CONTENT = {
     "actionFlash": "فلش‌کارت",
     "openCase": "باز کردن مستقیم تصویر در Radiopaedia",
     "zoomImage": "بزرگ‌نمایی تصویر",
-    "aiImageNotice": "این تصویر با هوش مصنوعی و فقط برای جهت‌یابی آموزشی ساخته شده است؛ ممکن است برخی جزئیات نادرست باشند و نباید به‌عنوان منبع تشخیصی استفاده شود.",
+    "aiImageNotice": "ساخته‌شده با هوش مصنوعی",
     "closePreview": "بستن نمایش بزرگ",
     "sections": [
       {
@@ -1860,19 +1860,12 @@ const SOURCES = [
   { label: 'Radiopaedia case rID 14060 · Lateral discoid meniscus', href: 'https://radiopaedia.org/cases/14060' },
 ]
 
-const SOURCE_LABELS = {
-  de: { title: 'Quellen und Bildnachweise', image: 'Bild', scrollHint: 'Scrollen zum Blättern', swipeHint: 'Seitlich wischen', sliderLabel: 'Schicht auswählen', previousSlice: 'Vorherige Schicht', nextSlice: 'Nächste Schicht', finding: 'Befund' },
-  en: { title: 'Sources and image credits', image: 'Image', scrollHint: 'Scroll through slices', swipeHint: 'Swipe sideways', sliderLabel: 'Select slice', previousSlice: 'Previous slice', nextSlice: 'Next slice', finding: 'Findings' },
-  fa: { title: 'منابع و اعتبار تصاویر', image: 'تصویر', scrollHint: 'برای مرور برش‌ها اسکرول کنید', swipeHint: 'به چپ و راست بکشید', sliderLabel: 'انتخاب برش', previousSlice: 'برش قبلی', nextSlice: 'برش بعدی', finding: 'یافته‌ها' },
-}
-
 
 export default function MeniskusPage() {
   const { lang } = useLanguage()
   const copy = CONTENT[lang] || CONTENT.de
   const takeHomeCopy = TAKE_HOME_COPY[lang] || TAKE_HOME_COPY.de
   const sectionReadCopy = SECTION_READ_LABELS[lang] || SECTION_READ_LABELS.de
-  const sourceLabels = SOURCE_LABELS[lang] || SOURCE_LABELS.de
   const isRTL = lang === 'fa'
   const takeHomeItems = useMemo(() => [
     { number: '01', title: takeHomeCopy.itemTitles.anatomy, text: copy.anatomy.key },
@@ -1947,16 +1940,13 @@ export default function MeniskusPage() {
       className={styles.page}
       dir={isRTL ? 'rtl' : 'ltr'}
       lang={lang}
-     lessonSources={<details className={contentStyles.lessonCredits}>
-            <summary>{sourceLabels.title}</summary>
-            <ol >
+     lessonSources={<ol>
               {SOURCES.map(source => (
                 <li key={source.href}>
                   <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
                 </li>
               ))}
-            </ol>
-          </details>}
+            </ol>}
      lessonRoute="/msk/knie/meniskus" lessonId={'meniskus'}>
       <header className={styles.header}>
         <div className={styles.topline}>

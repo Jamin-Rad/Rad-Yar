@@ -1,10 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import StandardLessonShell, { LessonSection, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
-import { useLessonReadStatus } from '@/hooks/useLessonReadStatus'
 import TopicAssessment from '@/components/lesson-template/TopicAssessment'
 import { ATELECTASIS_QUESTIONS } from '@/data/thoraxAtelectasisAssessment'
 import { lessonCheckFeedback } from '@/lib/lessonCheckFeedback'
@@ -18,14 +16,6 @@ const UI = {
   fa: { contents: 'فهرست', mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'خوانده شد', signIn: 'ورود', auth: 'برای ذخیره پیشرفت وارد شوید.', mcq: 'MCQ', flash: 'فلش‌کارت', zoom: 'بزرگ‌نمایی تصویر', close: 'بستن تصویر', source: 'باز کردن رادیوپدیا', takehome: 'پیام نهایی', cave: 'هشدار', provenance: 'منبع و توضیحات تصویر', pdf: 'تطبیق با Thorax.pdf، صفحه PDF', printed: 'صفحه چاپی', case: 'شناسه Radiopaedia', provenanceNote: 'تطبیق بصری با PDF انجام شده؛ مشارکت‌کننده، مطالعه و فریم جداگانه تأیید نشده‌اند.', answer: 'یک پاسخ را انتخاب کنید', correct: 'درست است.', incorrect: 'یک‌بار دیگر بررسی کنید.', check: 'خودآزمایی کوتاه' },
 }
 
-function ReadButton({ isRead, toggleRead, authError, copy }) {
-  return <div className={styles.readControl}>
-    <button type="button" className={`${styles.readButton} ${isRead ? styles.readButtonActive : ''}`} onClick={toggleRead}>
-      <span className={styles.readCheck}>{isRead ? '✓' : ''}</span><span>{isRead ? copy.read : copy.mark}</span>
-    </button>
-    {authError && <div className={styles.readError}><span>{copy.auth}</span><Link href="/sign-in">{copy.signIn}</Link></div>}
-  </div>
-}
 
 function ImageCard({ image, lang, copy }) {
   const [open, setOpen] = useState(false)
@@ -78,7 +68,6 @@ export default function HrctPatternLesson({ lesson }) {
     const translated = lang === 'de' ? path : `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`
     return hash ? `${translated}#${hash}` : translated
   }
-  const { isRead, toggleRead, authError } = useLessonReadStatus(lesson.id)
   const [picked, setPicked] = useState(null)
   useEffect(() => setPicked(null), [lang, lesson.id])
   const sections = [
@@ -87,14 +76,13 @@ export default function HrctPatternLesson({ lesson }) {
     { id: 'takehome', label: labels.takeHome, icon: 'summary', emphasis: true },
   ]
 
-  return <StandardLessonShell lessonId={lesson.id} lang={lang} title={c(lesson.title)} author="Dr. Zia" sections={sections} labels={labels} syncHashNavigation
+  return <StandardLessonShell lessonId={lesson.id} lessonTopicId={lesson.id} lang={lang} title={c(lesson.title)} author="Dr. Zia" sections={sections} labels={labels} syncHashNavigation
     breadcrumbs={[{ label: 'RadYar', href: withLang('/') }, { label: 'Thorax', href: withLang('/lernen/thorax') }, { label: 'HRCT' }]}
     actions={{ mcq: { label: copy.mcq, href: withLang(`/ueben/quiz?fach=thorax&n=12&themen=${lesson.id}&from=${encodeURIComponent(withLang(route))}`) }, flashcards: { label: copy.flash, href: withLang(`/flashcards/${lesson.id}?from=${encodeURIComponent(withLang(route))}`) } }}
     renderIcon={name => <ChapterIcon name={name} />} heroImageAlt={c(lesson.title)}
     theme={{ backgroundImage: '/andarun-galaxy-v3.png', accent: '#4b8d9c', accentStrong: '#285a69', accentSoft: '#e4f1f4', secondary: '#b58d9b', secondaryStrong: '#725367', heroBase: '#102633' }}
     sources={<div>
       {lesson.clinicalReferences?.length > 0 && <ul>{lesson.clinicalReferences.map(reference => <li key={reference.url}><a href={reference.url} target="_blank" rel="noopener noreferrer">{c(reference.title)}</a></li>)}</ul>}
-      <div className={localStyles.readStatus}><ReadButton isRead={isRead} toggleRead={toggleRead} authError={authError} copy={copy} /></div>
     </div>}>
     {lesson.sections.map((section, index) => <LessonSection id={section.id} key={section.id} bodyClassName={localStyles.content}>
       {index === 0 ? <><p className={localStyles.lead}>{c(lesson.definition)}</p>{lesson.heroCards?.length ? <dl className={localStyles.orientation}>{lesson.heroCards.map(card => <div key={c(card.value)}><dt>{c(card.value)} · {c(card.label)}</dt><dd>{c(card.text)}</dd></div>)}</dl> : null}</> : null}

@@ -113,13 +113,14 @@ export default function ProstateCancerLesson() {
   const c = value => pick(value, lang)
   return <ChapterLesson
     lessonId="prostatakarzinom" lang={lang} progressIncludesSummary
-    title={c(PROSTATE_TITLE)} heroImageSrc="/prostata/prostate-mri-glass.webp"
+    title={c(PROSTATE_TITLE)} generatedHero heroImageSrc="/prostata/prostate-mri-glass.webp"
     subject={c(COPY.head)} subjectHref={withLang('/lernen/becken-m')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=becken-m&n=12&themen=prostatakarzinom&from=${encodeURIComponent(withLang(PROSTATE_PATH))}`) },
       flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/prostatakarzinom?from=${encodeURIComponent(withLang(PROSTATE_PATH))}`) }
     }}
-    chapters={PROSTATE_SECTIONS.filter(section => section.kind !== "take-home").concat(PROSTATE_SECTIONS.filter(section => section.kind === "take-home"))}
+    chapters={PROSTATE_SECTIONS.filter(section => section.kind !== 'sources')}
+    sources={<LessonContent section={PROSTATE_SECTIONS.find(section => section.kind === 'sources')} lang={lang} withLang={withLang} />}
     renderChapter={chapter => <div className={styles.content}>
       {chapter === PROSTATE_SECTIONS[0] && <><p>{c(COPY.eyebrow)}</p><p>{c(COPY.subtitle)}</p><small>{c(COPY.duration)} · {c(COPY.updated)}</small></>}
       <LessonContent section={chapter} lang={lang} withLang={withLang} />

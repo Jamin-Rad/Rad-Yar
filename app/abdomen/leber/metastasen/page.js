@@ -74,7 +74,10 @@ export default function LiverMetastasesPage() {
   const { lang } = useLanguage()
   const c = C[lang] || C.de
   const check = { question:c.checkQ, options:c.checkOptions, answer:0, explanation:c.checkWhy, diagramCaption:c.diagramCaption }
-  return <LessonReferenceShell lessonId="lebermetastasen" lang={lang} title={c.title} heroVisual={<PhaseDiagram c={c}/>} diagram="liver" goals={c.goals} check={check} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&n=2&themen=lebermetastasen" flashcardsHref="/flashcards/lebermetastasen" copy={{ contentTitle: { de:'Vom Phasenmuster zur Beschreibung', en:'From phase pattern to description', fa:'از الگوی فازی تا توصیف' } }}>
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+    </>} lessonId="lebermetastasen" lang={lang} title={c.title} heroVisual={<PhaseDiagram c={c}/>} diagram="liver" goals={c.goals} check={check} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&n=2&themen=lebermetastasen" flashcardsHref="/flashcards/lebermetastasen" copy={{ contentTitle: { de:'Vom Phasenmuster zur Beschreibung', en:'From phase pattern to description', fa:'از الگوی فازی تا توصیف' } }}>
     <main className={styles.content}>
       <p className={styles.lead}>{c.intro}</p>
       <p className={styles.caption}>{c.diagramTitle}: {c.diagramCaption}</p>
@@ -85,7 +88,6 @@ export default function LiverMetastasesPage() {
       <div className={styles.patterns}><section><h2>{c.hypo}</h2><p>{c.hypoText}</p></section><section><h2>{c.hyper}</h2><p>{c.hyperText}</p></section></div>
       <section className={styles.reporting}><h2>{c.describe}</h2><p>{c.describeText}</p></section>
       <aside className={styles.cave}><strong>CAVE</strong><p>{c.cave}</p></aside>
-      <small className={styles.source}>{c.source}</small>
     </main>
   </LessonReferenceShell>
 }

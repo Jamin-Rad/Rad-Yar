@@ -12,6 +12,7 @@ import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress
 import { useLessonReadStatus } from '@/hooks/useLessonReadStatus'
 import { useLehrModeActive } from '@/hooks/useLehrModeActive'
 import LessonHero from '@/components/LessonHero'
+import { LESSON_DESIGN_HEROES } from '@/data/lessonDesignHeroes'
 import BookView from '@/components/book-view/BookView'
 import BookCheckpoint from '@/components/book-view/BookCheckpoint'
 import { LessonViewProvider, LessonViewToggle, useLessonView } from '@/components/book-view/BookViewContext'
@@ -265,7 +266,64 @@ export function TakeHomeList({ items }) {
   })}</ol>
 }
 
-export function LessonSources({ title, items, note, lang: requestedLang }) {
+const creditsCopy = {
+  de: ['Quellen und Bildnachweise', 'Mit KI erstellt'],
+  en: ['Sources and image credits', 'Created with AI'],
+  fa: ['منابع و اعتبار تصاویر', 'ساخته‌شده با هوش مصنوعی'],
+}
+
+// Some older lessons only cite studies and cases inline. Index their links
+// when the reader opens the credits, retaining the original figure captions.
+function inlineReferences(article) {
+  const links = new Map()
+  for (const link of article?.querySelectorAll('a[href]') || []) {
+    if (!['https:', 'http:'].includes(link.protocol) || link.origin === window.location.origin || isLessonPdfLink(link.href)) continue
+    const text = link.textContent.replace(/↗/g, '').trim()
+    const label = link.hostname.endsWith('radiopaedia.org')
+      ? 'Radiopaedia · ' + link.pathname.split('/').filter(part => part && part !== 'play').at(-1)?.replace(/-/g, ' ')
+      : text || link.hostname
+    links.set(link.href, label)
+  }
+  return [...links]
+}
+
+function LessonCredits({ article, lang, children, generated, expanded }) {
+  const [title, aiCredit] = creditsCopy[lang] || creditsCopy.de
+  const disclosure = useRef(null)
+  const [links, setLinks] = useState([])
+  useEffect(() => {
+    const element = disclosure.current
+    const update = () => {
+      if (!element.open) return
+      const authored = element.querySelector('[data-authored-sources]')
+      setLinks(authored.textContent.trim() || authored.querySelector('a') ? [] : inlineReferences(article.current))
+    }
+    update()
+    element.addEventListener('toggle', update)
+    return () => element.removeEventListener('toggle', update)
+  }, [article, lang, children])
+  useEffect(() => {
+    const reveal = () => {
+      const id = window.location.hash.slice(1)
+      if (!['quellen', 'sources', 'lesson-sources-panel', 'references', 'further-reading'].includes(id)) return
+      disclosure.current.open = true
+      scrollToLessonSection('quellen')
+    }
+    reveal()
+    window.addEventListener('hashchange', reveal)
+    return () => window.removeEventListener('hashchange', reveal)
+  }, [])
+  return <details className={styles.sources} id="quellen" ref={disclosure} open={expanded} data-lesson-credits="">
+    <summary className={styles.sourcesToggle}>{title}<Icon name="chevron" /></summary>
+    <div className={styles.creditsBody} id="lesson-sources-panel">
+      <div data-authored-sources="">{children}</div>
+      {links.length > 0 && <ul>{links.map(([href, label]) => <li key={href}><a href={href} target="_blank" rel="noreferrer">{label}</a></li>)}</ul>}
+      {generated && <p data-ai-credit="">{aiCredit}</p>}
+    </div>
+  </details>
+}
+
+export function LessonSources({ items, note, lang: requestedLang }) {
   const { lang: currentLang } = useLanguage()
   const sourceLang = requestedLang || currentLang || 'de'
   const localize = value => value && typeof value === 'object' && !value.$$typeof && ('de' in value || 'en' in value || 'fa' in value) ? (value[sourceLang] || value.de || value.en || value.fa) : value
@@ -277,22 +335,15 @@ export function LessonSources({ title, items, note, lang: requestedLang }) {
     scope: removeLessonPdfSourceText(localize(item.scope)),
     tag: localize(item.tag),
   })).filter(item => !isLessonPdfSource(item.title, item.tag))
-  title = localize(title)
   note = removeLessonPdfSourceText(localize(note))
-  const lehrMode = useLehrModeActive()
-  const [open, setOpen] = useState(false)
-  const expanded = lehrMode || open
   if (!items.length && !note) return null
-  return <aside className={styles.sources}>
-    <button type="button" className={styles.sourcesToggle} onClick={() => { if (!lehrMode) setOpen(value => !value) }} aria-expanded={expanded} aria-controls="lesson-sources-panel" data-lehr-section-managed><span>{title}</span><span className={expanded ? styles.sourcesChevronOpen : ''}><Icon name="chevron" /></span></button>
-    <div id="lesson-sources-panel" className={styles.sourcesPanel} hidden={!expanded}>
+  return <div className={styles.sourcesPanel}>
       <ol>{items.map((item, index) => <li key={item.href || item.id || index}>
         <span className={styles.sourceNumber}>{String(index + 1).padStart(2, '0')}</span>
         <div><small>{item.tag}</small>{item.href ? <a href={item.href} target="_blank" rel="noreferrer"><strong>{item.title}</strong><Icon name="external" /></a> : <strong>{item.title}</strong>}<p>{item.citation}</p>{item.scope ? <em>{item.scope}</em> : null}</div>
       </li>)}</ol>
       {note ? <p className={styles.sourcesNote}>{note}</p> : null}
-    </div>
-  </aside>
+  </div>
 }
 
 export default function StandardLessonShell(props) {
@@ -318,6 +369,7 @@ function LessonShell({
   sources,
   heroImageAlt,
   heroImageSrc,
+  generatedHero = false,
   heroVisual,
   heroLessonId = lessonId,
   progressIncludesSummary = false,
@@ -450,7 +502,13 @@ function LessonShell({
   const isAtLastTrackedSection = activeIndex === trackedSections.length - 1
   const [signInHint, signInLabel] = SIGN_IN_LABELS[lang] || SIGN_IN_LABELS.de
 
-  const lessonContent = <><article className={styles.lesson}><LessonShellContext.Provider value={context}>{children}</LessonShellContext.Provider></article>{sources ? (presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{sources}</div> : sources) : null}</>
+  const generated = Boolean(LESSON_DESIGN_HEROES[pathname] || generatedHero)
+  const article = useRef(null)
+  const credits = <LessonCredits article={article} lang={lang} generated={generated} expanded={book || lehrMode}>{sources}</LessonCredits>
+  const lessonContent = <>
+    <article className={styles.lesson} ref={article}><LessonShellContext.Provider value={context}>{children}</LessonShellContext.Provider></article>
+    {presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{credits}</div> : credits}
+  </>
 
   return <LessonSurface className={`${styles.page} ${integratedPath ? styles.atlas : ''} ${className} ${book ? styles.presentationPage : ''}`} style={shellStyle} data-lesson-shell={heroLessonId} data-lesson-progress-managed="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
     <header className={styles.header}>

@@ -22,24 +22,31 @@ test('spread navigation never skips the last odd page or leaves the book', () =>
   assert.equal(spreadStart(99, 1, 7), 6)
   assert.equal(spreadStart(2, 2, 1), 0)
 })
-test('only CAA and the five contrast-media lessons are enabled', () => {
-  assert.deepEqual([...BOOK_VIEW_PILOTS].sort(), ['caa', 'kontrastmittel-roentgen', 'kontrastmittel-mrt', 'kontrastmittel-nierenfunktion', 'kontrastmittel-schwangerschaft', 'ref-kontrastmittel-ultraschall'].sort())
+test('only the five contrast-media lessons are enabled', () => {
+  assert.deepEqual([...BOOK_VIEW_PILOTS].sort(), ['kontrastmittel-roentgen', 'kontrastmittel-mrt', 'kontrastmittel-nierenfunktion', 'kontrastmittel-schwangerschaft', 'ref-kontrastmittel-ultraschall'].sort())
   assert.deepEqual(questionIdsForSection('another-lesson', 'grundlagen', 'de'), [])
   assert.deepEqual(questionIdsForSection('caa', 'unknown-section', 'de'), [])
 })
-test('every checkpoint maps 1–3 unchanged questions to an existing section in all languages', () => {
+test('CAA chapters have no presentation checkpoints in any language', () => {
+  assert.equal(BOOK_QUESTION_MAPPINGS.caa, undefined)
   for (const lang of ['de', 'en', 'fa']) {
-    const seen = new Set()
-    for (const section of Object.keys(BOOK_QUESTION_MAPPINGS.caa)) {
-      assert.ok(CAA_CHAPTERS.some(chapter => chapter.id === section))
-      const ids = questionIdsForSection('caa', section, lang)
-      const result = mappedQuestions(CAA_QUESTIONS[lang], ids)
-      assert.equal(result.length, ids.length)
-      assert.ok(result.length >= 1 && result.length <= 3)
-      for (const question of result) {
-        assert.equal(question, CAA_QUESTIONS[lang].find(source => source.id === question.id))
-        assert.ok(!seen.has(question.id))
-        seen.add(question.id)
+    for (const chapter of CAA_CHAPTERS) {
+      assert.deepEqual(questionIdsForSection('caa', chapter.id, lang), [])
+    }
+  }
+})
+test('enabled checkpoints have one to three distinct localized question IDs', () => {
+  for (const lesson of BOOK_VIEW_PILOTS) {
+    for (const lang of ['de', 'en', 'fa']) {
+      const seen = new Set()
+      for (const section of Object.keys(BOOK_QUESTION_MAPPINGS[lesson])) {
+        const ids = questionIdsForSection(lesson, section, lang)
+        assert.ok(ids.length >= 1 && ids.length <= 3)
+        for (const id of ids) {
+          assert.ok(id.includes(`-${lang}-`))
+          assert.ok(!seen.has(id))
+          seen.add(id)
+        }
       }
     }
   }

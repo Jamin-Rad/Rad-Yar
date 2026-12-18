@@ -95,7 +95,10 @@ export default function MesentericIschaemiaPage() {
   const lessonReturn = `${langHref('/abdomen/gi/mesenteriale-ischaemie')}#cta-protocol`
   const row = advancedGastroRows.find(item => item.key === 'mesenteric-nomi')
   const check = { question: row.question, options: row.options, answer: 'ABCD'.indexOf(row.correct), explanation: row.explanation, wrongFeedback: Object.fromEntries(row.wrong.flatMap((value,index)=>value?[[index,value]]:[])), diagramCaption: { de: 'Schema zur Orientierung; keine Patientendarstellung.', en: 'Orientation schematic; not patient data.', fa: 'شماتیک راهنما؛ تصویر بیمار نیست.' } }
-  return <LessonReferenceShell lessonId="mesenteriale-ischaemie" lang={lang} title={c.title} diagram="bowel" goals={c.goals} check={check} summary={c.summary} copy={{ contentTitle: { de: c.contentTitle, en: c.contentTitle, fa: c.contentTitle } }} quizHref={langHref(`/ueben/quiz?fach=abdomen&n=3&themen=mesenteriale-ischaemie&from=${encodeURIComponent(lessonReturn)}`)} flashcardsHref={langHref(`/flashcards/mesenteriale-ischaemie?from=${encodeURIComponent(lessonReturn)}`)}>
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+    </>} lessonId="mesenteriale-ischaemie" lang={lang} title={c.title} diagram="bowel" goals={c.goals} check={check} summary={c.summary} copy={{ contentTitle: { de: c.contentTitle, en: c.contentTitle, fa: c.contentTitle } }} quizHref={langHref(`/ueben/quiz?fach=abdomen&n=3&themen=mesenteriale-ischaemie&from=${encodeURIComponent(lessonReturn)}`)} flashcardsHref={langHref(`/flashcards/mesenteriale-ischaemie?from=${encodeURIComponent(lessonReturn)}`)}>
     <main className={styles.content}>
       <p className={styles.lead}>{c.intro}</p>
       <section id="cta-protocol" className={styles.panel}><h2>{c.protocolTitle}</h2><p>{c.protocol}</p><SearchFlow c={c}/></section>
@@ -109,7 +112,6 @@ export default function MesentericIschaemiaPage() {
       <section className={styles.panel}><h2>{c.nomi}</h2><p>{c.nomiText}</p></section>
       <section className={styles.panel}><h2>{c.bowelTitle}</h2><p>{c.bowel}</p></section>
       <aside className={styles.cave}><strong>CAVE</strong><p>{c.cave}</p></aside>
-      <small className={styles.source}>{c.source}</small>
     </main>
   </LessonReferenceShell>
 }

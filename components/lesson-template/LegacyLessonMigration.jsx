@@ -175,7 +175,9 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
     const label=node.props.title||node.props.section?.title||localHeading?.props.children||id
     const body=cleanPanel(node.props.children,!custom)
     const chapter={id,label,icon:node.props.migrationIcon||chapterIcon(id,label),body:<>{node.props.lead?<p>{node.props.lead}</p>:null}{body}</>,summaryBody:body}
-    if(sourcePattern.test(id))sources.push(chapter);else chapters.push(chapter)
+    if (sourcePattern.test(id)) {
+      sources.push({id, body: <>{node.props.lead && <p>{node.props.lead}</p>}{Children.toArray(body).filter(child => child.type !== 'h2')}</>})
+    } else chapters.push(chapter)
     return false
   })
   // Compact lessons without accordion components provide explicit section blocks.
@@ -220,13 +222,19 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
   // Headings can contain styled React fragments; navigation needs a text label
   // because the shared shell also uses it in the accessible button name.
   const sections=[...content.map(({id,label,icon})=>({id,label:text(label),icon})),{id:summaryId,label:c.takeHome,icon:'summary',emphasis:true}]
-  return <StandardLessonShell sources={lessonSources} lessonRead={serverRead} lessonId={lessonId||lessonRoute} heroLessonId={lessonRoute} lang={lang} title={title} author="Dr. Zia" heroImageAlt={text(title)} syncHashNavigation
+  const credits = lessonSources || footers.length || sources.length ? <>
+    {lessonSources}
+    {footers.map((footer, index) => {
+      if (!['footer', 'section', 'details'].includes(footer.type)) return <div key={index}>{footer}</div>
+      return <div key={index}>{Children.toArray(footer.props.children).filter(child => !['summary', 'h2', 'h3'].includes(child.type))}</div>
+    })}
+    {sources.map(source => <div key={source.id}>{source.body}</div>)}
+  </> : null
+  return <StandardLessonShell sources={credits} lessonRead={serverRead} lessonId={lessonId||lessonRoute} heroLessonId={lessonRoute} lang={lang} title={title} author="Dr. Zia" heroImageAlt={text(title)} syncHashNavigation
     breadcrumbs={[{label:'RadYar',href:locale('/')},{label:regionLabel,href:locale(`/lernen/${regionCourse}`)},{label:text(title)}]}
     sections={sections} labels={c} renderIcon={name=><Icon name={name}/>} actions={{mcq:quiz?{href:quiz.props.href,label:text(quiz.props.children)||c.quiz}:null,flashcards:cards?{href:cards.props.href,label:text(cards.props.children)||c.cards}:null}}
     theme={{backgroundImage:'/andarun-galaxy-v3.png',accent:'#417e89',accentStrong:'#24515b',accentSoft:'#e4f1f1',secondary:'#bb8a5b',secondaryStrong:'#785032',heroBase:'#122630'}}>
     {content.map((chapter,index)=><LessonSection key={chapter.id} id={chapter.id} title={chapter.label} icon={chapter.icon}><div className={styles.content}>{index===0&&headerIntro.length?<div className={styles.intro}>{headerIntro}</div>:null}{chapter.body}</div></LessonSection>)}
-    {footers.length?<aside className={styles.sources}>{footers}</aside>:null}
-    {sources.length?<aside className={styles.sources}>{sources.map(source=><details key={source.id} id={source.id}><summary>{source.label}</summary><div className={styles.content}>{source.body}</div></details>)}</aside>:null}
     <LessonSection id={summaryId} title={c.takeHome} icon="summary">{summaryExtras.length?<div className={styles.summaryPrelude}>{summaryExtras}</div>:null}{points.length?<div data-migration-summary-rules={points.length}><TakeHomeList items={points}/></div>:null}{summary&&!points.length?<div className={styles.content}>{summary.body}</div>:null}</LessonSection>
     {auxiliary}
   </StandardLessonShell>

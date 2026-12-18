@@ -101,12 +101,19 @@ const C = {
 export default function ColorectalCancerPage() {
   const { lang } = useLanguage()
   const c = C[lang] || C.de
-  return <LessonReferenceShell lessonId="abdomen-kolorektales-karzinom" lang={lang} title={c.title} diagram="rectal-mri" copy={c} goals={rectalCoverage.learningGoals.map(goal=>goal.text)} check={{...c.check,wrongFeedback:rectalMrfFeedback}} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&n=4&themen=kolorektales-karzinom" flashcardsHref="/flashcards/kolorektales-karzinom">
+  return <LessonReferenceShell
+    sources={<>
+      <p>{c.source}</p>
+      <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13212678/" target="_blank" rel="noreferrer">ESGAR rectal MRI primary-staging consensus (2026) ↗</a></p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/41609771/" target="_blank" rel="noreferrer">ESGAR rectal MRI restaging consensus (2026) ↗</a></p>
+      <p><a href="https://www.cancer.gov/types/colorectal/hp/rectal-treatment-pdq" target="_blank" rel="noreferrer">NCI rectal cancer staging definitions ↗</a></p>
+      <p><a href="https://doi.org/10.1007/s00261-023-03893-2" target="_blank" rel="noreferrer">SAR Rectal Cancer Lexicon (2023) ↗</a></p>
+    </>} lessonId="abdomen-kolorektales-karzinom" lang={lang} title={c.title} diagram="rectal-mri" copy={c} goals={rectalCoverage.learningGoals.map(goal=>goal.text)} check={{...c.check,wrongFeedback:rectalMrfFeedback}} summary={c.summary} quizHref="/ueben/quiz?fach=abdomen&n=4&themen=kolorektales-karzinom" flashcardsHref="/flashcards/kolorektales-karzinom">
     <main className={styles.page} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
       <div className={styles.main} style={{ maxWidth: 1080, margin: '2rem auto', padding: '0 1rem' }}>
         <section className={styles.section}><p className={styles.lead}>{c.intro}</p><h2>{c.colonTitle}</h2><div className={styles.cardsGrid}>{c.colon.map(([title, text]) => <article className={styles.infoCard} key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section>
         <section className={styles.section}><h2>{c.rectalTitle}</h2><div className={styles.cardsGrid}>{c.rectal.map(([title, text]) => <article className={styles.infoCard} key={title}><h3>{title}</h3>{Array.isArray(text) ? <ul>{text.map((item, index) => <li key={index}>{item}</li>)}</ul> : <p>{text}</p>}</article>)}</div></section>
-        <section className={styles.section}><h2>{c.workflowTitle}</h2><ol>{c.workflow.map(item => <li key={item}>{item}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div><small>{c.source}</small><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13212678/" target="_blank" rel="noreferrer">ESGAR rectal MRI primary-staging consensus (2026) ↗</a></p><p><a href="https://pubmed.ncbi.nlm.nih.gov/41609771/" target="_blank" rel="noreferrer">ESGAR rectal MRI restaging consensus (2026) ↗</a></p><p><a href="https://www.cancer.gov/types/colorectal/hp/rectal-treatment-pdq" target="_blank" rel="noreferrer">NCI rectal cancer staging definitions ↗</a></p><p><a href="https://doi.org/10.1007/s00261-023-03893-2" target="_blank" rel="noreferrer">SAR Rectal Cancer Lexicon (2023) ↗</a></p></section>
+        <section className={styles.section}><h2>{c.workflowTitle}</h2><ol>{c.workflow.map(item => <li key={item}>{item}</li>)}</ol><div className={styles.callout}><strong>⚠</strong><p>{c.cave}</p></div></section>
       </div>
     </main>
   </LessonReferenceShell>

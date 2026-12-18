@@ -44,7 +44,7 @@ function normalizeLegacyLandmarks(nodes) {
   })
 }
 
-export default function LessonReferenceShell({ lang = 'de', lessonId, title, diagram, heroVisual, heroImageSrc, heroImageAlt, goals, check, summary, copy: lessonCopy, quizHref, flashcardsHref, mainLandmark = false, theme, children, presentationQuestions }) {
+export default function LessonReferenceShell({ lang = 'de', lessonId, title, diagram, heroVisual, heroImageSrc, heroImageAlt, goals, check, summary, copy: lessonCopy, quizHref, flashcardsHref, mainLandmark = false, theme, children, sources, presentationQuestions }) {
   const labels = { ...(COPY[lang] || COPY.de), ...(lessonCopy?.labels?.[lang] || {}) }
   labels.takeHome = COPY[lang]?.takeHome || COPY.de.takeHome
   const lessonGoals = goals || (lessonCopy?.subtitle || lessonCopy?.sub ? [lessonCopy.subtitle || lessonCopy.sub] : [])
@@ -76,7 +76,7 @@ export default function LessonReferenceShell({ lang = 'de', lessonId, title, dia
     return child.type === 'main' ? createElement('div', props, child.props.children) : cloneElement(child, props)
   })
 
-  return <StandardLessonShell lessonId={`ref-${lessonId}`} heroLessonId={lessonId} lang={lang} title={pick(title, lang)} author="Dr. Zia"
+  return <StandardLessonShell sources={sources} lessonId={`ref-${lessonId}`} heroLessonId={lessonId} lang={lang} title={pick(title, lang)} author="Dr. Zia"
     className={styles.page} sections={sections} labels={labels} syncHashNavigation progressIncludesSummary presentationQuestions={presentationQuestions}
     breadcrumbs={[{ label: labels.home, href: '/' }, { label: labels.subject }, { label: pick(title, lang) }]}
     actions={{ mcq: quizHref ? { label: labels.startQuiz, href: quizHref } : null, flashcards: flashcardsHref ? { label: labels.flashcards, href: flashcardsHref } : null }}

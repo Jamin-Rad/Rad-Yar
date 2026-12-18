@@ -43,6 +43,6 @@ export default function RecistPage() {
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}
-    sources={<details className={styles.sources}><summary>{c(COPY.sources)}</summary><p><span>Eisenhauer et al. · RECIST 1.1 · 2009 · §§3.1–3.2, 4.2–4.4 · DOI 10.1016/j.ejca.2008.10.026</span></p></details>}
+    sources={<><p><span>Eisenhauer et al. · RECIST 1.1 · 2009 · §§3.1–3.2, 4.2–4.4 · DOI 10.1016/j.ejca.2008.10.026</span></p></>}
   /><Footer /></>
 }

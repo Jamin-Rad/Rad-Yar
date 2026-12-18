@@ -333,6 +333,7 @@ export default function HepaticAdenomaPage() {
   const c = C[lang] || C.de
   const lessonReturn = `/abdomen/leber/adenom${lang === 'de' ? '' : `?lang=${lang}`}`
   return <LessonReferenceShell
+    sources={<><p>{c.source}</p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">{c.guideline}</a></>}
     lessonId="abdomen-hepatic-adenoma"
     lang={lang}
     title={c.title}
@@ -357,7 +358,7 @@ export default function HepaticAdenomaPage() {
       </section>
       <section className={styles.section}><h3>{c.ddTitle}</h3><p>{c.dd}</p></section>
       <section className={styles.callout}><h3>{c.clinicalTitle}</h3><p>{c.clinical}</p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">{c.guideline}</a></section>
-      <section className={styles.sources}><h3>{c.sourcesTitle}</h3><p>{c.source}</p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">{c.guideline}</a></section>
+
     </main>
   </LessonReferenceShell>
 }
