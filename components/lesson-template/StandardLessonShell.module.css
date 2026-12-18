@@ -501,6 +501,10 @@
   }
   .chapterActions .readButton { margin-inline-start:.44em; }
 }
+@media(min-width:941px) and (max-width:1199px) {
+  .page[data-lesson-shell="/msk/knie/meniskus"] .integratedPath { gap:.52em; }
+  .pathTitle,.integratedPath .allChapters { padding-inline:.55em; }
+}
 @media(max-width:940px) {
   .page[data-lesson-shell="/msk/knie/meniskus"] :is(.integratedPath,.chapterActions) { padding:10px 12px; gap:7px; font-size:16px; }
   .integratedPath::before,.chapterActions::before { width:13px; inset-inline-start:10px; height:36px; }
