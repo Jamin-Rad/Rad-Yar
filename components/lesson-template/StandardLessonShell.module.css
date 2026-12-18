@@ -438,10 +438,10 @@
 .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1::after {
   content: "";
   display: block;
-  width: 70%;
-  aspect-ratio: 16 / 1;
+  width: 100%;
+  aspect-ratio: 24 / 1;
   margin-block-start: .06em;
-  background: url("/meniskus/title-arc.svg") center / contain no-repeat;
+  background: url("/meniskus/title-wave.svg") center / contain no-repeat;
 }
 .page[data-lesson-shell="/msk/knie/meniskus"] .actions > :is(a,button) {
   position:relative; border:none !important; color:#f8f2e9; background:transparent !important;
