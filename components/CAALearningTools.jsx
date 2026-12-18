@@ -92,21 +92,7 @@ export function VesselExplorer({ lang, headingLevel = 'h3', description }) {
     <ToolHeader title={COPY.vesselTitle} hint={description} lang={lang} as={headingLevel} />
     <Tabs items={COPY.vesselStages.map(item => item.title)} value={stage} onChange={setStage} id={id} label={COPY.vesselTitle} lang={lang} />
     <div id={id + '-panel'} role="tabpanel" aria-labelledby={id + '-tab-' + stage} className={styles.explorerBody}>
-      <figure className={styles.figure} data-vessel-stage={stage}>
-        <svg viewBox="0 0 400 300" role="img" aria-label={pick(item.title, lang)} data-no-zoom>
-          <circle cx="200" cy="150" r="97" fill="#b598bf" stroke="#7a5789" strokeWidth="3" />
-          <circle cx="200" cy="150" r={stage ? 55 : 65} fill="#b94059" stroke="#f8a6b2" strokeWidth="4" />
-          <circle cx="183" cy="130" r="10" fill="#e16b80" /><circle cx="215" cy="167" r="11" fill="#e16b80" />
-          <circle cx="180" cy="172" r="8" fill="#e16b80" />
-          {stage > 0 && Array.from({ length: 22 }, (_, index) => {
-            const angle = index * Math.PI * 2 / 22
-            return <circle key={index} cx={200 + Math.cos(angle) * 78} cy={150 + Math.sin(angle) * 78} r={index % 3 === 0 ? 8 : 6} fill="#e6ba64" stroke="#a87329" strokeWidth="1" />
-          })}
-          {stage === 2 && <><path d="M253 98l-6 16 18 11-8 15 28 11-12 18 16 12" fill="none" stroke="#fff5ed" strokeWidth="8" strokeLinejoin="round" />
-            <path d="M294 164q29 10 43 36" fill="none" stroke="#c7465b" strokeWidth="6" strokeLinecap="round" />
-            <circle cx="340" cy="210" r="10" fill="#d94f64" /><circle cx="314" cy="221" r="7" fill="#d94f64" /></>}
-        </svg><figcaption>{pick(COPY.vesselCaption, lang)}</figcaption>
-      </figure>
+      <VesselFigure stage={stage} lang={lang} />
       <div className={styles.copy}><h4>{pick(item.title, lang)}</h4><p>{pick(item.text, lang)}</p>
         <Legend items={[[COPY.wall, '#b598bf'], [COPY.blood, '#b94059'], ...(stage ? [[COPY.amyloid, '#e6ba64']] : [])]} lang={lang} />
       </div>
@@ -132,11 +118,11 @@ export function MarkerAtlas({ copy, lang, headingLevel = 'h3', headingClassName 
   </div>
 }
 
-function WMHComparison({ lang }) {
+export function WMHComparison({ lang }) {
   const spots = [[26,42],[40,24],[56,36],[42,55],[49,79],[89,24],[103,39],[84,48],[108,62],[92,73],[80,85]]
   return <div className={styles.wmComparison}>
     {['Multispot · 5 + 6', {de:'Konfluierend',en:'Confluent',fa:'به‌هم‌پیوسته'}].map((label, index) =>
-      <figure key={index}>
+      <figure key={index} data-comparison="wmh">
         <svg viewBox="0 0 134 110" aria-hidden="true" data-no-zoom>
           <rect width="134" height="110" rx="10" fill="#171c24" />
           {[0,1].map(side => <g key={side} transform={side ? 'translate(134 0) scale(-1 1)' : undefined}>
@@ -217,7 +203,7 @@ export function BostonCategories({ copy, lang }) {
       <p className={styles.categoryLead}>{pick(copy.categoryLeads[category], lang)}</p>
       <div className={styles.categoryRoutes}>{routes.map((route, index) => <Fragment key={route.value + index}>
         {index > 0 && <span className={styles.categoryOr}>{pick(copy.or, lang)}</span>}
-        <div className={styles.categoryRoute}><strong><bdi dir="ltr">{route.value}</bdi></strong><p className={route.parts ? styles.combinationParts : undefined}>{route.parts ? <><span>{pick(route.parts[0],lang)}</span><span className={styles.combinationPlus}>+</span><span>{pick(route.parts[1],lang)}</span></> : pick(route.label,lang)}</p></div>
+        <div className={styles.categoryRoute}><strong data-annotation-text=""><bdi dir="ltr">{route.value}</bdi></strong><p className={route.parts ? styles.combinationParts : undefined}>{route.parts ? <><span>{pick(route.parts[0],lang)}</span><span className={styles.combinationPlus}>+</span><span>{pick(route.parts[1],lang)}</span></> : pick(route.label,lang)}</p></div>
       </Fragment>)}</div>
     </div>
   </div>
@@ -229,16 +215,7 @@ export function TFNETimeline({ lang, embedded = false }) {
   return <div className={embedded ? styles.embedded : styles.panel} data-learning-tool="tfne">
     <Tabs items={COPY.tfneStages.map(item => item.title)} value={stage} onChange={setStage} id={id} label={COPY.tfneTitle} lang={lang} />
     <div id={id + '-panel'} role="tabpanel" aria-labelledby={id + '-tab-' + stage} className={styles.tfneBody}>
-      <figure className={styles.figure} data-tfne-stage={stage}><svg viewBox="0 0 600 400" role="img" aria-label={pick(COPY.tfneStages[stage].title, lang)} data-no-zoom>
-        <image href="/educational/caa-tfne-anatomy-v1.webp" width="600" height="400" />
-        <circle cx="154" cy="115" r="7" fill="#ef637c" stroke="#ffd5dc" strokeWidth="2" />
-        {stage < 2 && <ellipse cx="518" cy="90" rx="28" ry="54" fill="#39c9c24a" stroke="#42d6cd" strokeWidth="3" />}
-        {stage === 1 && <g fill="none" stroke="#43d6cc" strokeLinecap="round">
-          {[27, 48, 70].map(radius => <circle key={radius} cx="154" cy="115" r={radius} strokeWidth="2" opacity={1 - radius / 110} />)}
-          <path d="M510 151Q493 202 465 248L450 291" strokeWidth="10" opacity=".6" />
-          <path d="m443 276 7 18 17-12" strokeWidth="4" />
-        </g>}
-      </svg><figcaption>{pick(COPY.tfneCaption, lang)}</figcaption></figure>
+      <TimelineFigure stage={stage} lang={lang} />
       <div className={styles.copy}><h4>{pick(COPY.tfneStages[stage].title, lang)}</h4><p>{pick(COPY.tfneStages[stage].text, lang)}</p>
         <Legend items={[[COPY.superficialBlood, '#ef637c'], [COPY.spreading, '#43d6cc']]} lang={lang} />
       </div>
@@ -259,4 +236,36 @@ export function PatternExplorer({ lang }) {
       </div>
     </div>
   </div>
+}
+
+export function VesselFigure({ stage, lang }) {
+  const item = COPY.vesselStages[stage]
+  return <figure className={styles.figure} data-vessel-stage={stage}>
+        <svg viewBox="0 0 400 300" role="img" aria-label={pick(item.title, lang)} data-no-zoom>
+          <circle cx="200" cy="150" r="97" fill="#b598bf" stroke="#7a5789" strokeWidth="3" />
+          <circle cx="200" cy="150" r={stage ? 55 : 65} fill="#b94059" stroke="#f8a6b2" strokeWidth="4" />
+          <circle cx="183" cy="130" r="10" fill="#e16b80" /><circle cx="215" cy="167" r="11" fill="#e16b80" />
+          <circle cx="180" cy="172" r="8" fill="#e16b80" />
+          {stage > 0 && Array.from({ length: 22 }, (_, index) => {
+            const angle = index * Math.PI * 2 / 22
+            return <circle key={index} cx={200 + Math.cos(angle) * 78} cy={150 + Math.sin(angle) * 78} r={index % 3 === 0 ? 8 : 6} fill="#e6ba64" stroke="#a87329" strokeWidth="1" />
+          })}
+          {stage === 2 && <><path d="M253 98l-6 16 18 11-8 15 28 11-12 18 16 12" fill="none" stroke="#fff5ed" strokeWidth="8" strokeLinejoin="round" />
+            <path d="M294 164q29 10 43 36" fill="none" stroke="#c7465b" strokeWidth="6" strokeLinecap="round" />
+            <circle cx="340" cy="210" r="10" fill="#d94f64" /><circle cx="314" cy="221" r="7" fill="#d94f64" /></>}
+        </svg><figcaption>{pick(COPY.vesselCaption, lang)}</figcaption>
+      </figure>
+}
+
+export function TimelineFigure({ stage, lang }) {
+  return <figure className={styles.figure} data-tfne-stage={stage}><svg viewBox="0 0 600 400" role="img" aria-label={pick(COPY.tfneStages[stage].title, lang)} data-no-zoom>
+        <image href="/educational/caa-tfne-anatomy-v1.webp" width="600" height="400" />
+        <circle cx="154" cy="115" r="7" fill="#ef637c" stroke="#ffd5dc" strokeWidth="2" />
+        {stage < 2 && <ellipse cx="518" cy="90" rx="28" ry="54" fill="#39c9c24a" stroke="#42d6cd" strokeWidth="3" />}
+        {stage === 1 && <g fill="none" stroke="#43d6cc" strokeLinecap="round">
+          {[27, 48, 70].map(radius => <circle key={radius} cx="154" cy="115" r={radius} strokeWidth="2" opacity={1 - radius / 110} />)}
+          <path d="M510 151Q493 202 465 248L450 291" strokeWidth="10" opacity=".6" />
+          <path d="m443 276 7 18 17-12" strokeWidth="4" />
+        </g>}
+      </svg><figcaption>{pick(COPY.tfneCaption, lang)}</figcaption></figure>
 }

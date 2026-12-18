@@ -799,3 +799,38 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   .page.atlas[lang] .pathCaption > * { line-height:1.3 !important; }
   .page.atlas[lang="fa"] .chapterHeading { line-height:1.35 !important; }
 }
+
+.lesson[hidden] { display:none; }
+.readerSlot { display:grid; align-items:center; }
+.readerSlot:empty { display:none; }
+.page.atlas .integratedPath:has(.readerSlot > button) {
+  grid-template-columns: auto auto minmax(0,1fr) auto auto auto;
+}
+.page.atlas .integratedPath .readerSlot > button {
+  display:flex; align-items:center; justify-content:center; gap:6px; height:42px;
+  min-width:42px; padding:0 6px; border:1px solid var(--atlas-rule); border-radius:8px;
+  color:var(--lesson-accent-strong); background:var(--paper); font:600 13px var(--font-main,system-ui);
+}
+.page.atlas .readerSlot > button:is(:hover,[aria-pressed=true]) {
+  color:var(--ink); background:var(--lesson-accent-soft); border-color:currentColor;
+}
+.readerSlot b { font-size:12px; font-variant-numeric:tabular-nums; }
+@media(max-width:1199px) {
+  .readerSlot button span { display:none; }
+}
+@media(max-width:940px) {
+  .page.atlas .integratedPath:has(.readerSlot > button) { grid-template-columns:auto minmax(0,1fr) auto auto auto; }
+}
+@media(max-width:410px) {
+  .readerSlot b { display:none; }
+  .page.atlas .integratedPath:has(.readerSlot > button) { column-gap:3px; padding-inline:6px; }
+  .integratedPath:has(.readerSlot > button)::before { display:none; }
+  .integratedPath:has(.readerSlot > button) .pathRing { margin-inline-start:0; }
+}
+.lesson[data-annotation-root="caa"] { position:relative; }
+.lesson[data-annotation-root="caa"] [data-lesson-chapter] :is(p,li,dt,dd,td,th,h2,h3,h4,h5,figcaption,blockquote,[data-annotation-text]) {
+  -webkit-user-select:text; user-select:text;
+}
+.lesson[data-annotation-root="caa"] ::selection { background:rgba(78,157,221,.34); color:inherit; }
+.lesson:has([data-ink]) [data-lesson-chapter] { content-visibility:visible; }
+.layout:has([data-annotation-editor]) { z-index:50; }

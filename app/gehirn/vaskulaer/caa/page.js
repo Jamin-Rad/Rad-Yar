@@ -1,5 +1,6 @@
 'use client'
 
+import CAAReader from '@/components/caa-reader/CAAReader'
 import { CAATermList } from '@/components/CAAPoints'
 import CAAFoundations, { Icon, Note, Paragraphs } from './CAAFoundations'
 
@@ -57,7 +58,7 @@ function CTAtlas({ lang }) {
     L('Ebenen', 'Planes', 'نماها'),
     L('Subarachnoidalraum', 'Subarachnoid space', 'فضای زیرعنکبوتیه'),
   ]
-  return <div className={styles.ctAtlas}>
+  return <div className={styles.ctAtlas} data-learning-tool="ct">
     <Tabs items={tabs} lang={lang} value={selected} onChange={setSelected} label={CT.assessment} id="ct-examples" />
     <div role="tabpanel" id="ct-examples-panel" aria-labelledby={`ct-examples-tab-${selected}`}>
       {CT.images.map(({ figure, width, height, title, caption }, index) => {
@@ -176,7 +177,7 @@ export default function CAAPage() {
   const withLang = href => lang === 'de' ? href : `${href}${href.includes('?') ? '&' : '?'}lang=${lang}`;
   const c = value => pick(value, lang)
   return <ChapterLesson
-    lessonId="caa" lang={lang} className={styles.page}
+    lessonId="caa" Reader={CAAReader} lang={lang} className={styles.page}
     title={c(COPY.title)} heroImageSrc="/educational/caa-hero-schematic.webp" heroImageAlt={c(L('Schema der CAA: oberflächliche Gefäße, lobäre Mikroblutungen und Amyloid in der Gefäßwand', 'CAA schematic: superficial vessels, lobar microbleeds and amyloid in the vessel wall', 'شماتیک CAA: عروق سطحی، میکروخونریزی‌های لوبار و رسوب آمیلوئید در دیواره رگ'))}
     subject={c(L('Kopf', 'Head', 'سر'))} subjectHref={withLang('/lernen/gehirn')}
     actions={{

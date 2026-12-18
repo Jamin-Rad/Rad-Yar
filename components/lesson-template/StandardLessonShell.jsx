@@ -82,7 +82,7 @@ function ReadMark() {
   return <span className={styles.readMark} aria-hidden="true"><Icon name="check" /></span>
 }
 
-function IntegratedPath({ context, activeIndex, progress, lessonComplete, toggleLessonComplete, advance, toggleAll }) {
+function IntegratedPath({ readerSlot, context, activeIndex, progress, lessonComplete, toggleLessonComplete, advance, toggleAll }) {
   const { labels, lang, trackedSections, trackedIds, readSections, toggleSectionRead, openId, openSection, showAll, renderIcon, learningPathLinks } = context
   const [mobile, setMobile] = useState(false)
   const [expanded, setExpanded] = useState(false)
@@ -156,6 +156,7 @@ function IntegratedPath({ context, activeIndex, progress, lessonComplete, toggle
       aria-haspopup={mobile ? 'dialog' : undefined} aria-controls="integrated-chapters" onClick={toggle}>
       <span className={styles.pathCaption}><small>{labels.path}</small><strong>{active?.label || labels.path}</strong></span><i className={styles.pathChevron} aria-hidden="true" />
     </button>
+    {readerSlot && <span ref={readerSlot} className={styles.readerSlot} onClick={() => setExpanded(false)} />}
     <button type="button" className={styles.allChapters} title={allLabel} aria-label={allLabel} aria-pressed={showAll} onClick={() => { setExpanded(false); toggleAll() }}>
       <Icon name="list" /><span>{allLabel}</span>
     </button>
@@ -386,6 +387,7 @@ function LessonShell({
   hashAliases,
   presentationEnabled = false,
   presentationQuestions,
+  Reader,
 }) {
   const lessonView = useLessonView()
   const book = presentationEnabled && lessonView?.mode === 'book'
@@ -400,6 +402,8 @@ function LessonShell({
   const chapterIds = useMemo(() => trackedSections.map(section => section.id), [trackedSections])
   const [openId, setOpenId] = useState(trackedSections[0]?.id || sections[0]?.id || null)
   const [summaryOpen, setSummaryOpen] = useState(false)
+  const [readerSlot, setReaderSlot] = useState(null)
+  const [review, setReview] = useState(false)
   const [showAll, setShowAll] = useState(false)
   const [readSections, setReadSections] = usePersistedSectionProgress(lessonId, trackedIds, topicId ? isRead : lessonRead, migrateProgress)
   const activeIndex = trackedSections.findIndex(section => section.id === openId)
@@ -426,6 +430,7 @@ function LessonShell({
         summaryId: summarySection?.id,
         hashAliases,
         onChange: ({ openId: nextOpenId, summaryOpen: nextSummaryOpen }) => {
+          setReview(false)
           if (nextOpenId) setOpenId(nextOpenId)
           setSummaryOpen(nextSummaryOpen)
         },
@@ -437,6 +442,7 @@ function LessonShell({
   }, [summarySection?.id, chapterIds, trackedSections, syncHashNavigation, hashAliases])
 
   const openSection = id => {
+    setReview(false)
     if (book) { lessonView.navigate(id); return }
     if (!chapterIds.includes(id)) return
     if (integratedPath) { setShowAll(false); setSummaryOpen(false) }
@@ -446,6 +452,7 @@ function LessonShell({
   }
 
   const openSummary = () => {
+    setReview(false)
     if (!summarySection) return
     if (book) { lessonView.navigate(summarySection.id); return }
     setSummaryOpen(true)
@@ -511,7 +518,10 @@ function LessonShell({
   const article = useRef(null)
   const credits = <LessonCredits article={article} lang={lang} generated={generated} expanded={book || lehrMode}>{sources}</LessonCredits>
   const lessonContent = <>
-    <article className={styles.lesson} ref={article}><LessonShellContext.Provider value={context}>{children}</LessonShellContext.Provider></article>
+    {Reader && <Reader key={lang} article={article} slot={readerSlot} lang={lang} sections={sections}
+      review={review} setReview={setReview} renderIcon={renderIcon}
+      openChapter={id => id === summarySection?.id ? openSummary() : openSection(id)} />}
+    <article className={styles.lesson} ref={article} hidden={review} data-annotation-root={Reader ? lessonId : undefined}><LessonShellContext.Provider value={context}>{children}</LessonShellContext.Provider></article>
     {presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{credits}</div> : credits}
   </>
 
@@ -535,9 +545,9 @@ function LessonShell({
           {presentationEnabled ? <LessonViewToggle lang={lang} variant="action" /> : null}
         </div>
       </div>
-      {integratedPath ? <IntegratedPath context={context} activeIndex={activeIndex} progress={progress}
+      {integratedPath ? <IntegratedPath readerSlot={Reader ? setReaderSlot : null} context={context} activeIndex={activeIndex} progress={progress}
         lessonComplete={lessonComplete} toggleLessonComplete={toggleLessonComplete} advance={advance}
-        toggleAll={() => { setShowAll(value => !value); setSummaryOpen(false) }} />
+        toggleAll={() => { setReview(false); setShowAll(value => !value); setSummaryOpen(false) }} />
         : <div className={styles.progressBar}>
         <div className={styles.progressTrack} role="progressbar" aria-label={labels.progress} aria-valuemin={0} aria-valuemax={trackedIds.length} aria-valuenow={readSections.size}><i style={{ width: `${progress}%` }} /></div>
         <span><bdi dir="ltr">{readSections.size} / {trackedIds.length}</bdi> {labels.progress}</span>
