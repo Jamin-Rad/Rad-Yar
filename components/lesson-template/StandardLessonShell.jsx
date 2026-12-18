@@ -113,7 +113,7 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
   const { labels, trackedIds, openId, openSection, summaryOpen, toggleSummary, readSections, toggleSectionRead, sections, renderIcon, lehrMode, book, presentationEnabled } = context
   const section = sections.find(item => item.id === id)
   const emphasis = Boolean(section?.emphasis)
-  const summaryTitle = context.lang === 'fa' ? 'پیام نهایی' : 'Take Home Message'
+  const summaryTitle = context.lang === 'fa' && context.lessonId !== 'meniskus' ? 'پیام نهایی' : 'Take Home Message'
   const open = book || lehrMode || context.showAll || (emphasis ? summaryOpen : openId === id)
   const nextId = trackedIds[trackedIds.indexOf(id) + 1]
   const staticHeading = context.integratedPath && !book
@@ -362,7 +362,7 @@ function LessonShell({
     '--lesson-hero-base': theme.heroBase,
   }
 
-  const summaryAction = summarySection ? { label: labels.takeHome, onClick: openSummary, trailingIcon: 'down' } : null
+  const summaryAction = summarySection ? { label: lessonId === 'meniskus' ? 'Take Home Message' : labels.takeHome, onClick: openSummary, trailingIcon: 'down' } : null
   const isAtLastTrackedSection = activeIndex === trackedSections.length - 1
   const [signInHint, signInLabel] = SIGN_IN_LABELS[lang] || SIGN_IN_LABELS.de
 

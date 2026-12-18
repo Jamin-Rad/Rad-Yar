@@ -459,7 +459,7 @@
 }
 .page[data-lesson-shell="/msk/knie/meniskus"][lang="fa"] .semanticHero h1::after {
   margin-block-start: .1em;
-  transform: scaleX(-1);
+  transform: translateY(-.14em) scaleX(-1);
 }
 .page[data-lesson-shell="/msk/knie/meniskus"][dir="rtl"] :is(.pathContinue,.nextChapter) svg { transform:scaleX(-1); }
 :global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] { --atlas-paper:#192d39; --atlas-rule:#425563; }
