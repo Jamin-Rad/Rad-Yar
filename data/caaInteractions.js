@@ -35,7 +35,7 @@ export const CAA_INTERACTION_COPY = {
   clinical: L('Passende Klinik', 'Compatible presentation', 'تظاهرات بالینی سازگار'),
   clinicalHelp: L('Spontane ICH, TFNE oder kognitive Störung / Demenz.', 'Spontaneous ICH, TFNE or cognitive impairment / dementia.', 'ICH خودبه‌خودی، TFNE یا اختلال شناختی / دمانس.'),
   lobarCount: L('Lobäre Blutungsläsionen', 'Lobar haemorrhagic lesions', 'ضایعات ناشی از خونریزی لوبار'),
-  countHelp: L('ICH, CMB oder getrennte cSS/cSAH-Herde. Derselbe Ort zählt einmal.', 'ICH, CMB or separate cSS/cSAH foci. Count the same site once.', 'ICH، CMB یا کانون‌های جداگانه cSS/cSAH. هر محل یک‌بار حساب می‌شود.'),
+  countHelp: L('Lobäre ICH, CMB und getrennte cSS/cSAH-Herde zählen. Frische cSAH an alter cSS: zwei Marker. Ein Ereignis in mehreren Sequenzen: einmal.', 'Count lobar ICH, CMB and separate cSS/cSAH foci. New cSAH adjacent to old cSS: two markers. One event on several sequences: once.', 'ICH و CMB لوبار و کانون‌های مجزای cSS/cSAH را بشمارید. cSAH تازه کنار cSS قدیمی دو نشانگر است. یک اتفاق در چند سکانس فقط یک بار حساب می‌شود.'),
   pvs: L('Schwere CSO-PVS', 'Severely enlarged CSO-PVS', 'گشادشدگی شدید CSO-PVS'),
   wmh: L('WMH-Multispot', 'WMH multispot', 'WMH چندنقطه‌ای'),
   deep: L('Tiefe ICH / CMB', 'Deep ICH / CMB', 'ICH یا CMB عمقی'),

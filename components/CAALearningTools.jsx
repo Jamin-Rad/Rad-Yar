@@ -131,6 +131,26 @@ export function MarkerAtlas({ copy, lang, headingLevel = 'h3', headingClassName 
   </div>
 }
 
+function WMHComparison({ lang }) {
+  const spots = [[26,42],[40,24],[56,36],[42,55],[49,79],[89,24],[103,39],[84,48],[108,62],[92,73],[80,85]]
+  return <div className={styles.wmComparison}>
+    {['Multispot · 5 + 6', {de:'Konfluierend',en:'Confluent',fa:'به‌هم‌پیوسته'}].map((label, index) =>
+      <figure key={index}>
+        <svg viewBox="0 0 134 110" aria-hidden="true" data-no-zoom>
+          <rect width="134" height="110" rx="10" fill="#171c24" />
+          {[0,1].map(side => <g key={side} transform={side ? 'translate(134 0) scale(-1 1)' : undefined}>
+            <path d="M65 20 C63 -3 13 9 10 54 S56 118 65 88 Z" fill="#747e8c" stroke="#a9b0ba" strokeWidth="3" />
+            <path d="M59 38 Q48 48 53 67 L61 72 Q57 52 59 38" fill="#272f3a"/>
+            {index === 1 && <path d="M53 24 Q65 26 58 34 Q45 48 50 61 T54 84 Q31 90 35 67 Q23 64 30 48 Q25 35 40 36 Q41 24 53 24" fill="white"/>}
+          </g>)}
+          {index === 0 && spots.map(([cx,cy]) => <circle key={cx} cx={cx} cy={cy} r="3" fill="white"/>)}
+        </svg>
+        <figcaption>{pick(label,lang)}</figcaption>
+      </figure>
+    )}
+  </div>
+}
+
 export function WhiteMatterMarkers({ items, lang, title }) {
   const [selected, setSelected] = useState(0)
   const id = 'caa-wm-' + useId().replaceAll(':', '')
@@ -142,6 +162,10 @@ export function WhiteMatterMarkers({ items, lang, title }) {
       <div className={styles.wmCopy}>
         <h5>{pick(item.title, lang)}</h5>
         {item.paragraphs.map((text, index) => <p key={index}>{pick(text, lang)}</p>)}
+        {selected === 1 && <>
+          <WMHComparison lang={lang} />
+          <p>{pick(item.note, lang)}</p>
+        </>}
       </div>
     </div>
   </div>

@@ -69,3 +69,22 @@ export const CAA_RADIOPAEDIA_CASES = [
     credit: 'Case courtesy of Peter Mitchell, Radiopaedia.org · rID 34462 · CC BY-NC-SA 3.0',
   },
 ]
+
+export const CAA_REPORTS = {
+  46082: {
+    findings: L('In der SWI beidseits zahlreiche rundliche, punktförmige Signalauslöschungen mit Blooming, überwiegend kortikal und subkortikal verteilt.', 'SWI shows numerous bilateral punctate, rounded signal voids with blooming, predominantly cortical and subcortical.', 'در SWI دوطرفه، کانون‌های متعدد گرد و نقطه‌ای افت سیگنال با blooming عمدتاً در قشر و زیرقشر دیده می‌شوند.'),
+    impression: L('Multiple überwiegend lobäre Mikroblutungen. Verteilung mit CAA vereinbar. Für die Boston-Einstufung gesamte Serie auf tiefe Blutungsherde prüfen und klinische Angaben einbeziehen.', 'Multiple predominantly lobar microbleeds, compatible with CAA. Boston classification requires review of the entire series for deep haemorrhagic foci and correlation with clinical history.', 'میکروخونریزی‌های متعدد عمدتاً لوبار با توزیع سازگار با CAA. برای طبقه‌بندی Boston بررسی تمام برش‌ها از نظر کانون‌های عمقی و تطبیق با شرح حال لازم است.'),
+  },
+  58758: {
+    findings: L('Im Nativ-CT ausgedehntes hyperdenses intraparenchymales Hämatom rechts temporal mit unregelmäßiger Begrenzung bis an die kortikale Oberfläche und lokaler Sulcusverstrichung.', 'Non-contrast CT shows a large hyperdense right temporal intraparenchymal haematoma with irregular margins reaching the cortical surface and local sulcal effacement.', 'در CT بدون کنتراست هماتوم وسیع و پرچگال داخل پارانشیم تمپورال راست با حاشیهٔ نامنظم تا سطح قشر و محوشدگی موضعی شیارها دیده می‌شود.'),
+    impression: L('Akute lobäre ICH rechts temporal mit lokaler Raumforderung. Dringliche Befundmitteilung und Abklärung einer vaskulären Ursache. Bei passender Klinik kommt CAA infrage. Nach Stabilisierung MRT einschließlich SWI zur weiteren Einordnung.', 'Acute right temporal lobar ICH with local mass effect. Urgently communicate the finding and assess for a vascular cause. Consider CAA in the appropriate setting. MRI including SWI after stabilisation may clarify the pattern.', 'خونریزی حاد لوبار تمپورال راست با اثر فشاری موضعی. اطلاع فوری به تیم درمان و بررسی علت عروقی ضروری است. در زمینهٔ بالینی مناسب CAA مطرح است. پس از پایدار شدن بیمار، MRI شامل SWI به ارزیابی الگو کمک می‌کند.'),
+  },
+  'css-cortical': {
+    findings: L('In der suszeptibilitätssensitiven Sequenz kurvilineare Signalabsenkungen entlang mehrerer Sulcuswände an der hohen Konvexität.', 'Susceptibility-sensitive MRI shows curvilinear hypointensity tracing several sulcal walls at the high convexity.', 'در سکانس حساس به سوسپتیبیلیتی، افت سیگنال منحنی در امتداد دیوارهٔ چند شیار در بخش فوقانی تحدب مغز دیده می‌شود.'),
+    impression: L('Kortikale superfizielle Siderose als Residuum früherer oberflächlicher Blutung. Bei CAA-Verdacht ein relevanter Blutungsmarker. Eine frische cSAH lässt sich aus dieser Sequenz allein nicht ableiten.', 'Cortical superficial siderosis from prior surface bleeding. A relevant haemorrhagic marker in suspected CAA. This sequence alone cannot establish acute cSAH.', 'سیدروز سطحی قشری به‌عنوان اثر خونریزی سطحی قبلی و نشانگر مهم در شک به CAA. از این سکانس به‌تنهایی نمی‌توان cSAH حاد را نتیجه گرفت.'),
+  },
+  34462: {
+    findings: L('Im Nativ-CT umschriebene, schmale Hyperdensität im linken Sulcus praecentralis, dem Sulcusverlauf folgend.', 'Non-contrast CT shows a thin focal hyperdensity following the left precentral sulcus.', 'در CT بدون کنتراست نوار باریک و موضعی پرچگال در مسیر شیار پره‌سنترال چپ دیده می‌شود.'),
+    impression: L('Kleine akute Konvexitäts-SAH links präzentral. Dringliche Gefäßabklärung. Bei Donnerschlagkopfschmerzen insbesondere RCVS erwägen, auch kortikale Venenthrombose ausschließen. Der Einzelbefund ist nicht spezifisch für CAA.', 'Small acute left precentral convexity SAH. Urgent vascular assessment is indicated. Consider RCVS with thunderclap headache and exclude cortical vein thrombosis. This finding is not specific for CAA.', 'خونریزی زیرعنکبوتیه حاد کوچک در تحدب پره‌سنترال چپ. بررسی فوری عروقی لازم است. در سردرد صاعقه‌ای به‌ویژه RCVS مطرح است و ترومبوز ورید قشری هم باید رد شود. این یافته اختصاصی CAA نیست.'),
+  },
+}

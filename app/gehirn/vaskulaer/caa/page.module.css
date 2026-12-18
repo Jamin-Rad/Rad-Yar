@@ -118,3 +118,8 @@
 .bookLayout { grid-template-columns: minmax(0,1fr) !important; }
 .bookLayout > aside { display: none; }
 .mobilePath[hidden] { display: none !important; }
+
+.ctExample { margin: 1.4rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.4rem; }
+.ctExample img { width: 100%; height: auto; border-radius: 10px; }
+.ctExample a { font-size: .8rem; color: var(--muted); text-decoration: underline; }
+@media (max-width: 720px) { .ctExample { grid-template-columns: minmax(0, 1fr); gap: .75rem; } }

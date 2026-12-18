@@ -1,9 +1,11 @@
 'use client';
 
+import Image from 'next/image'
+import { CT } from '@/data/caaCT'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import CAACaseGallery from '@/components/CAACaseGallery';
 import LessonTakeHome from '@/components/LessonTakeHome';
-import { VesselExplorer, MarkerAtlas, WhiteMatterMarkers, BostonCountingGuide, BostonCategories } from '@/components/CAALearningTools';
+import { PatternExplorer, VesselExplorer, MarkerAtlas, WhiteMatterMarkers, BostonCountingGuide, BostonCategories } from '@/components/CAALearningTools';
 import { AssociationExplorer, BackgroundExplorer, ClinicalExplorer, DifferentialComparison } from '@/components/CAAContentExplorers';
 import Link from 'next/link';
 import { TeachingGroup, TeachingGroups } from '@/components/lesson-template/InteractiveTeachingGroups';
@@ -24,7 +26,8 @@ const ALIASES = {
   boston: 'mrt-diagnostik',
   pathophysio: 'grundlagen',
   lokalisation: 'grundlagen',
-  befund: 'differenzial',
+  befund: 'fallbeispiele',
+  'caa-case-examples': 'fallbeispiele',
   'take-home': 'takehome'
 };
 const bostonHref = lang => `/rechner/boston-v2?lang=${lang}`;
@@ -33,6 +36,7 @@ function Icon({
 }) {
   const paths = {
     brain: <><path d="M12 5a3.5 3.5 0 0 0-6 2 4 4 0 0 0-2 7 4 4 0 0 0 7 4V6M12 5a3.5 3.5 0 0 1 6 2 4 4 0 0 1 2 7 4 4 0 0 1-7 4V6" /><path d="M6 10h3M15 10h3M7 15l2-1M17 15l-2-1" /></>,
+    ct: <><circle cx="12" cy="11" r="9"/><circle cx="12" cy="11" r="5"/><path d="M5 21h14M9 15h6"/></>,
     scan: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5M10.5 7v7M7 10.5h7" /></>,
     vessel: <path d="M12 21V11L7 6V3M12 11l5-5V3M9 15l-4 4M15 15l4 4" />,
     clinical: <path d="M3 12h4l3-7 4 14 3-7h4" />,
@@ -73,12 +77,37 @@ function ChapterContent({ id, lang }) {
         <VesselExplorer lang={lang} headingLevel="h4" description={COPY.basics[1]} />
         <AssociationExplorer title={COPY.associationsTitle} items={COPY.associations} lang={lang} />
         <Note lang={lang}><Paragraphs values={[COPY.amyloid[0]]} lang={lang} /><ul className={styles.amyloidLocations}>{COPY.amyloid.slice(1).map((location, index) => <li key={index}>{c(location)}</li>)}</ul></Note>
+        <Paragraphs values={[COPY.aria]} lang={lang} />
       </div>
     </TeachingGroup>
     <TeachingGroup id="caa-frequency" title={c(COPY.backgroundTitle)} tone="secondary">
       <div className={styles.foundationBody}><BackgroundExplorer title={COPY.backgroundTitle} items={COPY.background} lang={lang} showTitle={false} /></div>
     </TeachingGroup>
   </TeachingGroups>;
+  if (id === 'ct-edinburgh') return <>
+    <p className={reference.lead}>{c(CT.intro)}</p>
+    <TeachingGroups direction={lang === 'fa' ? 'rtl' : 'ltr'}>
+      <TeachingGroup id="caa-ct-signs" title={c(CT.assessment)}>
+        <Paragraphs values={[CT.survey]} lang={lang} />
+        {CT.images.map(({figure, width, height, title, caption}) => (
+          <figure key={figure} className={styles.ctExample}>
+            <Image src={`/educational/caa-ct/g${String(figure).padStart(3, '0')}.jpg`} width={width} height={height} alt={c(title)} sizes="(max-width: 720px) 90vw, 460px" />
+            <figcaption>
+              <h4 className={styles.diagnosticHeading}>{c(title)}</h4>
+              <Paragraphs values={[caption]} lang={lang} />
+              <a href={`https://pmc.ncbi.nlm.nih.gov/articles/PMC11592298/#biomolecules-14-01459-f${String(figure).padStart(3, '0')}`} target="_blank" rel="noopener noreferrer">Jensen-Kondering et al. · Fig. {figure}</a>
+              {' · '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            </figcaption>
+          </figure>
+        ))}
+      </TeachingGroup>
+      <TeachingGroup id="caa-edinburgh" title={c(CT.scale)} tone="secondary">
+        <Paragraphs values={[CT.method]} lang={lang} />
+        <TeachingList items={CT.levels} lang={lang} />
+        <Note warning lang={lang}><Paragraphs values={[CT.caveat]} lang={lang} /></Note>
+      </TeachingGroup>
+    </TeachingGroups>
+  </>;
   if (id === 'mrt-diagnostik') return <TeachingGroups direction={lang === 'fa' ? 'rtl' : 'ltr'}>
     <TeachingGroup id="caa-mri-findings" title={c(COPY.mriTitle)}>
       <div className={styles.diagnosticBody}>
@@ -88,6 +117,7 @@ function ChapterContent({ id, lang }) {
           <TeachingList items={COPY.sequences} lang={lang} />
         </section>
         <MarkerAtlas copy={COPY} lang={lang} headingLevel="h4" headingClassName={styles.diagnosticHeading} />
+        <TeachingList items={COPY.surfaceTiming} lang={lang} />
         <section className={styles.sequenceOverview} aria-labelledby="caa-wm-heading">
           <h4 id="caa-wm-heading" className={styles.diagnosticHeading}>{c(COPY.wmTitle)}</h4>
           <WhiteMatterMarkers items={COPY.wm} lang={lang} title={COPY.wmTitle} />
@@ -114,10 +144,8 @@ function ChapterContent({ id, lang }) {
         <Link className={styles.bostonCalculatorLink} href={bostonHref(lang)}>{c(L('Zum Boston-Rechner', 'Open Boston calculator', 'باز کردن محاسبه‌گر Boston'))}<Icon name="arrow" /></Link>
       </div>
     </TeachingGroup>
-    <TeachingGroup id="caa-case-examples" title={c(COPY.caseExamples)}>
-      <div className={styles.diagnosticBody}><CAACaseGallery lang={lang} headingLevel="h4" showTitle={false} /></div>
-    </TeachingGroup>
   </TeachingGroups>;
+  if (id === 'fallbeispiele') return <CAACaseGallery lang={lang} showTitle={false} />;
   if (id === 'klinik') return <>
     <p className={reference.lead}>{c(COPY.clinicalIntro)}</p>
     <TeachingGroups direction={lang === 'fa' ? 'rtl' : 'ltr'}>
@@ -128,11 +156,17 @@ function ChapterContent({ id, lang }) {
       <TeachingGroup id="caa-chronic" title={c(COPY.otherClinicalTitle)} tone="secondary">
         <ClinicalExplorer title={COPY.otherClinicalTitle} items={COPY.otherClinical} kind="other" lang={lang} showTitle={false} />
       </TeachingGroup>
+      <TeachingGroup id="caa-anticoagulation" title={c(COPY.anticoagTitle)}>
+        <Paragraphs values={COPY.anticoag} lang={lang} />
+      </TeachingGroup>
     </TeachingGroups>
   </>;
   if (id === 'differenzial') return <>
     <p className={reference.lead}>{c(COPY.ddIntro)}</p>
+    <h3 className={styles.diagnosticHeading}>{c(COPY.mimicTitle)}</h3>
+    <TeachingList items={COPY.mimics} lang={lang} />
     <DifferentialComparison rows={COPY.ddRows} lang={lang} />
+    <PatternExplorer lang={lang} />
     <Note warning lang={lang}><Paragraphs values={COPY.mixedWarning} lang={lang} /></Note>
   </>;
   return <LessonTakeHome points={COPY.takehome} lang={lang} idPrefix="caa-take-home" />;
@@ -147,13 +181,12 @@ export default function CAAPage() {
     title={c(COPY.title)} heroImageSrc="/educational/caa-hero-schematic.webp" heroImageAlt={c(L('Schema der CAA: oberflächliche Gefäße, lobäre Mikroblutungen und Amyloid in der Gefäßwand', 'CAA schematic: superficial vessels, lobar microbleeds and amyloid in the vessel wall', 'شماتیک CAA: عروق سطحی، میکروخونریزی‌های لوبار و رسوب آمیلوئید در دیواره رگ'))}
     subject={c(L('Kopf', 'Head', 'سر'))} subjectHref={withLang('/lernen/gehirn')}
     actions={{
-      mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=gehirn&n=18&themen=caa&from=${encodeURIComponent(withLang(PATH))}`) },
+      mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=gehirn&n=23&themen=caa&from=${encodeURIComponent(withLang(PATH))}`) },
       flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/caa?mode=practice&from=${encodeURIComponent(withLang(PATH))}`) }
     }}
     hashAliases={ALIASES} migrateProgress={migrateCAAProgress}
     learningPathLinks={[
       { href: bostonHref(lang), label: c(L('Boston-Rechner', 'Boston calculator', 'محاسبه‌گر Boston')), icon: 'chart' },
-      { href: withLang('/faelle/pruefung?fach=gehirn&themen=caa&n=3'), label: c(L('3 Fallprüfungen', '3 case exams', '۳ آزمون کیس')), icon: 'case' },
     ]}
     chapters={CAA_CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <ChapterContent id={chapter.id} lang={lang} />}

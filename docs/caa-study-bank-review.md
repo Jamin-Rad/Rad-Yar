@@ -2,20 +2,24 @@
 
 The maintained reading lesson is `data/caaLesson.js`. Its study bank is now `data/caaStudyBank.js`, re-exported through the existing `data/caa.js` entry point. Unused legacy lesson data is outside this content change.
 
-## MCQs
+## Update — 2026-12-18
+
+All 18 original IDs remain. Five image questions (19–23) cover SWI mimics, lobar ICH, cSS, convexity SAH and the limits of counting WMH from a single slice. The bank contains 23 questions per language and 20 text cards (17 retained IDs and three new cards covering Edinburgh and microbleed mimics). Question 13 and card 24 distinguish two bleeding events from multiple sequences depicting one event, following the [Boston v2.0 methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC9389452/).
+
+## Original MCQ review
 
 Reviewed and rewrote all eight existing questions; added exactly ten (`caa-09`–`caa-18`), giving 18 questions per language. Existing public question IDs remain unchanged. Every question has four distinct options, one best answer, a main explanation and feedback for each of the three distractors. German, English and Persian have matching meaning and keys. Correct answers are distributed across A–D (5/4/5/4).
 
 | IDs | Learning objective / substantive review |
 | --- | --- |
 | 01–03 | Typical distribution; one haemorrhagic lesion plus a qualifying WM marker; cSS appearance versus CMB, PVS and acute sulcal blood |
-| 04 | TFNE case now includes a matching FLAIR haemorrhage instead of inferring cSAH from symptoms alone; removes an absolute symptom-based TIA/embolic distinction |
+| 04 | TFNE case now includes a matching CT-confirmed haemorrhage instead of inferring cSAH from symptoms alone; removes an absolute symptom-based TIA/embolic distinction |
 | 05–08 | PVS location as an association rather than proof; Aβ deposit sites; precise multispot definition; ≥50 versus older criteria/onset age |
 | 09 | Different, spatially separate lobar lesion types can be combined |
 | 10 | WM-only presentation, even with both markers, does not meet probable CAA |
 | 11 | A single deep CMB prevents the MRI categories but does not exclude coexisting CAA |
 | 12 | Cerebellar haemorrhage is neutral for counting and deep exclusion |
-| 13 | cSAH and cSS at the same site are not double-counted |
+| 13 | Acute cSAH beside established cSS counts separately even when contiguous |
 | 14 | >20 CSO-PVS on one axial T2 slice in one hemisphere; do not add hemispheres |
 | 15 | >10 small round/oval subcortical WMH in total, with both hemispheres involved; not >10 per side |
 | 16–17 | RCVS and cavernoma as explanatory differentials rather than automatically counting every lobar abnormality as CAA |
