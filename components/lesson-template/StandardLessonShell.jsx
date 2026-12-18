@@ -144,7 +144,7 @@ function IntegratedPath({ context, activeIndex, progress, lessonComplete, toggle
   return <div className={styles.integratedPath} onKeyDown={event => {
     if (expanded && event.key === 'Escape') { event.preventDefault(); close() }
   }}>
-    <span className={styles.pathRing} style={{'--read': progress + '%'}} aria-label={labels.progress} aria-live="polite">{count}</span>
+    <span className={styles.pathRing} role="progressbar" aria-valuemin={0} aria-valuemax={trackedIds.length} aria-valuenow={readSections.size} style={{'--read': progress + '%'}} aria-label={labels.progress} aria-live="polite">{count}</span>
     <div className={styles.pathTitle}><strong>{labels.path}</strong></div>
     <button type="button" ref={trigger} className={styles.pathToggle} aria-expanded={expanded}
       aria-haspopup={mobile ? 'dialog' : undefined} aria-controls="integrated-chapters" onClick={toggle}>
@@ -213,14 +213,14 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
   const emphasis = Boolean(section?.emphasis)
   const summaryTitle = context.lang === 'fa' && !context.integratedPath ? 'پیام نهایی' : 'Take Home Message'
   const open = book || lehrMode || context.showAll || (emphasis ? summaryOpen : openId === id)
-  const nextId = trackedIds[trackedIds.indexOf(id) + 1]
+  const nextId = context.trackedSections[context.trackedSections.indexOf(section) + 1]?.id
   const staticHeading = context.integratedPath && !book
   const isRead = readSections.has(id)
 
-  if (context.integratedPath && (!open || (context.summaryOpen && !emphasis && !context.showAll && !book && !lehrMode))) return null
+  const hidden = staticHeading && (!open || (summaryOpen && !emphasis && !context.showAll && !lehrMode))
 
   const readControl = !book && trackedIds.includes(id) ? <button type="button" className={`${styles.readButton} ${isRead ? styles.readButtonDone : ''}`} aria-pressed={isRead} onClick={() => toggleSectionRead(id)}>{staticHeading ? <ReadMark /> : <Icon name="check" />}{isRead ? labels.completed : labels.complete}</button> : null
-  return <><section id={id} data-book-section={presentationEnabled ? '' : undefined} data-book-question={presentationEnabled && presentationQuestion ? id : undefined} className={`${styles.section} ${open ? styles.sectionOpen : ''} ${emphasis ? styles.takeHomeSection : ''}`}>
+  return <><section id={id} data-lesson-chapter="" hidden={hidden} data-book-section={presentationEnabled ? '' : undefined} data-book-question={presentationEnabled && presentationQuestion ? id : undefined} className={`${styles.section} ${open ? styles.sectionOpen : ''} ${emphasis ? styles.takeHomeSection : ''}`}>
     {staticHeading ? <h2 className={styles.chapterHeading}><span className={styles.sectionIcon}>{renderIcon(icon || section?.icon || id)}</span>{emphasis ? summaryTitle : (title || section?.label)}</h2> : <button type="button" data-book-heading={presentationEnabled ? '' : undefined} className={styles.sectionHeader} onClick={() => { if (!lehrMode && !book) (emphasis ? toggleSummary() : openSection(id)) }} aria-expanded={open} aria-controls={`${id}-panel`} data-lehr-section-managed>
       <span className={styles.sectionIcon}>{renderIcon(icon || section?.icon || id)}</span>
       <span><strong>{emphasis ? summaryTitle : (title || section?.label)}</strong></span>
@@ -232,8 +232,8 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
     </div>
     {presentationEnabled && context.presentationQuestions ? <BookCheckpoint questions={context.presentationQuestions} questionIds={questionIdsForSection(context.lessonId, id, context.lang)} lang={context.lang} /> : null}
   </section>
-    {staticHeading && readControl && <div className={styles.chapterActions}>{readControl}
-      {staticHeading && !context.showAll && !emphasis && nextId && <button className={styles.nextChapter} type="button" onClick={() => openSection(nextId)}>{context.lang === 'fa' ? 'فصل بعد' : context.lang === 'en' ? 'Next chapter' : 'Nächstes Kapitel'}<Icon name="arrow" /></button>}
+    {staticHeading && !hidden && readControl && <div className={styles.chapterActions}>{readControl}
+      {staticHeading && !context.showAll && !emphasis && nextId && <button className={styles.nextChapter} type="button" onClick={() => { openSection(nextId); scrollToLessonSection(nextId) }}>{context.lang === 'fa' ? 'فصل بعد' : context.lang === 'en' ? 'Next chapter' : 'Nächstes Kapitel'}<Icon name="arrow" /></button>}
     </div>}
   </>
 }
@@ -321,9 +321,11 @@ function LessonShell({
   heroVisual,
   heroLessonId = lessonId,
   progressIncludesSummary = false,
-  integratedPath = heroLessonId === '/msk/knie/meniskus' || String(heroLessonId).startsWith('/mamma/bildgebung/'),
+  integratedPath = true,
+  migrateProgress,
+  lessonTopicId,
   lessonRead = false,
-  syncHashNavigation = false,
+  syncHashNavigation = true,
   hashAliases,
   presentationEnabled = false,
   presentationQuestions,
@@ -331,7 +333,7 @@ function LessonShell({
   const lessonView = useLessonView()
   const book = presentationEnabled && lessonView?.mode === 'book'
   const pathname = usePathname()
-  const topicId = getLessonTopicId(pathname) ?? getLessonTopicId(heroLessonId)
+  const topicId = lessonTopicId ?? getLessonTopicId(pathname) ?? getLessonTopicId(heroLessonId)
   const { isRead, setLessonRead, authError } = useLessonReadStatus(topicId)
   const assessmentActions = lessonAssessmentActions(pathname, lang, actions)
   const labels = { ...(DEFAULT_LABELS[lang] || DEFAULT_LABELS.de), ...Object.fromEntries(Object.entries(suppliedLabels || {}).filter(([, value]) => value !== undefined && value !== null)) }
@@ -342,7 +344,7 @@ function LessonShell({
   const [openId, setOpenId] = useState(trackedSections[0]?.id || sections[0]?.id || null)
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [showAll, setShowAll] = useState(false)
-  const [readSections, setReadSections] = usePersistedSectionProgress(lessonId, trackedIds, topicId ? isRead : lessonRead)
+  const [readSections, setReadSections] = usePersistedSectionProgress(lessonId, trackedIds, topicId ? isRead : lessonRead, migrateProgress)
   const activeIndex = trackedSections.findIndex(section => section.id === openId)
   const summarySection = sections.find(section => section.emphasis)
 
@@ -363,7 +365,7 @@ function LessonShell({
     if (syncHashNavigation) {
       return observeLessonHash({
         target: window,
-        trackedIds,
+        trackedIds: chapterIds,
         summaryId: summarySection?.id,
         hashAliases,
         onChange: ({ openId: nextOpenId, summaryOpen: nextSummaryOpen }) => {
@@ -438,7 +440,11 @@ function LessonShell({
 
   const summaryLabel = integratedPath ? 'Take Home Message' : labels.takeHome
   const quizAction = integratedPath && assessmentActions.mcq
-    ? { ...assessmentActions.mcq, label: 'MCQ', trailingIcon: null }
+    ? { ...assessmentActions.mcq, label: 'MCQ', trailingIcon: null,
+        ...(assessmentActions.mcq.sectionId && { onClick: () => {
+          openSection(assessmentActions.mcq.sectionId)
+          scrollToLessonSection(assessmentActions.mcq.sectionId)
+        } }) }
     : assessmentActions.mcq
   const summaryAction = summarySection ? { label: summaryLabel, onClick: openSummary, trailingIcon: 'down' } : null
   const isAtLastTrackedSection = activeIndex === trackedSections.length - 1

@@ -1,16 +1,14 @@
 'use client'
 
-import LessonSurface from '@/components/lesson-template/LessonSurface'
+import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
-import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress'
 import { useLessonSectionScroll } from '@/hooks/useLessonSectionScroll'
 import { useLehrModeActive } from '@/hooks/useLehrModeActive'
-import LessonHero from '@/components/LessonHero'
 import LessonTakeHome from '@/components/LessonTakeHome'
 import { TeachingGroup, TeachingGroups } from '@/components/lesson-template/InteractiveTeachingGroups'
-import { MIGRAINE_CHAPTERS, MIGRAINE_TRACKED_IDS, MIGRAINE_PROGRESS_VERSION, MIGRAINE_TAKE_HOME, resolveMigraineChapter } from '@/data/migraineLayout'
+import { MIGRAINE_CHAPTERS, MIGRAINE_PROGRESS_VERSION, MIGRAINE_TAKE_HOME, resolveMigraineChapter } from '@/data/migraineLayout'
 import { migrateMigraineProgress } from '@/lib/migraineProgress.mjs'
 import reference from '@/components/LessonTemplate.module.css'
 import { MIGRAINE_TITLE, MIGRAINE_PATH, MIGRAINE_SECTIONS, MIGRAINE_SOURCES, MIGRAINE_CASES, MIGRAINE_QUIZ } from '@/data/migraine'
@@ -21,10 +19,9 @@ const summaryLabel = lang => lang === "fa" ? "پیام نهایی" : "Take Home 
 const L = (de, en, fa) => ({ de, en, fa })
 const pick = (value, lang) => typeof value === 'string' ? value : value[lang] || value.de
 const topic = id => MIGRAINE_SECTIONS.find(section => section.id === id)
-const PATH_CHAPTERS = MIGRAINE_CHAPTERS.filter(chapter => !chapter.emphasis)
 const PROGRESS_KEY = `radyar-lesson-sections:${MIGRAINE_PROGRESS_VERSION}`
 function migrateStoredProgress(saved) {
-  if (window.localStorage.getItem(PROGRESS_KEY) !== null) return saved
+  if (saved.length || window.localStorage.getItem(PROGRESS_KEY) !== null) return saved
   try { return migrateMigraineProgress(JSON.parse(window.localStorage.getItem('radyar-lesson-sections:migraene') || '[]')) } catch { return [] }
 }
 const COPY = {
@@ -151,107 +148,36 @@ function ChapterContent({ chapter, lang, withLang }) {
   })}</TeachingGroups>
 }
 
-function MobileLearningPath({ lang, openId, readSections, onSelect }) {
-  const [panelOpen, setPanelOpen] = useState(false)
-  const active = MIGRAINE_CHAPTERS.find(chapter => chapter.id === openId) || PATH_CHAPTERS[0]
-  const c = value => pick(value, lang)
-  useEffect(() => {
-    if (!panelOpen) return
-    const close = event => { if (event.key === 'Escape') setPanelOpen(false) }
-    window.addEventListener('keydown', close)
-    return () => window.removeEventListener('keydown', close)
-  }, [panelOpen])
-  return <div className={`${reference.mobileLearningPath} ${styles.compactPath}`}>
-    {panelOpen ? <section id="migraine-mobile-learning-path" className={reference.mobilePathPanel} role="dialog" aria-label={c(COPY.path)}>
-      <header className={reference.learningPathHeading}><div><small>{c(COPY.path)}</small><strong><bdi dir="ltr">{readSections.size} / {MIGRAINE_TRACKED_IDS.length}</bdi></strong></div><button type="button" onClick={() => setPanelOpen(false)} aria-label={c(L('Schließen', 'Close', 'بستن'))}>×</button></header>
-      <nav>{MIGRAINE_CHAPTERS.map(chapter => <button type="button" key={chapter.id} className={openId === chapter.id ? reference.mobilePathCurrent : ''} onClick={() => { onSelect(chapter.id); setPanelOpen(false) }} aria-current={openId === chapter.id ? 'location' : undefined}><span className={reference.mobilePathItemIcon}><Icon name={chapter.icon} /></span><span><strong>{(chapter.emphasis || chapter.id === "takehome" ? summaryLabel(lang) : c(chapter.title))}</strong></span><i aria-hidden="true">{readSections.has(chapter.id) ? '✓' : ''}</i></button>)}</nav>
-    </section> : null}
-    <button type="button" className={reference.mobilePathButton} aria-label={`${c(COPY.path)} · ${c(active.title)} · ${readSections.size} / ${MIGRAINE_TRACKED_IDS.length}`} title={c(active.title)} onClick={() => setPanelOpen(value => !value)} aria-expanded={panelOpen} aria-controls="migraine-mobile-learning-path"><span className={reference.mobileProgressRing} style={{ '--mobile-progress': `${readSections.size / MIGRAINE_TRACKED_IDS.length * 360}deg` }}><b>{readSections.size}</b><small>/{MIGRAINE_TRACKED_IDS.length}</small></span><span className={reference.mobileCurrentIcon}><Icon name={active.icon} /></span><span className={reference.mobilePathLabel}><strong>{c(COPY.path)}</strong><small>{c(active.title)}</small></span></button>
-  </div>
-}
+const aliases = Object.fromEntries([...MIGRAINE_SECTIONS.map(({ id }) => [id, resolveMigraineChapter(id)]), ['takehome', 'take-home']])
 
 export default function MigraineLesson() {
   const { lang } = useLanguage()
-  const [openId, setOpenId] = useState('grundlagen')
-  const [summaryOpen, setSummaryOpen] = useState(false)
-  const [sourcesOpen, setSourcesOpen] = useState(false)
-  const [readSections, setReadSections] = usePersistedSectionProgress(MIGRAINE_PROGRESS_VERSION, MIGRAINE_TRACKED_IDS, false, migrateStoredProgress)
-  const scrollToSection = useLessonSectionScroll()
-  const lehrMode = useLehrModeActive()
-  const c = value => pick(value, lang)
   const withLang = path => lang === 'de' ? path : `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`
-  const allRead = readSections.size === MIGRAINE_TRACKED_IDS.length
-  const activeIndex = Math.max(0, MIGRAINE_TRACKED_IDS.indexOf(openId))
-  const isOpen = chapter => lehrMode || (chapter.emphasis ? summaryOpen : chapter.id === openId)
-
+  const c = value => pick(value, lang)
+  const [sourcesOpen, setSourcesOpen] = useState(false)
+  const lehrMode = useLehrModeActive()
+  const scrollToSection = useLessonSectionScroll()
   useEffect(() => {
     const syncHash = () => {
       const hash = window.location.hash.slice(1)
       if (hash === 'quellen') { setSourcesOpen(true); scrollToSection('quellen'); return }
-      const id = resolveMigraineChapter(hash)
-      if (id === 'take-home') setSummaryOpen(true)
-      else if (id) setOpenId(id)
-      else setOpenId('grundlagen')
-      if (id) scrollToSection(hash !== id && topic(hash) ? `migraine-${hash}-heading` : id)
+      if (aliases[hash] && aliases[hash] !== hash && topic(hash)) scrollToSection(`migraine-${hash}-heading`)
     }
     syncHash()
     window.addEventListener('hashchange', syncHash)
-    window.addEventListener('popstate', syncHash)
-    return () => { window.removeEventListener('hashchange', syncHash); window.removeEventListener('popstate', syncHash) }
+    return () => window.removeEventListener('hashchange', syncHash)
   }, [scrollToSection])
-
-  const replaceHash = id => {
-    const url = new URL(window.location.href)
-    url.hash = id || ''
-    window.history.replaceState(null, '', url)
-  }
-  const selectSection = id => {
-    if (id === 'take-home') setSummaryOpen(true)
-    else if (MIGRAINE_TRACKED_IDS.includes(id)) setOpenId(id)
-    else return
-    replaceHash(id)
-    scrollToSection(id)
-  }
-  const toggleSummary = () => {
-    const next = !summaryOpen
-    setSummaryOpen(next)
-    replaceHash(next ? 'take-home' : openId)
-    if (next) scrollToSection('take-home')
-  }
-  const toggleRead = id => setReadSections(previous => {
-    const next = new Set(previous)
-    if (next.has(id)) next.delete(id)
-    else next.add(id)
-    return next
-  })
-
-  return <LessonSurface className={`${reference.page} ${styles.page}`} data-lesson-section-divider="true" data-lesson-progress-managed="true" data-disable-lesson-explorer="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
-    <header className={reference.header}>
-      <div className={reference.topline}><nav className={reference.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/gehirn')}>{c(COPY.head)}</Link><span>/</span><strong>{c(MIGRAINE_TITLE)}</strong></nav><span className={reference.author}>Dr. Zia</span></div>
-      <LessonHero title={c(MIGRAINE_TITLE)} imageSrc="/educational/migraine-hero-schematic.png" imageAlt={c(L('Illustratives Migräne-Schema: intakte Hirnrinde mit einer symbolischen Welle für Aura, kein MRT-Befund', 'Illustrative migraine schematic: intact cortex with a symbolic aura wave, not an MRI finding', 'شماتیک آموزشی میگرن: قشر سالم مغز با موج نمادین اورا، نه یافته MRI'))} lang={lang} />
-      <div className={reference.actions}>
-        <button type="button" className={reference.takeHomeJump} onClick={() => selectSection('take-home')}><Icon name="spark" />{summaryLabel(lang)}<span aria-hidden="true">↓</span></button>
-        <Link className={reference.primaryAction} href={withLang(`/ueben/quiz?fach=gehirn&n=8&themen=migraene&from=${encodeURIComponent(withLang(MIGRAINE_PATH))}`)}><Icon name="quiz" />{c(COPY.mcq)}<span aria-hidden="true">→</span></Link>
-        <Link className={reference.secondaryAction} href={withLang(`/flashcards/migraene?mode=practice&from=${encodeURIComponent(withLang(MIGRAINE_PATH))}`)}><Icon name="flashcards" />{c(COPY.cards)}</Link>
-      </div>
-      <div className={reference.progressBar}>
-        <div className={reference.progressTrack} role="progressbar" aria-label={c(COPY.path)} aria-valuenow={readSections.size} aria-valuemin={0} aria-valuemax={MIGRAINE_TRACKED_IDS.length}><i style={{ width: `${readSections.size / MIGRAINE_TRACKED_IDS.length * 100}%` }} /></div>
-        <span><bdi dir="ltr">{readSections.size} / {MIGRAINE_TRACKED_IDS.length}</bdi> {c(COPY.read)}</span>
-        <div className={reference.progressActions}>
-          <button type="button" className={`${reference.lessonCompleteButton} ${allRead ? reference.lessonCompleteButtonDone : ''}`} aria-pressed={allRead} onClick={() => setReadSections(allRead ? new Set() : new Set(MIGRAINE_TRACKED_IDS))}><Check />{c(allRead ? COPY.allDone : COPY.all)}</button>
-          <button type="button" className={reference.continueButton} onClick={() => selectSection(MIGRAINE_TRACKED_IDS[activeIndex + 1])} disabled={activeIndex === MIGRAINE_TRACKED_IDS.length - 1}>{c(COPY.continue)}<Arrow /></button>
-        </div>
-      </div>
-    </header>
-    <div className={reference.layout}>
-      <aside className={reference.sidebar}><h2 className={reference.learningPathHeading}>{c(COPY.path)}</h2><nav aria-label={c(COPY.path)}>{PATH_CHAPTERS.map(chapter => <button type="button" key={chapter.id} className={chapter.id === openId ? reference.activeSideItem : ''} onClick={() => selectSection(chapter.id)} aria-current={chapter.id === openId ? 'location' : undefined}><span className={reference.sideIcon}><Icon name={chapter.icon} /></span><strong>{(chapter.emphasis || chapter.id === "takehome" ? summaryLabel(lang) : c(chapter.title))}{readSections.has(chapter.id) ? <span className={styles.readTick} aria-label={c(COPY.marked)}> ✓</span> : null}</strong></button>)}</nav></aside>
-      <article className={reference.lesson}>{MIGRAINE_CHAPTERS.map(chapter => <section key={chapter.id} id={chapter.id} className={`${reference.section} ${isOpen(chapter) ? reference.sectionOpen : ''} ${chapter.emphasis ? reference.takeHomeSection : ''}`}>
-        <h2 className={styles.chapterHeading}><button type="button" className={reference.sectionHeader} onClick={() => chapter.emphasis ? toggleSummary() : selectSection(chapter.id)} aria-expanded={isOpen(chapter)} aria-controls={`migraine-${chapter.id}-panel`}><span className={reference.sectionIcon}><Icon name={chapter.icon} /></span><span><strong>{(chapter.emphasis || chapter.id === "takehome" ? summaryLabel(lang) : c(chapter.title))}</strong></span><span className={reference.toggle} aria-hidden="true">{isOpen(chapter) ? '−' : '+'}</span></button></h2>
-        <div id={`migraine-${chapter.id}-panel`} className={reference.sectionBody} hidden={!isOpen(chapter)}><ChapterContent chapter={chapter} lang={lang} withLang={withLang} />{!chapter.emphasis ? <button type="button" className={`${reference.readButton} ${readSections.has(chapter.id) ? reference.readButtonDone : ''}`} aria-pressed={readSections.has(chapter.id)} onClick={() => toggleRead(chapter.id)}><Check />{c(readSections.has(chapter.id) ? COPY.marked : COPY.mark)}</button> : null}</div>
-      </section>)}
-        <details id="quellen" className={styles.sources} open={sourcesOpen || lehrMode} onToggle={event => setSourcesOpen(event.currentTarget.open)}><summary>{c(COPY.sources)} · {c(COPY.updated)}</summary><LessonContent section={topic('quellen')} lang={lang} withLang={withLang} /></details>
-      </article>
-    </div>
-    <MobileLearningPath lang={lang} openId={openId} readSections={readSections} onSelect={selectSection} />
-  </LessonSurface>
+  return <ChapterLesson
+    lessonId={MIGRAINE_PROGRESS_VERSION} lessonTopicId="migraene" lang={lang} className={styles.page}
+    title={c(MIGRAINE_TITLE)} heroImageSrc="/educational/migraine-hero-schematic.png" heroImageAlt={c(L('Illustratives Migräne-Schema: intakte Hirnrinde mit einer symbolischen Welle für Aura, kein MRT-Befund', 'Illustrative migraine schematic: intact cortex with a symbolic aura wave, not an MRI finding', 'شماتیک آموزشی میگرن: قشر سالم مغز با موج نمادین اورا، نه یافته MRI'))}
+    subject={c(COPY.head)} subjectHref={withLang('/lernen/gehirn')}
+    actions={{
+      mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=gehirn&n=8&themen=migraene&from=${encodeURIComponent(withLang(MIGRAINE_PATH))}`) },
+      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/migraene?mode=practice&from=${encodeURIComponent(withLang(MIGRAINE_PATH))}`) }
+    }}
+    hashAliases={aliases} migrateProgress={migrateStoredProgress}
+    chapters={MIGRAINE_CHAPTERS} renderIcon={name => <Icon name={name} />}
+    renderChapter={chapter => <ChapterContent chapter={chapter} lang={lang} withLang={withLang} />}
+    sources={<details id="quellen" className={styles.sources} open={sourcesOpen || lehrMode} onToggle={event => setSourcesOpen(event.currentTarget.open)}><summary>{c(COPY.sources)} · {c(COPY.updated)}</summary><LessonContent section={topic('quellen')} lang={lang} withLang={withLang} /></details>}
+  />
 }

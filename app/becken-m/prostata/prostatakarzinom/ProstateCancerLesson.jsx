@@ -1,21 +1,16 @@
 'use client'
 
-import LessonSurface from '@/components/lesson-template/LessonSurface'
+import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import Link from 'next/link'
-import { LessonActionIcon } from '@/components/lesson-template/StandardLessonShell'
-import { LessonChapterIcon } from '@/components/lesson-template/LegacyLessonMigration'
 import { isLessonPdfLink } from '@/lib/lessonSourceText'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
-import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress'
 import { PROSTATE_TITLE, PROSTATE_PATH, PROSTATE_SECTIONS, PROSTATE_SOURCES, PROSTATE_CASES, PROSTATE_QUIZ } from '@/data/prostateCancer'
 import { ZoneDiagram, PiradsTrainer, MriExamples } from './ProstateTools'
-import { useLessonReadStatus } from '@/hooks/useLessonReadStatus'
 import styles from './page.module.css'
 
 const L = (de, en, fa) => ({ de, en, fa })
 const pick = (value, lang) => typeof value === 'string' ? value : value[lang] || value.de
-const IDS = PROSTATE_SECTIONS.map(s => s.id)
 const COPY = {
   head: L('Becken – Mann', 'Pelvis – male', 'لگن مردان'), chapter: L('Prostata', 'Prostate', 'پروستات'),
   subtitle: L('Von der Zone zum Zielherd: mpMRT, PI-RADS v2.1, lokale Ausbreitung und ein klarer Befund.', 'From zone to target: mpMRI, PI-RADS v2.1, local spread and a clear report.', 'از زون تا ضایعه هدف: mpMRI، ‏PI-RADS v2.1، گسترش موضعی و گزارش روشن.'),
@@ -114,59 +109,20 @@ function LessonContent({ section, lang, withLang }) {
 
 export default function ProstateCancerLesson() {
   const { lang } = useLanguage()
-  const [openId, setOpenId] = useState('grundlagen')
-  const { isRead, toggleRead: toggleLessonRead, authError } = useLessonReadStatus('prostatakarzinom')
-  const [readSections, setReadSections] = usePersistedSectionProgress('prostatakarzinom', IDS, isRead)
-  const c = value => pick(value, lang)
   const withLang = path => lang === 'de' ? path : `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`
-  const allRead = isRead
-  const activeIndex = IDS.indexOf(openId)
-
-  useEffect(() => {
-    const syncHash = () => {
-      const hash = window.location.hash.slice(1)
-      if (IDS.includes(hash)) setOpenId(hash)
-    }
-    syncHash()
-    window.addEventListener('hashchange', syncHash)
-    window.addEventListener('popstate', syncHash)
-    return () => { window.removeEventListener('hashchange', syncHash); window.removeEventListener('popstate', syncHash) }
-  }, [])
-
-  const navigate = (id, toggle = false) => {
-    const next = toggle && openId === id ? null : id
-    setOpenId(next)
-    const url = new URL(window.location.href)
-    url.hash = next || ''
-    window.history.replaceState(null, '', url)
-    if (next) requestAnimationFrame(() => document.getElementById(next)?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }))
-  }
-  const toggleRead = id => {
-    if (isRead && !toggleLessonRead()) return
-    setReadSections(prev => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next })
-  }
-
-  return <LessonSurface className={styles.page} data-lesson-progress-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
-    <div className={styles.shell}>
-      <header className={styles.header}>
-        <nav className={styles.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/becken-m')}>{c(COPY.head)}</Link><span>/</span><span>{c(COPY.chapter)}</span><span>/</span><strong>{c(PROSTATE_TITLE)}</strong></nav>
-        <div className={styles.hero}>
-          <div className={styles.heroCopy}><p className={styles.eyebrow}>{c(COPY.eyebrow)}</p><h1>{c(PROSTATE_TITLE)}</h1><p className={styles.subtitle}>{c(COPY.subtitle)}</p><div className={styles.actions}><Link className={styles.primaryButton} href={withLang(`/ueben/quiz?fach=becken-m&n=12&themen=prostatakarzinom&from=${encodeURIComponent(withLang(PROSTATE_PATH))}`)}><LessonActionIcon name="quiz" />{c(COPY.mcq)}</Link><Link className={styles.secondaryButton} href={withLang(`/flashcards/prostatakarzinom?from=${encodeURIComponent(withLang(PROSTATE_PATH))}`)}><LessonActionIcon name="cards" />{c(COPY.cards)}</Link></div><div className={styles.meta}><span>{c(COPY.duration)}</span><span>{c(COPY.updated)}</span></div></div>
-        </div>
-        <div className={styles.progressBar}><div className={styles.progressInfo}><div className={styles.progressTrack} role="progressbar" aria-label={c(COPY.path)} aria-valuenow={readSections.size} aria-valuemin={0} aria-valuemax={IDS.length}><i style={{ width: `${readSections.size / IDS.length * 100}%` }} /></div><span><bdi dir="ltr">{readSections.size} / {IDS.length}</bdi> {c(COPY.read)}</span></div><button type="button" className={styles.completeButton} aria-pressed={allRead} onClick={() => { if (toggleLessonRead() && isRead) setReadSections(new Set()) }}><Check />{c(allRead ? COPY.allDone : COPY.all)}</button></div>
-        {authError ? <p className={styles.authMessage} role="status">{c(L('Zum Speichern der ganzen Lektion bitte anmelden. Einzelne Abschnitte werden lokal gespeichert.', 'Sign in to save full lesson completion. Section progress is saved locally.', 'برای ذخیره خواندن کل درس وارد شوید. پیشرفت بخش‌ها روی دستگاه ذخیره می‌شود.'))} <Link href="/sign-in">{c(L('Anmelden', 'Sign in', 'ورود'))}</Link></p> : null}
-      </header>
-      <div className={styles.mobilePath}><label htmlFor="prostate-section-select">{c(COPY.path)}</label><select id="prostate-section-select" value={openId || ''} onChange={event => navigate(event.target.value)}><option value="" disabled>{c(COPY.path)}</option>{PROSTATE_SECTIONS.map((s, i) => <option key={s.id} value={s.id}>{String(i + 1).padStart(2, '0')} · {c(s.short)}{readSections.has(s.id) ? ' ✓' : ''}</option>)}</select></div>
-      <div className={styles.layout}>
-        <aside className={styles.sidebar}><h2>{c(COPY.path)}</h2><nav>{PROSTATE_SECTIONS.map(section => <button key={section.id} type="button" className={`${openId === section.id ? styles.activeNav : ''} ${section.kind === 'take-home' ? styles.finalNav : ''}`} onClick={() => navigate(section.id)} aria-current={openId === section.id ? 'location' : undefined}><span>{readSections.has(section.id) ? <Check /> : <LessonChapterIcon id={section.id} label={c(section.short)} />}</span><strong>{c(section.short)}</strong></button>)}</nav><p className={styles.localNote}>{c(COPY.local)}</p></aside>
-        <div className={styles.lesson}>{PROSTATE_SECTIONS.map((section, i) => <section id={section.id} key={section.id} className={`${styles.section} ${section.kind === 'take-home' ? styles.finalSection : ''}`}>
-          <h2><button type="button" className={styles.sectionHeader} onClick={() => navigate(section.id, true)} aria-expanded={openId === section.id} aria-controls={`prostate-${section.id}-panel`}><span className={styles.sectionNumber}><LessonChapterIcon id={section.id} label={c(section.short)} /></span><span><small>{c(section.short)}</small><span>{c(section.title)}</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d={openId === section.id ? 'M5 12h14' : 'M5 12h14M12 5v14'} /></svg></button></h2>
-          <div id={`prostate-${section.id}-panel`} className={styles.sectionBody} hidden={openId !== section.id}>
-            <LessonContent section={section} lang={lang} withLang={withLang} />
-            <div className={styles.sectionFooter}><button type="button" className={styles.readButton} aria-pressed={readSections.has(section.id)} onClick={() => toggleRead(section.id)}><Check />{c(readSections.has(section.id) ? COPY.marked : COPY.mark)}</button>{i < IDS.length - 1 ? <button type="button" className={styles.nextButton} onClick={() => navigate(IDS[i + 1])}>{c(COPY.continue)}<Arrow /></button> : null}</div>
-          </div>
-        </section>)}<div className={styles.bottomContinue}>{activeIndex >= 0 && activeIndex < IDS.length - 1 ? <button type="button" className={styles.secondaryButton} onClick={() => navigate(IDS[activeIndex + 1])}>{c(COPY.continue)}<Arrow /></button> : null}</div></div>
-      </div>
-    </div>
-  </LessonSurface>
+  const c = value => pick(value, lang)
+  return <ChapterLesson
+    lessonId="prostatakarzinom" lang={lang} progressIncludesSummary
+    title={c(PROSTATE_TITLE)} heroImageSrc="/prostata/prostate-mri-glass.webp"
+    subject={c(COPY.head)} subjectHref={withLang('/lernen/becken-m')}
+    actions={{
+      mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=becken-m&n=12&themen=prostatakarzinom&from=${encodeURIComponent(withLang(PROSTATE_PATH))}`) },
+      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/prostatakarzinom?from=${encodeURIComponent(withLang(PROSTATE_PATH))}`) }
+    }}
+    chapters={PROSTATE_SECTIONS.filter(section => section.kind !== "take-home").concat(PROSTATE_SECTIONS.filter(section => section.kind === "take-home"))}
+    renderChapter={chapter => <div className={styles.content}>
+      {chapter === PROSTATE_SECTIONS[0] && <><p>{c(COPY.eyebrow)}</p><p>{c(COPY.subtitle)}</p><small>{c(COPY.duration)} · {c(COPY.updated)}</small></>}
+      <LessonContent section={chapter} lang={lang} withLang={withLang} />
+    </div>}
+  />
 }

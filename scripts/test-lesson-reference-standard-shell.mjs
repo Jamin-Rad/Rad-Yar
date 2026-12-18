@@ -21,6 +21,16 @@ function compile(file, replacements) {
 }
 const standard = compile('components/lesson-template/StandardLessonShell.jsx', {
   'next/link': Link,
+  'next/navigation': { usePathname: () => '/fixture' },
+  '@/components/lesson-template/LessonSurface': 'main',
+  '@/lib/lessonAssessmentLinks': { lessonAssessmentActions: (_, __, actions) => actions },
+  '@/lib/lessonSourceText': require('../lib/lessonSourceText.js'),
+  '@/data/curriculum': { getLessonTopicId: () => null },
+  '@/hooks/useLessonReadStatus': { useLessonReadStatus: () => ({isRead:false}) },
+  '@/components/book-view/BookView': {},
+  '@/components/book-view/BookCheckpoint': {},
+  '@/components/book-view/BookViewContext': { useLessonView: () => null },
+  '@/components/book-view/pilots': { BOOK_VIEW_PILOTS: new Set() },
   '@/providers/LanguageProvider': { useLanguage: () => ({ lang: currentLang }) },
   '@/hooks/usePersistedSectionProgress': { usePersistedSectionProgress: (key, ids) => { progressCalls.push({ key, ids }); return [new Set(ids), () => {}] } },
   '@/hooks/useLehrModeActive': { useLehrModeActive: () => false },
@@ -31,6 +41,7 @@ const standard = compile('components/lesson-template/StandardLessonShell.jsx', {
 const Reference = compile('components/LessonReferenceShell.jsx', {
   '@/components/lesson-template/StandardLessonShell': standard,
   '@/data/abdomenThoraxAssessmentDrafts': drafts,
+  '@/lib/lessonCheckFeedback': require('../lib/lessonCheckFeedback.js'),
   './LessonReferenceShell.module.css': styles,
 }).default
 const translated = { de: 'Quellinhalt', en: 'Source content', fa: 'محتوای منبع' }
@@ -56,7 +67,7 @@ for (const lang of ['de', 'en', 'fa']) {
   assert.ok(html.indexOf(goals[lang]) > html.indexOf('id="content-panel"'), 'goals are inside first chapter')
   assert.ok(html.includes(`href="/flashcards/fixture?lang=${lang}"`))
   assert.ok(html.includes(`/ueben/quiz?lang=${lang}&amp;from=%2Ffixture%3Flang%3D${lang}`))
-  assert.ok(html.includes(lang === 'fa' ? 'پیام نهایی' : 'Take Home Message'))
+  assert.ok(html.includes('Take Home Message'))
   assert.ok(html.indexOf('id="take-home"') > html.indexOf('id="self-check"'), 'summary is final chapter')
   assert.ok(!html.includes('Diese Lektion wird noch bearbeitet'))
 }

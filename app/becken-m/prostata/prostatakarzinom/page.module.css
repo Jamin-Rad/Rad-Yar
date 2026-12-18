@@ -243,3 +243,13 @@
   main.page[data-lesson-progress-managed] .primaryButton { background: var(--metal-button); color: white; }
   main.page[data-lesson-progress-managed] .hero h1 { color: var(--lesson-accent-strong); }
 }
+
+.content {
+  --plum: var(--lesson-accent-strong);
+  --plum-deep: var(--lesson-accent-strong);
+  --plum-soft: var(--lesson-accent-soft);
+  --copy: var(--body);
+  --teal: var(--lesson-secondary-strong);
+  --teal-soft: var(--teal-100);
+}
+.content svg { width: 20px; height: 20px; flex-shrink: 0; }

@@ -1,9 +1,7 @@
 'use client'
 
-import LessonSurface from '@/components/lesson-template/LessonSurface'
-import { useEffect, useState } from 'react'
-import Link from 'next/link'
-import LessonHero from '@/components/LessonHero'
+import ChapterLesson from '@/components/lesson-template/ChapterLesson'
+import { useState } from 'react'
 import LessonTakeHome from '@/components/LessonTakeHome'
 import { LessonSources } from '@/components/lesson-template/StandardLessonShell'
 import { STEATOSIS_CHAPTERS as CHAPTERS, STEATOSIS_COPY as COPY } from '@/data/steatosisLesson'
@@ -11,8 +9,6 @@ import reference from '@/app/andarun/test/page.module.css'
 import typography from '@/components/LessonTypography.module.css'
 import styles from './page.module.css'
 
-const summaryLabel = lang => lang === "fa" ? "پیام نهایی" : "Take Home Message"
-const TRACKED = CHAPTERS.filter(chapter => chapter.id !== 'takehome').map(chapter => chapter.id)
 const pick = (value, lang) => typeof value === 'string' ? value : value[lang] || value.de
 
 function Icon({ name }) {
@@ -73,41 +69,28 @@ function Block({ block, lang }) {
   return null
 }
 
-export default function SteatosisLesson({ lang = 'de', readSections = new Set(), setReadSections, isRead, toggleRead, authError }) {
-  const c = value => pick(value, lang)
-  const [openId, setOpenId] = useState(CHAPTERS[0].id)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const activeIndex = CHAPTERS.findIndex(chapter => chapter.id === openId)
+export default function SteatosisLesson({ lang = 'de' }) {
   const withLang = href => lang === 'de' ? href : `${href}${href.includes('?') ? '&' : '?'}lang=${lang}`
+  const c = value => pick(value, lang)
   const sourcesTitle = c({ de: 'Quellen', en: 'Sources', fa: 'منابع' })
   const sources = [
     { tag: c({ de: 'Leitlinie', en: 'Guideline', fa: 'راهنما' }), title: 'EASL–EASD–EASO Clinical Practice Guidelines on the management of MASLD. J Hepatol. 2024;81:492–542. doi:10.1016/j.jhep.2024.04.031.', href: 'https://doi.org/10.1016/j.jhep.2024.04.031', citation: c({ de: 'Aktuelle Einordnung von Steatose, MASLD und Krankheitsverlauf.', en: 'Current framing of steatosis, MASLD and disease course.', fa: 'چارچوب به‌روز استئاتوز، MASLD و سیر بیماری.' }) },
     { tag: c({ de: 'Bildgebungsleitlinie', en: 'Imaging guideline', fa: 'راهنمای تصویربرداری' }), title: 'EASL Clinical Practice Guidelines on non-invasive tests for evaluation of liver disease severity and prognosis: 2021 update. J Hepatol. 2021;75:659–689. doi:10.1016/j.jhep.2021.05.025.', href: 'https://doi.org/10.1016/j.jhep.2021.05.025', citation: c({ de: 'Ultraschall als verbreitete Erstlinienmethode; MRT-PDFF zur genauen nicht-invasiven Quantifizierung, mit Kosten- und Verfügbarkeitsgrenzen.', en: 'Ultrasound as a common first-line method; MRI-PDFF for accurate non-invasive quantification, with cost and availability limits.', fa: 'سونوگرافی به‌عنوان روش رایج خط اول؛ MRI-PDFF برای کمّی‌سازی دقیق و غیرتهاجمی، با محدودیت هزینه و دسترسی.' }) },
     { tag: c({ de: 'Bildgebungsreview', en: 'Imaging review', fa: 'مرور تصویربرداری' }), title: 'Vilgrain V, Lagadec M, Ronot M. Pitfalls in Liver Imaging. Radiology. 2016;278(1). doi:10.1148/radiol.2015142576.', href: 'https://doi.org/10.1148/radiol.2015142576', citation: c({ de: 'Anatomische Pseudoläsionen: die Gallenblasengrube wird den Segmenten IV/V zugeordnet.', en: 'Anatomic pseudolesions: the gallbladder fossa is assigned to segments IV/V.', fa: 'شبه‌ضایعات آناتومیک: حفرهٔ کیسهٔ صفرا به سگمان‌های IV/V نسبت داده می‌شود.' }) },
   ]
-  useEffect(() => {
-    const sync = () => setOpenId(CHAPTERS.some(chapter => chapter.id === location.hash.slice(1)) ? location.hash.slice(1) : CHAPTERS[0].id)
-    sync(); window.addEventListener('hashchange', sync); window.addEventListener('popstate', sync)
-    return () => { window.removeEventListener('hashchange', sync); window.removeEventListener('popstate', sync) }
-  }, [])
-  const select = (id, collapse = false) => {
-    const next = collapse && id === openId ? null : id
-    setOpenId(next); setMobileOpen(false)
-    const url = new URL(window.location.href); url.hash = next || ''; window.history.replaceState(null, '', url)
-    if (next) requestAnimationFrame(() => document.getElementById(next)?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
-  }
-  const mark = id => setReadSections(previous => { const next = new Set(previous); next.has(id) ? next.delete(id) : next.add(id); return next })
-  const markAll = () => { if (toggleRead()) setReadSections(isRead ? new Set() : new Set(TRACKED)) }
-  const nav = () => CHAPTERS.map(chapter => <button type="button" key={chapter.id} aria-current={openId === chapter.id ? 'location' : undefined} className={openId === chapter.id ? reference.activeSideItem : undefined} onClick={() => select(chapter.id)}><span className={reference.sideIcon}><Icon name={chapter.icon} /></span><strong>{(chapter.id === "takehome" ? summaryLabel(lang) : c(chapter.title))}{readSections.has(chapter.id) ? <span className={styles.readTick} aria-label={c(COPY.ui.marked)}> ✓</span> : null}</strong></button>)
-  return <LessonSurface className={`${reference.page} ${styles.page}`} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'} data-lesson-progress-managed="true" data-disable-lesson-explorer="true">
-    <header className={reference.header}><div className={reference.topline}><nav className={reference.breadcrumb} aria-label={c(COPY.ui.breadcrumb)}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/abdomen')}>{c({ de: 'Abdomen', en: 'Abdomen', fa: 'شکم' })}</Link><span>/</span><strong>{c(COPY.title)}</strong></nav><span className={`${reference.author} ${typography.handwritten}`}>Dr. Zia</span></div>
-      <LessonHero title={c(COPY.title)} visual={<HeroDiagram lang={lang} />} imageAlt={c(COPY.heroAlt)} lang={lang} />
-      <div className={reference.actions}><button type="button" className={reference.takeHomeJump} onClick={() => select('takehome')}><Icon name="spark" />{summaryLabel(lang)}</button><button type="button" className={reference.primaryAction} onClick={() => select('fokal')}>{c(COPY.ui.mcq)}<Icon name="arrow" /></button><Link className={reference.takeHomeJump} href={withLang(`/ueben/quiz?fach=abdomen&n=1&themen=hepatische-steatose&from=${encodeURIComponent(withLang('/abdomen/leber/steatose'))}`)}>{c({ de: 'Quiz', en: 'Quiz', fa: 'آزمون' })}</Link><Link className={reference.takeHomeJump} href={withLang(`/flashcards/hepatische-steatose?from=${encodeURIComponent(withLang('/abdomen/leber/steatose'))}`)}>{c({ de: 'Karteikarten', en: 'Flashcards', fa: 'فلش‌کارت‌ها' })}</Link></div>
-      <div className={reference.progressBar}><div className={reference.progressTrack} role="progressbar" aria-label={c(COPY.ui.path)} aria-valuemin={0} aria-valuemax={TRACKED.length} aria-valuenow={readSections.size}><i style={{ width: `${readSections.size / TRACKED.length * 100}%` }} /></div><span>{readSections.size} / {TRACKED.length} {c(COPY.ui.read)}</span><div className={reference.progressActions}><button type="button" className={`${reference.lessonCompleteButton} ${isRead ? reference.lessonCompleteButtonDone : ''}`} aria-pressed={isRead} onClick={markAll}><Icon name="check" />{c(isRead ? COPY.ui.fullMarked : COPY.ui.fullMark)}</button><button type="button" className={reference.continueButton} disabled={activeIndex >= CHAPTERS.length - 1} onClick={() => select(CHAPTERS[activeIndex + 1].id)}>{c(COPY.ui.continue)}<Icon name="arrow" /></button></div></div>
-      {authError ? <p className={styles.auth} role="status">{c({ de: 'Bitte anmelden, um den Lernfortschritt zu speichern.', en: 'Sign in to save learning progress.', fa: 'برای ذخیره پیشرفت یادگیری وارد شوید.' })} <Link href={withLang('/sign-in')}>{c({ de: 'Anmelden', en: 'Sign in', fa: 'ورود' })}</Link></p> : null}
-    </header>
-    <div className={reference.layout}><aside className={reference.sidebar}><h2>{c(COPY.ui.path)}</h2><nav aria-label={c(COPY.ui.path)}>{nav()}</nav></aside><article className={reference.lesson}>{CHAPTERS.map(chapter => <section id={chapter.id} key={chapter.id} className={`${reference.section} ${openId === chapter.id ? reference.sectionOpen : ''} ${chapter.id === 'takehome' ? reference.takeHomeSection : ''}`}><h2 className={styles.chapterHeading}><button type="button" className={reference.sectionHeader} aria-expanded={openId === chapter.id} aria-controls={`${chapter.id}-panel`} onClick={() => select(chapter.id, true)}><span className={reference.sectionIcon}><Icon name={chapter.icon} /></span><span><strong>{(chapter.id === "takehome" ? summaryLabel(lang) : c(chapter.title))}</strong></span><span className={reference.toggle} aria-hidden="true">{openId === chapter.id ? '−' : '+'}</span></button></h2><div id={`${chapter.id}-panel`} className={reference.sectionBody} hidden={openId !== chapter.id}>{chapter.lead ? <p className={reference.lead}>{c(chapter.lead)}</p> : null}{chapter.blocks.map((block, index) => <Block key={index} block={block} lang={lang} />)}{chapter.id !== 'takehome' ? <button type="button" className={`${reference.readButton} ${readSections.has(chapter.id) ? reference.readButtonDone : ''}`} aria-pressed={readSections.has(chapter.id)} onClick={() => mark(chapter.id)}><Icon name="check" />{c(readSections.has(chapter.id) ? COPY.ui.marked : COPY.ui.mark)}</button> : null}</div></section>)}</article></div>
-    <LessonSources title={sourcesTitle} items={sources} note={c({ de: 'Themen- und Bildbasis: bereitgestellte Abdomen.pdf, PDF S. 26–27 (Druck S. 25–26), visuell geprüft. Das Diagramm ist ein selbst erstelltes Lehrschema, keine Patientenaufnahme.', en: 'Topic and image source: supplied Abdomen.pdf, PDF pp. 26–27 (printed pp. 25–26), visually reviewed. The diagram is an original teaching schematic, not a patient image.', fa: 'منبع موضوع و تصاویر: Abdomen.pdf ارائه‌شده، صفحه‌های PDF ۲۶–۲۷ (چاپی ۲۵–۲۶)، بررسی‌شده به‌صورت دیداری. نمودار، شماتیک آموزشیِ ساخته‌شده برای درس است، نه تصویر بیمار.' })} />
-    <div className={styles.mobilePath}><button type="button" className={styles.mobileTrigger} aria-expanded={mobileOpen} aria-controls="steatosis-mobile-path" onClick={() => setMobileOpen(value => !value)}><Icon name="pattern" /><strong>{c(COPY.ui.path)}</strong><span>{readSections.size} / {TRACKED.length}</span></button><nav id="steatosis-mobile-path" className={`${reference.sidebar} ${styles.mobilePanel}`} hidden={!mobileOpen} aria-label={c(COPY.ui.path)}>{nav()}</nav></div>
-  </LessonSurface>
+  return <ChapterLesson
+    lessonId="hepatische-steatose" lang={lang} className={styles.page} lessonTopicId="hepatische-steatose"
+    title={c(COPY.title)} heroVisual={<HeroDiagram lang={lang} />} heroImageAlt={c(COPY.heroAlt)}
+    subject={c({ de: 'Abdomen', en: 'Abdomen', fa: 'شکم' })} subjectHref={withLang('/lernen/abdomen')}
+    actions={{
+      mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=abdomen&n=1&themen=hepatische-steatose&from=${encodeURIComponent(withLang('/abdomen/leber/steatose'))}`) },
+      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/hepatische-steatose?from=${encodeURIComponent(withLang('/abdomen/leber/steatose'))}`) }
+    }}
+    chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
+    renderChapter={chapter => <>
+      {chapter.lead && <p className={reference.lead}>{c(chapter.lead)}</p>}
+      {chapter.blocks.map((block, index) => <Block key={index} block={block} lang={lang} />)}
+    </>}
+    sources={<LessonSources title={sourcesTitle} items={sources} note={c({ de: 'Themen- und Bildbasis: bereitgestellte Abdomen.pdf, PDF S. 26–27 (Druck S. 25–26), visuell geprüft. Das Diagramm ist ein selbst erstelltes Lehrschema, keine Patientenaufnahme.', en: 'Topic and image source: supplied Abdomen.pdf, PDF pp. 26–27 (printed pp. 25–26), visually reviewed. The diagram is an original teaching schematic, not a patient image.', fa: 'منبع موضوع و تصاویر: Abdomen.pdf ارائه‌شده، صفحه‌های PDF ۲۶–۲۷ (چاپی ۲۵–۲۶)، بررسی‌شده به‌صورت دیداری. نمودار، شماتیک آموزشیِ ساخته‌شده برای درس است، نه تصویر بیمار.' })} />}
+  />
 }

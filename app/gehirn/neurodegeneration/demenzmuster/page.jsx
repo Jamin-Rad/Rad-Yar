@@ -114,7 +114,8 @@ export default function DementiaPatternsPage() {
   const [caseIndex, setCaseIndex] = useState(initialCase)
   const openCase = id => setCaseIndex(cases.findIndex(item => item.id === id))
   const localPath = href => lang === 'de' ? href : `${href}?lang=${lang}`
-  return <StandardLessonShell lessonId={originalLesson.id} heroLessonId={route} lang={lang} title={t(originalLesson.title)} author="Dr. Zia"
+  return <StandardLessonShell lessonId={originalLesson.id} heroLessonId={route}
+    heroImageSrc="/educational/demenzmuster/ftd-p74.png" heroImageAlt={t(L('Koronares und axiales MRT bei frontotemporaler Demenz', 'Coronal and axial MRI in frontotemporal dementia', 'تصاویر کرونال و محوری MRI در دمانس فرونتوتمپورال'))} lang={lang} title={t(originalLesson.title)} author="Dr. Zia"
     breadcrumbs={[{ label: 'RadYar', href: localPath('/') }, { label: t(brain), href: localPath('/lernen/gehirn') }, { label: t(originalLesson.title) }]}
     sections={sectionsForLanguage[lang] || sectionsForLanguage.de} renderIcon={name => <Icon name={name}/>}
     className={styles.page} theme={theme} syncHashNavigation hashAliases={hashAliases}

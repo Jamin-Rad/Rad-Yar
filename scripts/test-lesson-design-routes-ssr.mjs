@@ -4,13 +4,18 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 import React from 'react'
+import { shoulderMriTopics } from '../data/shoulderMriChapter.mjs'
 import { renderToString } from 'react-dom/server'
 
 // Render the actual page/component graph. Fixtures supply only browser/session
 // context and CSS names; the maintained lesson shells and authored content run.
 const root=process.cwd()
 const inventory=JSON.parse(fs.readFileSync('docs/lesson-quality/lesson-design-route-inventory.json','utf8'))
-const routes=inventory.routes.filter(route=>route.renderer!=='redirect')
+const routes=[
+  ...inventory.routes.filter(route=>route.renderer!=='redirect'),
+  ...['/becken-m/prostata/prostatakarzinom','/msk/schulter/anatomie'].map(route=>({route,entry:'app'+route+'/page.js'})),
+  ...shoulderMriTopics.map(topic=>({route:topic.link,entry:'app/msk/schulter/mrt/[lektion]/page.jsx'})),
+]
 const target=path.join(root,'tmp','lesson-design-all-routes')
 fs.mkdirSync(target,{recursive:true})
 fs.writeFileSync(path.join(target,'entry.jsx'),routes.map((route,index)=>`export {default as Page${index}} from '../../${route.entry}'`).join('\n'))
@@ -20,7 +25,7 @@ await build({absWorkingDir:root,entryPoints:[path.join(target,'entry.jsx')],outf
   builder.onResolve({filter:/^@\/hooks\/useLessonReadStatus$/},()=>({path:'read',namespace:'fixture'}))
   builder.onResolve({filter:/^next\/navigation$/},()=>({path:'navigation',namespace:'fixture'}))
   builder.onResolve({filter:/^@clerk\/nextjs$/},()=>({path:'clerk',namespace:'fixture'}))
-  builder.onLoad({filter:/.*/,namespace:'fixture'},args=>({loader:'js',contents:args.path==='language'?"export const useLanguage=()=>({lang:globalThis.__testLang||'de',setLang:()=>{},texts:{footerLegalLink:'RadYar',footerCopy:'RadYar'}})":args.path==='read'?"export const useLessonReadStatus=()=>({isRead:false,toggleRead:()=>false,authError:false})":args.path==='navigation'?"export const usePathname=()=>globalThis.__testRoute;export const useSearchParams=()=>new URLSearchParams('lang='+globalThis.__testLang);export const useRouter=()=>({push:()=>{},replace:()=>{}});export const redirect=()=>{throw Error('Unexpected redirect in nonredirect inventory')}":"export const useUser=()=>({isLoaded:true,isSignedIn:false,user:null});export const useAuth=()=>({isLoaded:true,isSignedIn:false});export const SignedIn=({children})=>children;export const SignedOut=({children})=>children;export const ClerkLoaded=({children})=>children;export const ClerkLoading=()=>null;export const UserButton=()=>null"}))
+  builder.onLoad({filter:/.*/,namespace:'fixture'},args=>({loader:'js',contents:args.path==='language'?"export const useLanguage=()=>({lang:globalThis.__testLang||'de',setLang:()=>{},texts:{footerLegalLink:'RadYar',footerCopy:'RadYar'}})":args.path==='read'?"export const useLessonReadStatus=()=>({isRead:false,toggleRead:()=>false,authError:false})":args.path==='navigation'?"export const notFound=()=>{throw Error('Missing lesson')};export const usePathname=()=>globalThis.__testRoute;export const useSearchParams=()=>new URLSearchParams('lang='+globalThis.__testLang);export const useRouter=()=>({push:()=>{},replace:()=>{}});export const redirect=()=>{throw Error('Unexpected redirect in nonredirect inventory')}":"export const useUser=()=>({isLoaded:true,isSignedIn:false,user:null});export const useAuth=()=>({isLoaded:true,isSignedIn:false});export const SignedIn=({children})=>children;export const SignedOut=({children})=>children;export const ClerkLoaded=({children})=>children;export const ClerkLoading=()=>null;export const UserButton=()=>null"}))
   builder.onResolve({filter:/\.css$/},args=>({path:path.resolve(args.resolveDir,args.path),namespace:'css-fixture'}))
   builder.onLoad({filter:/.*/,namespace:'css-fixture'},()=>({loader:'js',contents:'export default new Proxy({}, {get:(_,name)=>String(name)})'}))
   builder.onResolve({filter:/^@\//},args=>{const base=path.join(root,args.path.slice(2));const resolved=['','.js','.jsx','.mjs','.json'].map(extension=>base+extension).find(file=>fs.existsSync(file)&&fs.statSync(file).isFile());return resolved?{path:resolved}:{errors:[{text:`Unresolved alias: ${args.path}`}]}})
@@ -36,11 +41,11 @@ for(const lang of ['de','en','fa']){
     const record={route:route.route,lang,entry:route.entry,baselineRenderer:route.renderer}
     try{
       const Page=pages[`Page${index}`]
-      const element=Page.constructor.name==='AsyncFunction'?await Page({}):React.createElement(Page)
+      const element=Page.constructor.name==='AsyncFunction'?await Page({params:Promise.resolve({lektion:route.route.split('/').pop()})}):React.createElement(Page)
       const html=renderToString(element)
       fs.writeFileSync(path.join(target,`${index}-${lang}.html`),html)
       const headings=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)]
-      const sections=[...html.matchAll(/<section\b([^>]*\bid="[^"]+"[^>]*)>/g)].filter(match=>/\bclass="[^"]*\bsection\b/.test(match[1]))
+      const sections=[...html.matchAll(/<section\b([^>]*\bid="[^"]+"[^>]*)>/g)].filter(match=>match[1].includes('data-lesson-chapter='))
       const summary=sections.filter(match=>/\btakeHomeSection\b/.test(match[1]))
       const last=sections.at(-1)
       record.title=headings[0]?clean(headings[0][1]):null
@@ -58,8 +63,11 @@ for(const lang of ['de','en','fa']){
       const panel=summaryHtml.match(/<div\b[^>]*class="[^"]*\bsectionBody\b[^"]*"[^>]*>([\s\S]*)<\/div>/)?.[1]||''
       record.summaryHasText=clean(panel).length>30
       record.renderedLang=html.match(/<main[^>]*\blang="([^"]+)"/)?.[1]||lang
-      record.summaryTitle=record.renderedLang==='fa'?/پیام نهایی|نکات کلیدی/.test(summaryHtml):/Take Home Message/i.test(summaryHtml)
+      record.summaryTitle=/Take Home Message/i.test(summaryHtml)
       const failures=[]
+      if(!html.includes('class="signature"') || !html.includes('class="integratedPath"')) failures.push('missing shared header or learning path')
+      if((html.match(/class="chapterLink"/g)||[]).length!==sections.length-1) failures.push('chapter menu does not match lesson')
+      if(sections.filter(match=>!/\bhidden=/.test(match[1])).length!==1) failures.push('expected one visible chapter on entry')
       if(record.h1Count!==1)failures.push('expected one h1')
       if(!record.sharedHero)failures.push('missing maintained topic hero')
       if(record.hasNotice)failures.push('in-progress notice remains')

@@ -701,7 +701,7 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 }
 
 .page.atlas .actions svg { color:var(--atlas-metal,#e4cfab); }
-.page.atlas[data-lesson-shell^="/mamma/"] .semanticHero img { transform: none; }
+.page.atlas .semanticHero img { transform: none; }
 @media(max-width: 480px) {
   .page.atlas .actions :is(button,a) { gap: 5px; padding-inline: 6px; font-size: 12px; }
   .page.atlas .actions > :first-child { padding-inline-start: 0; }
@@ -721,4 +721,14 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   main.page[data-lesson-progress-managed] .progressBar .continueButton { background: var(--metal-button); color: white; }
   main.page[data-lesson-progress-managed]:not(.atlas) .actions .primaryAction { background: var(--metal-button); color: white; }
   main.page[data-lesson-progress-managed]:not(.atlas) .actions :is(.secondaryAction,.takeHomeJump) { background: var(--atlas-paper); color: var(--lesson-accent-strong); }
+}
+
+.page.atlas .section[hidden] { display: none !important; }
+.page.atlas :is(.lessonColumn,.presentationSources) > details {
+  background: var(--paper);
+  color: var(--body);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 20px;
+  overflow-wrap: anywhere;
 }

@@ -1,30 +1,18 @@
 'use client';
 
-import LessonSurface from '@/components/lesson-template/LessonSurface'
-import { useEffect, useState } from 'react';
-import BookView from '@/components/book-view/BookView';
-import BookCheckpoint from '@/components/book-view/BookCheckpoint';
-import { LessonViewProvider, LessonViewToggle, useLessonView } from '@/components/book-view/BookViewContext';
-import { BOOK_VIEW_PILOTS, questionIdsForSection } from '@/components/book-view/pilots';
+import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import { CAA_QUESTIONS } from '@/data/caaStudyBank';
-import { useLessonSectionScroll } from '@/hooks/useLessonSectionScroll';
 import CAACaseGallery from '@/components/CAACaseGallery';
 import LessonTakeHome from '@/components/LessonTakeHome';
 import { VesselExplorer, MarkerAtlas, WhiteMatterMarkers, BostonCountingGuide, BostonCategories } from '@/components/CAALearningTools';
 import { AssociationExplorer, BackgroundExplorer, ClinicalExplorer, DifferentialComparison } from '@/components/CAAContentExplorers';
-import { CAA_INTERACTION_COPY } from '@/data/caaInteractions';
 import Link from 'next/link';
-import LessonHero from '@/components/LessonHero';
 import { TeachingGroup, TeachingGroups } from '@/components/lesson-template/InteractiveTeachingGroups';
 import { useLanguage } from '@/providers/LanguageProvider';
-import { useLessonReadStatus } from '@/hooks/useLessonReadStatus';
-import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress';
-import { useLehrModeActive } from '@/hooks/useLehrModeActive';
 import { migrateCAAProgress } from '@/lib/caaProgress.mjs';
-import { CAA_CHAPTERS, CAA_TRACKED_IDS, CAA_COPY as COPY, CAA_SOURCES } from '@/data/caaLesson';
+import { CAA_CHAPTERS, CAA_COPY as COPY, CAA_SOURCES } from '@/data/caaLesson';
 import reference from '@/components/LessonTemplate.module.css';
 import styles from './page.module.css';
-const summaryLabel = lang => lang === "fa" ? "پیام نهایی" : "Take Home Message"
 const pick = (value, lang) => typeof value === 'string' ? value : value[lang] || value.de;
 const L = (de, en, fa) => ({
   de,
@@ -40,7 +28,6 @@ const ALIASES = {
   befund: 'differenzial',
   'take-home': 'takehome'
 };
-const resolveChapter = hash => CAA_CHAPTERS.some(s => s.id === hash) ? hash : ALIASES[hash];
 const bostonHref = lang => `/rechner/boston-v2?lang=${lang}`;
 function Icon({
   name
@@ -151,107 +138,27 @@ function ChapterContent({ id, lang }) {
   </>;
   return <LessonTakeHome points={COPY.takehome} lang={lang} idPrefix="caa-take-home" />;
 }
+
 export default function CAAPage() {
-  return <LessonViewProvider lessonId="caa" enabled={BOOK_VIEW_PILOTS.has('caa')}><CAALesson /></LessonViewProvider>;
-}
-function CAALesson() {
-  const view = useLessonView();
-  const book = view?.mode === 'book';
-  const {
-    lang
-  } = useLanguage();
-  const c = value => pick(value, lang);
-  const {
-    isRead,
-    toggleRead,
-    authError
-  } = useLessonReadStatus('caa');
-  const [readSections, setReadSections] = usePersistedSectionProgress('caa', CAA_TRACKED_IDS, isRead, migrateCAAProgress);
-  const [openId, setOpenId] = useState('grundlagen');
-  const [summaryOpen, setSummaryOpen] = useState(false);
-  const lehrMode = useLehrModeActive();
-  const scrollToSection = useLessonSectionScroll();
-  const summary = CAA_CHAPTERS.find(section => section.emphasis);
-  const isSectionOpen = section => book || lehrMode || (section.emphasis ? summaryOpen : openId === section.id);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { lang } = useLanguage()
   const withLang = href => lang === 'de' ? href : `${href}${href.includes('?') ? '&' : '?'}lang=${lang}`;
-  const replaceHash = id => {
-    const url = new URL(window.location.href);
-    url.hash = id || '';
-    window.history.replaceState(null, '', url);
-  };
-  useEffect(() => {
-    const syncHash = () => {
-      const id = resolveChapter(window.location.hash.slice(1));
-      if (id === 'takehome') setSummaryOpen(true);
-      else if (id) setOpenId(id);
-      else if (!view.anchor.current) setOpenId('grundlagen');
-      if (id) {
-        const target = window.location.hash === '#boston' ? 'caa-boston-heading' : id;
-        if (book) requestAnimationFrame(() => view.navigate(target));
-        else scrollToSection(target);
-      }
-    };
-    syncHash();
-    window.addEventListener('hashchange', syncHash);
-    window.addEventListener('popstate', syncHash);
-    return () => {
-      window.removeEventListener('hashchange', syncHash);
-      window.removeEventListener('popstate', syncHash);
-    };
-  }, [scrollToSection, book, view?.navigate]);
-  useEffect(() => {
-    const restore = event => {
-      const id = event.target.closest('[data-book-section]')?.id;
-      if (!id) return;
-      if (id === 'takehome') setSummaryOpen(true);
-      else setOpenId(id);
-      scrollToSection(id);
-    };
-    document.addEventListener('book:restore', restore);
-    return () => document.removeEventListener('book:restore', restore);
-  }, [scrollToSection]);
-  const selectSection = id => {
-    setMobileOpen(false);
-    if (id === 'takehome') {
-      setSummaryOpen(true);
-    } else {
-      if (!CAA_TRACKED_IDS.includes(id)) return;
-      setOpenId(id);
-    }
-    replaceHash(id);
-    if (book) view.navigate(id);
-    else scrollToSection(id);
-  };
-  const toggleSummary = () => {
-    if (book) { view.navigate('takehome'); return; }
-    const next = !summaryOpen;
-    setSummaryOpen(next);
-    replaceHash(next ? 'takehome' : openId);
-    if (next) scrollToSection('takehome');
-  };
-  const toggleSectionRead = id => {
-    if (isRead) toggleRead();
-    setReadSections(previous => {
-      const next = new Set(previous);
-      if (next.has(id)) next.delete(id);else next.add(id);
-      return next;
-    });
-  };
-  const toggleLessonRead = () => {
-    if (toggleRead()) setReadSections(isRead ? new Set() : new Set(CAA_TRACKED_IDS));
-  };
-  const activeIndex = Math.max(0, CAA_TRACKED_IDS.indexOf(openId));
-  const navItems = () => <>{CAA_CHAPTERS.filter(s => !s.emphasis).map(section => <button type="button" key={section.id} className={openId === section.id ? reference.activeSideItem : ''} aria-current={openId === section.id ? 'location' : undefined} onClick={() => selectSection(section.id)}><span className={reference.sideIcon}><Icon name={section.icon} /></span><strong>{(section.emphasis || section.id === "takehome" ? summaryLabel(lang) : c(section.title))}{readSections.has(section.id) ? <span className={styles.readTick} aria-label={c(COPY.marked)}> ✓</span> : null}</strong></button>)}<Link className={styles.pathCalculatorLink} href={bostonHref(lang)}><span className={reference.sideIcon}><Icon name="chart" /></span><strong>{c(L('Boston-Rechner', 'Boston calculator', 'محاسبه‌گر Boston'))}</strong></Link></>;
-  return <LessonSurface className={`${reference.page} ${styles.page}`} data-lesson-section-divider="true" data-lesson-progress-managed="true" data-disable-lesson-explorer="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
-    <header className={reference.header}><div className={reference.topline}><nav className={reference.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/gehirn')}>{c(L('Kopf', 'Head', 'سر'))}</Link><span>/</span><strong>CAA</strong></nav><span className={reference.author}>Dr. Zia</span></div>
-      <LessonHero title={c(COPY.title)} imageSrc="/educational/caa-hero-schematic.webp" imageAlt={c(L('Schema der CAA: oberflächliche Gefäße, lobäre Mikroblutungen und Amyloid in der Gefäßwand', 'CAA schematic: superficial vessels, lobar microbleeds and amyloid in the vessel wall', 'شماتیک CAA: عروق سطحی، میکروخونریزی‌های لوبار و رسوب آمیلوئید در دیواره رگ'))} lang={lang} />
-    <div className={reference.actions}><button type="button" className={reference.takeHomeJump} onClick={() => selectSection('takehome')}><Icon name="spark" />{summaryLabel(lang)}<span aria-hidden="true">↓</span></button>{view.enabled ? <LessonViewToggle lang={lang} variant="action" /> : null}<Link className={reference.primaryAction} href={withLang(`/ueben/quiz?fach=gehirn&n=18&themen=caa&from=${encodeURIComponent(withLang(PATH))}`)}><Icon name="quiz" />{c(COPY.mcq)}<span aria-hidden="true">→</span></Link><Link className={reference.secondaryAction} href={withLang(`/flashcards/caa?mode=practice&from=${encodeURIComponent(withLang(PATH))}`)}><Icon name="flashcards" />{c(COPY.flashcards)}</Link><Link className={reference.secondaryAction} href={withLang('/faelle/pruefung?fach=gehirn&themen=caa&n=3')}>{c(L('3 Fallprüfungen', '3 case exams', '۳ آزمون کیس'))}</Link></div>
-    <div className={reference.progressBar}><div className={reference.progressTrack} role="progressbar" aria-label={c(COPY.path)} aria-valuemin={0} aria-valuemax={CAA_TRACKED_IDS.length} aria-valuenow={readSections.size}><i style={{
-            width: `${readSections.size / CAA_TRACKED_IDS.length * 100}%`
-          }} /></div><span>{readSections.size} / {CAA_TRACKED_IDS.length} {c(COPY.read)}</span><div className={reference.progressActions}><button type="button" className={`${reference.lessonCompleteButton} ${isRead ? reference.lessonCompleteButtonDone : ''}`} onClick={toggleLessonRead} aria-pressed={isRead}><Icon name="check" />{c(isRead ? COPY.fullMarked : COPY.fullMark)}</button><button type="button" className={reference.continueButton} onClick={() => selectSection(CAA_TRACKED_IDS[activeIndex + 1])} disabled={activeIndex === CAA_TRACKED_IDS.length - 1}>{c(COPY.continue)}<Icon name="arrow" /></button></div></div>
-    {authError ? <p className={styles.auth} role="status">{c(COPY.auth)} <Link href={withLang('/sign-in')}>{c(COPY.login)}</Link></p> : null}</header>
-    <div className={`${reference.layout} ${book ? styles.bookLayout : ''}`}><aside className={reference.sidebar}><h2 className={reference.learningPathHeading}>{c(COPY.path)}</h2><nav aria-label={c(COPY.path)}>{navItems()}</nav></aside><article className={reference.lesson}><BookView title={c(COPY.title)} sections={CAA_CHAPTERS.map(section => ({ id: section.id, title: section.emphasis ? summaryLabel(lang) : c(section.title) }))} lang={lang}>{CAA_CHAPTERS.map(section => <section key={section.id} id={section.id} data-book-section className={`${reference.section} ${isSectionOpen(section) ? reference.sectionOpen : ''} ${section.emphasis ? reference.takeHomeSection : ''}`}><h2 className={styles.chapterHeading}><button type="button" className={reference.sectionHeader} aria-expanded={isSectionOpen(section)} aria-controls={`${section.id}-panel`} onClick={() => section.emphasis ? toggleSummary() : selectSection(section.id)}><span className={reference.sectionIcon}><Icon name={section.icon} /></span><span><strong>{(section.emphasis || section.id === "takehome" ? summaryLabel(lang) : c(section.title))}</strong></span><span className={reference.toggle} aria-hidden="true">{isSectionOpen(section) ? '−' : '+'}</span></button></h2><div id={`${section.id}-panel`} className={reference.sectionBody} data-book-body hidden={!isSectionOpen(section)}><ChapterContent id={section.id} lang={lang} />{!book && !section.emphasis ? <button type="button" className={`${reference.readButton} ${readSections.has(section.id) ? reference.readButtonDone : ''}`} aria-pressed={readSections.has(section.id)} onClick={() => toggleSectionRead(section.id)}><Icon name="check" />{c(readSections.has(section.id) ? COPY.marked : COPY.mark)}</button> : null}</div><BookCheckpoint questions={CAA_QUESTIONS[lang] || CAA_QUESTIONS.de} questionIds={questionIdsForSection('caa', section.id, lang)} lang={lang} /></section>)}<details className={styles.sources}><summary>{c(COPY.sources)}</summary>{CAA_SOURCES.map(source => <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>)}</details></BookView></article></div>
-    <div className={styles.mobilePath} hidden={book}><button type="button" className={styles.mobileTrigger} aria-expanded={mobileOpen} aria-controls="caa-mobile-path" onClick={() => setMobileOpen(value => !value)}><Icon name="brain" /><strong>{c(COPY.path)}</strong><span>{readSections.size} / {CAA_TRACKED_IDS.length}</span></button><nav id="caa-mobile-path" className={`${reference.sidebar} ${styles.mobilePanel}`} aria-label={c(COPY.path)} hidden={!mobileOpen}><h2 className={reference.learningPathHeading}>{c(COPY.path)}</h2>{navItems()}<button type="button" onClick={() => selectSection('takehome')}><span className={reference.sideIcon}><Icon name="spark" /></span><strong>{summaryLabel(lang)}</strong></button></nav></div>
-  </LessonSurface>;
+  const c = value => pick(value, lang)
+  return <ChapterLesson
+    lessonId="caa" lang={lang} className={styles.page}
+    title={c(COPY.title)} heroImageSrc="/educational/caa-hero-schematic.webp" heroImageAlt={c(L('Schema der CAA: oberflächliche Gefäße, lobäre Mikroblutungen und Amyloid in der Gefäßwand', 'CAA schematic: superficial vessels, lobar microbleeds and amyloid in the vessel wall', 'شماتیک CAA: عروق سطحی، میکروخونریزی‌های لوبار و رسوب آمیلوئید در دیواره رگ'))}
+    subject={c(L('Kopf', 'Head', 'سر'))} subjectHref={withLang('/lernen/gehirn')}
+    actions={{
+      mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=gehirn&n=18&themen=caa&from=${encodeURIComponent(withLang(PATH))}`) },
+      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/caa?mode=practice&from=${encodeURIComponent(withLang(PATH))}`) }
+    }}
+    hashAliases={ALIASES} migrateProgress={migrateCAAProgress}
+    presentationQuestions={CAA_QUESTIONS[lang] || CAA_QUESTIONS.de}
+    learningPathLinks={[
+      { href: bostonHref(lang), label: c(L('Boston-Rechner', 'Boston calculator', 'محاسبه‌گر Boston')), icon: 'chart' },
+      { href: withLang('/faelle/pruefung?fach=gehirn&themen=caa&n=3'), label: c(L('3 Fallprüfungen', '3 case exams', '۳ آزمون کیس')), icon: 'case' },
+    ]}
+    chapters={CAA_CHAPTERS} renderIcon={name => <Icon name={name} />}
+    renderChapter={chapter => <ChapterContent id={chapter.id} lang={lang} />}
+    sources={<details className={styles.sources}><summary>{c(COPY.sources)}</summary>{CAA_SOURCES.map(source => <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>)}</details>}
+  />
 }
