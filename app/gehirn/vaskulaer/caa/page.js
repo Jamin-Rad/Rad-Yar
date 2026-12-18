@@ -1,5 +1,6 @@
 'use client'
 
+import { CAATermList } from '@/components/CAAPoints'
 import CAAFoundations, { Icon, Note, Paragraphs } from './CAAFoundations'
 
 import Image from 'next/image'
@@ -40,6 +41,15 @@ function TeachingList({ items, lang }) {
     <dd><Paragraphs values={item.paragraphs} lang={lang} /></dd>
   </div>)}</dl>;
 }
+function Comparison({ items, lang }) {
+  return <div className={styles.balance}>
+    {items.map(({ title, facts }) => <section key={title.de}>
+      <h4>{pick(title, lang)}</h4>
+      <CAATermList items={facts} lang={lang} />
+    </section>)}
+  </div>
+}
+
 function CTAtlas({ lang }) {
   const [selected, setSelected] = useState(0)
   const tabs = [
@@ -101,7 +111,7 @@ function ChapterContent({ id, lang }) {
           <TeachingList items={COPY.sequences} lang={lang} />
         </section>
         <MarkerAtlas copy={COPY} lang={lang} headingLevel="h4" headingClassName={styles.diagnosticHeading} />
-        <div className={styles.timing}><TeachingList items={COPY.surfaceTiming} lang={lang} /></div>
+        <Comparison items={COPY.surfaceTiming} lang={lang} />
         <section className={styles.sequenceOverview} aria-labelledby="caa-wm-heading">
           <h4 id="caa-wm-heading" className={styles.diagnosticHeading}>{c(COPY.wmTitle)}</h4>
           <WhiteMatterMarkers items={COPY.wm} lang={lang} title={COPY.wmTitle} />
@@ -141,12 +151,9 @@ function ChapterContent({ id, lang }) {
         <ClinicalExplorer title={COPY.otherClinicalTitle} items={COPY.otherClinical} kind="other" lang={lang} showTitle={false} />
       </TeachingGroup>
       <TeachingGroup id="caa-anticoagulation" title={c(COPY.anticoagTitle)}>
-        <div className={styles.balance}>
-          {COPY.anticoag.map((paragraph, i) => <section key={i}>
-            <h4>{c(i === 0 ? L('Blutungsrisiko', 'Bleeding risk', 'خطر خونریزی') : L('Therapieentscheidung', 'Treatment decision', 'تصمیم‌گیری درمانی'))}</h4>
-            <p>{c(paragraph)}</p>
-          </section>)}
-        </div>
+        <Paragraphs values={[COPY.anticoagIntro]} lang={lang} />
+        <Comparison items={COPY.anticoag} lang={lang} />
+        <Note lang={lang}><Paragraphs values={[COPY.anticoagKey]} lang={lang} /></Note>
       </TeachingGroup>
     </TeachingGroups>
   </>;

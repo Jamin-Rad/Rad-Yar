@@ -54,13 +54,63 @@ export const CAA_COPY = {
     [L('Kortikale superfizielle Siderose', 'Cortical superficial siderosis', 'سیدروز سطحی قشری'), [L('Entlang der kortikalen Sulci.', 'Along the cortical sulci.', 'در امتداد Sulci قشری.'), 'SWI / T2*-GRE'], [L('Kurvilineares Hämosiderin als Residuum früherer oberflächlicher Blutungen.', 'Curvilinear haemosiderin as residue of previous superficial bleeding.', 'هموسیدرین خطی یا منحنی به‌عنوان اثر خونریزی سطحی قبلی.'), L('Charakteristischer CAA-Marker; mit TFNE und erhöhtem Blutungsrisiko assoziiert.', 'A characteristic CAA marker associated with TFNE and increased bleeding risk.', 'نشانگر شاخص CAA، مرتبط با TFNE و افزایش خطر خونریزی.')]],
   ],
   anticoagTitle: L('CAA und Antikoagulation', 'CAA and anticoagulation', 'CAA و درمان ضدانعقادی'),
+  anticoagIntro: L(
+    'Bei CAA macht β-Amyloid die Wände kleiner Hirngefäße brüchig. Eine Antikoagulation erhöht das Risiko einer Hirnblutung zusätzlich.',
+    'In CAA, β-amyloid weakens the walls of small cerebral vessels. Anticoagulation further increases the risk of intracerebral haemorrhage.',
+    'در CAA رسوب بتاآمیلوئید دیوارهٔ عروق کوچک مغز را شکننده می‌کند. درمان ضدانعقادی خطر خونریزی مغزی را در این بیماران بیشتر می‌کند.'
+  ),
   anticoag: [
-    L('Bei Vorhofflimmern schützt eine Antikoagulation vor embolischen Infarkten. Nach lobärer ICH, besonders bei ausgedehnter cSS, kann das Risiko einer erneuten Hirnblutung hoch sein. Im Befund Vorblutungen, Zahl und Verteilung der CMB sowie Ausdehnung der cSS benennen.', 'In atrial fibrillation, anticoagulation prevents embolic stroke. After lobar ICH, particularly with extensive cSS, recurrent haemorrhage risk may be high. Report prior haemorrhages, CMB number and distribution, and cSS extent.', 'در فیبریلاسیون دهلیزی، درمان ضدانعقادی خطر سکتهٔ آمبولیک را کاهش می‌دهد. پس از ICH لوبار، به‌ویژه در حضور cSS گسترده، خطر خونریزی مجدد می‌تواند بالا باشد. خونریزی‌های قبلی، تعداد و توزیع CMB و وسعت cSS را گزارش کنید.'),
-    L('Die Boston-Kategorie allein entscheidet nicht über Beginn oder Absetzen. Neurologie und Kardiologie wägen Indikation, Embolierisiko, Blutungsanamnese und Blutdruckkontrolle gemeinsam ab. Eine mechanische Herzklappe hat dabei anderes Gewicht als Vorhofflimmern.', 'Boston classification alone does not determine whether to start or stop treatment. Neurology and cardiology weigh the indication, embolic risk, bleeding history and blood pressure control. A mechanical heart valve carries different implications from atrial fibrillation.', 'طبقه‌بندی Boston به‌تنهایی مبنای شروع یا قطع دارو نیست. نورولوژی و قلب باید اندیکاسیون، خطر آمبولی، سابقهٔ خونریزی و کنترل فشار خون را با هم بسنجند. اهمیت درمان در دریچهٔ مکانیکی قلب و فیبریلاسیون دهلیزی متفاوت است.'),
+    { title: L('Worauf in der MRT achten?', 'What to look for on MRI', 'در MRI به چه نکاتی توجه کنیم؟'), facts: [
+      { label: L('Frühere lobäre Blutung', 'Prior lobar haemorrhage', 'خونریزی لوبار قبلی'), text: L(
+        'Nach einer CAA-bedingten Hirnblutung besteht ein erhöhtes Risiko für eine weitere Blutung. Alte Hämatomhöhlen mit ihrer Lage beschreiben.',
+        'After a CAA-related intracerebral haemorrhage, the risk of another bleed is increased. Describe any old haematoma cavities and their location.',
+        'پس از خونریزی مغزی ناشی از CAA، خطر خونریزی مجدد بالاست. محل حفره‌های به‌جامانده از هماتوم‌های قبلی را در گزارش ذکر کنید.'
+      ) },
+      { label: L('Kortikale superfizielle Siderose (cSS)', 'Cortical superficial siderosis (cSS)', 'سیدروز سطحی قشری (cSS)'), text: L(
+        'Dunkle Säume entlang der Sulci in SWI oder T2* zeigen frühere oberflächliche Blutungen an. Besonders eine ausgedehnte cSS spricht für ein hohes Rezidivrisiko.',
+        'Dark rims along the sulci on SWI or T2* indicate prior surface bleeding. Extensive cSS is a particularly important marker of high recurrence risk.',
+        'حاشیه‌های تیره در امتداد شیارها در SWI یا T2* نشانهٔ خونریزی سطحی قبلی‌اند. به‌ویژه cSS گسترده از نشانگرهای مهم خطر بالای خونریزی مجدد است.'
+      ) },
+      { label: L('Mikroblutungen (CMB)', 'Microbleeds (CMBs)', 'میکروخونریزی‌ها (CMB)'), text: L(
+        'Anzahl und Verteilung angeben. Liegen alle Herde lobär oder finden sich auch tiefe Herde, etwa im Thalamus?',
+        'Report the number and distribution. Are all foci lobar, or are there also deep foci, for example in the thalamus?',
+        'تعداد و توزیع کانون‌ها را بنویسید. آیا همه لوبارند یا در ساختارهای عمقی مانند تالاموس هم کانونی دیده می‌شود؟'
+      ) },
+    ] },
+    { title: L('Beispiel aus der Praxis', 'Clinical example', 'مثال بالینی'), facts: [
+      { label: L('Ausgangslage', 'Presentation', 'شرح حال'), text: L(
+        'Eine 78-jährige Patientin mit Vorhofflimmern hatte eine spontane parietale Hirnblutung. Soll sie wieder eine Antikoagulation erhalten?',
+        'A 78-year-old woman with atrial fibrillation had a spontaneous parietal haemorrhage. Should she resume anticoagulation?',
+        'خانم ۷۸ ساله‌ای با فیبریلاسیون دهلیزی سابقهٔ خونریزی خودبه‌خودی در لوب پاریتال دارد. آیا باید درمان ضدانعقادی را از سر بگیرد؟'
+      ) },
+      { label: L('Was die MRT ändert', 'How MRI informs the decision', 'تأثیر MRI بر تصمیم'), text: L(
+        'Die SWI zeigt zusätzlich eine ausgedehnte cSS und zahlreiche strikt lobäre CMB. Damit wiegt das Risiko einer erneuten Hirnblutung in der Abwägung besonders schwer.',
+        'SWI also shows extensive cSS and numerous strictly lobar microbleeds. These findings give the risk of recurrent brain haemorrhage particular weight in the decision.',
+        'در SWI علاوه بر آثار خونریزی قبلی، cSS گسترده و میکروخونریزی‌های متعدد صرفاً لوبار دیده می‌شود. با این یافته‌ها خطر خونریزی مجدد در تصمیم‌گیری وزن بیشتری پیدا می‌کند.'
+      ) },
+      { label: L('Nutzen und Risiko abwägen', 'Weighing benefit and risk', 'سنجش سود و خطر درمان'), text: L(
+        'Ohne Antikoagulation steigt ihr Risiko für einen embolischen Schlaganfall. Beide Risiken und die Blutdruckkontrolle fließen in die gemeinsame Entscheidung der Patientin mit Neurologie und Kardiologie ein.',
+        'Without anticoagulation, her risk of embolic stroke is higher. The patient and her neurology and cardiology teams weigh both risks and consider her blood pressure control.',
+        'بدون درمان ضدانعقادی، خطر سکتهٔ آمبولیک در این بیمار بیشتر است. بیمار و متخصصان مغز و اعصاب و قلب با توجه به هر دو خطر و وضعیت کنترل فشار خون تصمیم می‌گیرند.'
+      ) },
+    ] },
   ],
+  anticoagKey: L(
+    'Die Boston-Kriterien beschreiben, wie wahrscheinlich eine CAA ist. Für die Therapieentscheidung sind die konkreten Blutungszeichen und der Grund für die Antikoagulation entscheidend.',
+    'The Boston criteria estimate the likelihood of CAA. Treatment decisions depend on the specific bleeding markers and the indication for anticoagulation.',
+    'معیارهای بوستون احتمال CAA را مشخص می‌کنند. برای تصمیم دربارهٔ درمان ضدانعقادی باید یافته‌های خونریزی‌دهندهٔ همین بیمار و علت تجویز دارو را در نظر گرفت.'
+  ),
   surfaceTiming: [
-    { title: L('Akute cSAH', 'Acute cSAH', 'cSAH حاد'), paragraphs: [L('Frisches Blut im Sulcus ist auf FLAIR oft hell. Sehr früh können FLAIR und besonders SWI noch unauffällig sein. Eine sulkale FLAIR-Hyperintensität allein ist unspezifisch. Mit Nativ-CT und Klinik abgleichen.', 'Fresh sulcal blood is often bright on FLAIR. Very early FLAIR and especially SWI may still be normal. Sulcal FLAIR hyperintensity alone is nonspecific. Correlate with non-contrast CT and presentation.', 'خون تازه در شیار اغلب در FLAIR روشن است. در ساعات نخست FLAIR و به‌ویژه SWI ممکن است طبیعی باشند. پرسیگنالی شیار در FLAIR اختصاصی نیست و باید با CT بدون کنتراست و علائم تطبیق داده شود.')] },
-    { title: L('Chronische cSS', 'Chronic cSS', 'cSS مزمن'), paragraphs: [L('Das akute FLAIR-Signal klingt ab. Hämosiderin zeichnet die Sulcuswände als dunklen, geschwungenen Saum mit Blooming in SWI/T2* nach. Voraufnahmen helfen, eine neue Blutung von altem Residuum zu trennen.', 'The acute FLAIR signal subsides. Haemosiderin outlines sulcal walls as a dark curved rim with blooming on SWI/T2*. Compare prior scans to distinguish new bleeding from residue.', 'سیگنال حاد FLAIR فروکش می‌کند. هموسیدرین در SWI/T2* به شکل حاشیهٔ تیره و منحنی با اثر blooming در امتداد دیوارهٔ شیار می‌ماند. برای افتراق خون تازه از اثر قدیمی، تصاویر قبلی را مقایسه کنید.')] },
+    { title: L('Akute cSAH', 'Acute cSAH', 'cSAH حاد'), facts: [
+      { label: 'FLAIR', text: L('Frisches Blut im Sulcus ist auf FLAIR oft hell.', 'Fresh sulcal blood is often bright on FLAIR.', 'خون تازه در شیار اغلب در FLAIR روشن است.') },
+      { label: 'SWI', text: L('Sehr früh können FLAIR und besonders SWI noch unauffällig sein.', 'Very early FLAIR and especially SWI may still be normal.', 'در ساعات نخست FLAIR و به‌ویژه SWI ممکن است طبیعی باشند.') },
+      { label: L('Abgleich', 'Correlation', 'تطبیق با سایر یافته‌ها'), text: L('Eine sulkale FLAIR-Hyperintensität allein ist unspezifisch. Mit Nativ-CT und Klinik abgleichen.', 'Sulcal FLAIR hyperintensity alone is nonspecific. Correlate with non-contrast CT and presentation.', 'پرسیگنالی شیار در FLAIR اختصاصی نیست و باید با CT بدون کنتراست و علائم تطبیق داده شود.') },
+    ] },
+    { title: L('Chronische cSS', 'Chronic cSS', 'cSS مزمن'), facts: [
+      { label: 'FLAIR', text: L('Das akute FLAIR-Signal klingt ab.', 'The acute FLAIR signal subsides.', 'سیگنال حاد FLAIR فروکش می‌کند.') },
+      { label: 'SWI / T2*', text: L('Hämosiderin zeichnet die Sulcuswände als dunklen, geschwungenen Saum mit Blooming in SWI/T2* nach.', 'Haemosiderin outlines sulcal walls as a dark curved rim with blooming on SWI/T2*.', 'هموسیدرین در SWI/T2* به شکل حاشیهٔ تیره و منحنی با اثر blooming در امتداد دیوارهٔ شیار می‌ماند.') },
+      { label: L('Verlauf', 'Prior imaging', 'مقایسه با تصاویر قبلی'), text: L('Voraufnahmen helfen, eine neue Blutung von altem Residuum zu trennen.', 'Compare prior scans to distinguish new bleeding from residue.', 'برای افتراق خون تازه از اثر قدیمی، تصاویر قبلی را مقایسه کنید.') },
+    ] },
   ],
   mimicTitle: L('Was imitiert eine Mikroblutung?', 'What mimics a microbleed?', 'چه یافته‌هایی شبیه میکروخونریزی هستند؟'),
   mimics: [
@@ -208,6 +258,8 @@ export const CAA_COPY = {
 
 // Sources for the reading lesson; individual claims are mapped in docs/caa-content-review.md.
 export const CAA_SOURCES = [
+  { href: 'https://pubmed.ncbi.nlm.nih.gov/40023176/', label: 'PRESTIGE-AF · Anticoagulation after intracerebral haemorrhage in atrial fibrillation, 2025' },
+  { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12591839/', label: 'PRESTIGE-AF · Neuroimaging markers and recurrent stroke, 2025' },
   { href: 'https://doi.org/10.1016/S1474-4422(18)30006-1', label: 'Rodrigues et al. · Edinburgh CT and genetic diagnostic criteria, 2018' },
   { href: 'https://pubmed.ncbi.nlm.nih.gov/35314501/', label: 'Simplified Edinburgh CT Criteria · External validation, 2022' },
   { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9097498/', label: 'Kozberg et al. · A practical approach to the management of cerebral amyloid angiopathy' },

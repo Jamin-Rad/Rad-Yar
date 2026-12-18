@@ -123,26 +123,24 @@
 .foundations .foundationBody { display: grid; gap: 20px; }
 .foundations .foundationBody > * { min-width: 0; margin-block: 0; }
 .foundations .foundationBody > [data-learning-tool] { margin: 0; }
-.ariaNote { display: flex; align-items: baseline; gap: 14px; color: var(--body); font-size: 15px; line-height: 1.8; }
-.ariaNote bdi { color: var(--lesson-accent-strong); font-size: 13px; font-weight: 800; letter-spacing: .06em; }
 
 .page .ctAtlas [role='tablist'] { grid-template-columns: 1fr 1fr 1.35fr; }
 .ctExample { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(20px,3vw,46px); margin: 20px 0 0; }
 .ctExample[hidden] { display: none; }
 .film { display: grid; place-items: center; aspect-ratio: 1.42; min-width: 0; background: #000; border-radius: 12px; overflow: hidden; }
 .film img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.ctExample p, .balance p, .levels dd { margin: 0; line-height: 1.8; color: var(--body); font-size: 15px; }
+.ctExample p, .levels dd { margin: 0; line-height: 1.8; color: var(--body); font-size: 15px; }
 .ctExample small { display: block; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px; line-height: 1.7; font-size: 12px; }
 .ctExample a { color: var(--lesson-accent-strong); text-underline-offset: 3px; }
 
-.levels, .balance, .timing .teachingList {
+.levels, .balance {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
   gap: 16px;
   margin: 20px 0 0;
 }
 .levels { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 22px; }
-.levels > div, .balance > section, .timing .teachingList > div {
+.levels > div, .balance > section {
   padding: 20px;
   border: 1px solid var(--line);
   background: var(--paper);
@@ -156,7 +154,7 @@
 .levels dd { font-size: 14px; }
 .mimics { margin-block-start: 20px; }
 .mimics .teachingList > div { display: grid; grid-template-columns: minmax(180px, 25%) minmax(0,1fr); gap: 22px; }
-.mimics dt, .timing dt { color: var(--lesson-accent-strong); }
+.mimics dt { color: var(--lesson-accent-strong); }
 .mimics dt { margin: 0; }
 .page [data-case-gallery] [role=tab][aria-selected=true],
 .page [data-learning-tool] [role=tablist]:not([aria-orientation=vertical]) button[aria-selected=true],
@@ -171,13 +169,12 @@
   .levels dd { padding-inline-start: 48px; }
 }
 @media (max-width: 720px) {
-  .ctExample, .balance, .timing .teachingList { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .ctExample, .balance { grid-template-columns: minmax(0,1fr); gap: 14px; }
   .page .ctAtlas [role=tablist] { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .ctAtlas button:last-child { grid-column: 1 / -1; }
   .ctExample small { margin-top: 14px; }
-  .ariaNote { display: grid; gap: 4px; }
   .page [data-lesson-print-teaching-group], .foundations [data-lesson-print-teaching-group] { padding: 16px; }
-  .balance > section, .timing .teachingList > div { padding: 15px; }
+  .balance > section { padding: 15px; }
   .foundations .foundationBody { gap: 16px; }
   .page .diagnosticBody, .foundationBody { margin-block-start: 16px; }
 }
@@ -195,5 +192,17 @@
   }
   .page [data-lesson-print-teaching-group] > [data-learning-tool]:last-child { margin-bottom: 0; }
   .page .sequenceOverview { margin-block: 18px; padding: 16px 0 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
-  .page .timing .teachingList > div, .page .balance > section { padding: 14px; }
+}
+
+/* Keep corresponding findings level when one translation wraps more often. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 721px) {
+    .balance { row-gap: 0; }
+    .balance > section, .balance > section > dl {
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+    .balance > section { grid-row: span 4; }
+    .balance > section > dl { grid-row: span 3; }
+  }
 }

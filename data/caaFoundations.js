@@ -25,9 +25,10 @@ export const CAA_FOUNDATIONS = {
     ] },
   ],
   associations: [
-    { title: L('Alzheimer-Assoziation', 'Association with Alzheimer disease', 'ارتباط با آلزهایمر'), paragraphs: [
-      L('Bei Menschen mit Alzheimer kommt eine CAA häufig zusätzlich vor.', 'CAA often coexists with Alzheimer disease.', 'CAA اغلب همراه با بیماری آلزهایمر دیده می‌شود.'),
-      L('In einer Metaanalyse wurde bei etwa 79 % der untersuchten Alzheimer-Fälle eine milde bis schwere CAA im Hirngewebe nachgewiesen.', 'A meta-analysis found histological evidence of CAA, ranging from mild to severe, in about 79% of the Alzheimer cases studied.', 'در یک فراتحلیل، شواهد بافت‌شناختی CAA با شدت خفیف تا شدید در حدود ۷۹٪ موارد آلزهایمرِ بررسی‌شده یافت شد.'),
+    { title: L('Alzheimer-Assoziation', 'Association with Alzheimer disease', 'ارتباط با آلزهایمر'), facts: [
+      { label: L('Zusammenhang', 'Association', 'ارتباط با CAA'), text: L('Bei Menschen mit Alzheimer kommt eine CAA häufig zusätzlich vor.', 'CAA often coexists with Alzheimer disease.', 'CAA اغلب همراه با بیماری آلزهایمر دیده می‌شود.') },
+      { label: L('Häufigkeit', 'Prevalence', 'شیوع'), text: L('In einer Metaanalyse wurde bei etwa 79 % der untersuchten Alzheimer-Fälle eine milde bis schwere CAA im Hirngewebe nachgewiesen.', 'A meta-analysis found histological evidence of CAA, ranging from mild to severe, in about 79% of the Alzheimer cases studied.', 'در یک فراتحلیل، شواهد بافت‌شناختی CAA با شدت خفیف تا شدید در حدود ۷۹٪ موارد آلزهایمرِ بررسی‌شده یافت شد.') },
+      { label: L('ARIA unter Anti-Aβ-Therapie', 'ARIA during anti-Aβ therapy', 'خطر ARIA در درمان ضد Aβ'), text: L('Bei Alzheimer sind vorbestehende lobäre Mikroblutungen und cSS auch für das Risiko amyloidassoziierter Bildveränderungen (ARIA) unter Anti-Aβ-Antikörpern relevant.', 'In Alzheimer disease, pre-existing lobar microbleeds and cSS also inform the risk of amyloid-related imaging abnormalities (ARIA) during anti-Aβ antibody treatment.', 'در آلزایمر، میکروخونریزی‌های لوبار و cSS در MRI پایه برای ارزیابی خطر تغییرات تصویربرداری مرتبط با آمیلوئید (ARIA) هنگام درمان با آنتی‌بادی ضد Aβ هم اهمیت دارند.') },
     ] },
     { title: L('Genetische Prädisposition', 'Genetic predisposition', 'زمینه ژنتیکی'), paragraphs: [
       L('Das APP-Gen liegt auf Chromosom 21. Bei Trisomie 21 führt die zusätzliche Genkopie zu mehr Amyloid-Vorläuferprotein und begünstigt frühe β-Amyloid-Ablagerungen, auch in Gefäßwänden.', 'The APP gene is on chromosome 21. In trisomy 21, the additional gene copy increases production of amyloid precursor protein and favours early β-amyloid deposition, including in vessel walls.', 'ژن APP روی کروموزوم ۲۱ قرار دارد. در تریزومی ۲۱، نسخه اضافی ژن تولید پروتئین پیش‌ساز آمیلوئید را افزایش می‌دهد و زمینه رسوب زودرس β-آمیلوئید، از جمله در دیواره عروق، را فراهم می‌کند.'),
@@ -38,5 +39,4 @@ export const CAA_FOUNDATIONS = {
     L('Gefäßwand bei CAA.', 'Vessel walls in CAA.', 'دیواره رگ در CAA.'),
     L('Parenchymale Plaques bei Alzheimer.', 'Parenchymal plaques in Alzheimer disease.', 'پلاک‌های پارانشیمی در آلزهایمر.'),
   ],
-  aria: L('Bei Alzheimer sind vorbestehende lobäre Mikroblutungen und cSS auch für das Risiko amyloidassoziierter Bildveränderungen (ARIA) unter Anti-Aβ-Antikörpern relevant.', 'In Alzheimer disease, pre-existing lobar microbleeds and cSS also inform the risk of amyloid-related imaging abnormalities (ARIA) during anti-Aβ antibody treatment.', 'در آلزایمر، میکروخونریزی‌های لوبار و cSS در MRI پایه برای ارزیابی خطر تغییرات تصویربرداری مرتبط با آمیلوئید (ARIA) هنگام درمان با آنتی‌بادی ضد Aβ هم اهمیت دارند.'),
 }

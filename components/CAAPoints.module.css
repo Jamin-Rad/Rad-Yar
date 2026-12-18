@@ -1,0 +1,26 @@
+.points, .terms {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.points { list-style: none; }
+.points > li, .terms > div { position: relative; padding-inline-start: 18px; }
+.points > li::before, .terms dt::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1px;
+  top: .66em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: currentColor;
+  opacity: .8;
+}
+.points > li + li { margin-block-start: 10px; }
+.terms > div + div { margin-block-start: 14px; padding-block-start: 14px; border-block-start: 1px solid var(--line); }
+.terms dt { position: relative; color: var(--lesson-accent-strong); font-weight: 800; }
+.terms dt::before { inset-inline-start: -17px; }
+.terms dd { margin: 4px 0 0; color: var(--body); }

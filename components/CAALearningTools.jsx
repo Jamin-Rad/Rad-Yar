@@ -1,5 +1,6 @@
 'use client'
 
+import CAAPoints from './CAAPoints'
 import { Fragment, useId, useState } from 'react'
 import { CAA_INTERACTION_COPY as COPY } from '@/data/caaInteractions'
 import styles from './CAALearningTools.module.css'
@@ -125,7 +126,7 @@ export function MarkerAtlas({ copy, lang, headingLevel = 'h3', headingClassName 
       <div className={styles.copy}><h4>{pick(row[0], lang)}</h4><dl className={styles.facts}>
         <div><dt>{pick(COPY.location, lang)}</dt><dd>{pick(row[1][0], lang)}</dd></div>
         <div><dt>{pick(COPY.sequence, lang)}</dt><dd><bdi>{pick(row[1][1], lang)}</bdi></dd></div>
-        <div><dt>{pick(COPY.appearance, lang)}</dt><dd>{row[2].map((value, index) => <p key={index}>{pick(value, lang)}</p>)}</dd></div>
+        <div><dt>{pick(COPY.appearance, lang)}</dt><dd><CAAPoints values={row[2]} lang={lang} /></dd></div>
       </dl></div>
     </div>
   </div>
@@ -161,7 +162,7 @@ export function WhiteMatterMarkers({ items, lang, title }) {
       <CAAWhiteMatterMRI marker={selected === 0 ? 'pvs' : 'wmh'} lang={lang} />
       <div className={styles.wmCopy}>
         <h5>{pick(item.title, lang)}</h5>
-        {item.paragraphs.map((text, index) => <p key={index}>{pick(text, lang)}</p>)}
+        <CAAPoints values={item.paragraphs} lang={lang} />
         {selected === 1 && <>
           <WMHComparison lang={lang} />
           <p>{pick(item.note, lang)}</p>

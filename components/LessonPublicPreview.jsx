@@ -1,6 +1,7 @@
 'use client'
 
 import PublicFirstChapter from './PublicFirstChapter'
+import LessonRevision from '@/components/LessonRevision'
 import LessonSurface from './lesson-template/LessonSurface'
 import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -27,6 +28,7 @@ export default function LessonPublicPreview({ preview, chapter, children }) {
       <div>
         <p className={styles.eyebrow}>{chapter ? first[lang] : eyebrow}</p>
         <h1>{title}</h1>
+        {chapter && <LessonRevision path={chapter.path} lang={lang} />}
         {!chapter && excerpt && <p className={styles.excerpt} lang={preview.excerpt[lang] ? lang : 'de'}>{excerpt}</p>}
         {!chapter && !!preview.headings?.length && <>
           <h2>{contents}</h2>

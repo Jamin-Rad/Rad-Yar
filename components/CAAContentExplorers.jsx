@@ -1,5 +1,6 @@
 'use client'
 
+import Paragraphs, { CAATermList } from './CAAPoints'
 import { useId, useState } from 'react'
 import { BrainFigure, TFNETimeline, ToolHeader, Tabs } from './CAALearningTools'
 import shared from './CAALearningTools.module.css'
@@ -7,10 +8,6 @@ import styles from './CAAContentExplorers.module.css'
 import { CAA_FOCUSED_COPY as COPY } from '@/data/caaFocusedCopy'
 
 const pick = (value, lang) => typeof value === 'string' ? value : value[lang] || value.de
-function Paragraphs({ values, lang }) {
-  return values.map((value, index) => <p key={index}>{pick(value, lang)}</p>)
-}
-
 function ConceptFigure({ kind, lang }) {
   const title = COPY[kind + 'ImageAlt'] || COPY[kind + 'Caption']
   if (kind === 'age') return <figure className={styles.concept}>
@@ -55,13 +52,17 @@ function ConceptFigure({ kind, lang }) {
 
 export function AssociationExplorer({ title, items, lang }) {
   const [association, setAssociation] = useState(0)
+  const item = items[association]
   const id = 'caa-associations-' + useId().replaceAll(':', '')
   return <div className={shared.panel + ' ' + styles.focused} data-learning-tool="associations">
     <ToolHeader title={title} lang={lang} as="h4" />
     <Tabs items={COPY.backgroundTabs.slice(2)} value={association} onChange={setAssociation} id={id} label={title} lang={lang} />
     <div id={id + '-panel'} role="tabpanel" aria-labelledby={id + '-tab-' + association} className={shared.explorerBody}>
       <ConceptFigure kind={association === 0 ? 'amyloid' : 'down'} lang={lang} />
-      <div className={shared.copy}><h5 className={styles.associationTitle}>{pick(items[association].title, lang)}</h5><Paragraphs values={items[association].paragraphs} lang={lang} /></div>
+      <div className={shared.copy}>
+        <h5 className={styles.associationTitle}>{pick(item.title, lang)}</h5>
+        {item.facts ? <CAATermList items={item.facts} lang={lang} /> : <Paragraphs values={item.paragraphs} lang={lang} />}
+      </div>
     </div>
   </div>
 }

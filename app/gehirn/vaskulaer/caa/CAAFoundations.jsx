@@ -1,5 +1,6 @@
 'use client'
 
+import CAAPoints from '@/components/CAAPoints'
 import { CAA_FOUNDATIONS as COPY } from '@/data/caaFoundations'
 import { VesselExplorer } from '@/components/CAALearningTools'
 import { AssociationExplorer, BackgroundExplorer } from '@/components/CAAContentExplorers'
@@ -36,7 +37,7 @@ export function Note({
   return <aside className={warning ? reference.warning : reference.rememberNote}><span className={reference.calloutLabel}><Icon name={warning ? 'warning' : 'spark'} />{pick(warning ? COPY.warning : COPY.key, lang)}</span><div className={reference.calloutBody}>{children}</div></aside>;
 }
 export function Paragraphs({ values, lang, lead = false }) {
-  return values.map((value, index) => <p key={index} className={lead && index === 0 ? reference.lead : styles.paragraph}>{pick(value, lang)}</p>);
+  return <CAAPoints values={values} lang={lang} className={lead ? reference.lead : styles.paragraph} />
 }
 export default function CAAFoundations({ lang }) {
   const c = value => pick(value, lang)
@@ -48,7 +49,6 @@ export default function CAAFoundations({ lang }) {
         <VesselExplorer lang={lang} headingLevel="h4" description={COPY.basics[1]} />
         <AssociationExplorer title={COPY.associationsTitle} items={COPY.associations} lang={lang} />
         <Note lang={lang}><Paragraphs values={[COPY.amyloid[0]]} lang={lang} /><ul className={styles.amyloidLocations}>{COPY.amyloid.slice(1).map((location, index) => <li key={index}>{c(location)}</li>)}</ul></Note>
-        <p className={styles.ariaNote}><bdi>ARIA</bdi>{c(COPY.aria)}</p>
       </div>
     </TeachingGroup>
     <TeachingGroup id="caa-frequency" title={c(COPY.backgroundTitle)} tone="secondary">

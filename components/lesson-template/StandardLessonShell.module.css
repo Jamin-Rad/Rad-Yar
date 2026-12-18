@@ -747,3 +747,5 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 }
 
 .page.atlas .section[hidden] { display: none !important; }
+
+.author:has(time) { display: grid; justify-items: center; gap: 4px; }
