@@ -550,12 +550,16 @@
 }
 
 .page[data-lesson-shell="/msk/knie/meniskus"] .chapterHeading {
-  background: linear-gradient(115deg,#c59b5614,transparent 36%,#be905513),var(--atlas-paper);
+  --gilt: linear-gradient(110deg, #98601b, #e4ab45 13%, #ffebac 26%, #bf8024 44%, #f8cf78 66%, #a4671e 83%, #f2c56e);
+  background:
+    var(--gilt) bottom / 100% 3px no-repeat,
+    linear-gradient(112deg, #e2a53e38, #ffdb8110 39%, #d3953021),
+    var(--atlas-paper);
   color: var(--ink);
-  box-shadow: inset 0 -1px var(--atlas-rule);
 }
 .page[data-lesson-shell="/msk/knie/meniskus"] .chapterHeading .sectionIcon {
   color: var(--lesson-accent-strong);
-  background: var(--atlas-paper);
-  box-shadow: inset 0 0 0 1px var(--atlas-rule);
+  border: 2px solid transparent;
+  background: linear-gradient(var(--atlas-paper),var(--atlas-paper)) padding-box, var(--gilt) border-box;
+  box-shadow: 0 1px 3px #71430835;
 }
