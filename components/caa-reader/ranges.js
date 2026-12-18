@@ -105,10 +105,7 @@ export function rectsFor(anchor, blocks) {
       })
     }
   }
-  if (rects.length) {
-    const bounds = hit.block.el.getBoundingClientRect()
-    rects[0].margin = getComputedStyle(hit.block.el).direction === 'rtl' ? bounds.right : bounds.left
-  }
+  if (rects.length) rects[0].block = hit.block.el
   return rects
 }
 

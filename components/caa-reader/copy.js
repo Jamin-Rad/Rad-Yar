@@ -10,7 +10,7 @@ export const copy = {
     login:'Melde dich an, um Markierungen zu speichern.', stale:'Inzwischen geändert. Aktuelle Version neu laden.',
     long:'Bitte eine kürzere Stelle im selben Kapitel wählen.', moved:'Text geändert. Das Zitat bleibt in deinen Markierungen.',
     colors:['Bernstein','Minze','Blau','Rosé','Violett'], styles:['Textmarker','Einfach','Doppelt','Gepunktet','Wellenlinie'],
-    line:'Unterstreichen', color:'Farbe', confirm:'Wirklich löschen?', personal:'Persönliche Notiz', select:'Text auswählen zum Markieren. Zum Entfernen erneut auswählen.',
+    line:'Markierungsart', color:'Farbe', marked:'Markiert', undoLast:'Letzte Änderung rückgängig machen', personal:'Persönliche Notiz', select:'Text auswählen, um ihn zu markieren. Markierung antippen, um sie zu ändern, zu löschen oder eine Notiz hinzuzufügen.',
   },
   en: {
     marks:'Markings', enable:'Mark text', view:'View', single:'One chapter at a time', expand:'Open all chapters',
@@ -23,7 +23,7 @@ export const copy = {
     login:'Sign in to save your markings.', stale:'Changed on another device. Reload the latest version.',
     long:'Select a shorter passage within one chapter.', moved:'The text has changed. Your excerpt is still saved.',
     colors:['Amber','Mint','Blue','Rose','Violet'], styles:['Highlight','Single','Double','Dotted','Wavy'],
-    line:'Underline', color:'Colour', confirm:'Delete this marking?', personal:'Personal note', select:'Select text to mark it. Select it again to remove the mark.',
+    line:'Mark style', color:'Colour', marked:'Marked', undoLast:'Undo last change', personal:'Personal note', select:'Select text to mark it. Tap a mark to edit it, delete it or add a note.',
   },
   fa: {
     marks:'علامت‌گذاری', enable:'انتخاب متن', view:'نوع نمایش', single:'فصل به فصل', expand:'نمایش همهٔ فصل‌ها',
@@ -36,6 +36,6 @@ export const copy = {
     login:'برای ذخیرهٔ علامت‌ها وارد حسابت شو.', stale:'علامت تغییر کرده است. نسخهٔ جدید را بارگذاری کن.',
     long:'بخش کوتاه‌تری از همین سرفصل را انتخاب کن.', moved:'متن تغییر کرده است. گزیده همچنان در علامت‌هایت موجود است.',
     colors:['کهربایی','نعنایی','آبی','رز','بنفش'], styles:['هایلایت','ساده','دوتایی','نقطه‌چین','موج‌دار'],
-    line:'زیرخط', color:'رنگ', confirm:'این علامت حذف شود؟', personal:'یادداشت شخصی', select:'متن را انتخاب کن تا علامت بخورد. با انتخاب دوباره، علامت پاک می‌شود.',
+    line:'نوع علامت', color:'رنگ', marked:'علامت خورد', undoLast:'بازگردانی آخرین تغییر', personal:'یادداشت شخصی', select:'متن را انتخاب کن تا علامت بخورد. برای ویرایش، حذف یا افزودن یادداشت روی علامت بزن.',
   },
 }

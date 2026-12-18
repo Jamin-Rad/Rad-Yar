@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { colors, styles, parseMark, locate, matchingMark } from '../lib/caaMarks.mjs'
+import { colors, styles, parseMark, locate, matchingMark, undoRequest } from '../lib/caaMarks.mjs'
 
 const anchor = {
   quote: 'CAA', block: 1, offset: 4, before: 'Die ', after: ' betrifft',
@@ -42,7 +42,7 @@ test('Identical text on another tab, removed content and ambiguous matches stay 
   assert.equal(locate(anchor, [{ ...current, text: 'Die Krankheit betrifft' }]), null)
   assert.equal(locate(anchor, [{ ...current, block: 2 }, { ...current, block: 3 }]), null)
 })
-test('Reselecting a saved passage toggles only the same occurrence, tab and chapter', () => {
+test('Reselecting a saved passage opens only the same occurrence, tab and chapter', () => {
   const block = { ...anchor, text: 'Die CAA betrifft auch CAA' }
   const saved = { ...mark, ...identity }
   const pick = changes => ({ ...mark, anchors: [{ ...anchor, ...changes }] })
@@ -56,4 +56,23 @@ test('Reselecting a passage works after its paragraph has moved', () => {
   const moved = { ...anchor, block:8, offset:13 }
   assert.equal(matchingMark({ ...mark, anchors:[moved] }, [mark],
     [{...moved, text:'Hinweis. Die CAA betrifft'}]), mark)
+})
+
+test('Undo a new highlight by its saved identity, without deleting another occurrence', () => {
+  const {method,body} = undoRequest('add', {...identity,...mark})
+  assert.equal(method,'DELETE')
+  assert.deepEqual(parseMark(method,body),identity)
+})
+test('Undo an edit using the new revision and the old appearance and note', () => {
+  const before = {...identity,...mark}
+  const after = {...before,color:'rose',style:'double',note:'',revision:2}
+  const {method,body} = undoRequest('edit',after,before)
+  assert.equal(method,'PATCH')
+  assert.deepEqual(parseMark(method,body),{...identity,revision:2,color:mark.color,style:mark.style,note:mark.note})
+})
+test('Undo a deletion recreates the note and anchors without reusing its id', () => {
+  const {method,body} = undoRequest('delete', {...identity,...mark})
+  assert.equal(method,'POST')
+  assert.deepEqual(body,mark)
+  assert.deepEqual(parseMark(method,body),mark)
 })

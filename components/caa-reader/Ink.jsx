@@ -3,6 +3,29 @@ import { createPortal } from 'react-dom'
 import { readBlocks, rectsFor, selectionMark } from './ranges'
 import css from './reader.module.css'
 
+function NoteSlip({block, mark, edit, editing, label}) {
+  // Interactive figures can replace the paragraph's entire textContent on tab
+  // change. Keep React's portal target independent of those reconciliations.
+  const [host] = useState(()=>document.createElement('span'))
+  useLayoutEffect(()=>{
+    host.style.display = 'contents'
+    host.setAttribute('data-print-exclude','')
+    return ()=>host.remove()
+  },[host])
+  useLayoutEffect(()=>{
+    if (host.parentNode!==block) block.append(host)
+  })
+  return createPortal(
+    <button type="button" className={css.slip} aria-label={label+' · '+mark.note.slice(0,90)}
+      aria-haspopup="dialog" disabled={editing} onClick={event=>{
+        event.stopPropagation()
+        edit(mark,event.currentTarget.getBoundingClientRect(),true)
+      }}>
+      {/* Generated text keeps the lesson's headings and quote anchors unchanged. */}
+      <span dir="auto" data-preview={mark.note.slice(0,140)}/>
+    </button>,host)
+}
+
 export default function Ink({ enabled, root, marks, edit, apply, invalid, label, editing }) {
   const [lines, setLines] = useState([])
   const layer = useRef(null)
@@ -20,7 +43,7 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
         if (!chapters.has(chapter)) chapters.set(chapter, readBlocks(chapter))
         const rects = mark.anchors.flatMap(a => rectsFor(a, chapters.get(chapter)))
         rects.forEach((rect,i) => result.push({
-          mark, note: !i && mark.note, margin: rect.margin - rect.left,
+          mark, noteBlock: !i && mark.note && rect.block,
           x: rect.left-parent.left, y: rect.top-parent.top, width: rect.width, height: rect.height,
         }))
       }
@@ -110,42 +133,26 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
 
   useEffect(() => {
     if (editing) return
-    let tap
-    function cancelTap() { clearTimeout(tap) }
     function press(event) {
       if (event.detail > 1 || event.target.closest('button,a,summary') || !window.getSelection()?.isCollapsed) return
       const parent = root.getBoundingClientRect()
       const x = event.clientX - parent.left, y = event.clientY - parent.top
-      const {lines} = current.current
-      const line = lines.find(r => x>=r.x && x<=r.x+r.width && y>=r.y-2 && y<=r.y+r.height+2)
-      if (!line) return
-      const rect = {left:event.clientX,top:event.clientY,bottom:event.clientY,width:0}
-      function activate() {
-        if (line.mark.note) current.current.edit(line.mark,rect,true)
-        else if (enabled) current.current.apply(line.mark,rect)
-      }
-      // The first click of a double-click must not delete the word before
-      // the browser selects it. Let capture handle that selection once.
-      if (enabled && event.pointerType !== 'touch') tap = setTimeout(activate,260)
-      else activate()
+      const {lines, marks, edit} = current.current
+      const line = lines.findLast(r => x>=r.x && x<=r.x+r.width && y>=r.y-3 && y<=r.y+r.height+4)
+      if (!line || !marks.includes(line.mark)) return
+      edit(line.mark,{left:event.clientX,top:event.clientY,bottom:event.clientY,width:0})
     }
-    root.addEventListener('pointerdown',cancelTap)
     root.addEventListener('click',press)
-    return () => {
-      cancelTap()
-      root.removeEventListener('pointerdown',cancelTap)
-      root.removeEventListener('click',press)
-    }
-  },[root,enabled,editing])
+    return () => root.removeEventListener('click',press)
+  },[root,editing])
 
-  return createPortal(<div data-ink={marks.length || undefined} ref={layer} className={css.layer} data-print-exclude="">
-    {lines.map(({mark,x,y,width,height,note,margin},index) =>
-      <div key={index} data-color={mark.color} className={css.stroke} data-style={mark.style}
-        style={{left:x,top:y,width,height}}>
-        {note && <button className={css.pin} style={{left:margin}} type="button" aria-label={label} title={label}
-          onClick={event=>{if (!editing) edit(mark,event.currentTarget.getBoundingClientRect(),true)}}>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 3h16v13l-5 5H4zM8 8h8M8 12h6M14 21v-6h6" /></svg>
-        </button>}
-      </div>)}
-  </div>,root)
+  return <>
+    {createPortal(<div data-ink={marks.length || undefined} ref={layer} className={css.layer} data-print-exclude="">
+      {lines.map(({mark,x,y,width,height},index) =>
+        <div key={index} data-color={mark.color} className={css.stroke} data-style={mark.style}
+          style={{left:x,top:y,width,height}}/>)}
+    </div>,root)}
+    {lines.map(({mark,noteBlock}) => noteBlock &&
+      <NoteSlip key={mark.id} block={noteBlock} {...{mark,edit,editing,label}}/>)}
+  </>
 }

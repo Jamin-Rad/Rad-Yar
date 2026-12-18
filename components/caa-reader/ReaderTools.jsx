@@ -13,7 +13,7 @@ export function Icon({ name }) {
     pen:'M4 20h4L21 7l-4-4L4 16z M14 6l4 4',
     note:'M4 3h16v13l-5 5H4z M8 8h8 M8 12h6 M14 21v-6h6',
     close:'m6 6 12 12M18 6 6 18', bin:'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
-    back:'M20 12H4m7-7-7 7 7 7', check:'m5 12 4 4L19 6',
+    undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2', back:'M20 12H4m7-7-7 7 7 7', check:'m5 12 4 4L19 6',
   }
   return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
@@ -27,12 +27,12 @@ export function MarkOptions({ t, color, style, setColor, setStyle }) {
     </div>
     <div className={css.choices} data-color={color} role="group" aria-label={t.line}>
       {styles.map((s,i)=><button key={s} aria-label={t.styles[i]} title={t.styles[i]} aria-pressed={s===style}
-        onClick={()=>setStyle(s)}>{i===0 ? <><Icon name="mark"/>{t.styles[i]}</> : <span data-style={s}>A</span>}</button>)}
+        onClick={()=>setStyle(s)}><span aria-hidden="true" data-style={s}>A</span></button>)}
     </div>
   </>
 }
 
-export default function ReaderTools({ t, count, mode, enabled, setEnabled, defaults, setDefaults, changeView, disabled }) {
+export default function ReaderTools({ t, count, mode, enabled, setEnabled, defaults, setDefaults, changeView, disabled, undo }) {
   const [menu,setMenu] = useState(null)
   const id = useId()
   const root = useRef(null)
@@ -94,9 +94,10 @@ export default function ReaderTools({ t, count, mode, enabled, setEnabled, defau
       <MarkOptions t={t} color={defaults.color} style={defaults.style}
         setColor={color=>choose({color})} setStyle={style=>choose({style})}/>
       <button className={css.withNote} aria-pressed={defaults.withNote}
-        onClick={()=>choose({withNote:!defaults.withNote})}>
+        onClick={()=>{choose({withNote:!defaults.withNote}); setMenu(null)}}>
         <Icon name="note"/>{t.withNote}<i>{defaults.withNote && <Icon name="check"/>}</i>
       </button>
+      {undo && <button className={css.undo} onClick={()=>{setMenu(null);undo()}}><Icon name="undo"/>{t.undoLast}</button>}
       <p className={css.hint}>{enabled?t.select:t.off}</p>
     </div>}
     {menu==='view' && <div className={css.popover+' '+css.modes} id={id} role="group" aria-label={t.view}>
