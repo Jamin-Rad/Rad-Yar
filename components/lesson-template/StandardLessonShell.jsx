@@ -372,7 +372,11 @@ function LessonShell({
     <header className={styles.header}>
       <div className={styles.topline}>
         <nav className={styles.breadcrumb} aria-label={labels.contents}>{breadcrumbs.map((item, index) => <span key={`${item.label}-${index}`}>{index ? <i aria-hidden="true">/</i> : null}{item.href ? <Link href={item.href}>{item.label}</Link> : <strong>{item.label}</strong>}</span>)}</nav>
-        <span className={styles.author}>{author}</span>
+        {heroLessonId === '/msk/knie/meniskus' ? (
+          <span className={styles.author} dir="ltr" lang="en">
+            <img className={styles.signature} src="/meniskus/dr-zia.svg" width="115" height="36" alt="Dr. Zia" />
+          </span>
+        ) : <span className={styles.author}>{author}</span>}
       </div>
       <div className={styles.semanticHero}><LessonHero lessonId={heroLessonId} title={title} imageSrc={heroImageSrc || theme.heroImage} imageAlt={heroImageAlt || title} visual={heroVisual} lang={lang} /></div>
       <div className={styles.actions}>

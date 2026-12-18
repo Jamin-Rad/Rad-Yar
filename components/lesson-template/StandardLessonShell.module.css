@@ -394,6 +394,7 @@
 @media print { .chapterActions { display:none; } }
 
 /* The atlas treatment belongs to the meniscus pilot. */
+.signature { display: block; width: clamp(86px, 9vw, 115px); height: auto; }
 .page[data-lesson-shell="/msk/knie/meniskus"] {
   --atlas-paper: color-mix(in srgb,var(--paper) 89%,#e0ca9f);
   --atlas-rule: color-mix(in srgb,var(--lesson-secondary) 55%,var(--line));
