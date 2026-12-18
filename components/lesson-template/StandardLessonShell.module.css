@@ -291,21 +291,7 @@
     color: #fff;
     background: var(--dark-action-fill, #225d77);
   }
-  :global(html[data-theme='dark']) .page[data-lesson-shell='/mamma/bildgebung/mrt/basics'] {
-    --paper: #251e29 !important;
-    --canvas: #1b1721 !important;
-    --ink: #fbf2f7 !important;
-    --body: #e3d6df !important;
-    --muted: #c1aeba !important;
-    --line: #524250 !important;
-    --lesson-accent-strong: #f5abc6 !important;
-    --lesson-accent-soft: #442b3c !important;
-    --lesson-secondary-strong: #9cdae1 !important;
-    --dark-action-fill: #863557;
-  }
-  :global(html[data-theme='dark']) .page[data-lesson-shell='/mamma/bildgebung/mrt/basics'] .section:not(.takeHomeSection) .sectionIcon {
-    background: var(--lesson-accent-soft);
-  }
+
 }
 
 @media(max-width:760px) { .lesson { --lesson-chapter-gap:12px; } }
@@ -344,48 +330,181 @@
 .pathTitle { display: grid; gap: 2px; }
 .pathTitle strong { font: bold 23px/1.05 var(--font-display,Georgia,serif); }
 .pathTitle small { color: var(--body); font-size: 12px; }
-.picker { position: relative; min-width: 0; }
+.pathToggle { min-width: 0; }
 .pathToggle,.pathContinue { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; }
 .integratedPath .pathToggle {
   width: 100%; padding: 7px 15px; border: 1px solid color-mix(in srgb,var(--key) 30%,var(--paper));
   border-radius: 8px; background: var(--paper); color: var(--ink); text-align: start;
 }
-.pathToggle svg,.picker nav svg { color: var(--key); }
+.pathToggle svg { color: var(--key); }
 .pathChevron { margin-inline-start: auto; width: 8px; height: 8px; flex: none; border: solid var(--key); border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); }
 .pathToggle[aria-expanded=true] .pathChevron { transform: translateY(2px) rotate(225deg); }
 .integratedPath .pathContinue { justify-self: end; padding: 7px 16px; border: 0; border-radius: 7px; color: white; background: var(--lesson-accent-strong); font-weight: 650; }
-.picker nav {
-  position: absolute; inset-inline: 0; top: calc(100% + 6px); max-height: 55vh; overflow: auto;
-  padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
-  box-shadow: 0 12px 32px #07172926, 0 2px 6px #07172912;
+/* The chapter list expands inside the reading bar on wide screens. */
+.fold {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -14px;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows .35s ease, opacity .22s, visibility .35s;
 }
-.picker nav :is(button,a) {
-  display: flex; align-items: center; width: 100%; gap: 12px; min-height: 44px; padding: 8px 12px;
-  text-align: start; border: 0; border-radius: 5px; background: none; text-decoration: none;
+.fold[aria-hidden="false"] { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.fold .chapters { overflow: hidden; min-height: 0; }
+.chapterRail { display: flex; gap: 5px; padding: 18px 0 14px; }
+.chapterRail span {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  transition: background .25s;
 }
-.picker nav :is(button,a):hover,.picker nav button[aria-current] { background: var(--wash); }
-.picker nav button[aria-current] { color: var(--key); font-weight: 700; }
-.picker nav b { margin-inline-start: auto; color: var(--key); font-size: 13px; }
-.picker nav a { border-top: 1px solid var(--line); margin-top: 5px; border-radius: 0; }
-.picker nav :is(a,button[aria-pressed]) { color: var(--body); font-size: 13px; }
+.chapterRail [data-read] { background: var(--lesson-accent-strong); }
+.chapterRail [data-current]::after {
+  content: '';
+  position: absolute;
+  inset: -3px 0;
+  margin: auto;
+  width: 10px;
+  border-radius: 50%;
+  background: var(--lesson-accent-strong);
+  box-shadow: 0 0 0 2px var(--atlas-paper);
+}
+.chapterList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 5px 24px;
+}
+.chapterList li {
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  background: color-mix(in srgb,var(--paper) 60%,transparent);
+}
+.chapterList li:hover { background: var(--wash); }
+.chapterList li[data-current] {
+  background: var(--lesson-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--lesson-accent);
+  color: var(--lesson-accent-strong);
+  font-weight: 700;
+}
+.chapterList button,.pathFooter button,.drawerTitle button {
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 8px;
+}
+.chapterLink { flex: 1; min-width: 0; gap: 12px; padding: 9px 14px; text-align: start; }
+.chapterLink span:last-child { flex: 1; overflow-wrap: anywhere; }
+.chapterIcon {
+  display: inline-flex;
+  flex: none;
+  color: var(--lesson-accent-strong);
+  padding-inline-end: 12px;
+  border-inline-end: 1px solid var(--atlas-rule);
+}
+.chapterLink .chapterIcon svg { width: 21px; height: 21px; }
+.chapterCheck { width: 48px; flex: none; }
+.readMark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--lesson-accent);
+  border-radius: 50%;
+  color: var(--paper);
+  transition: background .2s, box-shadow .2s;
+}
+.readMark svg { width: 16px; height: 16px; stroke-width: 3; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .26s ease; }
+button[aria-pressed="true"] .readMark { background: var(--lesson-accent-strong); border-color: transparent; }
+button[aria-pressed="true"] .readMark svg { stroke-dashoffset: 0; }
+button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-accent) 20%,transparent); }
+.chapterActions .readButtonDone .readMark { background: var(--paper); color: var(--lesson-accent-strong); }
+.pathFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--atlas-rule);
+  margin-top: 14px;
+  padding-top: 6px;
+}
+.pathFooter :is(a,button) { display: flex; align-items: center; gap: 10px; text-align: start; }
+.pathFooter button { margin-inline-start: auto; }
+.pathChevron { transition: transform .25s; }
+
+/* Native modal focus and dismissal, with the drawer at the reading edge. */
+:global(html):has(.drawer[open]) { overflow: hidden; }
+.drawer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  margin-inline-end: auto;
+  width: min(88vw,400px);
+  height: 100dvh;
+  max-height: 100%;
+  max-width: none;
+  padding: 0 16px max(16px,env(safe-area-inset-bottom));
+  border: 0;
+  border-inline-end: 1px solid var(--atlas-rule);
+  background: var(--atlas-paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  box-shadow: 0 0 60px #03142455;
+  --offset: -100%;
+  transform: translateX(var(--offset));
+  transition: transform .32s cubic-bezier(.2,.8,.25,1), display .32s allow-discrete, overlay .32s allow-discrete;
+}
+.page[dir="rtl"] .drawer { --offset: 100%; }
+.drawer[open] { transform: translateX(0); }
+.drawer::backdrop { background: #04111c80; backdrop-filter: blur(4px); }
+@starting-style {
+  .drawer[open] { transform: translateX(var(--offset)); }
+}
+.drawerTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--atlas-paper);
+  padding-top: max(12px,env(safe-area-inset-top));
+}
+.drawerTitle strong { font-size: 20px; }
+.drawerTitle span { color: var(--lesson-accent-strong); }
+.drawerTitle button { margin-inline-start: auto; width: 44px; }
+.drawer .chapterList { grid-template-columns: minmax(0,1fr); }
+.drawer .pathFooter button { margin: 0; }
+.drawer .chapterLink { padding-inline: 10px 0; }
+@media(prefers-reduced-motion:reduce) {
+  .drawer,.fold,.pathChevron,.readMark,.readMark svg,.chapterRail span { transition: none; }
+}
 .integratedPath :is(a,button):focus-visible { outline: 2px solid var(--key); outline-offset: -2px; }
 @media(max-width:940px) {
   .integratedPath { grid-template-columns: auto 1fr auto; gap: 10px; padding: 12px; }
   .pathRing { width: 38px; height: 38px; }
   .pathRing bdi { width: 32px; height: 32px; font-size: 12px; }
   .pathTitle strong { font-size: 20px; }
-  .picker { grid-row: 2; grid-column: 1 / -1; }
+  .pathToggle { grid-row: 2; grid-column: 1 / -1; }
   .integratedPath .pathContinue { grid-row: 1; grid-column: 3; padding-inline: 10px; font-size: 13px; }
 }
 @media print { .integratedPath { display: none; } }
 .integratedPath .allChapters { min-height: 42px; border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; background: var(--paper); }
-.picker nav button[data-read] { background: color-mix(in srgb,#598c68 12%,var(--paper)); }
 .pathToggle strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 @media(max-width:940px) { .integratedPath .allChapters { grid-row:3; grid-column:1/-1; } }
 .chapterHeading { display:flex; align-items:center; gap:14px; padding:16px 22px; margin:0; color:var(--ink); font:700 clamp(21px,2.3vw,31px)/1.2 var(--font-display,Georgia,serif); }
 .nextChapter { display:flex; align-items:center; gap:10px; margin:14px 0 0 auto; padding:11px 16px; border:0; border-radius:7px; color:white; background:var(--lesson-accent-strong); cursor:pointer; font:inherit; font-weight:650; }
 .nextChapter svg { width:18px; height:18px; }
-.picker nav button span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .integratedPath .pathContinue:disabled { opacity:.45; cursor:default; }
 
 .chapterActions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border:1px solid var(--line); border-radius:10px; background:var(--paper); }
@@ -393,64 +512,106 @@
 .chapterActions .nextChapter { margin:0; min-height:44px; }
 @media print { .chapterActions { display:none; } }
 
-/* The atlas treatment belongs to the meniscus pilot. */
-.page[data-lesson-shell="/msk/knie/meniskus"] {
+/* Shared header and reading bars for the integrated chapter path. */
+.page.atlas {
   --atlas-paper: color-mix(in srgb,var(--paper) 89%,#e0ca9f);
   --atlas-rule: color-mix(in srgb,var(--lesson-secondary) 55%,var(--line));
 }
-.page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1 {
+.page.atlas .semanticHero h1 {
   color: #fff3df;
   font-weight: 600;
-  font-size: clamp(42px,6.6vw,96px);
   letter-spacing: -.045em;
   line-height: 1.08;
 }
-.page[data-lesson-shell="/msk/knie/meniskus"] .actions { gap: 0; width: fit-content; max-width: 100%; }
-.page[data-lesson-shell="/msk/knie/meniskus"] .actions :is(button,a) {
-  background: transparent; color: #fff3df; box-shadow: none; border: 0 !important;
+.page.atlas .actions { gap: 0; width: fit-content; max-width: 100%; }
+.page.atlas .actions :is(button,a) {
+  position: relative; background: transparent !important; color: #f8f2e9 !important; box-shadow: none; border: 0 !important;
   border-radius: 0; padding: 8px clamp(8px,1.2vw,20px); gap: 8px;
-  font: 600 clamp(13px,1.25vw,18px)/1.3 var(--font-display,Georgia,serif);
+  font: 550 clamp(13px,1.25vw,18px)/1.3 var(--font-inter,system-ui,sans-serif);
 }
-.page[data-lesson-shell="/msk/knie/meniskus"] .actions > :first-child { padding-inline-start: 0; }
-.page[data-lesson-shell="/msk/knie/meniskus"] .actions > * + * { border-inline-start: 1px solid #dcc59a66 !important; }
-.page[data-lesson-shell="/msk/knie/meniskus"] .actions :is(button,a):hover { color: white; text-decoration: underline; text-underline-offset: 5px; transform: none; }
-.page[data-lesson-shell="/msk/knie/meniskus"] :is(.integratedPath,.chapterActions) {
+.page.atlas .actions > :first-child { padding-inline-start: 0; }
+.page.atlas .actions :is(button,a):hover { text-decoration: underline; text-underline-offset: 5px; transform: none; }
+.page.atlas :is(.integratedPath,.chapterActions) {
   background: var(--atlas-paper); border: 1px solid var(--atlas-rule); border-block-start: 2px solid var(--lesson-accent);
   border-radius: 10px; padding: 12px clamp(12px,1.5vw,24px);
 }
-.page[data-lesson-shell="/msk/knie/meniskus"] .allChapters { border: 0; background: transparent; }
-.page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter) { font-family: var(--font-display,Georgia,serif); font-size: 1rem; }
+.page.atlas .allChapters { border: 0; background: transparent; }
+.page.atlas :is(.pathContinue,.nextChapter) { font-family: var(--font-display,Georgia,serif); font-size: 1rem; }
 @media(min-width:761px) {
-  .page[data-lesson-shell="/msk/knie/meniskus"] .actions { margin-block: -82px 36px; max-width: 59%; }
-  .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1 { margin-block-start: 22px; }
+  .page.atlas .actions { margin-block: -96px 46px; max-width: 59%; }
 }
 @media(max-width:760px) {
-  .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1 { font-size: clamp(32px,8vw,52px); }
-  .page[data-lesson-shell="/msk/knie/meniskus"] .actions { margin-block: 4px 12px; }
+  .page.atlas .semanticHero h1 { font-size: clamp(32px,8vw,52px); }
+  .page.atlas .actions { margin-block: 4px 12px; }
 }
 
+.page.atlas .actions .headerActionIcon,
+.page.atlas .actions svg { color: var(--atlas-metal, #e4cfab); }
 .headerActionIcon { display:inline-grid; place-items:center; flex:none; }
 .actions .headerActionIcon > svg { width:20px; height:20px; }
-.page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1::after {
+.page.atlas .semanticHero h1::after {
   content:""; display:block; width:clamp(38px,4vw,60px); height:1px;
-  margin-block-start:12px; background:#dccbad;
+  margin-block-start:12px; background:var(--atlas-metal, #e4cfab);
 }
-.page[data-lesson-shell="/msk/knie/meniskus"] .actions > :is(a,button) {
-  position:relative; border:none !important; color:#f8f2e9; background:transparent !important;
-  font-family:var(--font-inter,system-ui,sans-serif); font-weight:550;
-}
-.page[data-lesson-shell="/msk/knie/meniskus"] .actions > * + *::before {
+.page.atlas .actions > * + *::before {
   content:""; position:absolute; inset-inline-start:0; top:25%; height:50%; width:1px; background:#c9bda9a6;
 }
-.page[data-lesson-shell="/msk/knie/meniskus"][lang="fa"] :is(.semanticHero h1,.actions button,.actions a,.pathTitle strong,.pathContinue,.nextChapter,.integratedPath,.chapterActions) {
+.page.atlas[lang="fa"] :is(.semanticHero h1,.actions button,.actions a,.pathTitle strong,.pathContinue,.nextChapter,.integratedPath,.chapterActions) {
   font-family:var(--font-persian,Vazirmatn,Tahoma,sans-serif); letter-spacing:normal; line-height:1.55;
 }
-.page[data-lesson-shell="/msk/knie/meniskus"][dir="rtl"] :is(.pathContinue,.nextChapter) svg { transform:scaleX(-1); }
-:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] { --atlas-paper:#192d39; --atlas-rule:#425563; }
-:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter,.chapterActions .readButtonDone) { background:#98d7e5; color:#112934; }
-:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] .pathRing bdi { color:#c6e7ef; }
+.page.atlas[dir="rtl"] :is(.pathContinue,.nextChapter) svg { transform:scaleX(-1); }
+:global(html[data-theme="dark"]) .page.atlas { --atlas-paper:#192d39; --atlas-rule:#425563; }
+:global(html[data-theme="dark"]) .page.atlas :is(.pathContinue,.nextChapter,.chapterActions .readButtonDone) { background:#98d7e5; color:#112934; }
+:global(html[data-theme="dark"]) .page.atlas .pathRing bdi { color:#c6e7ef; }
 @media(min-width:761px) {
-  .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero :global([data-lesson-hero]) { min-height:225px; }
-  .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1 { margin-block-start:12px; font-size:clamp(50px,5.6vw,78px); }
-  .page[data-lesson-shell="/msk/knie/meniskus"] .actions { margin-block:-96px 46px; }
+  .page.atlas .semanticHero :global([data-lesson-hero]) { min-height:225px; }
+  .page.atlas .semanticHero h1 { margin-block:12px 90px; overflow-wrap:anywhere; hyphens:auto; font-size:clamp(50px,5.6vw,78px); }
+}
+
+.page.atlas[data-lesson-shell^="/mamma/"] .semanticHero img { transform: none; }
+@media(max-width: 480px) {
+  .page.atlas .actions :is(button,a) { gap: 5px; padding-inline: 6px; font-size: 12px; }
+  .page.atlas .actions > :first-child { padding-inline-start: 0; }
+  .page.atlas .actions > :last-child { padding-inline-end: 0; }
+  .page.atlas .actions > :is(a,button) > svg { display: none; }
+}
+
+/* Each finish supplies the same three tones for light and dark reading. */
+.page[data-lesson-shell="/mamma/bildgebung/mammographie/grundlagen"] { --alloy:#704837; --patina:#aa7962; --atlas-metal:#efc5ae; }
+.page[data-lesson-shell="/mamma/bildgebung/mammographie/verkalkungen"] { --alloy:#64522e; --patina:#a28b5b; --atlas-metal:#ead5a9; }
+.page[data-lesson-shell="/mamma/bildgebung/mrt/basics"] { --alloy:#713e53; --patina:#ac778b; --atlas-metal:#f0becd; }
+.page[data-lesson-shell="/mamma/bildgebung/mrt/besondere-mammakarzinome"] { --alloy:#564664; --patina:#9682a5; --atlas-metal:#dbc9e7; }
+.page[data-lesson-shell="/mamma/bildgebung/mrt/kaiser-score"] { --alloy:#235555; --patina:#618d89; --atlas-metal:#a9d8d1; }
+.page[data-lesson-shell="/mamma/bildgebung/mrt/laesionscharakterisierung"] { --alloy:#344f6a; --patina:#758fa7; --atlas-metal:#bfd9ef; }
+
+.page.atlas[data-lesson-shell^="/mamma/"] {
+  --lesson-atmosphere: var(--alloy) !important;
+  --lesson-accent: var(--patina) !important;
+  --lesson-accent-strong: var(--alloy) !important;
+  --lesson-accent-soft: color-mix(in srgb,var(--atlas-metal) 36%,white) !important;
+  --lesson-secondary: var(--atlas-metal) !important;
+  --lesson-secondary-strong: var(--alloy) !important;
+  --atlas-paper: color-mix(in srgb,var(--atlas-metal) 18%,white);
+  --atlas-rule: color-mix(in srgb,var(--patina) 55%,var(--line));
+}
+.page.atlas[data-lesson-shell^="/mamma/"] :is(.integratedPath,.chapterActions) {
+  background: linear-gradient(112deg,var(--atlas-paper),var(--paper) 48%,var(--atlas-paper));
+}
+.page.atlas[data-lesson-shell^="/mamma/"] .chapterHeading { overflow-wrap:anywhere; hyphens:auto; }
+.page.atlas[data-lesson-shell^="/mamma/"] .sectionIcon { flex:none; }
+@media screen {
+  :global(html[data-theme="dark"]) .page.atlas[data-lesson-shell^="/mamma/"] {
+    --paper: color-mix(in srgb,var(--alloy) 22%,#111923) !important;
+    --canvas: color-mix(in srgb,var(--alloy) 16%,#0d131b) !important;
+    --line: color-mix(in srgb,var(--atlas-metal) 26%,var(--paper)) !important;
+    --lesson-accent-strong: var(--atlas-metal) !important;
+    --lesson-secondary-strong: var(--atlas-metal) !important;
+    --lesson-accent-soft: color-mix(in srgb,var(--atlas-metal) 14%,var(--paper)) !important;
+    --atlas-paper: color-mix(in srgb,var(--atlas-metal) 8%,var(--paper));
+    --dark-action-fill: var(--alloy);
+  }
+  :global(html[data-theme="dark"]) .page.atlas[data-lesson-shell^="/mamma/"] :is(.pathContinue,.nextChapter,.chapterActions .readButtonDone) {
+    background:var(--atlas-metal); color:var(--paper);
+  }
+  :global(html[data-theme="dark"]) .page.atlas[data-lesson-shell^="/mamma/"] .pathRing bdi { color:var(--atlas-metal); }
 }

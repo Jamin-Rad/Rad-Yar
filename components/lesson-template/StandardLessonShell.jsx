@@ -73,6 +73,103 @@ function Action({ action, className, icon }) {
   return <button type="button" className={className} onClick={action.onClick} aria-disabled={action.disabled || undefined} disabled={action.nativeDisabled}>{content}</button>
 }
 
+function ReadMark() {
+  return <span className={styles.readMark} aria-hidden="true"><Icon name="check" /></span>
+}
+
+function IntegratedPath({ context, activeIndex, progress, lessonComplete, toggleLessonComplete, advance, toggleAll }) {
+  const { labels, lang, trackedSections, trackedIds, readSections, toggleSectionRead, openId, openSection, showAll, renderIcon, learningPathLinks } = context
+  const [mobile, setMobile] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const trigger = useRef(null)
+  const drawer = useRef(null)
+  const active = trackedSections[activeIndex]
+  const count = <bdi dir="ltr">{readSections.size}/{trackedIds.length}</bdi>
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 940px)')
+    const update = () => {
+      setExpanded(false)
+      setMobile(query.matches)
+    }
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  const close = () => {
+    drawer.current?.close()
+    setExpanded(false)
+    trigger.current?.focus({ preventScroll: true })
+  }
+  const toggle = () => {
+    if (expanded) return close()
+    if (drawer.current) {
+      drawer.current.showModal()
+      drawer.current.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' })
+    }
+    setExpanded(true)
+  }
+
+  const chapters = <nav id="integrated-chapters" className={styles.chapters} aria-label={labels.path}>
+    <div className={styles.chapterRail} aria-hidden="true">
+      {trackedIds.map(id => <span key={id} data-read={readSections.has(id) || undefined} data-current={id === openId || undefined} />)}
+    </div>
+    <ol className={styles.chapterList}>
+      {trackedSections.map(section => {
+        const read = readSections.has(section.id)
+        return <li key={section.id} data-current={openId === section.id || undefined}>
+          <button type="button" className={styles.chapterLink} aria-current={openId === section.id ? 'location' : undefined}
+            onClick={() => { close(); openSection(section.id) }}>
+            <span className={styles.chapterIcon} aria-hidden="true">{renderIcon(section.icon || section.id)}</span>
+            <span>{section.label}</span>
+          </button>
+          {trackedIds.includes(section.id) && <button type="button" className={styles.chapterCheck}
+            aria-label={labels.complete + ' · ' + section.label} aria-pressed={read}
+            title={read ? labels.completed : labels.complete} onClick={() => toggleSectionRead(section.id)}>
+            <ReadMark />
+          </button>}
+        </li>
+      })}
+    </ol>
+    <div className={styles.pathFooter}>
+      {learningPathLinks.map(link => <Link key={link.href} href={link.href}>{renderIcon(link.icon)}{link.label}</Link>)}
+      <button type="button" aria-pressed={lessonComplete} onClick={toggleLessonComplete}>
+        <ReadMark />{lessonComplete ? labels.lessonCompleted : labels.completeLesson}
+      </button>
+    </div>
+  </nav>
+
+  return <div className={styles.integratedPath} onKeyDown={event => {
+    if (expanded && event.key === 'Escape') { event.preventDefault(); close() }
+  }}>
+    <span className={styles.pathRing} style={{'--read': progress + '%'}} aria-label={labels.progress} aria-live="polite">{count}</span>
+    <div className={styles.pathTitle}><strong>{labels.path}</strong></div>
+    <button type="button" ref={trigger} className={styles.pathToggle} aria-expanded={expanded}
+      aria-haspopup={mobile ? 'dialog' : undefined} aria-controls="integrated-chapters" onClick={toggle}>
+      {renderIcon(active?.icon || active?.id)}<strong>{active?.label || labels.path}</strong><i className={styles.pathChevron} aria-hidden="true" />
+    </button>
+    <button type="button" className={styles.allChapters} aria-pressed={showAll} onClick={() => { setExpanded(false); toggleAll() }}>
+      {lang === 'fa' ? (showAll ? 'فقط فصل انتخاب‌شده' : 'نمایش همهٔ فصل‌ها') : lang === 'en' ? (showAll ? 'Selected chapter only' : 'Show all chapters') : (showAll ? 'Nur aktuelles Kapitel' : 'Alle Kapitel anzeigen')}
+    </button>
+    <button type="button" className={styles.pathContinue} onClick={() => { setExpanded(false); advance() }} disabled={activeIndex === trackedSections.length - 1}>
+      {lang === 'de' ? 'Nächstes Kapitel' : lang === 'fa' ? 'فصل بعد' : 'Next chapter'}<Icon name="arrow" />
+    </button>
+    {mobile ? <dialog ref={drawer} className={styles.drawer} aria-label={labels.path}
+      onClose={() => setExpanded(false)} onClick={event => {
+        if (event.target !== event.currentTarget) return
+        const rect = event.currentTarget.getBoundingClientRect()
+        if (event.clientX < rect.left || event.clientX > rect.right) close()
+      }}>
+      <div className={styles.drawerTitle}>
+        <strong>{labels.path}</strong><span aria-live="polite">{count}</span>
+        <button type="button" aria-label={labels.close} onClick={close}><Icon name="close" /></button>
+      </div>
+      {chapters}
+    </dialog> : <div className={styles.fold} aria-hidden={!expanded}>{chapters}</div>}
+  </div>
+}
+
 function MobileLearningPath() {
   const context = useContext(LessonShellContext)
   const [panelOpen, setPanelOpen] = useState(false)
@@ -121,7 +218,7 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
 
   if (context.integratedPath && (!open || (context.summaryOpen && !emphasis && !context.showAll && !book && !lehrMode))) return null
 
-  const readControl = !book && trackedIds.includes(id) ? <button type="button" className={`${styles.readButton} ${isRead ? styles.readButtonDone : ''}`} aria-pressed={isRead} onClick={() => toggleSectionRead(id)}><Icon name="check" />{isRead ? labels.completed : labels.complete}</button> : null
+  const readControl = !book && trackedIds.includes(id) ? <button type="button" className={`${styles.readButton} ${isRead ? styles.readButtonDone : ''}`} aria-pressed={isRead} onClick={() => toggleSectionRead(id)}>{staticHeading ? <ReadMark /> : <Icon name="check" />}{isRead ? labels.completed : labels.complete}</button> : null
   return <><section id={id} data-book-section={presentationEnabled ? '' : undefined} data-book-question={presentationEnabled && presentationQuestion ? id : undefined} className={`${styles.section} ${open ? styles.sectionOpen : ''} ${emphasis ? styles.takeHomeSection : ''}`}>
     {staticHeading ? <h2 className={styles.chapterHeading}><span className={styles.sectionIcon}>{renderIcon(icon || section?.icon || id)}</span>{emphasis ? summaryTitle : (title || section?.label)}</h2> : <button type="button" data-book-heading={presentationEnabled ? '' : undefined} className={styles.sectionHeader} onClick={() => { if (!lehrMode && !book) (emphasis ? toggleSummary() : openSection(id)) }} aria-expanded={open} aria-controls={`${id}-panel`} data-lehr-section-managed>
       <span className={styles.sectionIcon}>{renderIcon(icon || section?.icon || id)}</span>
@@ -223,7 +320,7 @@ function LessonShell({
   heroVisual,
   heroLessonId = lessonId,
   progressIncludesSummary = false,
-  integratedPath = false,
+  integratedPath = heroLessonId === '/msk/knie/meniskus' || String(heroLessonId).startsWith('/mamma/bildgebung/'),
   lessonRead = false,
   syncHashNavigation = false,
   hashAliases,
@@ -244,15 +341,6 @@ function LessonShell({
   const [openId, setOpenId] = useState(trackedSections[0]?.id || sections[0]?.id || null)
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [showAll, setShowAll] = useState(false)
-  const [pathExpanded, setPathExpanded] = useState(false)
-  const picker = useRef(null)
-  const trigger = useRef(null)
-  useEffect(() => {
-    if (!pathExpanded) return
-    const dismiss = event => { if (!picker.current?.contains(event.target)) setPathExpanded(false) }
-    document.addEventListener("pointerdown", dismiss)
-    return () => document.removeEventListener("pointerdown", dismiss)
-  }, [pathExpanded])
   const [readSections, setReadSections] = usePersistedSectionProgress(lessonId, trackedIds, topicId ? isRead : lessonRead)
   const activeIndex = trackedSections.findIndex(section => section.id === openId)
   const summarySection = sections.find(section => section.emphasis)
@@ -362,13 +450,17 @@ function LessonShell({
     '--lesson-hero-base': theme.heroBase,
   }
 
-  const summaryAction = summarySection ? { label: labels.takeHome, onClick: openSummary, trailingIcon: 'down' } : null
+  const summaryLabel = integratedPath ? (lang === 'fa' ? 'نکات کلیدی' : 'Take Home Message') : labels.takeHome
+  const quizAction = integratedPath && assessmentActions.mcq
+    ? { ...assessmentActions.mcq, label: 'MCQ', trailingIcon: null }
+    : assessmentActions.mcq
+  const summaryAction = summarySection ? { label: summaryLabel, onClick: openSummary, trailingIcon: 'down' } : null
   const isAtLastTrackedSection = activeIndex === trackedSections.length - 1
   const [signInHint, signInLabel] = SIGN_IN_LABELS[lang] || SIGN_IN_LABELS.de
 
   const lessonContent = <><article className={styles.lesson}><LessonShellContext.Provider value={context}>{children}</LessonShellContext.Provider></article>{sources ? (presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{sources}</div> : sources) : null}</>
 
-  return <main className={`${styles.page} ${className} ${book ? styles.presentationPage : ''}`} style={shellStyle} data-lesson-shell={heroLessonId} data-lesson-progress-managed="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
+  return <main className={`${styles.page} ${integratedPath ? styles.atlas : ''} ${className} ${book ? styles.presentationPage : ''}`} style={shellStyle} data-lesson-shell={heroLessonId} data-lesson-progress-managed="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
     <header className={styles.header}>
       <div className={styles.topline}>
         <nav className={styles.breadcrumb} aria-label={labels.contents}>{breadcrumbs.map((item, index) => <span key={`${item.label}-${index}`}>{index ? <i aria-hidden="true">/</i> : null}{item.href ? <Link href={item.href}>{item.label}</Link> : <strong>{item.label}</strong>}</span>)}</nav>
@@ -377,42 +469,21 @@ function LessonShell({
       <div className={styles.semanticHero}><LessonHero lessonId={heroLessonId} title={title} imageSrc={heroImageSrc || theme.heroImage} imageAlt={heroImageAlt || title} visual={heroVisual} lang={lang} /></div>
       <div className={styles.actions}>
         <Action action={summaryAction} className={styles.takeHomeJump} icon="summary" />
-        <Action action={assessmentActions.mcq} className={styles.primaryAction} icon="quiz" />
+        <Action action={quizAction} className={styles.primaryAction} icon="quiz" />
         <Action action={assessmentActions.flashcards} className={styles.secondaryAction} icon="cards" />
         {presentationEnabled ? <LessonViewToggle lang={lang} variant="action" /> : null}
       </div>
-      <div className={integratedPath ? styles.integratedPath : styles.progressBar}>
-        {integratedPath ? <>
-          <span className={styles.pathRing} style={{'--read': progress + '%'}} aria-label={labels.progress}><bdi dir="ltr">{readSections.size}/{trackedIds.length}</bdi></span>
-          <div className={styles.pathTitle}><strong>{labels.path}</strong></div>
-          <div className={styles.picker} ref={picker} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPathExpanded(false) }}
-            onKeyDown={event => { if (event.key === 'Escape') { setPathExpanded(false); trigger.current?.focus() } }}>
-            <button type="button" ref={trigger} className={styles.pathToggle} aria-expanded={pathExpanded} aria-controls="integrated-chapters" onClick={() => setPathExpanded(value => !value)}>
-              {renderIcon(trackedSections[activeIndex]?.icon)}<strong>{trackedSections[activeIndex]?.label || labels.path}</strong><i className={styles.pathChevron} aria-hidden="true" />
-            </button>
-            <nav id="integrated-chapters" hidden={!pathExpanded} aria-label={labels.path}>
-              {trackedSections.map(section => <button key={section.id} type="button" onClick={() => { setPathExpanded(false); trigger.current?.focus(); openSection(section.id) }}
-                aria-current={openId === section.id ? 'location' : undefined}
-                data-read={readSections.has(section.id) || undefined}
-                aria-label={section.label + (readSections.has(section.id) ? ', ' + labels.completed : '')}>
-                {renderIcon(section.icon || section.id)}<span>{section.label}</span><b aria-hidden="true">{readSections.has(section.id) ? '✓' : openId === section.id ? '●' : '○'}</b>
-              </button>)}
-              {learningPathLinks.map(link => <Link key={link.href} href={link.href}>{renderIcon(link.icon)}{link.label}</Link>)}
-              <button type="button" aria-pressed={lessonComplete} onClick={toggleLessonComplete}><Icon name="check" />{lessonComplete ? labels.lessonCompleted : labels.completeLesson}</button>
-            </nav>
-          </div>
-          <button type="button" className={styles.allChapters} aria-pressed={showAll} onClick={() => { setShowAll(value => !value); setSummaryOpen(false) }}>
-            {lang === 'fa' ? (showAll ? 'فقط فصل انتخاب‌شده' : 'نمایش همهٔ فصل‌ها') : lang === 'en' ? (showAll ? 'Selected chapter only' : 'Show all chapters') : (showAll ? 'Nur aktuelles Kapitel' : 'Alle Kapitel anzeigen')}
-          </button>
-          <button type="button" className={styles.pathContinue} onClick={advance} disabled={isAtLastTrackedSection}>{lang === 'de' ? 'Nächstes Kapitel' : lang === 'fa' ? 'فصل بعد' : 'Next chapter'}<Icon name="arrow" /></button>
-        </> : <>
+      {integratedPath ? <IntegratedPath context={context} activeIndex={activeIndex} progress={progress}
+        lessonComplete={lessonComplete} toggleLessonComplete={toggleLessonComplete} advance={advance}
+        toggleAll={() => { setShowAll(value => !value); setSummaryOpen(false) }} />
+        : <div className={styles.progressBar}>
         <div className={styles.progressTrack} role="progressbar" aria-label={labels.progress} aria-valuemin={0} aria-valuemax={trackedIds.length} aria-valuenow={readSections.size}><i style={{ width: `${progress}%` }} /></div>
         <span><bdi dir="ltr">{readSections.size} / {trackedIds.length}</bdi> {labels.progress}</span>
         <div className={styles.progressActions}>
           <button type="button" className={styles.continueButton} onClick={advance} disabled={isAtLastTrackedSection}>{labels.continue}<Icon name="arrow" /></button>
           <button type="button" className={`${styles.lessonCompleteButton} ${lessonComplete ? styles.lessonCompleteButtonDone : ''}`} aria-pressed={lessonComplete} disabled={!trackedIds.length} onClick={toggleLessonComplete}><Icon name="check" />{lessonComplete ? labels.lessonCompleted : labels.completeLesson}</button>
-        </div></>}
-      </div>
+        </div>
+      </div>}
       {authError ? <p role="status">{signInHint} <Link href={`/sign-in?lang=${lang}&redirect_url=${encodeURIComponent(`${pathname}?lang=${lang}`)}`}>{signInLabel}</Link></p> : null}
     </header>
 

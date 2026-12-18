@@ -532,7 +532,7 @@ export default function Page(){
   }))
 
   return <StandardLessonShell
-    lessonId={ID}
+    lessonId={ID} heroLessonId={PATH}
     lang={lang}
     title={tx(COPY.title)}
     author="Dr. Zia"
