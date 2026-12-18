@@ -396,8 +396,8 @@
 /* The atlas treatment belongs to the meniscus pilot. */
 .signature { display: block; width: clamp(86px, 9vw, 115px); height: auto; }
 .page[data-lesson-shell="/msk/knie/meniskus"] {
-  --atlas-paper: color-mix(in srgb,var(--paper) 89%,#e0ca9f);
-  --atlas-rule: color-mix(in srgb,var(--lesson-secondary) 55%,var(--line));
+  --atlas-paper: #fbf2df;
+  --atlas-rule: #cbaa70;
 }
 .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1 {
   color: #fff3df;
@@ -415,12 +415,84 @@
 .page[data-lesson-shell="/msk/knie/meniskus"] .actions > :first-child { padding-inline-start: 0; }
 .page[data-lesson-shell="/msk/knie/meniskus"] .actions > * + * { border-inline-start: 1px solid #dcc59a66 !important; }
 .page[data-lesson-shell="/msk/knie/meniskus"] .actions :is(button,a):hover { color: white; text-decoration: underline; text-underline-offset: 5px; transform: none; }
+/* Bookmarks and gilt page edges on the two reading bars. */
 .page[data-lesson-shell="/msk/knie/meniskus"] :is(.integratedPath,.chapterActions) {
-  background: var(--atlas-paper); border: 1px solid var(--atlas-rule); border-block-start: 2px solid var(--lesson-accent);
-  border-radius: 10px; padding: 12px clamp(12px,1.5vw,24px);
+  position: relative;
+  padding: 14px 18px 16px;
+  padding-inline-start: 52px;
+  color: var(--ink);
+  background: linear-gradient(115deg,#c59b5614,transparent 36%,#be905513),var(--atlas-paper);
+  border: 1px solid var(--atlas-rule);
+  border-radius: 12px;
+  box-shadow: inset 0 -3px var(--atlas-paper), inset 0 -4px var(--atlas-rule), 0 2px #947451, 0 7px 15px #0002;
+  font: 500 16px/1.35 var(--font-display,Georgia,serif);
 }
-.page[data-lesson-shell="/msk/knie/meniskus"] .allChapters { border: 0; background: transparent; }
-.page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter) { font-family: var(--font-display,Georgia,serif); font-size: 1rem; }
+.integratedPath::before,.chapterActions::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 17px;
+  top: -2px;
+  width: 18px;
+  height: 75%;
+  max-height: 64px;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%);
+  background: linear-gradient(90deg,#996323,#edbc62 15%,#ffe4a0 39%,#d19a41 87%,#92652c);
+}
+.chapterActions::before {
+  height: 57%;
+  background: linear-gradient(90deg,#103737,#2f7774 18%,#185755 75%,#092f30);
+}
+.integratedPath .pathRing {
+  width: 50px; height: 50px;
+  border: 1px solid var(--atlas-rule);
+  background: repeating-conic-gradient(#78582036 0deg 1deg,transparent 1deg 9deg),
+    conic-gradient(var(--lesson-accent-strong) var(--read),color-mix(in srgb,var(--atlas-rule) 20%,var(--atlas-paper)) 0);
+}
+.pathRing bdi { background:var(--atlas-paper); color:var(--ink); font-size:16px; border:1px solid var(--atlas-rule); }
+.page[dir="ltr"] .pathTitle strong { font-style: italic; font-weight: 600; }
+.integratedPath .pathToggle {
+  background: color-mix(in srgb,var(--paper) 44%,var(--atlas-paper));
+  border-color: var(--atlas-rule);
+  box-shadow: inset 0 1px 3px #71491c19;
+}
+.integratedPath .pathToggle strong { font-weight:600; }
+.integratedPath .picker nav { font: 500 14px/1.45 var(--font-main); }
+.integratedPath .allChapters { border:0; background:transparent; padding-inline:4px; }
+.integratedPath .allChapters:hover { text-decoration:underline; text-underline-offset:4px; }
+.page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter) {
+  padding: 8px 16px; min-height:44px;
+  font: 600 16px/1.35 var(--font-display,Georgia,serif);
+  color:#fff6e2; background:linear-gradient(#1a5654,#0d403f);
+  border:1px solid #ba9653; border-radius:8px;
+  box-shadow: inset 0 0 0 1px #ffffff25,0 2px 4px #40260823;
+}
+.chapterActions .readButton {
+  border:0; padding-inline:0; color:var(--ink); background:transparent; font:inherit; text-align:start;
+}
+.chapterActions .readButton svg {
+  flex:none; border:1.5px solid var(--atlas-rule); border-radius:4px; padding:2px; color:transparent;
+}
+.chapterActions .readButtonDone svg { background:#135754; color:white; }
+@media(min-width:941px) {
+  .pathTitle,.integratedPath .allChapters { border-inline:1px solid var(--atlas-rule); padding-inline:clamp(10px,1.3vw,20px); border-radius:0; }
+}
+@media(max-width:940px) {
+  .page[data-lesson-shell="/msk/knie/meniskus"] :is(.integratedPath,.chapterActions) { padding:10px 12px 12px; gap:7px; font-size:14px; }
+  .integratedPath::before,.chapterActions::before { width:13px; inset-inline-start:10px; height:36px; }
+  .integratedPath .pathRing { width:38px; height:38px; margin-inline-start:20px; }
+  .pathRing bdi { font-size:13px; width:29px; height:29px; }
+  .pathTitle strong { font-size:18px; }
+  .chapterActions .readButton { margin-inline-start:22px; }
+  .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter) { font-size:14px; padding-inline:9px; gap:6px; }
+}
+@media(max-width:540px) {
+  .chapterActions .nextChapter { width:100%; justify-content:center; }
+  .integratedPath .pathToggle { padding-inline:9px; gap:6px; }
+}
+@media(max-width:370px) {
+  .integratedPath .pathContinue svg { display:none; }
+  .pathTitle strong { font-size:15px; }
+}
 @media(min-width:761px) {
   .page[data-lesson-shell="/msk/knie/meniskus"] .actions { margin-block: -82px 36px; max-width: 59%; }
   .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1 { margin-block-start: 22px; }
@@ -462,9 +534,9 @@
   transform: translateY(-.14em) scaleX(-1);
 }
 .page[data-lesson-shell="/msk/knie/meniskus"][dir="rtl"] :is(.pathContinue,.nextChapter) svg { transform:scaleX(-1); }
-:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] { --atlas-paper:#192d39; --atlas-rule:#425563; }
-:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter,.chapterActions .readButtonDone) { background:#98d7e5; color:#112934; }
-:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] .pathRing bdi { color:#c6e7ef; }
+:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] { --atlas-paper:#192d39; --atlas-rule:#927952; }
+:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] :is(.pathContinue,.nextChapter) { background:#98d7e5; color:#112934; }
+:global(html[data-theme="dark"]) .page[data-lesson-shell="/msk/knie/meniskus"] .chapterActions .readButtonDone { color:var(--ink); background:transparent; }
 @media(min-width:761px) {
   .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero :global([data-lesson-hero]) { min-height:225px; }
   .page[data-lesson-shell="/msk/knie/meniskus"] .semanticHero h1 { margin-block-start:12px; font-size:clamp(50px,5.6vw,78px); }
