@@ -62,9 +62,9 @@
 @media print { .mobilePath { display: none; }.page { padding: 0; }.sources { color: #171426; }.sources a { color: #0d7580; } }
 
 /* Short semantic paragraphs keep the same teaching rhythm in all three languages. */
-.page .paragraph { margin: 0 0 14px; color: var(--body); font-size: 15px; line-height: 1.85; }
-.page .paragraph:last-child { margin-bottom: 0; }
-.page [class*='calloutBody'] .paragraph { color: inherit; }
+.page .paragraph, .foundations .paragraph { margin: 0 0 14px; color: var(--body); font-size: 15px; line-height: 1.85; }
+.paragraph:last-child { margin-bottom: 0; }
+:is(.foundations,.page) [class*='calloutBody'] .paragraph { color: inherit; }
 .teachingList { margin: 0; }
 .teachingList > div { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .teachingList > div:first-child { padding-top: 0; }
@@ -80,8 +80,8 @@
 .ruleOverview > summary { padding: 14px 4px; color: var(--ink); font-size: 15px; font-weight: 800; line-height: 1.8; cursor: pointer; }
 .ruleOverview > summary:focus-visible { outline: 3px solid var(--teal-500); outline-offset: 3px; }
 
-.foundationBody { margin-block-start: 22px; margin-inline-start: 20px; min-width: 0; }
-@media(max-width:760px) { .foundationBody { margin-inline-start: 8px; } }
+.foundationBody { margin-block-start: 22px; min-width: 0; }
+
 
 .amyloidLocations { margin: 12px 0 0; padding-inline-start: 26px; }.amyloidLocations li { margin-block: 8px; padding-inline-start: 4px; line-height: 1.8; }.amyloidLocations li::marker { color: var(--teal-700); }
 
@@ -97,20 +97,6 @@
 .sequenceOverview .teachingList dt { margin-bottom: 0; }
 @media(max-width:760px) { .sequenceOverview { padding: 16px; }.sequenceOverview .teachingList > div { grid-template-columns: 1fr; gap: 6px; } }
 
-/* Three diagnostic card titles use a warmer, handwritten accent. */
-.page .diagnosticHeading {
-  color: #a94609;
-  font-family: 'Segoe Print', 'Comic Sans MS', 'RadYar Handwritten', cursive;
-  font-size: clamp(25px,2.4vw,32px);
-  font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: 0;
-  text-wrap: balance;
-}
-:global(html[data-theme='dark']) .page .diagnosticHeading { color: #ffb56d; }
-.page[dir='rtl'] .diagnosticHeading { --font-persian: 'RadYar Calligraphic', 'Vazirmatn', serif; font-family: var(--font-persian); font-weight: 600; line-height: 1.7; }
-
-
 .bostonCalculatorLink{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;gap:16px;margin:24px auto 0;padding:16px 24px;border:1px solid var(--teal-700);border-radius:10px;background:var(--paper);color:var(--teal-700);font-weight:800;text-align:center;text-decoration:none}.bostonCalculatorLink svg{width:22px;height:22px;flex-shrink:0}.bostonCalculatorLink:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .pathCalculatorLink{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:8px;min-height:42px;margin-top:10px;padding:9px 8px;border-top:1px solid var(--line);border-radius:7px;color:var(--body);text-align:start;text-decoration:none}.pathCalculatorLink strong{font-size:14px;line-height:1.35}.pathCalculatorLink:hover{background:var(--plum-100);color:var(--plum-900)}.pathCalculatorLink:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
@@ -119,7 +105,95 @@
 .bookLayout > aside { display: none; }
 .mobilePath[hidden] { display: none !important; }
 
-.ctExample { margin: 1.4rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.4rem; }
-.ctExample img { width: 100%; height: auto; border-radius: 10px; }
-.ctExample a { font-size: .8rem; color: var(--muted); text-decoration: underline; }
-@media (max-width: 720px) { .ctExample { grid-template-columns: minmax(0, 1fr); gap: .75rem; } }
+/* One reading column, with the same inset at both edges of the chapter. */
+.page [data-lesson-chapter] > div[id$="-panel"] {
+  padding: clamp(14px, 2.4vw, 32px);
+  overflow-wrap: anywhere;
+}
+.page [data-lesson-print-teaching-group] > header + .paragraph { margin-block: 14px 20px; }
+.page .diagnosticHeading, .ctExample h4, .balance h4 {
+  color: var(--ink);
+  font: 750 clamp(19px, 1.65vw, 24px)/1.4 var(--font-newsreader, Georgia, serif);
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.page[dir='rtl'] :is(h3,h4,dt) { font-family: inherit; line-height: 1.65; }
+.page [data-lesson-chapter] > div > p:first-child { margin-block: 0 22px; max-width: 85ch; }
+.page .paragraph:last-child, .foundations .paragraph:last-child { margin-bottom: 0; }
+.foundations .foundationBody { display: grid; gap: 20px; }
+.foundations .foundationBody > * { min-width: 0; margin-block: 0; }
+.foundations .foundationBody > [data-learning-tool] { margin: 0; }
+.ariaNote { display: flex; align-items: baseline; gap: 14px; color: var(--body); font-size: 15px; line-height: 1.8; }
+.ariaNote bdi { color: var(--lesson-accent-strong); font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+
+.page .ctAtlas [role='tablist'] { grid-template-columns: 1fr 1fr 1.35fr; }
+.ctExample { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(20px,3vw,46px); margin: 20px 0 0; }
+.ctExample[hidden] { display: none; }
+.film { display: grid; place-items: center; aspect-ratio: 1.42; min-width: 0; background: #000; border-radius: 12px; overflow: hidden; }
+.film img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.ctExample p, .balance p, .levels dd { margin: 0; line-height: 1.8; color: var(--body); font-size: 15px; }
+.ctExample small { display: block; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px; line-height: 1.7; font-size: 12px; }
+.ctExample a { color: var(--lesson-accent-strong); text-underline-offset: 3px; }
+
+.levels, .balance, .timing .teachingList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+  margin: 20px 0 0;
+}
+.levels { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 22px; }
+.levels > div, .balance > section, .timing .teachingList > div {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 12px;
+}
+.levels > div { --strength: 25%; border-top: 3px solid color-mix(in srgb,var(--lesson-accent-strong) var(--strength),var(--atlas-rule)); }
+.levels > div:nth-child(2) { --strength: 60%; }
+.levels > div:last-child { --strength: 100%; }
+.levels dt { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 16px; font-weight: 750; line-height: 1.45; color: var(--ink); }
+.levels dt span { display: grid; place-items: center; flex: none; height: 36px; width: 36px; border-radius: 50%; color: white; background: var(--metal-button); font-size: 18px; }
+.levels dd { font-size: 14px; }
+.mimics { margin-block-start: 20px; }
+.mimics .teachingList > div { display: grid; grid-template-columns: minmax(180px, 25%) minmax(0,1fr); gap: 22px; }
+.mimics dt, .timing dt { color: var(--lesson-accent-strong); }
+.mimics dt { margin: 0; }
+.page [data-case-gallery] [role=tab][aria-selected=true],
+.page [data-learning-tool] [role=tablist]:not([aria-orientation=vertical]) button[aria-selected=true],
+.foundations [role=tab][aria-selected=true],
+.ctAtlas [role=tab][aria-selected=true] { background: var(--metal-button); border-color: transparent; color: white; }
+.ctAtlas button:focus-visible { outline: 2px solid var(--lesson-accent-strong); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .levels, .mimics .teachingList > div { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .levels > div { padding: 14px 16px; }
+  .levels dt { margin-bottom: 6px; }
+  .levels dd { padding-inline-start: 48px; }
+}
+@media (max-width: 720px) {
+  .ctExample, .balance, .timing .teachingList { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .page .ctAtlas [role=tablist] { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .ctAtlas button:last-child { grid-column: 1 / -1; }
+  .ctExample small { margin-top: 14px; }
+  .ariaNote { display: grid; gap: 4px; }
+  .page [data-lesson-print-teaching-group], .foundations [data-lesson-print-teaching-group] { padding: 16px; }
+  .balance > section, .timing .teachingList > div { padding: 15px; }
+  .foundations .foundationBody { gap: 16px; }
+  .page .diagnosticBody, .foundationBody { margin-block-start: 16px; }
+}
+@media print {
+  .ctAtlas [role=tablist] { display: none; }
+  .ctExample[hidden] { display: grid; }
+  .ctExample { break-inside: avoid; }
+}
+@media screen and (max-width: 720px) {
+  .page [data-lesson-print-teaching-group] :is([data-learning-tool='acute'], [data-learning-tool='other']),
+  .foundations .foundationBody > [data-learning-tool] {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .page [data-lesson-print-teaching-group] > [data-learning-tool]:last-child { margin-bottom: 0; }
+  .page .sequenceOverview { margin-block: 18px; padding: 16px 0 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+  .page .timing .teachingList > div, .page .balance > section { padding: 14px; }
+}

@@ -1,3 +1,4 @@
+import { publicLessonChapter } from '@/lib/publicLessonChapter'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/Navbar'
@@ -13,10 +14,11 @@ export default async function GuestLessonPage() {
   const pathname = (await headers()).get('x-radyar-pathname')
   const preview = getLessonPreview(pathname)
   if (!preview?.gated) notFound()
+  const chapter = publicLessonChapter(pathname)
   return <>
     <Navbar />
-    <LessonPublicPreview preview={preview}>
-      <LearningAccessPanel kind="sign_in" pathname={pathname} embedded />
+    <LessonPublicPreview preview={preview} chapter={chapter}>
+      <LearningAccessPanel kind="sign_in" pathname={pathname} embedded afterFirstChapter={!!chapter} />
     </LessonPublicPreview>
     <Footer />
   </>

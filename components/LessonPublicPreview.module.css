@@ -20,3 +20,24 @@
   .article { grid-template-columns:1fr; }
   .figure { min-height:200px; }
 }
+
+.opening {
+  margin-block-start: clamp(24px, 4vw, 42px);
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--reading-strip);
+  color: var(--body);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  --surface-soft: var(--canvas);
+  --text-soft: var(--body);
+  --text-strong: var(--ink);
+  --bg-card: var(--paper);
+  --border: var(--line);
+}
+.opening > h2 { margin: 0 0 1.25rem; font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.25; color: var(--ink); }
+.opening img { max-width: 100%; }
+.opening button { font-family: inherit; }
+.opening + .locked { margin-block-start: 1rem; border: 0; }
+.opening + .locked .fade { display: none; }

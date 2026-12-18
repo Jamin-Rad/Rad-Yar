@@ -13,10 +13,10 @@ export default function CAACaseGallery({lang,headingLevel='h3',showTitle=true}) 
       <details className={styles.sampleReport} key={id}>
         <summary>{{de:"Musterbericht", en:"Sample report", fa:"نمونهٔ گزارش"}[lang]}</summary>
         <dl>
-          <dt>{{de:"Befund", en:"Findings", fa:"یافته‌ها"}[lang]}</dt>
-          <dd>{CAA_REPORTS[id].findings[lang]}</dd>
-          <dt>{{de:"Beurteilung", en:"Impression", fa:"جمع‌بندی"}[lang]}</dt>
-          <dd>{CAA_REPORTS[id].impression[lang]}</dd>
+          <div><dt>{{de:"Befund", en:"Findings", fa:"یافته‌ها"}[lang]}</dt>
+          <dd>{CAA_REPORTS[id].findings[lang]}</dd></div>
+          <div><dt>{{de:"Beurteilung", en:"Impression", fa:"جمع‌بندی"}[lang]}</dt>
+          <dd>{CAA_REPORTS[id].impression[lang]}</dd></div>
         </dl>
       </details>
     )} />

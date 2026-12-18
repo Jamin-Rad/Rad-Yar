@@ -1,3 +1,4 @@
+import { publicLessonChapter } from '@/lib/publicLessonChapter'
 import { currentUser } from '@clerk/nextjs/server'
 import { headers } from 'next/headers'
 import { getLessonStatus } from '@/data/lessonStatus'
@@ -20,10 +21,11 @@ export default async function LearningAccessGate({ children, checkLessonStatus =
 
   const preview = checkLessonStatus && getLessonPreview(pathname)
   function locked(props) {
-    const panel = <LearningAccessPanel {...props} pathname={pathname} embedded={!!preview} showContentBehind={showContentBehind}>
+    const chapter = preview && publicLessonChapter(pathname)
+    const panel = <LearningAccessPanel {...props} pathname={pathname} embedded={!!preview} afterFirstChapter={!!chapter} showContentBehind={showContentBehind}>
       {showContentBehind ? children : null}
     </LearningAccessPanel>
-    return preview ? <LessonPublicPreview preview={preview}>{panel}</LessonPublicPreview> : panel
+    return preview ? <LessonPublicPreview preview={preview} chapter={chapter}>{panel}</LessonPublicPreview> : panel
   }
 
   const user = await currentUser()

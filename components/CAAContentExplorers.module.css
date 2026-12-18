@@ -49,3 +49,16 @@
 .sexSchema span { padding: 20px 8px; border: 1px solid var(--line); border-block-end: 3px solid var(--teal-700); border-radius: 8px; color: var(--ink); font-weight: 800; font-size: 17px; }
 .sexSchema strong { font-size: 36px; color: var(--teal-700); }
 :global(html[data-theme='dark']) .sexSchema strong { color: #80d6d2; }
+
+.differentialDetail { container-type: inline-size; }
+.differentialDetail .keyDifference { margin-top: 0; }
+@container (min-width: 600px) {
+  .diagnosisPane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: center; gap: 20px; }
+  .diagnosisPane h4 { grid-column: 1 / -1; margin: 0; }
+  .diagnosisPane figure { width: 100%; max-width: 230px; margin-block: 0; }
+  .diagnosisPane:has(.pairedFigures) { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .comparisonChoices button { padding: 10px 8px; overflow-wrap: anywhere; }
+  .comparisonChoices button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

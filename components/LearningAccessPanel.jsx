@@ -9,6 +9,7 @@ const COPY = {
   de: {
     sign_in: {
       title: 'Melde dich an, um weiterzulernen',
+      continueText: 'Melde dich für die weiteren Kapitel und Übungen an. Die Mitgliedschaft ist kostenlos.',
       text: 'Lektionen und Übungen sind für RadYar-Mitglieder reserviert. Die Mitgliedschaft ist kostenlos.',
       cta: 'Anmelden oder registrieren',
     },
@@ -35,6 +36,7 @@ const COPY = {
   en: {
     sign_in: {
       title: 'Sign in to continue learning',
+      continueText: 'Sign in to access the remaining chapters and exercises. Membership is free.',
       text: 'Lessons and exercises are reserved for RadYar members. Membership is free.',
       cta: 'Sign in or register',
     },
@@ -61,6 +63,7 @@ const COPY = {
   fa: {
     sign_in: {
       title: 'برای ادامه یادگیری وارد شوید',
+      continueText: 'برای مطالعهٔ فصل‌های بعدی و دسترسی به تمرین‌ها وارد شوید. عضویت رایگان است.',
       text: 'درس‌ها و تمرین‌ها مخصوص اعضای رادیار هستند. عضویت رایگان است.',
       cta: 'ورود یا ثبت‌نام',
     },
@@ -94,6 +97,7 @@ export default function LearningAccessPanel({
   requestStatus,
   showContentBehind = false,
   embedded = false,
+  afterFirstChapter = false,
 }) {
   const { lang } = useLanguage()
   const t = COPY[lang] || COPY.de
@@ -116,7 +120,7 @@ export default function LearningAccessPanel({
   const title = config.title
   const text = kind === 'pro'
     ? (requestKind === 'renewal' ? config.textRenewal : config.textWelcome)
-    : config.text
+    : afterFirstChapter && kind === 'sign_in' ? config.continueText : config.text
   const cta = kind === 'pro'
     ? (requestKind === 'renewal' ? config.ctaRenewal : config.ctaWelcome)
     : config.cta

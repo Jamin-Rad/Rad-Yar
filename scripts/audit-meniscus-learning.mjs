@@ -45,7 +45,8 @@ for (const suffix of ['08', '17', '25', '26']) assert.equal(getCardById(`menisku
 
 const lesson = readFileSync('app/msk/knie/meniskus/page.js', 'utf8')
 const mcqLesson = readFileSync('app/msk/knie/meniskus/mcq/page.js', 'utf8')
-const boundedCopy = `${lesson}\n${mcqLesson}`
+const anatomy = readFileSync('app/msk/knie/meniskus/MeniscusAnatomy.jsx', 'utf8')
+const boundedCopy = [lesson, anatomy, mcqLesson].join("\n")
 for (const unsupported of [
   /about two thirds of all meniscal tears/i,
   /etwa zwei drittel aller meniskusrisse/i,

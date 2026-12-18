@@ -1,5 +1,7 @@
 'use client'
 
+import PublicFirstChapter from './PublicFirstChapter'
+import LessonSurface from './lesson-template/LessonSurface'
 import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
 import styles from './LessonPublicPreview.module.css'
@@ -10,7 +12,7 @@ const labels = {
   fa: ['پیش‌نمایش درس', 'در این درس', 'درس کامل و تمرین‌ها'],
 }
 
-export default function LessonPublicPreview({ preview, children }) {
+export default function LessonPublicPreview({ preview, chapter, children }) {
   const { lang } = useLanguage()
   const [eyebrow, contents, locked] = labels[lang] || labels.de
   const pick = copy => copy?.[lang] || copy?.de || copy?.en || copy?.fa
@@ -18,13 +20,15 @@ export default function LessonPublicPreview({ preview, children }) {
   const excerpt = pick(preview.excerpt)
   const imageCredit = preview.imageCredit
   const sizedImage = preview.imageSize
-  return <main className={styles.preview} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+  const Surface = chapter ? LessonSurface : 'main'
+  const first = { de: 'Erstes Kapitel · Kostenlos lesen', en: 'First chapter · Free to read', fa: 'سرفصل اول · مطالعهٔ رایگان' }
+  return <Surface className={styles.preview} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
     <article className={styles.article}>
       <div>
-        <p className={styles.eyebrow}>{eyebrow}</p>
+        <p className={styles.eyebrow}>{chapter ? first[lang] : eyebrow}</p>
         <h1>{title}</h1>
-        {excerpt && <p className={styles.excerpt} lang={preview.excerpt[lang] ? lang : 'de'}>{excerpt}</p>}
-        {!!preview.headings?.length && <>
+        {!chapter && excerpt && <p className={styles.excerpt} lang={preview.excerpt[lang] ? lang : 'de'}>{excerpt}</p>}
+        {!chapter && !!preview.headings?.length && <>
           <h2>{contents}</h2>
           <ul>{preview.headings.map((heading, index) => <li key={index}>{pick(heading)}</li>)}</ul>
         </>}
@@ -34,9 +38,10 @@ export default function LessonPublicPreview({ preview, children }) {
         {imageCredit && <figcaption dir="ltr"><a href={imageCredit.href}>{imageCredit.label}</a><span aria-hidden="true"> · </span><a href={imageCredit.licenseHref}>{imageCredit.license}</a></figcaption>}
       </figure>}
     </article>
+    {chapter && <PublicFirstChapter {...chapter} />}
     <section className={styles.locked} aria-label={locked}>
       <div className={styles.fade} aria-hidden="true"><i/><i/><i/></div>
       {children}
     </section>
-  </main>
+  </Surface>
 }
