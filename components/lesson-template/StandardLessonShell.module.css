@@ -345,7 +345,6 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-rows: 0fr;
-  margin-top: -14px;
   visibility: hidden;
   opacity: 0;
   transition: grid-template-rows .35s ease, opacity .22s, visibility .35s;
@@ -542,7 +541,7 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   position: relative;
   padding: 7px 12px;
   padding-inline-start: 2.85em;
-  gap: .85em;
+  column-gap: .85em;
   color: var(--type);
   font: 400 clamp(15px,1.24vw,17px)/1.2 Georgia,"Times New Roman",serif;
   border: 1px solid #b78a54;
@@ -609,6 +608,8 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   border:0; min-height:38px; padding:4px 0; color:var(--type); background:transparent; font:inherit; text-align:start;
 }
 @media(min-width:941px) {
+  /* The accordion supplies its own top spacing when open. */
+  .page.atlas .integratedPath { row-gap: 0; }
   .pathTitle,.integratedPath .allChapters {
     border-inline:1px solid #b28852; padding-inline:.82em; border-radius:0;
     min-height:2.1em; align-items:center;
@@ -616,10 +617,11 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   .chapterActions .readButton { margin-inline-start:.44em; }
 }
 @media(min-width:941px) and (max-width:1199px) {
-  .page.atlas .integratedPath { gap:.52em; }
+  .page.atlas .integratedPath { column-gap:.52em; }
   .pathTitle,.integratedPath .allChapters { padding-inline:.55em; }
 }
 @media(max-width:940px) {
+  .fold { display: none; }
   .page.atlas :is(.integratedPath,.chapterActions) { padding:6px 10px; gap:5px 8px; font-size:15px; }
   .integratedPath::before,.chapterActions::before { width:13px; inset-inline-start:10px; height:36px; }
   .integratedPath .pathRing { width:38px; height:38px; margin-inline-start:20px; }
