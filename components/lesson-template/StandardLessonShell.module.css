@@ -749,3 +749,53 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 .page.atlas .section[hidden] { display: none !important; }
 
 .author:has(time) { display: grid; justify-items: center; gap: 4px; }
+
+@media screen {
+  .page.atlas { --bar-height: 76px; }
+  .page.atlas :is(.chapterHeading,.integratedPath) { min-height:var(--bar-height); }
+  .page.atlas .chapterHeading { padding-block:8px; }
+  .page.atlas .integratedPath { align-content:center; }
+  .pathCaption { display:grid; min-width:0; text-align:start; }
+  .pathCaption small,.integratedPath .allChapters svg { display:none; }
+
+  /* Put the title and controls in the first column and ground the artwork on the bar. */
+  .atlas .masthead {
+    display:grid; grid-template-columns:minmax(0,1fr) 39%; column-gap:3%;
+    grid-template-rows:1fr auto; min-height:clamp(245px,22vw,310px);
+  }
+  .atlas .semanticHero,.atlas .semanticHero :global([data-lesson-hero]) { display:contents; }
+  .page.atlas[lang] .semanticHero h1 { margin:0; min-width:0; align-self:center; overflow-wrap:anywhere; hyphens:auto; }
+  .page.atlas .semanticHero figure {
+    grid-area:1 / 2 / 3 / 3; align-self:end; width:100%; height:clamp(245px,22vw,310px);
+  }
+  .page.atlas .semanticHero figure img { object-position:center bottom; transform:none; }
+  .page.atlas .semanticHero figure svg { transform:none; }
+  .page.atlas[lang] .actions { grid-area:2 / 1; margin:10px 0 24px; max-width:100%; }
+}
+@media screen and (max-width:940px) {
+  .page.atlas { --bar-height:68px; }
+  .page.atlas .integratedPath { grid-template-columns:auto minmax(0,1fr) auto auto; gap:5px; }
+  .integratedPath .pathTitle,.integratedPath :is(.allChapters,.pathContinue) span { display:none; }
+  .page.atlas .integratedPath .pathToggle { grid-area:1 / 2; padding:3px 8px; min-height:48px; }
+  .integratedPath .pathCaption small { display:block; color:var(--lesson-accent-strong); font-weight:700; font-size:12px; }
+  .integratedPath .pathCaption strong { white-space:nowrap; }
+  .page.atlas .integratedPath :is(.allChapters,.pathContinue) {
+    grid-area:auto; display:grid; place-items:center; width:44px; height:44px; padding:0;
+  }
+  .page.atlas .integratedPath :is(.allChapters,.pathContinue) svg { display:block; width:21px; height:21px; }
+  .integratedPath .allChapters[aria-pressed=true] { background:var(--lesson-accent-soft); border-radius:7px; }
+}
+@media screen and (max-width:760px) {
+  .page.atlas .masthead { grid-template-columns:minmax(0,1fr) 48%; min-height:0; }
+  .page.atlas[lang] .semanticHero h1 { grid-column:1/-1; margin-bottom:6px; }
+  .page.atlas .semanticHero figure { grid-row:2; height:clamp(155px,40vw,235px); }
+  .page.atlas[lang] .actions { align-self:center; margin:0 0 8px; flex-direction:column; align-items:flex-start; }
+  .page.atlas .actions > :is(button,a) { border:0 !important; padding:6px 0; min-height:44px; text-align:start; }
+  .page.atlas .actions > * + *::before { display:none; }
+  .page.atlas .chapterHeading { padding:7px 12px; gap:10px; font-size:clamp(18px,4vw,21px); }
+}
+@media screen {
+  .page.atlas .semanticHero figure img[data-designed-illustration] { transform:translateY(4%); }
+  .page.atlas[lang] .pathCaption > * { line-height:1.3 !important; }
+  .page.atlas[lang="fa"] .chapterHeading { line-height:1.35 !important; }
+}

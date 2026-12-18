@@ -54,7 +54,7 @@
     background-image:
       radial-gradient(ellipse at 82% 10%,color-mix(in srgb,var(--lesson-atmosphere) 72%,transparent),transparent 72%),
       linear-gradient(135deg,color-mix(in srgb,var(--bronze) 54%,transparent),#080a14bd),
-      var(--lesson-background-image,url('/andarun-galaxy-v3.png'));
+      var(--lesson-background-image,url('/lesson-galaxy.webp'));
     background-position: center;
     background-size: cover;
     filter: brightness(.78) blur(.7px);

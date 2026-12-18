@@ -41,3 +41,7 @@
 .opening button { font-family: inherit; }
 .opening + .locked { margin-block-start: 1rem; border: 0; }
 .opening + .locked .fade { display: none; }
+
+.byline { display:grid; justify-items:center; gap:3px; width:fit-content; margin-block:8px 18px; }
+.byline img { display:block; filter:brightness(.26); }
+:global(html[data-theme='dark']) .byline img { filter:none; }

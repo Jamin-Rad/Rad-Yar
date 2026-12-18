@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import TopicAssessment from '@/components/lesson-template/TopicAssessment'
 import { ACCESS_QUESTIONS } from '@/data/technikTopicAccessAssessment'
-import Footer from '@/components/Footer'
 import StandardLessonShell, { LessonSection, LessonSources } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { CT_BASICS_SECTIONS, CT_BASICS_QUESTIONS } from '@/data/technikCTBasicsLesson'
@@ -90,5 +89,5 @@ export default function CTBasicsPage() {
         <li>{t(L('Sequenziell heißt Tischstopp zwischen Aufnahmen; spiral/helical heißt kontinuierlicher Tischvorschub. Mehrzeiligkeit bezeichnet die Detektorgeometrie.','Sequential means table stops between acquisitions; helical means continuous table feed. Multidetector-row describes detector geometry.','توالی‌ای یعنی توقف تخت بین برداشت‌ها؛ مارپیچی یعنی حرکت پیوستهٔ تخت. چندردیفه‌بودن هندسهٔ آشکارساز را توصیف می‌کند.'))}</li>
       </ol>
     </LessonSection>
-  </StandardLessonShell><Footer/></>
+  </StandardLessonShell></>
 }

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Footer from '@/components/Footer'
 import StandardLessonShell, { LessonSection, LessonSources } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { DUAL_ENERGY_CT_QUESTIONS, DUAL_ENERGY_CT_SECTION as lesson } from '@/data/technikDualEnergyLesson'
@@ -73,6 +72,6 @@ export default function DualEnergyCTPage() {
         </ol>
       </LessonSection>
     </StandardLessonShell>
-    <Footer />
+
   </>
 }

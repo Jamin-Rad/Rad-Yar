@@ -3,7 +3,6 @@
 import TopicAssessment from '@/components/lesson-template/TopicAssessment'
 import { REMAINING_BLOCK_QUESTIONS, REMAINING_BLOCK_TOPICS } from '@/data/technikRemainingBlocks'
 import { ACCESS_QUESTIONS } from '@/data/technikTopicAccessAssessment'
-import Footer from '@/components/Footer'
 import InProgressBanner from '@/components/InProgressBanner'
 import StandardLessonShell, { LessonSection, LessonSources } from '@/components/lesson-template/StandardLessonShell'
 import { useState } from 'react'
@@ -275,7 +274,7 @@ export default function TechnikGrundlagenStandardPage() {
       </LessonSection>)}
       <LessonSection id="take-home" title={labels.takeHome} icon="summary"><ol><li>{t(L('Die Bildentstehung als Kette von Quelle, Wechselwirkung und Detektor verstehen.','Understand image formation as a chain from source through interaction to detector.','تشکیل تصویر را زنجیره‌ای از منبع، برهم‌کنش و آشکارساز بدانید.'))}</li><li>{t(L('Vor medizinischer Exposition die individuelle rechtfertigende Indikation stellen; die Aufnahme anschließend auf die Fragestellung optimieren.','Before medical exposure, establish individual justification; then optimize acquisition for the clinical question.','پیش از مواجههٔ پزشکی، اندیکاسیون توجیه‌کنندهٔ فردی را تعیین کنید؛ سپس تصویربرداری را بر اساس پرسش بالینی بهینه کنید.'))}</li><li>{t(L('Qualifikation und Verantwortung an der Aufgabe prüfen – auch in der Teleradiologie; die Bestellung eines SSB entlastet den SSV nicht von seiner Verantwortung.','Check qualification and responsibility against the task, including teleradiology; appointing an SSB does not remove the SSV’s responsibility.','صلاحیت و مسئولیت را با وظیفه تطبیق دهید، حتی در تلرادیولوژی؛ انتصاب SSB مسئولیت SSV را از بین نمی‌برد.'))}</li></ol></LessonSection>
     </StandardLessonShell>
-    <Footer/>
+
   </>
 }
 

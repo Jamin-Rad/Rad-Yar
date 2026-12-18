@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
-import Footer from '@/components/Footer'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { MR_MYEL_ID, MR_MYEL_PATH, MR_MYEL_TITLE, MR_MYEL_SECTIONS, MR_MYEL_LABELS, MR_MYEL_CHECKS, MR_MYEL_TAKEAWAYS } from '@/data/technikMrMyelographyLesson'
 import styles from './page.module.css'
@@ -32,5 +31,5 @@ export default function MrMyelographyLesson() {
  </LessonSection>)}</div>
 
 <LessonSection id="takehome" icon="summary"><TakeHomeList items={MR_MYEL_TAKEAWAYS.map(item=>({title:item.title[lang],detail:item.detail[lang]}))}/></LessonSection>
-</StandardLessonShell><Footer/></>
+</StandardLessonShell></>
 }

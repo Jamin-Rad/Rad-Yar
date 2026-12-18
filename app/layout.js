@@ -14,6 +14,7 @@ import LessonPdfExport from '@/components/LessonPdfExport'
 import HomeScene from '@/components/HomeScene'
 
 const fraunces = localFont({
+  preload: false,
   src: [
     { path: '../public/fonts/Fraunces-normal.woff2', weight: '100 900', style: 'normal' },
     { path: '../public/fonts/Fraunces-italic.woff2', weight: '100 900', style: 'italic' }
@@ -33,6 +34,7 @@ const manrope = localFont({
 })
 
 const newsreader = localFont({
+  preload: false,
   src: [
     { path: '../public/fonts/Newsreader-normal.woff2', weight: '200 800', style: 'normal' },
     { path: '../public/fonts/Newsreader-italic.woff2', weight: '200 800', style: 'italic' }
@@ -43,6 +45,7 @@ const newsreader = localFont({
 })
 
 const inter = localFont({
+  preload: false,
   src: [
     { path: '../public/fonts/Inter-normal.woff2', weight: '100 900', style: 'normal' }
   ],

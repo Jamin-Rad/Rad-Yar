@@ -28,7 +28,10 @@ export default function LessonPublicPreview({ preview, chapter, children }) {
       <div>
         <p className={styles.eyebrow}>{chapter ? first[lang] : eyebrow}</p>
         <h1>{title}</h1>
-        {chapter && <LessonRevision path={chapter.path} lang={lang} />}
+        <div className={styles.byline}>
+          <img src="/meniskus/dr-zia.svg" width="104" height="32" alt="Dr. Zia" data-no-zoom />
+          {chapter && <LessonRevision path={chapter.path} lang={lang} />}
+        </div>
         {!chapter && excerpt && <p className={styles.excerpt} lang={preview.excerpt[lang] ? lang : 'de'}>{excerpt}</p>}
         {!chapter && !!preview.headings?.length && <>
           <h2>{contents}</h2>
@@ -36,7 +39,7 @@ export default function LessonPublicPreview({ preview, chapter, children }) {
         </>}
       </div>
       {preview.image && <figure className={sizedImage ? styles.sizedFigure : styles.figure}>
-        <Image src={preview.image} alt={pick(preview.imageAlt) || title} {...(sizedImage || { fill: true })} sizes="(max-width: 700px) 90vw, 400px" priority data-no-zoom={imageCredit ? true : undefined} />
+        <Image src={preview.image} unoptimized={preview.image.startsWith("/")} alt={pick(preview.imageAlt) || title} {...(sizedImage || { fill: true })} sizes="(max-width: 700px) 90vw, 400px" priority data-no-zoom={imageCredit ? true : undefined} />
         {imageCredit && <figcaption dir="ltr"><a href={imageCredit.href}>{imageCredit.label}</a><span aria-hidden="true"> · </span><a href={imageCredit.licenseHref}>{imageCredit.license}</a></figcaption>}
       </figure>}
     </article>

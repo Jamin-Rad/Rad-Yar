@@ -1,3 +1,4 @@
+import Footer from '@/components/Footer'
 import ProstateCancerLesson from './ProstateCancerLesson'
 
 export const metadata = {
@@ -7,5 +8,5 @@ export const metadata = {
 }
 
 export default function ProstateCancerPage() {
-  return <ProstateCancerLesson />
+  return <><ProstateCancerLesson /><Footer /></>
 }

@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
-import Footer from '@/components/Footer'
 import styles from './page.module.css'
 
 const ID = 'praenatale-strahlenexposition'
@@ -93,5 +92,5 @@ export default function PrenatalExposureLesson() {
       <Section id="self-check" title={choose(copy.sectionTitles[3], lang)}><SelfCheck lang={lang} /></Section>
       <Section id="take-home" title={choose(copy.sectionTitles[4], lang)}><TakeHomeList items={copy.takeHome.map(item => ({ title: choose(item.title, lang), detail: choose(item.detail, lang) }))} /></Section>
     </div>
-  </StandardLessonShell><Footer /></>
+  </StandardLessonShell></>
 }

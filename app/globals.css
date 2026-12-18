@@ -591,3 +591,6 @@ html[data-theme='dark'] section#takehome .sectionHead h2 {
     line-height: 1.35 !important;
   }
 }
+
+/* Keep the footer edge in place during elastic scrolling on touch devices. */
+html:has([data-radyar-footer]) { overscroll-behavior-y: none; background-color:#080e1c; }

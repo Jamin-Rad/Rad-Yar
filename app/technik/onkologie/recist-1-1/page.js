@@ -3,7 +3,6 @@ import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
 import { useState } from 'react'
-import Footer from '@/components/Footer'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { RECIST_CHAPTERS as CHAPTERS, RECIST_COPY as COPY, RECIST_CHECK as CHECK, RECIST_PATH as PATH } from '@/data/recist11Lesson'
 import reference from '@/app/andarun/test/page.module.css'
@@ -44,5 +43,5 @@ export default function RecistPage() {
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}
     sources={<><p><span>Eisenhauer et al. · RECIST 1.1 · 2009 · §§3.1–3.2, 4.2–4.4 · DOI 10.1016/j.ejca.2008.10.026</span></p></>}
-  /><Footer /></>
+  /></>
 }

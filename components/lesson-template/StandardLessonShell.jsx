@@ -49,6 +49,7 @@ function scrollToLessonSection(id) {
 
 export function LessonActionIcon({ name }) {
   const paths = {
+    list: 'M4 6h1 M9 6h11 M4 12h1 M9 12h11 M4 18h1 M9 18h11',
     check: 'M4 12.5l5 5L20 6.5',
     arrow: 'M5 12h14 M14 7l5 5-5 5',
     down: 'M12 5v14 M7 14l5 5 5-5',
@@ -86,6 +87,8 @@ function IntegratedPath({ context, activeIndex, progress, lessonComplete, toggle
   const [expanded, setExpanded] = useState(false)
   const trigger = useRef(null)
   const drawer = useRef(null)
+  const allLabel = lang === 'fa' ? (showAll ? 'فقط فصل انتخاب‌شده' : 'نمایش همهٔ فصل‌ها') : lang === 'en' ? (showAll ? 'Selected chapter only' : 'Show all chapters') : (showAll ? 'Nur aktuelles Kapitel' : 'Alle Kapitel anzeigen')
+  const nextLabel = lang === 'de' ? 'Nächstes Kapitel' : lang === 'fa' ? 'فصل بعد' : 'Next chapter'
   const active = trackedSections[activeIndex]
   const count = <bdi dir="ltr">{readSections.size}/{trackedIds.length}</bdi>
 
@@ -150,13 +153,13 @@ function IntegratedPath({ context, activeIndex, progress, lessonComplete, toggle
     <div className={styles.pathTitle}><strong>{labels.path}</strong></div>
     <button type="button" ref={trigger} className={styles.pathToggle} aria-expanded={expanded}
       aria-haspopup={mobile ? 'dialog' : undefined} aria-controls="integrated-chapters" onClick={toggle}>
-      <strong>{active?.label || labels.path}</strong><i className={styles.pathChevron} aria-hidden="true" />
+      <span className={styles.pathCaption}><small>{labels.path}</small><strong>{active?.label || labels.path}</strong></span><i className={styles.pathChevron} aria-hidden="true" />
     </button>
-    <button type="button" className={styles.allChapters} aria-pressed={showAll} onClick={() => { setExpanded(false); toggleAll() }}>
-      {lang === 'fa' ? (showAll ? 'فقط فصل انتخاب‌شده' : 'نمایش همهٔ فصل‌ها') : lang === 'en' ? (showAll ? 'Selected chapter only' : 'Show all chapters') : (showAll ? 'Nur aktuelles Kapitel' : 'Alle Kapitel anzeigen')}
+    <button type="button" className={styles.allChapters} title={allLabel} aria-label={allLabel} aria-pressed={showAll} onClick={() => { setExpanded(false); toggleAll() }}>
+      <Icon name="list" /><span>{allLabel}</span>
     </button>
-    <button type="button" className={styles.pathContinue} onClick={() => { setExpanded(false); advance() }} disabled={activeIndex === trackedSections.length - 1}>
-      {lang === 'de' ? 'Nächstes Kapitel' : lang === 'fa' ? 'فصل بعد' : 'Next chapter'}<Icon name="arrow" />
+    <button type="button" className={styles.pathContinue} title={nextLabel} aria-label={nextLabel} onClick={() => { setExpanded(false); advance() }} disabled={activeIndex === trackedSections.length - 1}>
+      <span>{nextLabel}</span><Icon name="arrow" />
     </button>
     {mobile ? <dialog ref={drawer} className={styles.drawer} aria-label={labels.path}
       onClose={() => setExpanded(false)} onClick={event => {
@@ -486,7 +489,7 @@ function LessonShell({
   const progress = trackedIds.length ? (readSections.size / trackedIds.length) * 100 : 0
   const context = { integratedPath, showAll, lang, progressIncludesSummary, labels, trackedIds, openId, openSection, summaryOpen, toggleSummary, readSections, toggleSectionRead, sections, trackedSections, learningPathLinks, renderIcon, lehrMode, book, presentationEnabled, presentationQuestions, lessonId }
   const shellStyle = {
-    '--lesson-background-image': `url("${theme.backgroundImage}")`,
+    '--lesson-background-image': `url("${!theme.backgroundImage || theme.backgroundImage === '/andarun-galaxy-v3.png' ? '/lesson-galaxy.webp' : theme.backgroundImage}")`,
     '--lesson-hero-image': theme.heroImage ? `url("${theme.heroImage}")` : 'none',
     '--lesson-hero-image-opacity': theme.heroImageOpacity ?? .42,
   }
@@ -522,12 +525,14 @@ function LessonShell({
           </span>
         ) : <span className={styles.author}>{author}</span>}
       </div>
-      <div className={styles.semanticHero}><LessonHero lessonId={heroLessonId} title={title} imageSrc={heroImageSrc || theme.heroImage} imageAlt={heroImageAlt || title} visual={heroVisual} lang={lang} /></div>
-      <div className={styles.actions}>
-        <Action action={summaryAction} className={styles.takeHomeJump} icon="summary" />
-        <Action action={quizAction} className={styles.primaryAction} icon="quiz" />
-        <Action action={assessmentActions.flashcards} className={styles.secondaryAction} icon="cards" />
-        {presentationEnabled ? <LessonViewToggle lang={lang} variant="action" /> : null}
+      <div className={styles.masthead}>
+        <div className={styles.semanticHero}><LessonHero lessonId={heroLessonId} title={title} imageSrc={heroImageSrc || theme.heroImage} imageAlt={heroImageAlt || title} visual={heroVisual} lang={lang} /></div>
+        <div className={styles.actions}>
+          <Action action={summaryAction} className={styles.takeHomeJump} icon="summary" />
+          <Action action={quizAction} className={styles.primaryAction} icon="quiz" />
+          <Action action={assessmentActions.flashcards} className={styles.secondaryAction} icon="cards" />
+          {presentationEnabled ? <LessonViewToggle lang={lang} variant="action" /> : null}
+        </div>
       </div>
       {integratedPath ? <IntegratedPath context={context} activeIndex={activeIndex} progress={progress}
         lessonComplete={lessonComplete} toggleLessonComplete={toggleLessonComplete} advance={advance}
