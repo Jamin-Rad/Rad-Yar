@@ -9,7 +9,7 @@ export function Icon({ name }) {
     saved:'M5 3h14v18l-7-4-7 4z M9 8h6M9 12h5',
     lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
     file:'M6 2h8l5 5v15H5V2z M14 2v6h5 M9 12h6 M9 16h4',
-    mark:'m14 4 6 6-9 9-6-6z M5 13l-2 5 3 3 5-2 M3 22h17',
+    mark:'m14 3 7 7-10 10-7-7z M6 15l-3 4v2h4l2-3 M14 21h7 M10 7l7 7',
     pen:'M4 20h4L21 7l-4-4L4 16z M14 6l4 4',
     note:'M4 3h16v13l-5 5H4z M8 8h8 M8 12h6 M14 21v-6h6',
     close:'m6 6 12 12M18 6 6 18', bin:'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
@@ -76,27 +76,28 @@ export default function ReaderTools({ t, count, mode, enabled, setEnabled, defau
   const options = [['single',t.single,'book'],['all',t.expand,'stack'],['review',t.title,'saved']]
   return <div ref={root} className={css.readerTools} data-reader-tools="">
     {[
-      ['mark',t.marks,marker,'marker',enabled],
-      ['view',t.view,view,'pages',mode!=='single'],
+      ['mark',t.marks,marker,'mark',enabled],
+      ['view',t.view,view,'stack',mode!=='single'],
     ].map(([key,title,ref,art,active])=>
       <button key={key} type="button" ref={ref} title={title} aria-label={title} className={css.key}
         aria-pressed={key==='mark'?enabled:undefined} aria-expanded={menu===key} aria-controls={menu===key?id:undefined} disabled={disabled}
         data-active={active || undefined} onClick={()=>toggle(key)}>
-        <i className={css[art]} aria-hidden="true"/><span>{title}</span><Icon name="down"/>
+        <Icon name={art}/><span>{title}</span><Icon name="down"/>
       </button>)}
     {menu==='mark' && <div className={css.popover} id={id} role="group" aria-label={t.marks}>
-      <button className={css.switchRow} role="switch" aria-checked={enabled} onClick={()=>setEnabled(!enabled)}>
-        <i className={css.marker} aria-hidden="true"/>{t.enable}<i className={css.switch} />
-      </button>
+      <div className={css.menuHead}>
+        <button className={css.switchRow} role="switch" aria-checked={enabled} onClick={()=>setEnabled(!enabled)}>
+          <Icon name="mark"/>{t.enable}<i className={css.switch} />
+        </button>
+        <button aria-label={t.close} onClick={()=>{setMenu(null); marker.current?.focus({preventScroll:true})}}><Icon name="close"/></button>
+      </div>
       <MarkOptions t={t} color={defaults.color} style={defaults.style}
         setColor={color=>choose({color})} setStyle={style=>choose({style})}/>
       <button className={css.withNote} aria-pressed={defaults.withNote}
         onClick={()=>choose({withNote:!defaults.withNote})}>
         <Icon name="note"/>{t.withNote}<i>{defaults.withNote && <Icon name="check"/>}</i>
       </button>
-      <div className={css.hint}><span>{enabled?t.select:t.off}</span>
-        <button onClick={()=>{setMenu(null); marker.current?.focus({preventScroll:true})}}>{t.done}</button>
-      </div>
+      <p className={css.hint}>{enabled?t.select:t.off}</p>
     </div>}
     {menu==='view' && <div className={css.popover+' '+css.modes} id={id} role="group" aria-label={t.view}>
       <strong>{t.view}</strong>

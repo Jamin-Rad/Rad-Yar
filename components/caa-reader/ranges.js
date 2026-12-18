@@ -1,4 +1,4 @@
-import { locate } from '@/lib/caaMarks.mjs'
+import { locate, matchingMark } from '@/lib/caaMarks.mjs'
 
 const blockSelector = 'p,li,dt,dd,td,th,h2,h3,h4,h5,figcaption,blockquote,[data-annotation-text]'
 const excluded = 'button,input,textarea,select,script,style,svg,footer,a,summary,[hidden],[aria-hidden="true"],[data-lesson-print-case-credit]'
@@ -65,11 +65,12 @@ export function readBlocks(chapter) {
   return [...map.values()]
 }
 
-export function selectionMark(root, range) {
+export function selectionMark(root, range, marks) {
   const chapter = range.startContainer.parentElement?.closest('[data-lesson-chapter]')
   if (!chapter || !root.contains(chapter) || !chapter.contains(range.endContainer)) return null
   const anchors = []
-  for (const b of readBlocks(chapter)) {
+  const blocks = readBlocks(chapter)
+  for (const b of blocks) {
     const selected = b.nodes.filter(({node}) => range.intersectsNode(node))
     if (!selected.length) continue
     const first = selected[0], last = selected.at(-1)
@@ -83,7 +84,9 @@ export function selectionMark(root, range) {
       before:b.text.slice(Math.max(0,offset-40),offset), after:b.text.slice(offset+quote.length,offset+quote.length+40),
       heading:headingFor(b.el), visual:visualFor(b.el) })
   }
-  return anchors.length ? {chapter:chapter.id, anchors} : null
+  if (!anchors.length) return null
+  const mark = {chapter:chapter.id, anchors}
+  return matchingMark(mark,marks,blocks) || mark
 }
 
 export function rectsFor(anchor, blocks) {

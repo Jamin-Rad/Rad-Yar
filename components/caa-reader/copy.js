@@ -1,7 +1,7 @@
 export const copy = {
   de: {
     marks:'Markierungen', enable:'Markieren', view:'Ansicht', single:'Kapitel für Kapitel', expand:'Alle Kapitel öffnen',
-    off:'Markieren ist ausgeschaltet', withNote:'Mit persönlicher Notiz', add:'Notiz hinzufügen', done:'Fertig', private:'Nur für dich',
+    off:'Markieren ist ausgeschaltet', withNote:'Nächste Markierung mit Notiz', close:'Schließen', undo:'Rückgängig', erased:'Markierung entfernt', erasedNote:'Markierung und Notiz entfernt', add:'Notiz hinzufügen', private:'Nur für dich',
     title:'Nur meine Markierungen', all:'Zurück zur Lektion', empty:'Noch keine Markierungen',
     hint:'Aktiviere „Markieren“ und wähle eine Textstelle im Kapitel aus. Du kannst sie farbig markieren, unterstreichen oder eine persönliche Notiz ergänzen.',
     note:'Notiz', placeholder:'Was möchtest du dir merken?', save:'Speichern', remove:'Löschen', edit:'Bearbeiten',
@@ -10,11 +10,11 @@ export const copy = {
     login:'Melde dich an, um Markierungen zu speichern.', stale:'Inzwischen geändert. Aktuelle Version neu laden.',
     long:'Bitte eine kürzere Stelle im selben Kapitel wählen.', moved:'Text geändert. Das Zitat bleibt in deinen Markierungen.',
     colors:['Bernstein','Minze','Blau','Rosé','Violett'], styles:['Textmarker','Einfach','Doppelt','Gepunktet','Wellenlinie'],
-    line:'Unterstreichen', color:'Farbe', confirm:'Wirklich löschen?', personal:'Persönliche Notiz', select:'Text auswählen zum Markieren',
+    line:'Unterstreichen', color:'Farbe', confirm:'Wirklich löschen?', personal:'Persönliche Notiz', select:'Text auswählen zum Markieren. Zum Entfernen erneut auswählen.',
   },
   en: {
     marks:'Markings', enable:'Mark text', view:'View', single:'One chapter at a time', expand:'Open all chapters',
-    off:'Marking is off', withNote:'Include a personal note', add:'Add note', done:'Done', private:'Only you can see this',
+    off:'Marking is off', withNote:'Add a note to the next mark', close:'Close', undo:'Undo', erased:'Mark removed', erasedNote:'Mark and note removed', add:'Add note', private:'Only you can see this',
     title:'Only my markings', all:'Back to lesson', empty:'No markings yet',
     hint:'Enable “Mark text” and select a passage in the chapter to highlight it, underline it or add a personal note.',
     note:'Note', placeholder:'What would you like to remember?', save:'Save', remove:'Delete', edit:'Edit',
@@ -23,11 +23,11 @@ export const copy = {
     login:'Sign in to save your markings.', stale:'Changed on another device. Reload the latest version.',
     long:'Select a shorter passage within one chapter.', moved:'The text has changed. Your excerpt is still saved.',
     colors:['Amber','Mint','Blue','Rose','Violet'], styles:['Highlight','Single','Double','Dotted','Wavy'],
-    line:'Underline', color:'Colour', confirm:'Delete this marking?', personal:'Personal note', select:'Select text to mark it',
+    line:'Underline', color:'Colour', confirm:'Delete this marking?', personal:'Personal note', select:'Select text to mark it. Select it again to remove the mark.',
   },
   fa: {
     marks:'علامت‌گذاری', enable:'انتخاب متن', view:'نوع نمایش', single:'فصل به فصل', expand:'نمایش همهٔ فصل‌ها',
-    off:'انتخاب متن غیرفعال است', withNote:'همراه یادداشت شخصی', add:'افزودن یادداشت', done:'تمام', private:'فقط برای تو',
+    off:'انتخاب متن غیرفعال است', withNote:'برای علامت بعدی یادداشت بنویس', close:'بستن', undo:'بازگردانی', erased:'علامت پاک شد', erasedNote:'علامت و یادداشت پاک شدند', add:'افزودن یادداشت', private:'فقط برای تو',
     title:'فقط علامت‌های من', all:'بازگشت به درس', empty:'هنوز چیزی علامت نزده‌ای',
     hint:'«انتخاب متن» را فعال کن و بخشی از متن درس را انتخاب کن تا آن را هایلایت کنی، زیرش خط بکشی یا یادداشت شخصی بنویسی.',
     note:'یادداشت', placeholder:'چه نکته‌ای را می‌خواهی به خاطر بسپاری؟', save:'ذخیره', remove:'حذف', edit:'ویرایش',
@@ -36,6 +36,6 @@ export const copy = {
     login:'برای ذخیرهٔ علامت‌ها وارد حسابت شو.', stale:'علامت تغییر کرده است. نسخهٔ جدید را بارگذاری کن.',
     long:'بخش کوتاه‌تری از همین سرفصل را انتخاب کن.', moved:'متن تغییر کرده است. گزیده همچنان در علامت‌هایت موجود است.',
     colors:['کهربایی','نعنایی','آبی','رز','بنفش'], styles:['هایلایت','ساده','دوتایی','نقطه‌چین','موج‌دار'],
-    line:'زیرخط', color:'رنگ', confirm:'این علامت حذف شود؟', personal:'یادداشت شخصی', select:'برای علامت‌گذاری متن را انتخاب کن',
+    line:'زیرخط', color:'رنگ', confirm:'این علامت حذف شود؟', personal:'یادداشت شخصی', select:'متن را انتخاب کن تا علامت بخورد. با انتخاب دوباره، علامت پاک می‌شود.',
   },
 }

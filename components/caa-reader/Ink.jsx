@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { readBlocks, rectsFor, selectionMark } from './ranges'
 import css from './reader.module.css'
 
-export default function Ink({ enabled, root, marks, edit, invalid, label, editing, adjusting }) {
+export default function Ink({ enabled, root, marks, edit, apply, invalid, label, editing }) {
   const [lines, setLines] = useState([])
   const layer = useRef(null)
 
@@ -54,41 +54,46 @@ export default function Ink({ enabled, root, marks, edit, invalid, label, editin
     }
   },[root,marks])
 
+  // Keep the gesture intact while an earlier mark finishes saving or reflows.
+  const current = useRef(null)
+  useLayoutEffect(() => {
+    current.current = {marks, lines, apply, edit, invalid}
+  })
+
   useEffect(() => {
-    if (!enabled || (editing && !adjusting)) return
-    let timer, dragging = false
+    if (!enabled || editing) return
+    let timer, dragging = false, touch = false
     function capture() {
-      clearTimeout(timer)
       const selection = window.getSelection()
       if (dragging || !selection?.rangeCount || selection.isCollapsed || !root.contains(selection.anchorNode)) return
       const range = selection.getRangeAt(0)
-      const mark = selectionMark(root,range)
+      const {marks, apply, invalid} = current.current
+      const mark = selectionMark(root,range,marks)
       if (!mark || mark.anchors.length > 24 || mark.anchors.reduce((n,a)=>n+a.quote.length,0)>3000) {
         invalid()
         return
       }
-      const existing = marks.find(m => m.chapter === mark.chapter && m.anchors.length === mark.anchors.length &&
-        m.anchors.every((a,i) => a.quote === mark.anchors[i].quote && a.block === mark.anchors[i].block &&
-          a.offset === mark.anchors[i].offset && a.tabs.join() === mark.anchors[i].tabs.join()))
-      edit(existing || mark, range.getBoundingClientRect())
+      const rect = range.getBoundingClientRect()
+      selection.removeAllRanges()
+      apply(mark,rect)
+    }
+    function schedule(delay) {
+      clearTimeout(timer)
+      timer = setTimeout(capture,delay)
     }
     function change() {
-      clearTimeout(timer)
-      timer = setTimeout(capture,400)
+      // Leave time for native handles on touch screens and Shift+Arrow on keyboards.
+      if (!dragging) schedule(touch ? 900 : 450)
     }
-    function down() { dragging = true }
-    function up(e) {
+    function down(e) {
+      clearTimeout(timer)
+      dragging = true
+      touch = e.pointerType === 'touch'
+    }
+    function up() {
+      if (!dragging) return
       dragging = false
-      clearTimeout(timer)
-      timer = setTimeout(capture,e.pointerType === 'touch' ? 350 : 30)
-    }
-    // Native selection handles can still move after the first long press.
-    if (adjusting) {
-      document.addEventListener('selectionchange',change)
-      return () => {
-        clearTimeout(timer)
-        document.removeEventListener('selectionchange',change)
-      }
+      schedule(touch ? 900 : 20)
     }
     root.addEventListener('pointerdown',down)
     document.addEventListener('pointerup',up)
@@ -101,20 +106,37 @@ export default function Ink({ enabled, root, marks, edit, invalid, label, editin
       document.removeEventListener('pointercancel',up)
       document.removeEventListener('selectionchange',change)
     }
-  },[root,marks,editing,adjusting,enabled,edit,invalid])
+  },[root,editing,enabled])
 
   useEffect(() => {
     if (editing) return
+    let tap
+    function cancelTap() { clearTimeout(tap) }
     function press(event) {
-      if (event.target.closest('button,a,summary') || !window.getSelection()?.isCollapsed) return
+      if (event.detail > 1 || event.target.closest('button,a,summary') || !window.getSelection()?.isCollapsed) return
       const parent = root.getBoundingClientRect()
       const x = event.clientX - parent.left, y = event.clientY - parent.top
+      const {lines} = current.current
       const line = lines.find(r => x>=r.x && x<=r.x+r.width && y>=r.y-2 && y<=r.y+r.height+2)
-      if (line && (enabled || line.mark.note)) edit(line.mark,{left:event.clientX,top:event.clientY,bottom:event.clientY,width:0},!!line.mark.note)
+      if (!line) return
+      const rect = {left:event.clientX,top:event.clientY,bottom:event.clientY,width:0}
+      function activate() {
+        if (line.mark.note) current.current.edit(line.mark,rect,true)
+        else if (enabled) current.current.apply(line.mark,rect)
+      }
+      // The first click of a double-click must not delete the word before
+      // the browser selects it. Let capture handle that selection once.
+      if (enabled && event.pointerType !== 'touch') tap = setTimeout(activate,260)
+      else activate()
     }
+    root.addEventListener('pointerdown',cancelTap)
     root.addEventListener('click',press)
-    return () => root.removeEventListener('click',press)
-  },[root,lines,enabled,editing,edit])
+    return () => {
+      cancelTap()
+      root.removeEventListener('pointerdown',cancelTap)
+      root.removeEventListener('click',press)
+    }
+  },[root,enabled,editing])
 
   return createPortal(<div data-ink={marks.length || undefined} ref={layer} className={css.layer} data-print-exclude="">
     {lines.map(({mark,x,y,width,height,note,margin},index) =>

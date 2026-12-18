@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { colors, styles, parseMark, locate } from '../lib/caaMarks.mjs'
+import { colors, styles, parseMark, locate, matchingMark } from '../lib/caaMarks.mjs'
 
 const anchor = {
   quote: 'CAA', block: 1, offset: 4, before: 'Die ', after: ' betrifft',
@@ -41,4 +41,19 @@ test('Identical text on another tab, removed content and ambiguous matches stay 
   assert.equal(locate(anchor, [{ ...current, tabs: [0] }]), null)
   assert.equal(locate(anchor, [{ ...current, text: 'Die Krankheit betrifft' }]), null)
   assert.equal(locate(anchor, [{ ...current, block: 2 }, { ...current, block: 3 }]), null)
+})
+test('Reselecting a saved passage toggles only the same occurrence, tab and chapter', () => {
+  const block = { ...anchor, text: 'Die CAA betrifft auch CAA' }
+  const saved = { ...mark, ...identity }
+  const pick = changes => ({ ...mark, anchors: [{ ...anchor, ...changes }] })
+  assert.equal(matchingMark(mark, [saved], [block]), saved)
+  assert.equal(matchingMark(pick({offset:22}), [saved], [block]), null)
+  assert.equal(matchingMark(pick({tabs:[0]}), [saved], [block]), null)
+  assert.equal(matchingMark({...mark, chapter:'klinik'}, [saved], [block]), null)
+  assert.equal(matchingMark(pick({quote:'CA'}), [saved], [block]), null)
+})
+test('Reselecting a passage works after its paragraph has moved', () => {
+  const moved = { ...anchor, block:8, offset:13 }
+  assert.equal(matchingMark({ ...mark, anchors:[moved] }, [mark],
+    [{...moved, text:'Hinweis. Die CAA betrifft'}]), mark)
 })

@@ -15,7 +15,7 @@ function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdi
   const [style,setStyle] = useState(mark.style)
   const [color,setColor] = useState(mark.color)
   const [note,setNote] = useState(mark.note)
-  const [writing,setWriting] = useState(!!mark.note || (!mark.id && draft.withNote))
+  const [writing,setWriting] = useState(!!mark.note || draft.noteOnly)
   const [deleting,setDeleting] = useState(false)
   const box = useRef(null)
   const input = useRef(null)
@@ -49,7 +49,6 @@ function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdi
     function escape(e) { if (e.key==='Escape' && !busy) cancel() }
     function outside(e) {
       if (box.current?.contains(e.target) || busy || error) return
-      if (e.pointerType==='touch' && !mark.id && !window.getSelection()?.isCollapsed && e.target.closest('[data-lesson-chapter]')) return
       if (note===mark.note) cancel()
     }
     document.addEventListener('keydown',escape)
@@ -68,7 +67,7 @@ function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdi
     <div className={css.noteHead}>
       <i><Icon name="note"/></i>
       <div><strong>{t.personal}</strong><small>{[chapter,mark.anchors[0].heading].filter(Boolean).join(' · ')}</small></div>
-      <button title={t.done} aria-label={t.done} onClick={cancel}><Icon name="close"/></button>
+      <button title={t.close} aria-label={t.close} onClick={cancel}><Icon name="close"/></button>
     </div>
     <div className={css.paperNote} dir="auto">{mark.note}</div>
     <div className={css.tools}>
@@ -80,21 +79,21 @@ function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdi
   return <div ref={box} data-annotation-editor="" role="dialog" aria-label={t.edit} className={css.editor} data-color={color} data-print-exclude="">
     <div className={css.editorOptions}>
       <button className={css.closeEditor} title={t.cancel} aria-label={t.cancel} onClick={cancel} disabled={busy}><Icon name="close"/></button>
-      <MarkOptions {...{color,style,t,setColor,setStyle}} />
+      {draft.noteOnly ? <strong>{t.personal}</strong> : <MarkOptions {...{color,style,t,setColor,setStyle}} />}
     </div>
     {writing && <label className={css.notepad}>
-      <span><Icon name="note"/>{t.personal}<small dir="ltr">{note.length} / 1500</small></span>
+      <span><Icon name="note"/>{draft.noteOnly ? chapter : t.personal}<small dir="ltr">{note.length} / 1500</small></span>
       <textarea ref={input} autoFocus={draft.focusNote} dir="auto" aria-label={t.personal} placeholder={t.placeholder} value={note}
       maxLength={1500} rows="4" onChange={e=>setNote(e.target.value)}
-      onKeyDown={e=>{ if ((e.ctrlKey || e.metaKey) && e.key==='Enter' && !busy && !deleting) submit() }} />
+      onKeyDown={e=>{ if ((e.ctrlKey || e.metaKey) && e.key==='Enter' && !busy && !mark.pending && !deleting) submit() }} />
     </label>}
     {error && <div role="alert">{error} {error===t.stale && <button onClick={reload}>{t.retry}</button>}</div>}
     <div className={css.tools}>
-      {mark.id && <button aria-label={deleting?t.cancel:t.remove} title={deleting?t.cancel:t.remove} disabled={busy}
+      {mark.id && !mark.pending && <button aria-label={deleting?t.cancel:t.remove} title={deleting?t.cancel:t.remove} disabled={busy}
         onClick={()=>setDeleting(!deleting)}><Icon name={deleting?'close':'bin'}/></button>}
       {!deleting && (writing ? <small><Icon name="lock"/>{t.private}</small> :
         <button onClick={startWriting}><Icon name="note"/>{t.add}</button>)}
-      <button className={deleting?css.danger:css.apply} disabled={busy || error===t.stale} onClick={submit}>
+      <button className={deleting?css.danger:css.apply} disabled={busy || !!mark.pending || error===t.stale} onClick={submit}>
         {busy?'…':deleting?t.confirm:t.save}</button>
     </div>
   </div>
@@ -126,7 +125,7 @@ function Review({ marks, sections, renderIcon, lang, t, close, edit, jump, statu
               {m.note && <aside><Icon name="note"/><span dir="auto">{m.note}</span></aside>}
               <div className={css.links}>
                 <button onClick={()=>jump(m)}>{t.original}</button>
-                <button onClick={event=>edit(m,event.currentTarget.getBoundingClientRect())}><Icon name="pen"/>{t.edit}</button>
+                <button disabled={!!m.pending} onClick={event=>edit(m,event.currentTarget.getBoundingClientRect())}><Icon name="pen"/>{t.edit}</button>
               </div>
             </div>
             {!!visuals.length && <div className={css.visual}>{visuals.map(name=><Visual key={name} name={name} lang={lang}/>)}</div>}
@@ -154,6 +153,9 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
   const [busy,setBusy] = useState(false)
   const [error,setError] = useState('')
   const [message,setMessage] = useState('')
+  const [removed,setRemoved] = useState(null)
+  const pendingWrites = useRef(0)
+  const refreshNeeded = useRef(false)
   const [enabled,setEnabled] = useState(false)
   const [defaults,setDefaults] = useState({color:'amber',style:'highlight',withNote:false})
   useLayoutEffect(()=>{
@@ -174,6 +176,10 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
     window.getSelection()?.removeAllRanges()
   },[])
   const load = useCallback(async()=>{
+    if (pendingWrites.current) {
+      refreshNeeded.current = true
+      return
+    }
     const version = ++sequence.current
     try {
       const rows = await request(lang,userId)
@@ -192,28 +198,92 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
     const timer=setTimeout(()=>setMessage(''),3500)
     return ()=>clearTimeout(timer)
   },[message])
+  useEffect(()=>{
+    if (!removed) return
+    const timer=setTimeout(()=>setRemoved(null),8000)
+    return ()=>clearTimeout(timer)
+  },[removed])
   const invalid = useCallback(()=>notice(t.long),[t,notice])
-  const edit = useCallback((mark,rect,reading=false)=>{
+  const edit = useCallback((mark,rect,reading=false,noteOnly=false)=>{
     setError('')
-    const {withNote,...options} = defaults
-    setDraft({mark:{...options,note:'',...mark}, rect, reading, withNote})
-  },[defaults])
+    setDraft({mark, rect, reading, noteOnly, focusNote:noteOnly, key:mark.id})
+  },[])
+
+  function finishWrite() {
+    pendingWrites.current--
+    if (!pendingWrites.current && (refreshNeeded.current || status!=='ready')) {
+      refreshNeeded.current = false
+      load()
+    }
+  }
+
+  // Draw immediately. Replacing a temporary row must not resurrect it if the
+  // reader has already selected it again while the POST was in flight.
+  function add(mark, noteRect, restoring=false) {
+    const id = 'pending-' + ++sequence.current
+    pendingWrites.current++
+    const pending = request(lang,userId,'POST',mark)
+    const optimistic = {...mark,id,pending}
+    setMarks(rows=>[...rows,optimistic])
+    if (noteRect) edit(optimistic,noteRect,false,true)
+    pending.then(item=>{
+      setMarks(rows=>rows.map(row=>row.id===id?item:row))
+      setDraft(d=>d?.mark.id===id?{...d,mark:item}:d)
+    },e=>{
+      setMarks(rows=>rows.filter(row=>row.id!==id))
+      setDraft(d=>d?.mark.id===id?{...d,mark}:d)
+      if (restoring) setRemoved(mark)
+      notice(e.message==='401'?t.login:t.fail)
+    }).finally(finishWrite)
+  }
+
+  async function erase(mark) {
+    const version = ++sequence.current
+    pendingWrites.current++
+    setMarks(rows=>rows.filter(row=>row.id!==mark.id))
+    let saved
+    try {
+      saved = mark.pending ? await mark.pending : mark
+      await request(lang,userId,'DELETE',{id:saved.id,revision:saved.revision})
+      if (version===sequence.current) setRemoved(saved)
+    } catch (e) {
+      if (saved) setMarks(rows=>[...rows,saved])
+      refreshNeeded.current = true
+      notice(e.message==='409'?t.stale:e.message==='401'?t.login:t.fail)
+    } finally { finishWrite() }
+  }
+
+  function apply(mark,rect) {
+    if (!enabled || draft) return
+    const {color,style,withNote} = defaults
+    setRemoved(null)
+    if (withNote) setDefaults(prev=>({...prev,withNote:false}))
+    if (!mark.id) add({...mark,color,style,note:''},withNote?rect:null)
+    else if (withNote) edit(mark,rect,false,true)
+    else erase(mark)
+  }
+
+  function undo() {
+    const {chapter,anchors,color,style,note} = removed
+    setRemoved(null)
+    add({chapter,anchors,color,style,note},null,true)
+  }
+
   async function save(mark,remove) {
-    if (busy) return
+    if (busy || mark.pending) return
     setBusy(true)
+    pendingWrites.current++
     sequence.current++
     try {
       const item = await request(lang,userId,remove?'DELETE':mark.id?'PATCH':'POST',mark)
       setMarks(prev=>[...prev.filter(m=>m.id!==item.id),...(remove?[]:[item])])
-      if (!remove) setDefaults(prev=>({...prev,color:mark.color,style:mark.style}))
       setError('')
       cancel()
       if (!remove && item.note && !review) edit(item,draft.rect,true)
       else notice(remove?t.remove+' ✓':t.saved)
-      if (status!=='ready') load()
     } catch (e) {
       setError(e.message==='409'?t.stale:e.message==='401'?t.login:t.fail)
-    } finally {setBusy(false)}
+    } finally {setBusy(false);finishWrite()}
   }
   function changeView(mode) {
     cancel()
@@ -234,11 +304,15 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
       enabled={enabled} setEnabled={markMode} defaults={defaults} setDefaults={setDefaults}
       changeView={changeView} disabled={busy || (!!draft && !draft.reading)}/>,slot)}
     {review ? <Review {...{marks,sections,renderIcon,lang,t,edit,jump,status}} close={()=>setReview(false)} reload={load} />
-      : slot && article.current && <Ink enabled={enabled} root={article.current} marks={marks} edit={edit} invalid={invalid} label={t.personal} editing={!!draft} adjusting={!!draft && !draft.mark.id && !busy && !error} />}
-    {draft && <Editor key={(draft.mark.id || 'new') + (draft.reading?'read':'edit')}
+      : slot && article.current && <Ink enabled={enabled} root={article.current} marks={marks} edit={edit} apply={apply} invalid={invalid} label={t.personal} editing={!!draft} />}
+    {draft && <Editor key={draft.key + (draft.reading?'read':'edit')}
       beginEdit={()=>setDraft({...draft,reading:false,focusNote:true})}
       chapter={sections.find(s=>s.id===draft.mark.chapter)?.label} {...{draft,t,cancel,save,busy,error}} reload={()=>{cancel();load()}} />}
-    {message && <div className={css.toast} role="status">{message}</div>}
+    {message ? <div className={css.toast} role="status">{message}</div> :
+      removed && !draft && <div className={css.toast} role="status">
+        {removed.note?t.erasedNote:t.erased}
+        <button type="button" onClick={undo}>{t.undo}</button>
+      </div>}
   </>
 }
 
