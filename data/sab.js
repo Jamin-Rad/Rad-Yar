@@ -307,9 +307,9 @@ export const SAB_LESSON = {
       "fa": "سردرد هشداردهندهٔ پیشین ممکن است رخ دهد؛ نبود آن SAB را رد نمی‌کند."
     },
     "key": {
-      "de": "Plötzlich maximal starker Kopfschmerz erfordert eine dringliche Abklärung. Die CT- und Liquorentscheidung richtet sich nach Zeitpunkt, neurologischem Befund, Bildqualität und klinischer Wahrscheinlichkeit.",
-      "en": "Sudden severe headache reaching maximal intensity requires urgent evaluation. The CT and CSF pathway depends on timing, neurological findings, image quality and clinical probability.",
-      "fa": "سردرد ناگهانی و بسیار شدیدی که به اوج می‌رسد نیازمند بررسی فوری است. مسیر CT و بررسی CSF به زمان، یافته‌های عصبی، کیفیت تصویر و احتمال بالینی بستگی دارد."
+      "de": "Plötzlich maximal starker Kopfschmerz erfordert eine dringliche Abklärung.\nDie CT- und Liquorentscheidung richtet sich nach Zeitpunkt, neurologischem Befund, Bildqualität und klinischer Wahrscheinlichkeit.",
+      "en": "Sudden severe headache reaching maximal intensity requires urgent evaluation.\nThe CT and CSF pathway depends on timing, neurological findings, image quality and clinical probability.",
+      "fa": "سردرد ناگهانی و بسیار شدیدی که به اوج می‌رسد نیازمند بررسی فوری است.\nمسیر CT و بررسی CSF به زمان، یافته‌های عصبی، کیفیت تصویر و احتمال بالینی بستگی دارد."
     }
   },
   "ct": {
@@ -431,9 +431,9 @@ export const SAB_LESSON = {
       }
     ],
     "key": {
-      "de": "Ein negatives CT schließt eine SAB nicht unter allen Bedingungen aus. Bei Vorstellung 6 Stunden oder mehr nach Beginn oder bei neuem neurologischem Defizit empfiehlt die AHA/ASA-Leitlinie nach negativem CT eine Lumbalpunktion mit Liquoranalyse; lokale Präanalytik beachten.",
-      "en": "A negative CT does not exclude SAH in every setting. For presentation 6 hours or later after onset or with a new neurological deficit, the AHA/ASA guideline recommends lumbar puncture with CSF analysis after a negative CT; follow local laboratory protocols.",
-      "fa": "CT منفی در همه شرایط SAB را رد نمی‌کند. در مراجعه ۶ ساعت یا بیشتر پس از شروع یا وجود نقص عصبی جدید، راهنمای AHA/ASA پس از CT منفی پونکسیون کمری همراه با آنالیز CSF را توصیه می‌کند؛ پروتکل آزمایشگاه محلی باید رعایت شود."
+      "de": "Ein negatives CT schließt eine SAB nicht unter allen Bedingungen aus.\nBei Vorstellung 6 Stunden oder mehr nach Beginn oder bei neuem neurologischem Defizit empfiehlt die AHA/ASA-Leitlinie nach negativem CT eine Lumbalpunktion mit Liquoranalyse; lokale Präanalytik beachten.",
+      "en": "A negative CT does not exclude SAH in every setting.\nFor presentation 6 hours or later after onset or with a new neurological deficit, the AHA/ASA guideline recommends lumbar puncture with CSF analysis after a negative CT; follow local laboratory protocols.",
+      "fa": "CT منفی در همه شرایط SAB را رد نمی‌کند.\nدر مراجعه ۶ ساعت یا بیشتر پس از شروع یا وجود نقص عصبی جدید، راهنمای AHA/ASA پس از CT منفی پونکسیون کمری همراه با آنالیز CSF را توصیه می‌کند؛ پروتکل آزمایشگاه محلی باید رعایت شود."
     }
   },
   "fisher": {
@@ -443,9 +443,9 @@ export const SAB_LESSON = {
       "fa": "مقیاس فیشر اصلاح‌شده"
     },
     "lead": {
-      "de": "Die Modifizierte Fisher-Skala ordnet CT-Blutlast anhand von dünnem/dickem Subarachnoidalblut und IVH ein. Claassen 2001 lieferte die Grundlage; Frontera 2006 prüfte die 0–4-Skala für symptomatischen Vasospasmus. Die PDF-Tabelle zeigt dagegen die ursprüngliche Fisher-Skala I–IV.",
-      "en": "The modified Fisher scale classifies CT blood burden using thin/thick subarachnoid blood and IVH. Claassen 2001 provided the basis; Frontera 2006 evaluated the 0–4 scale for symptomatic vasospasm. The PDF table instead shows the original Fisher I–IV scale.",
-      "fa": "مقیاس فیشر اصلاح‌شده بار خون CT را بر پایهٔ خون زیرعنکبوتیهٔ نازک/ضخیم و IVH طبقه‌بندی می‌کند. Claassen 2001 مبنا را فراهم کرد؛ Frontera 2006 مقیاس ۰–۴ را برای وازواسپاسم علامت‌دار بررسی کرد. جدول PDF در مقابل، مقیاس اصلی فیشر I–IV را نشان می‌دهد."
+      "de": "Die Modifizierte Fisher-Skala ordnet CT-Blutlast anhand von dünnem/dickem Subarachnoidalblut und IVH ein. Claassen 2001 lieferte die Grundlage; Frontera 2006 prüfte die 0–4-Skala für symptomatischen Vasospasmus.\nDie PDF-Tabelle zeigt dagegen die ursprüngliche Fisher-Skala I–IV.",
+      "en": "The modified Fisher scale classifies CT blood burden using thin/thick subarachnoid blood and IVH. Claassen 2001 provided the basis; Frontera 2006 evaluated the 0–4 scale for symptomatic vasospasm.\nThe PDF table instead shows the original Fisher I–IV scale.",
+      "fa": "مقیاس فیشر اصلاح‌شده بار خون CT را بر پایهٔ خون زیرعنکبوتیهٔ نازک/ضخیم و IVH طبقه‌بندی می‌کند. Claassen 2001 مبنا را فراهم کرد؛ Frontera 2006 مقیاس ۰–۴ را برای وازواسپاسم علامت‌دار بررسی کرد.\nجدول PDF در مقابل، مقیاس اصلی فیشر I–IV را نشان می‌دهد."
     },
     "tableHeaders": [
       {
@@ -638,9 +638,9 @@ export const SAB_LESSON = {
       }
     ],
     "cave": {
-      "de": "Frontera 2006 ordnet auch IVH ohne sichtbares Subarachnoidalblut Grad 2 zu. Die Kategorien sind keine individuellen Wahrscheinlichkeiten. Die qualitative modifizierte Einteilung und die Kriterien der Original-Fisher-Skala nicht vermischen; Klinik und Verlauf bleiben maßgeblich.",
-      "en": "Frontera 2006 also assigns IVH without visible subarachnoid blood to grade 2. Categories are not individual probabilities. Do not mix the qualitative modified classification with the original Fisher criteria; clinical findings and course remain essential.",
-      "fa": "Frontera 2006، IVH بدون خون زیرعنکبوتیهٔ قابل مشاهده را نیز درجهٔ ۲ طبقه‌بندی می‌کند. رده‌ها احتمال فردی نیستند. طبقه‌بندی کیفی اصلاح‌شده با معیارهای اصلی فیشر مخلوط نشود؛ وضعیت و سیر بالینی همچنان تعیین‌کننده‌اند."
+      "de": "Frontera 2006 ordnet auch IVH ohne sichtbares Subarachnoidalblut Grad 2 zu. Die Kategorien sind keine individuellen Wahrscheinlichkeiten.\nDie qualitative modifizierte Einteilung und die Kriterien der Original-Fisher-Skala nicht vermischen; Klinik und Verlauf bleiben maßgeblich.",
+      "en": "Frontera 2006 also assigns IVH without visible subarachnoid blood to grade 2. Categories are not individual probabilities.\nDo not mix the qualitative modified classification with the original Fisher criteria; clinical findings and course remain essential.",
+      "fa": "Frontera 2006، IVH بدون خون زیرعنکبوتیهٔ قابل مشاهده را نیز درجهٔ ۲ طبقه‌بندی می‌کند. رده‌ها احتمال فردی نیستند.\nطبقه‌بندی کیفی اصلاح‌شده با معیارهای اصلی فیشر مخلوط نشود؛ وضعیت و سیر بالینی همچنان تعیین‌کننده‌اند."
     },
     "key": {
       "de": "Dünnes oder dickes Blut plus IVH ja/nein ergeben Modified-Fisher 0–4. Grad 4 kombiniert dickes Blut und IVH. Dies ist eine Risikoeinordnung, keine individuelle Prognose oder harte Millimeter-Grenzfallentscheidung.",
@@ -655,9 +655,9 @@ export const SAB_LESSON = {
       "fa": "تصویربرداری عروقی"
     },
     "lead": {
-      "de": "Sobald eine SAB auf dem CT gesichert ist, muss die Ursache identifiziert werden. CT-Angiographie ist der schnelle erste Schritt. Die digitale Subtraktionsangiographie (DSA) ist der Goldstandard.",
-      "en": "Once SAH is confirmed on CT, the source must be identified. CT angiography is the fast first step. Digital subtraction angiography (DSA) is the gold standard.",
-      "fa": "پس از تأیید SAB در CT، باید منشأ را شناسایی کرد. CT آنژیوگرافی قدم اول سریع است. آنژیوگرافی تفریقی دیجیتال (DSA) استاندارد طلایی است."
+      "de": "Sobald eine SAB auf dem CT gesichert ist, muss die Ursache identifiziert werden.\nCT-Angiographie ist der schnelle erste Schritt. Die digitale Subtraktionsangiographie (DSA) ist der Goldstandard.",
+      "en": "Once SAH is confirmed on CT, the source must be identified.\nCT angiography is the fast first step. Digital subtraction angiography (DSA) is the gold standard.",
+      "fa": "پس از تأیید SAB در CT، باید منشأ را شناسایی کرد.\nCT آنژیوگرافی قدم اول سریع است. آنژیوگرافی تفریقی دیجیتال (DSA) استاندارد طلایی است."
     },
     "imagingItems": [
       {
@@ -668,9 +668,9 @@ export const SAB_LESSON = {
           "fa": "CT آنژیوگرافی (CTA)"
         },
         "text": {
-          "de": "CTA sucht rasch nach der vaskulären Blutungsquelle; kleine Läsionen können übersehen werden. Vorderes interhemisphärisches Blut lenkt die Suche besonders auf ACA/ACoA, beweist den Ursprung aber nicht. Die vollständige Gefäßauswertung bleibt nötig.",
-          "en": "CTA rapidly evaluates the vascular bleeding source; small lesions may be missed. Anterior interhemispheric blood particularly directs attention to ACA/ACoA but does not prove the source. Complete vascular review remains necessary.",
-          "fa": "CTA منشأ عروقی خونریزی را سریع بررسی می‌کند؛ ضایعات کوچک ممکن است دیده نشوند. خون بین‌نیمکره‌ای قدامی توجه را به‌ویژه به ACA/ACoA جلب می‌کند، اما منشأ را ثابت نمی‌کند. بررسی کامل عروق همچنان لازم است."
+          "de": "CTA sucht rasch nach der vaskulären Blutungsquelle; kleine Läsionen können übersehen werden. Vorderes interhemisphärisches Blut lenkt die Suche besonders auf ACA/ACoA, beweist den Ursprung aber nicht.\nDie vollständige Gefäßauswertung bleibt nötig.",
+          "en": "CTA rapidly evaluates the vascular bleeding source; small lesions may be missed. Anterior interhemispheric blood particularly directs attention to ACA/ACoA but does not prove the source.\nComplete vascular review remains necessary.",
+          "fa": "CTA منشأ عروقی خونریزی را سریع بررسی می‌کند؛ ضایعات کوچک ممکن است دیده نشوند. خون بین‌نیمکره‌ای قدامی توجه را به‌ویژه به ACA/ACoA جلب می‌کند، اما منشأ را ثابت نمی‌کند.\nبررسی کامل عروق همچنان لازم است."
         }
       },
       {
@@ -681,9 +681,9 @@ export const SAB_LESSON = {
           "fa": "DSA (استاندارد طلایی)"
         },
         "text": {
-          "de": "Invasiv, aber ermöglicht gleichzeitig interventionelle Therapie (endovaskuläres Coiling). Bei spontaner SAB und hoher aneurysmatischer Wahrscheinlichkeit ist DSA auch nach negativer oder unklarer CTA indiziert.",
-          "en": "Invasive, but enables simultaneous intervention (endovascular coiling). In spontaneous SAH with high concern for an aneurysm, DSA is indicated even after a negative or inconclusive CTA.",
-          "fa": "تهاجمی است، اما هم‌زمان امکان درمان مداخله‌ای (کویلینگ داخل عروقی) را فراهم می‌کند. در SAB خودبه‌خودی با احتمال بالای آنوریسم، حتی پس از CTA منفی یا نامشخص، DSA اندیکاسیون دارد."
+          "de": "Invasiv, aber ermöglicht gleichzeitig interventionelle Therapie (endovaskuläres Coiling).\nBei spontaner SAB und hoher aneurysmatischer Wahrscheinlichkeit ist DSA auch nach negativer oder unklarer CTA indiziert.",
+          "en": "Invasive, but enables simultaneous intervention (endovascular coiling).\nIn spontaneous SAH with high concern for an aneurysm, DSA is indicated even after a negative or inconclusive CTA.",
+          "fa": "تهاجمی است، اما هم‌زمان امکان درمان مداخله‌ای (کویلینگ داخل عروقی) را فراهم می‌کند.\nدر SAB خودبه‌خودی با احتمال بالای آنوریسم، حتی پس از CTA منفی یا نامشخص، DSA اندیکاسیون دارد."
         }
       },
       {
@@ -694,9 +694,9 @@ export const SAB_LESSON = {
           "fa": "MR آنژیوگرافی (MRA)"
         },
         "text": {
-          "de": "TOF-MRA kann zur Verlaufskontrolle behandelter Aneurysmen beitragen. Für die Akutdiagnostik einer Blutungsquelle ist sie kein Ersatz für die leitliniengerechte CTA/DSA-Abklärung.",
-          "en": "TOF-MRA may contribute to follow-up of treated aneurysms. It does not replace guideline-directed CTA/DSA evaluation of an acute bleeding source.",
-          "fa": "TOF-MRA می‌تواند در پیگیری آنوریسم‌های درمان‌شده کمک‌کننده باشد. برای بررسی حاد منشأ خونریزی جایگزین ارزیابی CTA/DSA طبق راهنما نیست."
+          "de": "TOF-MRA kann zur Verlaufskontrolle behandelter Aneurysmen beitragen.\nFür die Akutdiagnostik einer Blutungsquelle ist sie kein Ersatz für die leitliniengerechte CTA/DSA-Abklärung.",
+          "en": "TOF-MRA may contribute to follow-up of treated aneurysms.\nIt does not replace guideline-directed CTA/DSA evaluation of an acute bleeding source.",
+          "fa": "TOF-MRA می‌تواند در پیگیری آنوریسم‌های درمان‌شده کمک‌کننده باشد.\nبرای بررسی حاد منشأ خونریزی جایگزین ارزیابی CTA/DSA طبق راهنما نیست."
         }
       },
       {
@@ -739,9 +739,9 @@ export const SAB_LESSON = {
           "fa": "خونریزی مجدد (زود)"
         },
         "text": {
-          "de": "Das Reblutungsrisiko ist früh besonders relevant. Eine neue Blutung oder Zunahme des Blutvolumens in der Kontrollbildgebung muss dringend kommuniziert werden. Bei rupturiertem Aneurysma wird die zügige Abklärung und Behandlung durch ein erfahrenes Team empfohlen, vorzugsweise innerhalb von 24 Stunden nach Blutungsbeginn.",
-          "en": "Rebleeding is an important early risk. New haemorrhage or increased blood volume on follow-up imaging requires urgent communication. For a ruptured aneurysm, prompt evaluation and treatment by an experienced team is recommended, preferably within 24 hours of onset.",
-          "fa": "خونریزی مجدد در ساعات اولیه اهمیت ویژه دارد. خونریزی جدید یا افزایش حجم خون در تصویربرداری پیگیری باید فوری گزارش شود. برای آنوریسم پاره‌شده، بررسی و درمان سریع توسط تیم باتجربه، ترجیحاً ظرف ۲۴ ساعت از شروع خونریزی، توصیه می‌شود."
+          "de": "Das Reblutungsrisiko ist früh besonders relevant. Eine neue Blutung oder Zunahme des Blutvolumens in der Kontrollbildgebung muss dringend kommuniziert werden.\nBei rupturiertem Aneurysma wird die zügige Abklärung und Behandlung durch ein erfahrenes Team empfohlen, vorzugsweise innerhalb von 24 Stunden nach Blutungsbeginn.",
+          "en": "Rebleeding is an important early risk. New haemorrhage or increased blood volume on follow-up imaging requires urgent communication.\nFor a ruptured aneurysm, prompt evaluation and treatment by an experienced team is recommended, preferably within 24 hours of onset.",
+          "fa": "خونریزی مجدد در ساعات اولیه اهمیت ویژه دارد. خونریزی جدید یا افزایش حجم خون در تصویربرداری پیگیری باید فوری گزارش شود.\nبرای آنوریسم پاره‌شده، بررسی و درمان سریع توسط تیم باتجربه، ترجیحاً ظرف ۲۴ ساعت از شروع خونریزی، توصیه می‌شود."
         }
       },
       {
@@ -752,9 +752,9 @@ export const SAB_LESSON = {
           "fa": "وازواسپاسم و DCI را تفکیک کنید"
         },
         "text": {
-          "de": "DCI tritt meist an Tag 4–14 auf. Neue fokale Defizite oder ein GCS-Abfall um ≥2 Punkte über mindestens 1 Stunde nach Ausschluss anderer Ursachen sind verdächtig; die Störung darf nicht unmittelbar nach Aneurysmaausschaltung bestehen. Kein ausgeprägter proximaler CTA-Spasmus schließt DCI nicht aus. Frühes enterales Nimodipin dient der DCI-Prävention und besseren funktionellen Ergebnissen.",
-          "en": "DCI occurs mostly on days 4–14. New focal deficits or a ≥2-point GCS fall lasting at least 1 hour after excluding other causes are concerning; the deterioration must not be present immediately after aneurysm occlusion. Absence of marked proximal CTA spasm does not exclude DCI. Early enteral nimodipine reduces DCI risk and improves functional outcomes.",
-          "fa": "DCI بیشتر در روزهای ۴–۱۴ رخ می‌دهد. نقص کانونی جدید یا افت ≥۲ امتیاز GCS به‌مدت حداقل ۱ ساعت پس از کنارگذاشتن علل دیگر مطرح‌کننده است؛ بدترشدن نباید بلافاصله پس از انسداد آنوریسم وجود داشته باشد. نبود اسپاسم واضح پروگزیمال در CTA، DCI را رد نمی‌کند. نیمودیپین انتروال زودهنگام برای پیشگیری از DCI و بهبود پیامد عملکردی است."
+          "de": "DCI tritt meist an Tag 4–14 auf.\nNeue fokale Defizite oder ein GCS-Abfall um ≥2 Punkte über mindestens 1 Stunde nach Ausschluss anderer Ursachen sind verdächtig; die Störung darf nicht unmittelbar nach Aneurysmaausschaltung bestehen. Kein ausgeprägter proximaler CTA-Spasmus schließt DCI nicht aus.\nFrühes enterales Nimodipin dient der DCI-Prävention und besseren funktionellen Ergebnissen.",
+          "en": "DCI occurs mostly on days 4–14.\nNew focal deficits or a ≥2-point GCS fall lasting at least 1 hour after excluding other causes are concerning; the deterioration must not be present immediately after aneurysm occlusion. Absence of marked proximal CTA spasm does not exclude DCI.\nEarly enteral nimodipine reduces DCI risk and improves functional outcomes.",
+          "fa": "DCI بیشتر در روزهای ۴–۱۴ رخ می‌دهد.\nنقص کانونی جدید یا افت ≥۲ امتیاز GCS به‌مدت حداقل ۱ ساعت پس از کنارگذاشتن علل دیگر مطرح‌کننده است؛ بدترشدن نباید بلافاصله پس از انسداد آنوریسم وجود داشته باشد. نبود اسپاسم واضح پروگزیمال در CTA، DCI را رد نمی‌کند.\nنیمودیپین انتروال زودهنگام برای پیشگیری از DCI و بهبود پیامد عملکردی است."
         }
       },
       {
@@ -765,9 +765,9 @@ export const SAB_LESSON = {
           "fa": "هیدروسفالی"
         },
         "text": {
-          "de": "Ein akuter obstruktiver Hydrozephalus kann früh, oft bei IVH, auftreten. Ein chronisch kommunizierender Hydrozephalus kann Wochen später durch gestörte Liquorresorption entstehen. Je nach Befund kann akut eine EVD und bei persistierendem Verlauf ein VP-Shunt erforderlich sein.",
-          "en": "Acute obstructive hydrocephalus can occur early, often with IVH. Chronic communicating hydrocephalus can develop weeks later from impaired CSF resorption. Depending on findings, acute EVD or a VP shunt for a persistent course may be required.",
-          "fa": "هیدروسفالی انسدادی حاد ممکن است زودهنگام، اغلب همراه با IVH، رخ دهد. هیدروسفالی ارتباطی مزمن ممکن است چند هفته بعد به‌علت اختلال جذب CSF ایجاد شود. بسته به یافته‌ها، ممکن است در مرحله حاد درناژ بطنی خارجی (EVD) یا در صورت تداوم، شانت VP لازم باشد."
+          "de": "Ein akuter obstruktiver Hydrozephalus kann früh, oft bei IVH, auftreten. Ein chronisch kommunizierender Hydrozephalus kann Wochen später durch gestörte Liquorresorption entstehen.\nJe nach Befund kann akut eine EVD und bei persistierendem Verlauf ein VP-Shunt erforderlich sein.",
+          "en": "Acute obstructive hydrocephalus can occur early, often with IVH. Chronic communicating hydrocephalus can develop weeks later from impaired CSF resorption.\nDepending on findings, acute EVD or a VP shunt for a persistent course may be required.",
+          "fa": "هیدروسفالی انسدادی حاد ممکن است زودهنگام، اغلب همراه با IVH، رخ دهد. هیدروسفالی ارتباطی مزمن ممکن است چند هفته بعد به‌علت اختلال جذب CSF ایجاد شود.\nبسته به یافته‌ها، ممکن است در مرحله حاد درناژ بطنی خارجی (EVD) یا در صورت تداوم، شانت VP لازم باشد."
         }
       },
       {
@@ -790,9 +790,9 @@ export const SAB_LESSON = {
       "fa": "اختلالات الکترولیتی می‌توانند سیر را پیچیده کنند؛ ارزیابی و درمان بر پایهٔ وضعیت کلی و پروتکل مراقبت ویژهٔ عصبی انجام می‌شود. افزایش پیشگیرانهٔ حجم یا تقویت همودینامیک توصیه نمی‌شود."
     },
     "key": {
-      "de": "Reblutung ist früh besonders kritisch; DCI tritt meist später auf und ist nicht gleich Vasospasmus. Bei jeder neuen Verschlechterung auch Hydrozephalus, Reblutung, Anfälle und metabolische Ursachen prüfen; starre Tagesgrenzen ersetzen keine Abklärung.",
-      "en": "Rebleeding is particularly critical early; DCI usually occurs later and is not synonymous with vasospasm. With any new deterioration, also assess hydrocephalus, rebleeding, seizures and metabolic causes; fixed day cutoffs do not replace evaluation.",
-      "fa": "خونریزی مجدد در مرحلهٔ زودرس اهمیت ویژه دارد؛ DCI معمولاً دیرتر رخ می‌دهد و معادل وازواسپاسم نیست. در هر بدترشدن جدید، هیدروسفالی، خونریزی مجدد، تشنج و علل متابولیک نیز بررسی شوند؛ مرز روزهای ثابت جای بررسی را نمی‌گیرد."
+      "de": "Reblutung ist früh besonders kritisch; DCI tritt meist später auf und ist nicht gleich Vasospasmus.\nBei jeder neuen Verschlechterung auch Hydrozephalus, Reblutung, Anfälle und metabolische Ursachen prüfen; starre Tagesgrenzen ersetzen keine Abklärung.",
+      "en": "Rebleeding is particularly critical early; DCI usually occurs later and is not synonymous with vasospasm.\nWith any new deterioration, also assess hydrocephalus, rebleeding, seizures and metabolic causes; fixed day cutoffs do not replace evaluation.",
+      "fa": "خونریزی مجدد در مرحلهٔ زودرس اهمیت ویژه دارد؛ DCI معمولاً دیرتر رخ می‌دهد و معادل وازواسپاسم نیست.\nدر هر بدترشدن جدید، هیدروسفالی، خونریزی مجدد، تشنج و علل متابولیک نیز بررسی شوند؛ مرز روزهای ثابت جای بررسی را نمی‌گیرد."
     }
   },
   "takehome": {

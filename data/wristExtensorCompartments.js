@@ -61,9 +61,9 @@ export const WRIST_EXTENSOR_COMPARTMENTS_LESSON = {
       id: 'axial-orientation', icon: 'orientation',
       title: L('Wo liegen die Fächer im axialen Bild?', 'Where are the compartments on an axial image?', 'کمپارتمان‌ها در تصویر محوری کجا قرار دارند؟'),
       lead: L(
-        'Beginnen Sie mit Radius und Ulna. Der radiale Processus styloideus lokalisiert Fach I; das Lister-Tuberkulum trennt Fach II von III und lenkt die EPL-Sehne um den Radius. Lesen Sie die römischen Zahlen im Bild gemeinsam mit der Tabelle.',
-        'Start with the radius and ulna. The radial styloid localizes compartment I; Lister tubercle separates II from III and redirects the EPL tendon around the radius. Read the Roman numerals in the image together with the table.',
-        'ابتدا رادیوس و اولنا را مشخص کنید. زائدهٔ استایلوئید رادیوس کمپارتمان I را مکان‌یابی می‌کند؛ تکمهٔ لیستر کمپارتمان‌های II و III را جدا می‌کند و مسیر EPL را به دور رادیوس تغییر می‌دهد. اعداد رومی تصویر را همراه جدول بخوانید.'
+        'Beginnen Sie mit Radius und Ulna. Der radiale Processus styloideus lokalisiert Fach I; das Lister-Tuberkulum trennt Fach II von III und lenkt die EPL-Sehne um den Radius.\nLesen Sie die römischen Zahlen im Bild gemeinsam mit der Tabelle.',
+        'Start with the radius and ulna. The radial styloid localizes compartment I; Lister tubercle separates II from III and redirects the EPL tendon around the radius.\nRead the Roman numerals in the image together with the table.',
+        'ابتدا رادیوس و اولنا را مشخص کنید. زائدهٔ استایلوئید رادیوس کمپارتمان I را مکان‌یابی می‌کند؛ تکمهٔ لیستر کمپارتمان‌های II و III را جدا می‌کند و مسیر EPL را به دور رادیوس تغییر می‌دهد.\nاعداد رومی تصویر را همراه جدول بخوانید.'
       ),
       image: '/msk/hand/extensor-compartments-pdf-p41-axial-mri.png',
       imageAlt: L(

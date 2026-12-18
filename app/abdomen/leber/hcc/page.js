@@ -93,7 +93,7 @@ const CONTENT = {
         },
         {
           "title": "Klinische Bedeutung",
-          "text": "Die Bildgebung berichtet Zahl, Größe, Gefäßinvasion und extrahepatische Ausbreitung. Klinisches Staging und Therapieplanung berücksichtigen zusätzlich Leberfunktion, Dekompensation und ECOG-Performance-Status."
+          "text": "Die Bildgebung berichtet Zahl, Größe, Gefäßinvasion und extrahepatische Ausbreitung.\nKlinisches Staging und Therapieplanung berücksichtigen zusätzlich Leberfunktion, Dekompensation und ECOG-Performance-Status."
         }
       ],
       "key": "Ein typisches Enhancement-Muster ist nur zusammen mit dem passenden Hochrisikokontext diagnostisch belastbar."
@@ -205,7 +205,7 @@ const CONTENT = {
           "konfluierende Fibrose, Perfusionsstörung, diffuse Metastasierung oder Entzündung"
         ]
       ],
-      "cave": "Fehlendes klassisches Wash-out schließt ein infiltratives HCC nicht aus. Bei diffuser Architekturveränderung müssen Gefäße, DWI, Voraufnahmen und klinischer Risikokontext besonders sorgfältig bewertet werden.",
+      "cave": "Fehlendes klassisches Wash-out schließt ein infiltratives HCC nicht aus.\nBei diffuser Architekturveränderung müssen Gefäße, DWI, Voraufnahmen und klinischer Risikokontext besonders sorgfältig bewertet werden.",
       "key": "Das infiltrative HCC ist aggressiv und wird häufig über die Kombination aus permeativem Wachstum, Satellitenherden und Gefäßinvasion erkannt."
     },
     "cases": {
@@ -346,7 +346,7 @@ const CONTENT = {
         },
         {
           "title": "Clinical impact",
-          "text": "Imaging reports number, size, vascular invasion and extrahepatic spread. Clinical staging and treatment planning additionally consider liver function, decompensation and ECOG performance status."
+          "text": "Imaging reports number, size, vascular invasion and extrahepatic spread.\nClinical staging and treatment planning additionally consider liver function, decompensation and ECOG performance status."
         }
       ],
       "key": "A typical enhancement pattern is diagnostically reliable only in the appropriate high-risk context."
@@ -458,7 +458,7 @@ const CONTENT = {
           "confluent fibrosis, perfusion alteration, diffuse metastases or inflammation"
         ]
       ],
-      "cave": "Absent classic wash-out does not exclude infiltrative HCC. Carefully assess vessels, DWI, prior imaging and the clinical risk context.",
+      "cave": "Absent classic wash-out does not exclude infiltrative HCC.\nCarefully assess vessels, DWI, prior imaging and the clinical risk context.",
       "key": "Permeative growth, satellite nodules and vascular invasion are key clues to aggressive infiltrative HCC."
     },
     "cases": {
@@ -599,7 +599,7 @@ const CONTENT = {
         },
         {
           "title": "اهمیت بالینی",
-          "text": "تصویربرداری تعداد، اندازه، تهاجم عروقی و انتشار خارج‌کبدی را گزارش می‌کند. مرحله‌بندی بالینی و برنامه‌ریزی درمان علاوه بر آن عملکرد کبد، دکمپنسیشن و وضعیت عملکردی ECOG را لحاظ می‌کنند."
+          "text": "تصویربرداری تعداد، اندازه، تهاجم عروقی و انتشار خارج‌کبدی را گزارش می‌کند.\nمرحله‌بندی بالینی و برنامه‌ریزی درمان علاوه بر آن عملکرد کبد، دکمپنسیشن و وضعیت عملکردی ECOG را لحاظ می‌کنند."
         }
       ],
       "key": "الگوی تقویت پس از تزریق تیپیک فقط همراه با زمینه بالینی پرخطر مناسب ارزش تشخیصی قابل اعتماد دارد."
@@ -711,7 +711,7 @@ const CONTENT = {
           "فیبروز همگرا، اختلال پرفیوژن، متاستاز منتشر یا التهاب"
         ]
       ],
-      "cave": "نبود واش‌اوت کلاسیک HCC انفیلتراتیو را رد نمی‌کند. عروق، DWI، تصاویر قبلی و زمینه خطر باید دقیق بررسی شوند.",
+      "cave": "نبود واش‌اوت کلاسیک HCC انفیلتراتیو را رد نمی‌کند.\nعروق، DWI، تصاویر قبلی و زمینه خطر باید دقیق بررسی شوند.",
       "key": "رشد نفوذی، ندول‌های ماهواره‌ای و تهاجم عروقی سرنخ‌های اصلی HCC انفیلتراتیو تهاجمی هستند."
     },
     "cases": {

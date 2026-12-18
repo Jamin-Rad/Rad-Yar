@@ -953,9 +953,9 @@ export const HMA_LESSON = {
       }
     ],
     "key": {
-      "de": "Eine raumfordernde Kleinhirnblutung kann rasch Hirnstamm und Liquorabfluss gefährden. Größe, Ventrikelkompression und Klinik erfordern hier sofortige fachärztliche Beurteilung einer Entlastung; Ursachenabklärung darf diese nicht verzögern. Leitlinien empfehlen bzw. erwägen operative Entfernung bei großen Blutungen und/oder klinischer Verschlechterung, Hirnstammkompression oder obstruktivem Hydrozephalus.",
-      "en": "A space-occupying cerebellar haemorrhage can rapidly compromise the brainstem and CSF drainage. Size, ventricular compression and clinical findings here warrant immediate specialist assessment of decompression; aetiologic investigation must not delay it. Guidelines recommend or suggest evacuation for large haemorrhages and/or neurological deterioration, brainstem compression or obstructive hydrocephalus.",
-      "fa": "خونریزی فضاگیر مخچه می‌تواند سریعاً ساقهٔ مغز و تخلیهٔ مایع مغزی‌نخاعی را تهدید کند. اندازه، فشردگی بطن و یافته‌های بالینی در اینجا ارزیابی بی‌درنگ تخصصی برای رفع فشار را لازم می‌کنند؛ بررسی علت نباید آن را عقب بیندازد. راهنماها در خونریزی بزرگ و/یا افت عصبی، فشردگی ساقهٔ مغز یا هیدروسفالی انسدادی تخلیهٔ جراحی را توصیه یا مطرح می‌کنند."
+      "de": "Eine raumfordernde Kleinhirnblutung kann rasch Hirnstamm und Liquorabfluss gefährden. Größe, Ventrikelkompression und Klinik erfordern hier sofortige fachärztliche Beurteilung einer Entlastung; Ursachenabklärung darf diese nicht verzögern.\nLeitlinien empfehlen bzw. erwägen operative Entfernung bei großen Blutungen und/oder klinischer Verschlechterung, Hirnstammkompression oder obstruktivem Hydrozephalus.",
+      "en": "A space-occupying cerebellar haemorrhage can rapidly compromise the brainstem and CSF drainage. Size, ventricular compression and clinical findings here warrant immediate specialist assessment of decompression; aetiologic investigation must not delay it.\nGuidelines recommend or suggest evacuation for large haemorrhages and/or neurological deterioration, brainstem compression or obstructive hydrocephalus.",
+      "fa": "خونریزی فضاگیر مخچه می‌تواند سریعاً ساقهٔ مغز و تخلیهٔ مایع مغزی‌نخاعی را تهدید کند. اندازه، فشردگی بطن و یافته‌های بالینی در اینجا ارزیابی بی‌درنگ تخصصی برای رفع فشار را لازم می‌کنند؛ بررسی علت نباید آن را عقب بیندازد.\nراهنماها در خونریزی بزرگ و/یا افت عصبی، فشردگی ساقهٔ مغز یا هیدروسفالی انسدادی تخلیهٔ جراحی را توصیه یا مطرح می‌کنند."
     }
   },
   "differenzial": {
@@ -965,9 +965,9 @@ export const HMA_LESSON = {
       "fa": "تشخیص افتراقی ICH"
     },
     "lead": {
-      "de": "Die hypertensive ICB muss von anderen Ursachen intrazerebraler Blutungen abgegrenzt werden. Wichtigste Kriterien: Lokalisation, Alter, Vorgeschichte, Blutungsmuster.",
-      "en": "Hypertensive ICH must be distinguished from other causes of intracerebral haemorrhage. Key criteria: location, age, history, bleeding pattern.",
-      "fa": "ICH فشار خون باید از سایر علل خونریزی داخل مغزی افتراق داده شود. معیارهای کلیدی: محل، سن، سابقه، الگوی خونریزی."
+      "de": "Die hypertensive ICB muss von anderen Ursachen intrazerebraler Blutungen abgegrenzt werden.\nWichtigste Kriterien: Lokalisation, Alter, Vorgeschichte, Blutungsmuster.",
+      "en": "Hypertensive ICH must be distinguished from other causes of intracerebral haemorrhage.\nKey criteria: location, age, history, bleeding pattern.",
+      "fa": "ICH فشار خون باید از سایر علل خونریزی داخل مغزی افتراق داده شود.\nمعیارهای کلیدی: محل، سن، سابقه، الگوی خونریزی."
     },
     "ddHeaders": [
       {
@@ -1099,9 +1099,9 @@ export const HMA_LESSON = {
           "fa": "کنترل فشار خون"
         },
         "text": {
-          "de": "Bei leichter bis mittelschwerer spontaner ICB und initial systolisch 150–220 mmHg kann eine gleichmäßige Senkung auf etwa 140 mmHg mit Erhaltung im Bereich 130–150 mmHg erwogen werden. Nicht unter 130 mmHg senken. Bei schwerer ICB oder geplanter Dekompression individuell entscheiden.",
-          "en": "For mild-to-moderate spontaneous ICH with initial systolic BP 150–220 mmHg, smooth lowering towards 140 mmHg and maintaining 130–150 mmHg may be reasonable. Do not lower below 130 mmHg. Individualise management in severe ICH or planned decompression.",
-          "fa": "در خونریزی خودبه‌خودی خفیف تا متوسط با فشار سیستولیک اولیهٔ ۱۵۰ تا ۲۲۰ میلی‌متر جیوه، می‌توان کاهش یکنواخت تا حدود ۱۴۰ و حفظ فشار در محدودهٔ ۱۳۰ تا ۱۵۰ را در نظر گرفت. فشار را به زیر ۱۳۰ کاهش ندهید. در خونریزی شدید یا جراحی کاهش فشار برنامه‌ریزی‌شده، تصمیم باید فردی باشد."
+          "de": "Bei leichter bis mittelschwerer spontaner ICB und initial systolisch 150–220 mmHg kann eine gleichmäßige Senkung auf etwa 140 mmHg mit Erhaltung im Bereich 130–150 mmHg erwogen werden. Nicht unter 130 mmHg senken.\nBei schwerer ICB oder geplanter Dekompression individuell entscheiden.",
+          "en": "For mild-to-moderate spontaneous ICH with initial systolic BP 150–220 mmHg, smooth lowering towards 140 mmHg and maintaining 130–150 mmHg may be reasonable. Do not lower below 130 mmHg.\nIndividualise management in severe ICH or planned decompression.",
+          "fa": "در خونریزی خودبه‌خودی خفیف تا متوسط با فشار سیستولیک اولیهٔ ۱۵۰ تا ۲۲۰ میلی‌متر جیوه، می‌توان کاهش یکنواخت تا حدود ۱۴۰ و حفظ فشار در محدودهٔ ۱۳۰ تا ۱۵۰ را در نظر گرفت. فشار را به زیر ۱۳۰ کاهش ندهید.\nدر خونریزی شدید یا جراحی کاهش فشار برنامه‌ریزی‌شده، تصمیم باید فردی باشد."
         }
       },
       {
@@ -1112,9 +1112,9 @@ export const HMA_LESSON = {
           "fa": "معکوس کردن ضد انعقادها"
         },
         "text": {
-          "de": "Antikoagulans pausieren und Reversal notfallmäßig nach Wirkstoff planen. VKA: 4-Faktor-PCC (Dosis nach INR, Gewicht und Präparat) plus intravenöses Vitamin K; Dabigatran: Idarucizumab. Bei Apixaban/Rivaroxaban kommt Andexanet alfa bei lebensbedrohlicher oder unkontrollierter Blutung nach individueller Nutzen-Risiko-Abwägung infrage. Es begrenzt Hämatomexpansion, erhöht aber thrombotische Ereignisse; ein Überlebensvorteil ist nicht belegt. Alternativen wie PCC richten sich nach Spezialistenteam und lokalem Protokoll.",
-          "en": "Stop anticoagulation and plan emergency reversal by drug. VKA: 4-factor PCC (dose according to INR, weight, and product) plus intravenous vitamin K; dabigatran: idarucizumab. For apixaban/rivaroxaban, andexanet alfa is an option for life-threatening or uncontrolled bleeding after individual benefit-risk assessment. It limits haematoma expansion but increases thrombotic events; a survival benefit has not been established. Alternatives such as PCC follow specialist advice and local protocols.",
-          "fa": "ضدانعقاد قطع و خنثی‌سازی اورژانسی بر اساس دارو برنامه‌ریزی شود. آنتاگونیست ویتامین K: PCC چهارعاملی با دوز متناسب با INR، وزن و فرآورده، همراه ویتامین K وریدی؛ دابیگاتران: ایداروسیزوماب. در آپیکسابان/ریواروکسابان، اندکسانت آلفا برای خونریزی تهدیدکنندهٔ حیات یا کنترل‌نشده پس از سنجش فردی سود و خطر قابل طرح است. گسترش هماتوم را کاهش می‌دهد ولی رویدادهای ترومبوتیک را افزایش می‌دهد؛ سود بقا اثبات نشده است. گزینه‌هایی مانند PCC بر اساس نظر تیم متخصص و پروتکل مرکز انتخاب می‌شوند."
+          "de": "Antikoagulans pausieren und Reversal notfallmäßig nach Wirkstoff planen.\nVKA: 4-Faktor-PCC (Dosis nach INR, Gewicht und Präparat) plus intravenöses Vitamin K; Dabigatran: Idarucizumab.\nBei Apixaban/Rivaroxaban kommt Andexanet alfa bei lebensbedrohlicher oder unkontrollierter Blutung nach individueller Nutzen-Risiko-Abwägung infrage. Es begrenzt Hämatomexpansion, erhöht aber thrombotische Ereignisse; ein Überlebensvorteil ist nicht belegt. Alternativen wie PCC richten sich nach Spezialistenteam und lokalem Protokoll.",
+          "en": "Stop anticoagulation and plan emergency reversal by drug.\nVKA: 4-factor PCC (dose according to INR, weight, and product) plus intravenous vitamin K; dabigatran: idarucizumab.\nFor apixaban/rivaroxaban, andexanet alfa is an option for life-threatening or uncontrolled bleeding after individual benefit-risk assessment. It limits haematoma expansion but increases thrombotic events; a survival benefit has not been established. Alternatives such as PCC follow specialist advice and local protocols.",
+          "fa": "ضدانعقاد قطع و خنثی‌سازی اورژانسی بر اساس دارو برنامه‌ریزی شود.\nآنتاگونیست ویتامین K: PCC چهارعاملی با دوز متناسب با INR، وزن و فرآورده، همراه ویتامین K وریدی؛ دابیگاتران: ایداروسیزوماب.\nدر آپیکسابان/ریواروکسابان، اندکسانت آلفا برای خونریزی تهدیدکنندهٔ حیات یا کنترل‌نشده پس از سنجش فردی سود و خطر قابل طرح است. گسترش هماتوم را کاهش می‌دهد ولی رویدادهای ترومبوتیک را افزایش می‌دهد؛ سود بقا اثبات نشده است. گزینه‌هایی مانند PCC بر اساس نظر تیم متخصص و پروتکل مرکز انتخاب می‌شوند."
         }
       },
       {
@@ -1455,9 +1455,9 @@ const HMA_QUESTION_SEEDS = [
     ],
     "correct": 0,
     "explanation": {
-      "de": "Eine raumfordernde Kleinhirnblutung kann rasch Hirnstamm und Liquorabfluss gefährden. Größe, Ventrikelkompression und Klinik erfordern hier sofortige fachärztliche Beurteilung einer Entlastung; Ursachenabklärung darf diese nicht verzögern. Leitlinien empfehlen bzw. erwägen operative Entfernung bei großen Blutungen und/oder klinischer Verschlechterung, Hirnstammkompression oder obstruktivem Hydrozephalus.",
-      "en": "A space-occupying cerebellar haemorrhage can rapidly compromise the brainstem and CSF drainage. Size, ventricular compression and clinical findings here warrant immediate specialist assessment of decompression; aetiologic investigation must not delay it. Guidelines recommend or suggest evacuation for large haemorrhages and/or neurological deterioration, brainstem compression or obstructive hydrocephalus.",
-      "fa": "خونریزی فضاگیر مخچه می‌تواند سریعاً ساقهٔ مغز و تخلیهٔ مایع مغزی‌نخاعی را تهدید کند. اندازه، فشردگی بطن و یافته‌های بالینی در اینجا ارزیابی بی‌درنگ تخصصی برای رفع فشار را لازم می‌کنند؛ بررسی علت نباید آن را عقب بیندازد. راهنماها در خونریزی بزرگ و/یا افت عصبی، فشردگی ساقهٔ مغز یا هیدروسفالی انسدادی تخلیهٔ جراحی را توصیه یا مطرح می‌کنند."
+      "de": "Eine raumfordernde Kleinhirnblutung kann rasch Hirnstamm und Liquorabfluss gefährden. Größe, Ventrikelkompression und Klinik erfordern hier sofortige fachärztliche Beurteilung einer Entlastung; Ursachenabklärung darf diese nicht verzögern.\nLeitlinien empfehlen bzw. erwägen operative Entfernung bei großen Blutungen und/oder klinischer Verschlechterung, Hirnstammkompression oder obstruktivem Hydrozephalus.",
+      "en": "A space-occupying cerebellar haemorrhage can rapidly compromise the brainstem and CSF drainage. Size, ventricular compression and clinical findings here warrant immediate specialist assessment of decompression; aetiologic investigation must not delay it.\nGuidelines recommend or suggest evacuation for large haemorrhages and/or neurological deterioration, brainstem compression or obstructive hydrocephalus.",
+      "fa": "خونریزی فضاگیر مخچه می‌تواند سریعاً ساقهٔ مغز و تخلیهٔ مایع مغزی‌نخاعی را تهدید کند. اندازه، فشردگی بطن و یافته‌های بالینی در اینجا ارزیابی بی‌درنگ تخصصی برای رفع فشار را لازم می‌کنند؛ بررسی علت نباید آن را عقب بیندازد.\nراهنماها در خونریزی بزرگ و/یا افت عصبی، فشردگی ساقهٔ مغز یا هیدروسفالی انسدادی تخلیهٔ جراحی را توصیه یا مطرح می‌کنند."
     },
     "wrongExplanations": {
       "B": {

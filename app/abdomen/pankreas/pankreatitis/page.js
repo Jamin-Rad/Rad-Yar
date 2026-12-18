@@ -88,7 +88,7 @@ const CONTENT = {
         },
         {
           "title": "Alkoholtoxische Genese",
-          "text": "Alkohol ist eine wichtige mögliche Ursache; der Anteil variiert zwischen Populationen. Nichtoxidative Alkoholmetaboliten können in experimentellen Modellen Azinuszellen über gestörte Kalziumsignale schädigen. Eine Alkoholanamnese ersetzt keine vollständige Ursachenabklärung."
+          "text": "Alkohol ist eine wichtige mögliche Ursache; der Anteil variiert zwischen Populationen. Nichtoxidative Alkoholmetaboliten können in experimentellen Modellen Azinuszellen über gestörte Kalziumsignale schädigen.\nEine Alkoholanamnese ersetzt keine vollständige Ursachenabklärung."
         },
         {
           "title": "Seltene Ursachen",
@@ -96,10 +96,10 @@ const CONTENT = {
         },
         {
           "title": "Post-ERCP",
-          "text": "Pankreatitis ist eine wichtige Komplikation nach ERCP. Nach einem Eingriff Schmerzen, Enzyme und den klinischen Verlauf zusammen beurteilen; nicht jede Beschwerde bedeutet automatisch Pankreatitis."
+          "text": "Pankreatitis ist eine wichtige Komplikation nach ERCP.\nNach einem Eingriff Schmerzen, Enzyme und den klinischen Verlauf zusammen beurteilen; nicht jede Beschwerde bedeutet automatisch Pankreatitis."
         }
       ],
-      "key": "Eine frühe CT kann Nekrose unterschätzen. Bei schwerer Pankreatitis ist die erste kontrastverstärkte CT zur Beurteilung idealerweise 72–96 Stunden nach Symptombeginn vorgesehen; diagnostische Unsicherheit oder dringliche Komplikationen können frühere Bildgebung erfordern."
+      "key": "Eine frühe CT kann Nekrose unterschätzen.\nBei schwerer Pankreatitis ist die erste kontrastverstärkte CT zur Beurteilung idealerweise 72–96 Stunden nach Symptombeginn vorgesehen; diagnostische Unsicherheit oder dringliche Komplikationen können frühere Bildgebung erfordern."
     },
     "atlanta": {
       "title": "Atlanta-Klassifikation: Morphologie und Kollektionen",
@@ -111,7 +111,7 @@ const CONTENT = {
         },
         {
           "title": "Nekrotisierend",
-          "text": "Nekrose kann pankreatisch, peripankreatisch oder kombiniert sein. Fehlendes Parenchym-Enhancement spricht für pankreatische Nekrose; bei isolierter peripankreatischer Nekrose kann die Drüse normal kontrastieren. Nichtflüssiges nekrotisches Material und Verlauf mitbeurteilen."
+          "text": "Nekrose kann pankreatisch, peripankreatisch oder kombiniert sein. Fehlendes Parenchym-Enhancement spricht für pankreatische Nekrose; bei isolierter peripankreatischer Nekrose kann die Drüse normal kontrastieren.\nNichtflüssiges nekrotisches Material und Verlauf mitbeurteilen."
         }
       ],
       "collectionHeaders": [
@@ -131,11 +131,11 @@ const CONTENT = {
           "WON: Walled-Off Necrosis, organisierte Kapsel um Nekroseareal"
         ]
       ],
-      "key": "Zeit, Inhalt, Wand und Pankreatitisform gemeinsam beurteilen. APFC ist frühe reine Flüssigkeit bei interstitieller Pankreatitis; ANC enthält Nekrose. Eine reife Wand entsteht gewöhnlich über etwa vier Wochen: reine Flüssigkeit spricht für Pseudozyste, Nekrose für WON."
+      "key": "Zeit, Inhalt, Wand und Pankreatitisform gemeinsam beurteilen. APFC ist frühe reine Flüssigkeit bei interstitieller Pankreatitis; ANC enthält Nekrose.\nEine reife Wand entsteht gewöhnlich über etwa vier Wochen: reine Flüssigkeit spricht für Pseudozyste, Nekrose für WON."
     },
     "ctsi": {
       "title": "CT-Schweregrad-Index nach Balthazar",
-      "lead": "CTSI kombiniert Balthazar-Grad und Nekrose-Score zu 0–10 Punkten; die nachstehende Tabelle folgt der WSES2019-Wiedergabe. Er beschreibt CT-Morphologie, nicht den klinischen Atlanta-Schweregrad. Klinisch schwere akute Pankreatitis verlangt persistierendes Organversagen >48 Stunden.",
+      "lead": "CTSI kombiniert Balthazar-Grad und Nekrose-Score zu 0–10 Punkten; die nachstehende Tabelle folgt der WSES2019-Wiedergabe. Er beschreibt CT-Morphologie, nicht den klinischen Atlanta-Schweregrad.\nKlinisch schwere akute Pankreatitis verlangt persistierendes Organversagen >48 Stunden.",
       "balthazarHeaders": [
         "Grad",
         "CT-Befund",
@@ -376,7 +376,7 @@ const CONTENT = {
         },
         {
           "title": "Alcohol-related cause",
-          "text": "Alcohol is an important possible cause, with frequency varying between populations. In experimental models, nonoxidative alcohol metabolites can injure acinar cells through disturbed calcium signalling. An alcohol history does not replace a full aetiological assessment."
+          "text": "Alcohol is an important possible cause, with frequency varying between populations. In experimental models, nonoxidative alcohol metabolites can injure acinar cells through disturbed calcium signalling.\nAn alcohol history does not replace a full aetiological assessment."
         },
         {
           "title": "Rare causes",
@@ -384,10 +384,10 @@ const CONTENT = {
         },
         {
           "title": "Post-ERCP",
-          "text": "Pancreatitis is an important complication after ERCP. After a procedure, interpret pain, enzymes and clinical evolution together; symptoms alone do not automatically establish pancreatitis."
+          "text": "Pancreatitis is an important complication after ERCP.\nAfter a procedure, interpret pain, enzymes and clinical evolution together; symptoms alone do not automatically establish pancreatitis."
         }
       ],
-      "key": "Early CT can underestimate necrosis. In severe pancreatitis, initial contrast-enhanced CT assessment is ideally performed 72–96 hours after symptom onset; diagnostic uncertainty or urgent complications may require earlier imaging."
+      "key": "Early CT can underestimate necrosis.\nIn severe pancreatitis, initial contrast-enhanced CT assessment is ideally performed 72–96 hours after symptom onset; diagnostic uncertainty or urgent complications may require earlier imaging."
     },
     "atlanta": {
       "title": "Atlanta classification: morphology and collections",
@@ -399,7 +399,7 @@ const CONTENT = {
         },
         {
           "title": "Necrotising",
-          "text": "Necrosis may be pancreatic, peripancreatic or both. Absent parenchymal enhancement supports pancreatic necrosis; gland enhancement may remain normal with isolated peripancreatic necrosis. Assess nonliquid necrotic contents and evolution."
+          "text": "Necrosis may be pancreatic, peripancreatic or both. Absent parenchymal enhancement supports pancreatic necrosis; gland enhancement may remain normal with isolated peripancreatic necrosis.\nAssess nonliquid necrotic contents and evolution."
         }
       ],
       "collectionHeaders": [
@@ -419,11 +419,11 @@ const CONTENT = {
           "WON: walled-off necrosis, organised capsule around necrosis"
         ]
       ],
-      "key": "Assess time, contents, wall and pancreatitis type together. APFC is early pure fluid in interstitial pancreatitis; ANC contains necrosis. A mature wall usually develops over about four weeks: pure fluid favours pseudocyst, necrosis favours WON."
+      "key": "Assess time, contents, wall and pancreatitis type together. APFC is early pure fluid in interstitial pancreatitis; ANC contains necrosis.\nA mature wall usually develops over about four weeks: pure fluid favours pseudocyst, necrosis favours WON."
     },
     "ctsi": {
       "title": "CT severity index by Balthazar",
-      "lead": "CTSI combines Balthazar grade and necrosis score into 0–10 points; the table below follows the WSES2019 reproduction. It describes CT morphology, not clinical Atlanta severity. Clinically severe acute pancreatitis requires persistent organ failure >48 hours.",
+      "lead": "CTSI combines Balthazar grade and necrosis score into 0–10 points; the table below follows the WSES2019 reproduction. It describes CT morphology, not clinical Atlanta severity.\nClinically severe acute pancreatitis requires persistent organ failure >48 hours.",
       "balthazarHeaders": [
         "Grade",
         "CT finding",
@@ -664,7 +664,7 @@ const CONTENT = {
         },
         {
           "title": "علت الکلی",
-          "text": "الکل علت احتمالی مهمی است و فراوانی آن میان جمعیت‌ها تفاوت دارد. در مدل‌های آزمایشگاهی، متابولیت‌های غیر اکسیداتیو الکل می‌توانند از راه اختلال پیام‌رسانی کلسیم به سلول آسینار آسیب بزنند. سابقهٔ الکل جای ارزیابی کامل علت را نمی‌گیرد."
+          "text": "الکل علت احتمالی مهمی است و فراوانی آن میان جمعیت‌ها تفاوت دارد. در مدل‌های آزمایشگاهی، متابولیت‌های غیر اکسیداتیو الکل می‌توانند از راه اختلال پیام‌رسانی کلسیم به سلول آسینار آسیب بزنند.\nسابقهٔ الکل جای ارزیابی کامل علت را نمی‌گیرد."
         },
         {
           "title": "علل نادر",
@@ -672,10 +672,10 @@ const CONTENT = {
         },
         {
           "title": "پس از ERCP",
-          "text": "پانکراتیت از عوارض مهم ERCP است. پس از مداخله، درد، آنزیم‌ها و سیر بالینی با هم تفسیر شوند؛ هر علامتی خودبه‌خود پانکراتیت را ثابت نمی‌کند."
+          "text": "پانکراتیت از عوارض مهم ERCP است.\nپس از مداخله، درد، آنزیم‌ها و سیر بالینی با هم تفسیر شوند؛ هر علامتی خودبه‌خود پانکراتیت را ثابت نمی‌کند."
         }
       ],
-      "key": "CT زودهنگام ممکن است نکروز را کمتر نشان دهد. در پانکراتیت شدید، ارزیابی اولیه با CT کنتراست‌دار ترجیحاً ۷۲–۹۶ ساعت پس از شروع علائم انجام می‌شود؛ ابهام تشخیصی یا عوارض فوری ممکن است تصویربرداری زودتر را ضروری کند."
+      "key": "CT زودهنگام ممکن است نکروز را کمتر نشان دهد.\nدر پانکراتیت شدید، ارزیابی اولیه با CT کنتراست‌دار ترجیحاً ۷۲–۹۶ ساعت پس از شروع علائم انجام می‌شود؛ ابهام تشخیصی یا عوارض فوری ممکن است تصویربرداری زودتر را ضروری کند."
     },
     "atlanta": {
       "title": "طبقه‌بندی آتلانتا: مورفولوژی و تجمعات",
@@ -687,7 +687,7 @@ const CONTENT = {
         },
         {
           "title": "نکروزان",
-          "text": "نکروز می‌تواند در پانکراس، اطراف آن یا هر دو باشد. نبود جذب پارانشیم به نفع نکروز پانکراس است؛ در نکروز منفرد اطراف پانکراس، جذب غده می‌تواند طبیعی بماند. محتوای نکروتیک غیرمایع و سیر نیز ارزیابی شوند."
+          "text": "نکروز می‌تواند در پانکراس، اطراف آن یا هر دو باشد. نبود جذب پارانشیم به نفع نکروز پانکراس است؛ در نکروز منفرد اطراف پانکراس، جذب غده می‌تواند طبیعی بماند.\nمحتوای نکروتیک غیرمایع و سیر نیز ارزیابی شوند."
         }
       ],
       "collectionHeaders": [
@@ -707,11 +707,11 @@ const CONTENT = {
           "WON: نکروز محصور با کپسول سازمان‌یافته"
         ]
       ],
-      "key": "زمان، محتوا، دیواره و نوع پانکراتیت با هم ارزیابی شوند. APFC مایع خالص زودرس در پانکراتیت بینابینی است؛ ANC محتوای نکروتیک دارد. دیوارهٔ بالغ معمولاً طی حدود چهار هفته ایجاد می‌شود: مایع خالص به نفع پسودوسیست و نکروز به نفع WON است."
+      "key": "زمان، محتوا، دیواره و نوع پانکراتیت با هم ارزیابی شوند. APFC مایع خالص زودرس در پانکراتیت بینابینی است؛ ANC محتوای نکروتیک دارد.\nدیوارهٔ بالغ معمولاً طی حدود چهار هفته ایجاد می‌شود: مایع خالص به نفع پسودوسیست و نکروز به نفع WON است."
     },
     "ctsi": {
       "title": "شاخص شدت CT بر اساس Balthazar",
-      "lead": "CTSI درجهٔ بالتازار و امتیاز نکروز را در ۰ تا ۱۰ امتیاز ترکیب می‌کند؛ جدول زیر بر پایهٔ بازنشر WSES۲۰۱۹ است. این شاخص مورفولوژی CT را توصیف می‌کند، نه شدت بالینی آتلانتا. پانکراتیت حاد از نظر بالینی شدید نیازمند نارسایی پایدار عضو بیش از ۴۸ ساعت است.",
+      "lead": "CTSI درجهٔ بالتازار و امتیاز نکروز را در ۰ تا ۱۰ امتیاز ترکیب می‌کند؛ جدول زیر بر پایهٔ بازنشر WSES۲۰۱۹ است. این شاخص مورفولوژی CT را توصیف می‌کند، نه شدت بالینی آتلانتا.\nپانکراتیت حاد از نظر بالینی شدید نیازمند نارسایی پایدار عضو بیش از ۴۸ ساعت است.",
       "balthazarHeaders": [
         "گرید",
         "یافته CT",

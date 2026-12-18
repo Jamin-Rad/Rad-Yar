@@ -14,9 +14,9 @@ export const KNOCHENMETASTASEN_LESSON = {
       id: 'pattern', icon: 'clinical',
       title: L('Welche Knochenmuster können Metastasen zeigen?', 'What bone patterns can metastases show?', 'متاستازها چه الگوهایی در استخوان دارند؟'),
       lead: L(
-        'Beginne mit der Knochenreaktion: Eine Metastase kann osteolytisch, osteoblastisch-sklerosierend oder gemischt erscheinen. Das Muster hängt unter anderem vom Primärtumor und der Behandlung ab; es identifiziert den Primärtumor nicht allein.',
-        'Start with the bone response: a metastasis may be osteolytic, osteoblastic-sclerotic or mixed. The pattern depends in part on the primary tumour and treatment; it does not identify the primary tumour by itself.',
-        'از واکنش استخوان شروع کنید: متاستاز می‌تواند استئولیتیک، استئوبلاستیک‌ـ‌اسکلروتیک یا مختلط باشد. الگو تا حدی به تومور اولیه و درمان وابسته است و به‌تنهایی تومور اولیه را مشخص نمی‌کند.'
+        'Beginne mit der Knochenreaktion: Eine Metastase kann osteolytisch, osteoblastisch-sklerosierend oder gemischt erscheinen.\nDas Muster hängt unter anderem vom Primärtumor und der Behandlung ab; es identifiziert den Primärtumor nicht allein.',
+        'Start with the bone response: a metastasis may be osteolytic, osteoblastic-sclerotic or mixed.\nThe pattern depends in part on the primary tumour and treatment; it does not identify the primary tumour by itself.',
+        'از واکنش استخوان شروع کنید: متاستاز می‌تواند استئولیتیک، استئوبلاستیک‌ـ‌اسکلروتیک یا مختلط باشد.\nالگو تا حدی به تومور اولیه و درمان وابسته است و به‌تنهایی تومور اولیه را مشخص نمی‌کند.'
       ),
       rows: [
         [L('Osteolytisch', 'Osteolytic', 'استئولیتیک'), L('Im PDF als Beispiele genannt: Nierenzell-, Schilddrüsen-, Bronchial- und gastrointestinale Tumoren; Mammakarzinome können gemischt sein.', 'Examples listed in the PDF include renal-cell, thyroid, bronchial and gastrointestinal tumours; breast metastases may be mixed.', 'نمونه‌های ذکرشده در PDF شامل تومورهای کلیه، تیروئید، برونش و دستگاه گوارش هستند؛ متاستاز پستان ممکن است مختلط باشد.')],

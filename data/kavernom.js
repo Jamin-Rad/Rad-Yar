@@ -339,9 +339,9 @@ export const KAVERNOM_LESSON = {
       ]
     ],
     "cave": {
-      "de": "Eine isolierte Signaländerung oder verändertes Blooming definiert keine symptomatische Blutung. Entscheidend sind neue zuordenbare Symptome und geeignete Befunde frischer intra- oder extraläsionaler Blutung.",
-      "en": "An isolated signal change or altered blooming does not define symptomatic haemorrhage. New attributable symptoms and appropriate evidence of recent intralesional or extralesional bleeding must be assessed together.",
-      "fa": "تغییر منفرد سیگنال یا بلومینگ، خونریزی علامت‌دار را تعریف نمی‌کند. علائم جدید قابل‌انتساب و شواهد مناسب خونریزی تازهٔ داخل یا خارج ضایعه باید با هم ارزیابی شوند."
+      "de": "Eine isolierte Signaländerung oder verändertes Blooming definiert keine symptomatische Blutung.\nEntscheidend sind neue zuordenbare Symptome und geeignete Befunde frischer intra- oder extraläsionaler Blutung.",
+      "en": "An isolated signal change or altered blooming does not define symptomatic haemorrhage.\nNew attributable symptoms and appropriate evidence of recent intralesional or extralesional bleeding must be assessed together.",
+      "fa": "تغییر منفرد سیگنال یا بلومینگ، خونریزی علامت‌دار را تعریف نمی‌کند.\nعلائم جدید قابل‌انتساب و شواهد مناسب خونریزی تازهٔ داخل یا خارج ضایعه باید با هم ارزیابی شوند."
     }
   },
   "mrt": {
@@ -820,9 +820,9 @@ export const KAVERNOM_LESSON = {
           "fa": "محافظه‌کارانه"
         },
         "text": {
-          "de": "Asymptomatische stabile Läsionen werden häufig klinisch beobachtet. Bei tiefer, eloquenter oder Hirnstammlage wird prophylaktische Resektion nicht empfohlen; neue Symptome erfordern erneute Bildgebung und Beurteilung.",
-          "en": "Asymptomatic stable lesions are often observed clinically. Prophylactic resection is not recommended for deep, eloquent or brainstem lesions; new symptoms require repeat imaging and assessment.",
-          "fa": "ضایعات پایدار بدون علامت اغلب از نظر بالینی پیگیری می‌شوند. در محل عمقی، الوکنت یا ساقهٔ مغز رزکسیون پیشگیرانه توصیه نمی‌شود؛ علائم جدید به تصویربرداری و ارزیابی مجدد نیاز دارند."
+          "de": "Asymptomatische stabile Läsionen werden häufig klinisch beobachtet.\nBei tiefer, eloquenter oder Hirnstammlage wird prophylaktische Resektion nicht empfohlen; neue Symptome erfordern erneute Bildgebung und Beurteilung.",
+          "en": "Asymptomatic stable lesions are often observed clinically.\nProphylactic resection is not recommended for deep, eloquent or brainstem lesions; new symptoms require repeat imaging and assessment.",
+          "fa": "ضایعات پایدار بدون علامت اغلب از نظر بالینی پیگیری می‌شوند.\nدر محل عمقی، الوکنت یا ساقهٔ مغز رزکسیون پیشگیرانه توصیه نمی‌شود؛ علائم جدید به تصویربرداری و ارزیابی مجدد نیاز دارند."
         }
       },
       {

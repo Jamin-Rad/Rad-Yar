@@ -10,7 +10,7 @@ const C={
   "de": {
     "title": "Pankreatische neuroendokrine Tumoren",
     "sub": "Arterielle Hypervaskularität erkennen und wichtige Mimics prüfen.",
-    "lead": "Pankreatische neuroendokrine Neoplasien entstehen aus den endokrinen Zellen. Ein funktionelles Syndrom wird klinisch und biochemisch definiert; die Bildgebung allein bestimmt diesen Status nicht. Die hier gezeigten Beispiele betreffen vor allem hypervaskuläre Läsionen.",
+    "lead": "Pankreatische neuroendokrine Neoplasien entstehen aus den endokrinen Zellen. Ein funktionelles Syndrom wird klinisch und biochemisch definiert; die Bildgebung allein bestimmt diesen Status nicht.\nDie hier gezeigten Beispiele betreffen vor allem hypervaskuläre Läsionen.",
     "cards": [
       [
         "Multiphasische CT",
@@ -18,7 +18,7 @@ const C={
       ],
       [
         "MRT",
-        "T1 meist hypointens, T2 häufig hyperintens; die arterielle Kontrastmittelaufnahme kann ausgeprägt sein. DWI, MRCP und Leber-MRT können zur ergänzenden Charakterisierung dienen."
+        "T1 meist hypointens, T2 häufig hyperintens; die arterielle Kontrastmittelaufnahme kann ausgeprägt sein.\nDWI, MRCP und Leber-MRT können zur ergänzenden Charakterisierung dienen."
       ],
       [
         "Metastasen und Gefäße",
@@ -37,7 +37,7 @@ const C={
       "Funktioneller Status aus Klinik/Labor nicht aus Bildgebung ableiten",
       "Milzgewebe-Mimic im Pankreasschwanz berücksichtigen"
     ],
-    "cave": "Insulinome und nichtfunktionelle PanNET sind unterschiedliche klinisch-biologische Gruppen. Angaben zur Benignität von Insulinomen sind keine allgemeine Risikoregel für kleine nichtfunktionelle PanNET. Grad, Wachstum, Bildbefund und Patientenkontext gehören zur individuellen Einordnung.",
+    "cave": "Insulinome und nichtfunktionelle PanNET sind unterschiedliche klinisch-biologische Gruppen. Angaben zur Benignität von Insulinomen sind keine allgemeine Risikoregel für kleine nichtfunktionelle PanNET.\nGrad, Wachstum, Bildbefund und Patientenkontext gehören zur individuellen Einordnung.",
     "source": "Abdeckung: Abdomen.pdf, Seiten 38–39. Primärleitlinie: ENETS 2023 guidance für nichtfunktionelle PanNET; chirurgischer Bildgebungs-Konsens: NANETS 2020.",
     "url": "https://doi.org/10.1111/jne.13343",
     "url2": "https://doi.org/10.1097/MPA.0000000000001454"
@@ -45,7 +45,7 @@ const C={
   "en": {
     "title": "Pancreatic neuroendocrine tumours",
     "sub": "Recognise arterial hyperenhancement and check important mimics.",
-    "lead": "Pancreatic neuroendocrine neoplasms arise from endocrine cells. A functioning syndrome is defined clinically and biochemically; imaging alone does not establish this status. The examples here mainly concern hypervascular lesions.",
+    "lead": "Pancreatic neuroendocrine neoplasms arise from endocrine cells. A functioning syndrome is defined clinically and biochemically; imaging alone does not establish this status.\nThe examples here mainly concern hypervascular lesions.",
     "cards": [
       [
         "Multiphasic CT",
@@ -53,7 +53,7 @@ const C={
       ],
       [
         "MRI",
-        "Usually T1 hypointense and often T2 hyperintense, with potentially avid arterial enhancement. DWI, MRCP and liver MRI can add characterisation."
+        "Usually T1 hypointense and often T2 hyperintense, with potentially avid arterial enhancement.\nDWI, MRCP and liver MRI can add characterisation."
       ],
       [
         "Metastases and vessels",
@@ -72,7 +72,7 @@ const C={
       "Do not infer functional status from imaging; use clinical/laboratory data",
       "Consider splenic tissue as a pancreatic-tail mimic"
     ],
-    "cave": "Insulinomas and nonfunctioning PanNETs are different clinical/biological groups. Insulinoma benignity data are not a general risk rule for small nonfunctioning PanNETs. Grade, growth, imaging and patient context inform individual assessment.",
+    "cave": "Insulinomas and nonfunctioning PanNETs are different clinical/biological groups. Insulinoma benignity data are not a general risk rule for small nonfunctioning PanNETs.\nGrade, growth, imaging and patient context inform individual assessment.",
     "source": "Coverage: Abdomen.pdf, pp. 38–39. Primary guidance: 2023 ENETS guidance for non-functioning PanNET; surgical imaging consensus: 2020 NANETS.",
     "url": "https://doi.org/10.1111/jne.13343",
     "url2": "https://doi.org/10.1097/MPA.0000000000001454"
@@ -80,7 +80,7 @@ const C={
   "fa": {
     "title": "تومورهای نورواندوکرین پانکراس",
     "sub": "تقویت شریانی را بشناسید و افتراق‌های مهم را بررسی کنید.",
-    "lead": "نئوپلاسم‌های نورواندوکرین پانکراس از سلول‌های اندوکرین منشأ می‌گیرند. سندرم فانکشنال بر پایهٔ یافته‌های بالینی و بیوشیمیایی تعریف می‌شود؛ تصویربرداری به‌تنهایی این وضعیت را تعیین نمی‌کند. مثال‌های این درس عمدتاً ضایعات پرعروق را نشان می‌دهند.",
+    "lead": "نئوپلاسم‌های نورواندوکرین پانکراس از سلول‌های اندوکرین منشأ می‌گیرند. سندرم فانکشنال بر پایهٔ یافته‌های بالینی و بیوشیمیایی تعریف می‌شود؛ تصویربرداری به‌تنهایی این وضعیت را تعیین نمی‌کند.\nمثال‌های این درس عمدتاً ضایعات پرعروق را نشان می‌دهند.",
     "cards": [
       [
         "CT چندفازی",
@@ -88,7 +88,7 @@ const C={
       ],
       [
         "MRI",
-        "معمولاً T1 کم‌سیگنال و اغلب T2 پرسیگنال‌اند و ممکن است تقویت شریانی واضح داشته باشند. DWI، MRCP و MRI کبد می‌توانند به ارزیابی تکمیلی کمک کنند."
+        "معمولاً T1 کم‌سیگنال و اغلب T2 پرسیگنال‌اند و ممکن است تقویت شریانی واضح داشته باشند.\nDWI، MRCP و MRI کبد می‌توانند به ارزیابی تکمیلی کمک کنند."
       ],
       [
         "متاستازها و عروق",
@@ -107,7 +107,7 @@ const C={
       "وضعیت فانکشنال را از تصویر استنباط نکنید؛ داده بالینی/آزمایشگاهی لازم است",
       "بافت طحال را به‌عنوان افتراق توده دم پانکراس در نظر بگیرید"
     ],
-    "cave": "انسولینوما و PanNET غیرفانکشنال، گروه‌های بالینی و زیستی متفاوت‌اند. داده‌های خوش‌خیمی انسولینوما، قاعدهٔ عمومی خطر برای PanNET کوچک غیرفانکشنال نیستند. گرید، رشد، تصویربرداری و زمینهٔ بیمار در ارزیابی فردی لحاظ می‌شوند.",
+    "cave": "انسولینوما و PanNET غیرفانکشنال، گروه‌های بالینی و زیستی متفاوت‌اند. داده‌های خوش‌خیمی انسولینوما، قاعدهٔ عمومی خطر برای PanNET کوچک غیرفانکشنال نیستند.\nگرید، رشد، تصویربرداری و زمینهٔ بیمار در ارزیابی فردی لحاظ می‌شوند.",
     "source": "پوشش: Abdomen.pdf صفحات ۳۸ تا ۳۹. راهنمای اولیه: ENETS 2023 برای PanNET غیرفانکشنال؛ اجماع تصویربرداری جراحی: NANETS 2020.",
     "url": "https://doi.org/10.1111/jne.13343",
     "url2": "https://doi.org/10.1097/MPA.0000000000001454"

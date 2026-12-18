@@ -29,9 +29,9 @@ export const MSK_OSTEOID_OSTEOM_LESSON = {
       id: 'imaging', icon: 'imaging',
       title: L('Wo sitzt der Nidus?', 'Where is the nidus?', 'نیدوس کجاست؟'),
       lead: L(
-        'Suche nach einem kleinen Nidus innerhalb der reaktiven Sklerose. Die Kortikalisreaktion kann auffällig sein, während der eigentliche Tumor als kleine Aufhellung leicht übersehen wird.',
-        'Look for a small nidus within the reactive sclerosis. The cortical reaction may be conspicuous while the tumour itself, a small lucency, is easy to overlook.',
-        'درون اسکلروز واکنشی به دنبال نیدوسی کوچک بگردید. واکنش کورتیکال ممکن است برجسته باشد، در حالی‌که خود تومور به‌صورت ناحیهٔ شفاف کوچک به‌راحتی از نظر دور می‌ماند.'
+        'Suche nach einem kleinen Nidus innerhalb der reaktiven Sklerose.\nDie Kortikalisreaktion kann auffällig sein, während der eigentliche Tumor als kleine Aufhellung leicht übersehen wird.',
+        'Look for a small nidus within the reactive sclerosis.\nThe cortical reaction may be conspicuous while the tumour itself, a small lucency, is easy to overlook.',
+        'درون اسکلروز واکنشی به دنبال نیدوسی کوچک بگردید.\nواکنش کورتیکال ممکن است برجسته باشد، در حالی‌که خود تومور به‌صورت ناحیهٔ شفاف کوچک به‌راحتی از نظر دور می‌ماند.'
       ),
       modalities: [
         [L('Röntgen', 'Radiograph', 'رادیوگرافی'), L('Scharf begrenzte kortikale Verdickung / Sklerose; darin gegebenenfalls eine kleine runde Aufhellung als Nidus.', 'Well-defined cortical thickening / sclerosis; within it, a small round lucency may represent the nidus.', 'ضخیم‌شدگی یا اسکلروز کورتیکال با حدود مشخص؛ گاهی نیدوس به‌صورت شفاف‌شدگی گرد کوچک درون آن دیده می‌شود.')],

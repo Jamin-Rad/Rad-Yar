@@ -480,9 +480,9 @@ export const MOYAMOYA_LESSON = {
       "fa": "یافته‌های CT و MRI"
     },
     "lead": {
-      "de": "Native CCT beurteilt im akuten Kontext insbesondere Blutung. MRT mit DWI/FLAIR und Gefäßbildgebung charakterisiert Hirnschäden und Gefäßmuster; Gadolinium ist keine Voraussetzung jeder Moyamoya-MRT.",
-      "en": "NCCT particularly evaluates haemorrhage in acute settings. MRI with DWI/FLAIR and vascular imaging characterizes brain injury and the vascular pattern; gadolinium is not required for every moyamoya MRI.",
-      "fa": "NCCT در وضعیت حاد به‌ویژه خونریزی را بررسی می‌کند. MRI با DWI/FLAIR و تصویربرداری عروقی آسیب مغزی و الگوی عروقی را مشخص می‌کند؛ گادولینیوم پیش‌شرط هر MRI مویامویا نیست."
+      "de": "Native CCT beurteilt im akuten Kontext insbesondere Blutung.\nMRT mit DWI/FLAIR und Gefäßbildgebung charakterisiert Hirnschäden und Gefäßmuster; Gadolinium ist keine Voraussetzung jeder Moyamoya-MRT.",
+      "en": "NCCT particularly evaluates haemorrhage in acute settings.\nMRI with DWI/FLAIR and vascular imaging characterizes brain injury and the vascular pattern; gadolinium is not required for every moyamoya MRI.",
+      "fa": "NCCT در وضعیت حاد به‌ویژه خونریزی را بررسی می‌کند.\nMRI با DWI/FLAIR و تصویربرداری عروقی آسیب مغزی و الگوی عروقی را مشخص می‌کند؛ گادولینیوم پیش‌شرط هر MRI مویامویا نیست."
     },
     "ctItems": [
       {
@@ -793,14 +793,14 @@ export const MOYAMOYA_LESSON = {
       "fa": "نمای شماتیک کلاسیفیکاسیون سوزوکی درجه I–VI"
     },
     "key": {
-      "de": "Suzuki beschreibt angiographische Stadien pro Hemisphäre; beide Seiten können verschieden sein. Das Stadium ist kein alleiniger Maßstab für Symptome, Vasoreserve oder OP-Indikation. DSA-Morphologie, Hirnschäden und Hämodynamik gemeinsam beurteilen.",
-      "en": "Suzuki describes angiographic stages per hemisphere; the two sides may differ. Stage alone does not measure symptoms, reserve or surgical indication. Assess DSA morphology, brain injury and haemodynamics together.",
-      "fa": "سوزوکی مراحل آنژیوگرافیک هر نیمکره را توصیف می‌کند؛ دو سمت می‌توانند متفاوت باشند. مرحله به‌تنهایی معیار علائم، ذخیرهٔ عروقی یا اندیکاسیون جراحی نیست. مورفولوژی DSA، آسیب مغزی و همودینامیک را با هم بررسی کنید."
+      "de": "Suzuki beschreibt angiographische Stadien pro Hemisphäre; beide Seiten können verschieden sein. Das Stadium ist kein alleiniger Maßstab für Symptome, Vasoreserve oder OP-Indikation.\nDSA-Morphologie, Hirnschäden und Hämodynamik gemeinsam beurteilen.",
+      "en": "Suzuki describes angiographic stages per hemisphere; the two sides may differ. Stage alone does not measure symptoms, reserve or surgical indication.\nAssess DSA morphology, brain injury and haemodynamics together.",
+      "fa": "سوزوکی مراحل آنژیوگرافیک هر نیمکره را توصیف می‌کند؛ دو سمت می‌توانند متفاوت باشند. مرحله به‌تنهایی معیار علائم، ذخیرهٔ عروقی یا اندیکاسیون جراحی نیست.\nمورفولوژی DSA، آسیب مغزی و همودینامیک را با هم بررسی کنید."
     },
     "criteria": {
-      "de": "Für die MRT/TOF-MRA-Diagnose nach 2021 bei mindestens 1,5 Tesla müssen alle drei Bildkriterien erfüllt sein: terminale ICA-Steno-Okklusion, beidseitige Verringerung des äußeren Durchmessers von terminaler ICA und horizontaler MCA im stark T2-gewichteten MRT sowie abnorme Gefäßnetze basal/periventrikulär. Frühe Stadien können unvollständige MRT-Kriterien zeigen; DSA und Ausschluss anderer Ursachen bleiben dann entscheidend.",
-      "en": "MRI/TOF-MRA diagnosis under 2021 at a field strength of at least 1.5 Tesla requires all three imaging criteria: terminal ICA steno-occlusion, bilateral reduction of outer diameter of terminal ICA and horizontal MCA on heavily T2-weighted MRI, and abnormal basal/periventricular vascular networks. Early stages may not meet all MRI criteria; DSA and exclusion of other causes then remain decisive.",
-      "fa": "تشخیص با MRI/TOF-MRA طبق ۲۰۲۱ با میدان حداقل ۱٫۵ تسلا به احراز هر سه معیار تصویری نیاز دارد: تنگی‌انسداد ICA انتهایی، کاهش دوطرفهٔ قطر خارجی ICA انتهایی و MCA افقی در MRI با وزن‌دهی شدید T2 و شبکه‌های عروقی غیرطبیعی قاعده‌ای/اطراف بطنی. مراحل اولیه ممکن است همهٔ معیارهای MRI را نداشته باشند؛ در این صورت DSA و رد علل دیگر همچنان تعیین‌کننده‌اند."
+      "de": "Für die MRT/TOF-MRA-Diagnose nach 2021 bei mindestens 1,5 Tesla müssen alle drei Bildkriterien erfüllt sein: terminale ICA-Steno-Okklusion, beidseitige Verringerung des äußeren Durchmessers von terminaler ICA und horizontaler MCA im stark T2-gewichteten MRT sowie abnorme Gefäßnetze basal/periventrikulär.\nFrühe Stadien können unvollständige MRT-Kriterien zeigen; DSA und Ausschluss anderer Ursachen bleiben dann entscheidend.",
+      "en": "MRI/TOF-MRA diagnosis under 2021 at a field strength of at least 1.5 Tesla requires all three imaging criteria: terminal ICA steno-occlusion, bilateral reduction of outer diameter of terminal ICA and horizontal MCA on heavily T2-weighted MRI, and abnormal basal/periventricular vascular networks.\nEarly stages may not meet all MRI criteria; DSA and exclusion of other causes then remain decisive.",
+      "fa": "تشخیص با MRI/TOF-MRA طبق ۲۰۲۱ با میدان حداقل ۱٫۵ تسلا به احراز هر سه معیار تصویری نیاز دارد: تنگی‌انسداد ICA انتهایی، کاهش دوطرفهٔ قطر خارجی ICA انتهایی و MCA افقی در MRI با وزن‌دهی شدید T2 و شبکه‌های عروقی غیرطبیعی قاعده‌ای/اطراف بطنی.\nمراحل اولیه ممکن است همهٔ معیارهای MRI را نداشته باشند؛ در این صورت DSA و رد علل دیگر همچنان تعیین‌کننده‌اند."
     }
   },
   "therapie": {
@@ -849,9 +849,9 @@ export const MOYAMOYA_LESSON = {
           "fa": "بای‌پس ترکیبی"
         },
         "text": {
-          "de": "Kombiniert direkte Anastomose und indirekte Kollateralentwicklung. Direkte/kombinierte Verfahren werden in geeigneten Situationen favorisiert; Suzuki III–IV allein legt keine Methode fest. Evidenz, Technik und individuelle Gefäße sind zu berücksichtigen.",
-          "en": "Combines direct anastomosis with indirect collateral development. Direct/combined procedures are favored in suitable settings; Suzuki III–IV alone does not determine the method. Consider evidence, technical feasibility and individual vessels.",
-          "fa": "آناستوموز مستقیم را با رشد غیرمستقیم کولاترال ترکیب می‌کند. روش‌های مستقیم/ترکیبی در وضعیت‌های مناسب ترجیح داده می‌شوند؛ سوزوکی III–IV به‌تنهایی روش را تعیین نمی‌کند. شواهد، امکان فنی و عروق فردی باید در نظر گرفته شوند."
+          "de": "Kombiniert direkte Anastomose und indirekte Kollateralentwicklung. Direkte/kombinierte Verfahren werden in geeigneten Situationen favorisiert; Suzuki III–IV allein legt keine Methode fest.\nEvidenz, Technik und individuelle Gefäße sind zu berücksichtigen.",
+          "en": "Combines direct anastomosis with indirect collateral development. Direct/combined procedures are favored in suitable settings; Suzuki III–IV alone does not determine the method.\nConsider evidence, technical feasibility and individual vessels.",
+          "fa": "آناستوموز مستقیم را با رشد غیرمستقیم کولاترال ترکیب می‌کند. روش‌های مستقیم/ترکیبی در وضعیت‌های مناسب ترجیح داده می‌شوند؛ سوزوکی III–IV به‌تنهایی روش را تعیین نمی‌کند.\nشواهد، امکان فنی و عروق فردی باید در نظر گرفته شوند."
         }
       },
       {

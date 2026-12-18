@@ -1,5 +1,6 @@
 'use client'
 
+import TeachingRows from '@/components/lesson-template/TeachingRows'
 import MeniscusAnatomy, { anatomyCopy, styles, SectionIcon, Table, Callout, ImageFigure } from './MeniscusAnatomy'
 
 
@@ -132,8 +133,8 @@ const CONTENT = {
     },
     "grading": {
       "title": "Lotysch-Klassifikation",
-      "lead": "Das historische Signalgrading beschreibt das MRT-Signalmuster. Für den klinischen Befund sind Oberflächenkontakt, morphologischer Defekt und Rissgeometrie hilfreicher als die Zahl allein. Eine Histologie oder Reparabilität wird daraus nicht sicher abgeleitet.",
-      "sourceCrossReference": "MSK.pdf, PDF-S. 46 (Druck-S. 45), bezeichnet komplexe, mehrdimensionale, mazerierte oder dislozierte Morphologie als „Stoller Grad IV“. Das ist eine separate, quellenspezifische Morphologiebezeichnung und keine Erweiterung des hier gezeigten Lotysch-Signalgradings 0–III; dort beschreibt Grad III den Kontakt des Signals zur Gelenkoberfläche. Eine 1:1-Zuordnung zum separat gezeigten Jerosch-Erweiterungsgrad IV wird nicht behauptet.",
+      "lead": "Das historische Signalgrading beschreibt das MRT-Signalmuster.\nFür den klinischen Befund sind Oberflächenkontakt, morphologischer Defekt und Rissgeometrie hilfreicher als die Zahl allein. Eine Histologie oder Reparabilität wird daraus nicht sicher abgeleitet.",
+      "sourceCrossReference": "MSK.pdf, PDF-S. 46 (Druck-S. 45), bezeichnet komplexe, mehrdimensionale, mazerierte oder dislozierte Morphologie als „Stoller Grad IV“. Das ist eine separate, quellenspezifische Morphologiebezeichnung und keine Erweiterung des hier gezeigten Lotysch-Signalgradings 0–III; dort beschreibt Grad III den Kontakt des Signals zur Gelenkoberfläche.\nEine 1:1-Zuordnung zum separat gezeigten Jerosch-Erweiterungsgrad IV wird nicht behauptet.",
       "lotyschTitle": "Einfaches Modell: Grad 0 bis III",
       "simpleHeaders": [
         "Grad",
@@ -434,7 +435,7 @@ const CONTENT = {
       "title": "Therapieprinzip: Save the Meniscus",
       "titlePrefix": "Therapieprinzip",
       "saveText": "Save the Meniscus",
-      "lead": "Der MRT-Befund unterstützt die klinische Entscheidung, legt aber Operation oder Reparabilität nicht allein fest. Bei degenerativen Beschwerden ohne echte Blockade ist ein strukturiertes Übungsprogramm eine begründete erste Option. Wenn eine Operation indiziert ist, möglichst viel funktionelles Meniskusgewebe erhalten.",
+      "lead": "Der MRT-Befund unterstützt die klinische Entscheidung, legt aber Operation oder Reparabilität nicht allein fest.\nBei degenerativen Beschwerden ohne echte Blockade ist ein strukturiertes Übungsprogramm eine begründete erste Option. Wenn eine Operation indiziert ist, möglichst viel funktionelles Meniskusgewebe erhalten.",
       "tableHeaders": [
         "Situation",
         "Prinzip"
@@ -564,8 +565,8 @@ const CONTENT = {
     },
     "grading": {
       "title": "Lotysch classification",
-      "lead": "Historical signal grading describes the MRI signal pattern. Surface contact, morphological defects and tear geometry are more useful in clinical reports than a number alone. Histology or repairability cannot be reliably inferred from it.",
-      "sourceCrossReference": "MSK.pdf, physical p.46 (printed p.45), labels complex, multi-plane, macerated or displaced morphology “Stoller grade IV”. This is a separate, source-specific morphology label, not an extension of the Lotysch signal grading shown here (grades 0–III); grade III in that system describes signal reaching an articular surface. No one-to-one mapping to the separately shown Jerosch extension grade IV is claimed.",
+      "lead": "Historical signal grading describes the MRI signal pattern.\nSurface contact, morphological defects and tear geometry are more useful in clinical reports than a number alone. Histology or repairability cannot be reliably inferred from it.",
+      "sourceCrossReference": "MSK.pdf, physical p.46 (printed p.45), labels complex, multi-plane, macerated or displaced morphology “Stoller grade IV”. This is a separate, source-specific morphology label, not an extension of the Lotysch signal grading shown here (grades 0–III); grade III in that system describes signal reaching an articular surface.\nNo one-to-one mapping to the separately shown Jerosch extension grade IV is claimed.",
       "lotyschTitle": "Simple model: grades 0 to III",
       "simpleHeaders": [
         "Grade",
@@ -866,7 +867,7 @@ const CONTENT = {
       "title": "Treatment concept: Save the meniscus",
       "titlePrefix": "Treatment concept",
       "saveText": "Save the Meniscus",
-      "lead": "MRI supports clinical decisions but does not alone establish surgery or repairability. For degenerative symptoms without true locking, structured exercise is a supported initial option. When surgery is indicated, preserve as much functional meniscal tissue as possible.",
+      "lead": "MRI supports clinical decisions but does not alone establish surgery or repairability.\nFor degenerative symptoms without true locking, structured exercise is a supported initial option. When surgery is indicated, preserve as much functional meniscal tissue as possible.",
       "tableHeaders": [
         "Situation",
         "Principle"
@@ -996,8 +997,8 @@ const CONTENT = {
     },
     "grading": {
       "title": "طبقه‌بندی Lotysch",
-      "lead": "درجه‌بندی تاریخی سیگنال الگوی MRI را توصیف می‌کند. در گزارش بالینی، تماس سطحی، نقص مورفولوژیک و هندسهٔ پارگی از عدد تنها مفیدترند. بافت‌شناسی یا قابلیت ترمیم از آن با اطمینان استنتاج نمی‌شود.",
-      "sourceCrossReference": "در MSK.pdf، صفحهٔ PDF ۴۶ (صفحهٔ چاپی ۴۵)، مورفولوژی پیچیده، چندصفحه‌ای، ماکره یا جابه‌جا‌شده «Stoller Grade IV» نامیده شده است. این یک برچسب مورفولوژیک جداگانه و مختص این منبع است، نه ادامهٔ درجه‌بندی سیگنال Lotysch در این درس (درجات ۰ تا III)؛ در آن، درجهٔ III یعنی سیگنال به سطح مفصلی می‌رسد. هیچ تطبیق یک‌به‌یکی با درجهٔ IV توسعه‌یافتهٔ Jerosch که جداگانه نمایش داده شده ادعا نمی‌شود.",
+      "lead": "درجه‌بندی تاریخی سیگنال الگوی MRI را توصیف می‌کند.\nدر گزارش بالینی، تماس سطحی، نقص مورفولوژیک و هندسهٔ پارگی از عدد تنها مفیدترند. بافت‌شناسی یا قابلیت ترمیم از آن با اطمینان استنتاج نمی‌شود.",
+      "sourceCrossReference": "در MSK.pdf، صفحهٔ PDF ۴۶ (صفحهٔ چاپی ۴۵)، مورفولوژی پیچیده، چندصفحه‌ای، ماکره یا جابه‌جا‌شده «Stoller Grade IV» نامیده شده است. این یک برچسب مورفولوژیک جداگانه و مختص این منبع است، نه ادامهٔ درجه‌بندی سیگنال Lotysch در این درس (درجات ۰ تا III)؛ در آن، درجهٔ III یعنی سیگنال به سطح مفصلی می‌رسد.\nهیچ تطبیق یک‌به‌یکی با درجهٔ IV توسعه‌یافتهٔ Jerosch که جداگانه نمایش داده شده ادعا نمی‌شود.",
       "lotyschTitle": "مدل ساده: درجه ۰ تا III",
       "simpleHeaders": [
         "درجه",
@@ -1298,7 +1299,7 @@ const CONTENT = {
       "title": "اصول درمان: Save the Meniscus",
       "titlePrefix": "اصول درمان",
       "saveText": "حفظ منیسک",
-      "lead": "MRI تصمیم بالینی را پشتیبانی می‌کند، اما به‌تنهایی جراحی یا قابلیت ترمیم را تعیین نمی‌کند. در علائم دژنراتیو بدون قفل‌شدگی واقعی، برنامهٔ تمرینی ساختاریافته گزینهٔ اولیهٔ دارای پشتوانه است. اگر جراحی اندیکاسیون دارد، بیشترین بافت عملکردی منیسک حفظ شود.",
+      "lead": "MRI تصمیم بالینی را پشتیبانی می‌کند، اما به‌تنهایی جراحی یا قابلیت ترمیم را تعیین نمی‌کند.\nدر علائم دژنراتیو بدون قفل‌شدگی واقعی، برنامهٔ تمرینی ساختاریافته گزینهٔ اولیهٔ دارای پشتوانه است. اگر جراحی اندیکاسیون دارد، بیشترین بافت عملکردی منیسک حفظ شود.",
       "tableHeaders": [
         "وضعیت",
         "اصل درمانی"
@@ -1652,7 +1653,7 @@ export default function MeniskusPage() {
                 {MENISCUS_PDF_P53_P56.items.map(item => (
                   <article className={contentStyles.normalCard} key={item.id}>
                     <h3>{item.title[lang] || item.title.de}</h3>
-                    <p>{item.text[lang] || item.text.de}</p>
+                    <MeniscusNote item={item} lang={lang} />
                     {item.id === 'flounce' && <ImageFigure src="/msk/knie/meniskus/flounce-pdf-p53-rid39464.jpg" alt={{ de: 'Sagittales MRT des Innenmeniskus mit Pfeil auf die wellenförmige Innenkontur im Beispiel auf PDF-Seite 53.', en: 'Sagittal MRI of the medial meniscus with an arrow pointing to the wavy inner contour in the PDF p.53 example.', fa: 'MRI ساژیتال منیسک داخلی؛ پیکان به کانتور موج‌دار داخلی در نمونهٔ صفحهٔ ۵۳ PDF اشاره می‌کند.' }[lang] || 'Meniscal flounce example'} caption={{ de: 'Beispiel, keine allgemeingültige Regel: MSK.pdf, PDF-S. 53 (Druck-S. 52), sagittales MRT, rID 39464. Immer in Nachbarschichten und zusammen mit weiteren Risszeichen beurteilen.', en: 'Illustrative example, not a universal rule: MSK.pdf, PDF p.53 (printed p.52), sagittal MRI, rID 39464. Correlate with adjacent slices and other tear signs.', fa: 'فقط یک نمونه، نه قاعده‌ای همگانی: MSK.pdf، صفحهٔ PDF ۵۳ (چاپی ۵۲)، MRI ساژیتال، rID 39464. آن را با برش‌های مجاور و سایر نشانه‌های پارگی تطبیق دهید.' }[lang] || 'Illustrative source example; correlate with adjacent slices and other tear signs.'} />}
                   </article>
                 ))}
@@ -1664,13 +1665,13 @@ export default function MeniskusPage() {
                 {MENISCUS_PDF_GAP_ADDENDUM.imagingPitfalls.map(item => (
                   <article className={contentStyles.normalCard} key={item.id} data-source-page={item.sourcePage}>
                     <h3>{item.title[lang] || item.title.de}</h3>
-                    <p>{item.text[lang] || item.text.de}</p>
+                    <MeniscusNote item={item} lang={lang} />
                     <ImageFigure src={item.image} alt={item.imageAlt[lang] || item.imageAlt.de} caption={lang === 'fa' ? `برگرفته از MSK.pdf، صفحهٔ PDF ${item.sourcePage} (صفحهٔ چاپی ${item.printedPage}).` : lang === 'en' ? `Source excerpt: MSK.pdf, physical PDF p.${item.sourcePage} (printed p.${item.printedPage}).` : `Quellenausschnitt: MSK.pdf, PDF-S. ${item.sourcePage} (Druck-S. ${item.printedPage}).`} />
                   </article>
                 ))}
                 <article className={contentStyles.normalCard} data-source-page={MENISCUS_PDF_GAP_ADDENDUM.rootTear.sourcePage}>
                   <h3>{MENISCUS_PDF_GAP_ADDENDUM.rootTear.title[lang] || MENISCUS_PDF_GAP_ADDENDUM.rootTear.title.de}</h3>
-                  <p>{MENISCUS_PDF_GAP_ADDENDUM.rootTear.text[lang] || MENISCUS_PDF_GAP_ADDENDUM.rootTear.text.de}</p>
+                  <MeniscusNote item={MENISCUS_PDF_GAP_ADDENDUM.rootTear} lang={lang} />
                   <ImageFigure src={MENISCUS_PDF_GAP_ADDENDUM.rootTear.image} alt={MENISCUS_PDF_GAP_ADDENDUM.rootTear.imageAlt[lang] || MENISCUS_PDF_GAP_ADDENDUM.rootTear.imageAlt.de} caption={lang === 'fa' ? 'برگرفته از MSK.pdf، صفحهٔ PDF ۵۴ (صفحهٔ چاپی ۵۳).' : lang === 'en' ? 'Source excerpt: MSK.pdf, physical PDF p.54 (printed p.53).' : 'Quellenausschnitt: MSK.pdf, PDF-S. 54 (Druck-S. 53).'} />
                 </article>
               </div>
@@ -1702,7 +1703,7 @@ export default function MeniskusPage() {
               {MENISCUS_PDF_GAP_ADDENDUM.tearTypes.map(item => (
                 <article className={contentStyles.normalCard} key={item.id} data-source-page={item.sourcePage}>
                   <h3>{item.title[lang] || item.title.de}</h3>
-                  <p>{item.text[lang] || item.text.de}</p>
+                  <MeniscusNote item={item} lang={lang} />
                   <ImageFigure src={item.image} alt={item.imageAlt[lang] || item.imageAlt.de} caption={lang === 'fa' ? `برگرفته از MSK.pdf، صفحهٔ PDF ${item.sourcePage} (صفحهٔ چاپی ${item.printedPage}).` : lang === 'en' ? `Source excerpt: MSK.pdf, physical PDF p.${item.sourcePage} (printed p.${item.printedPage}).` : `Quellenausschnitt: MSK.pdf, PDF-S. ${item.sourcePage} (Druck-S. ${item.printedPage}).`} />
                 </article>
               ))}
@@ -1823,4 +1824,9 @@ export default function MeniskusPage() {
 
     </LegacyLessonMigration>
   )
+}
+
+function MeniscusNote({ item, lang }) {
+  if (item.rows) return <TeachingRows rows={item.rows[lang] || item.rows.de} />
+  return <p>{item.text[lang] || item.text.de}</p>
 }

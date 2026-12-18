@@ -8,17 +8,17 @@ import styles from './page.module.css'
 
 const INTRO = {
   "de": [
-    "Bei der arrhythmogenen Kardiomyopathie (ACM) wird Herzmuskelgewebe durch Narbengewebe und zum Teil durch Fett ersetzt. Gefährliche Rhythmusstörungen aus den Herzkammern können schon auftreten, wenn das Herz noch relativ gut pumpt. Die klassische rechtsbetonte Form heißt arrhythmogene rechtsventrikuläre Kardiomyopathie (ARVC).",
+    "Bei der arrhythmogenen Kardiomyopathie (ACM) wird Herzmuskelgewebe durch Narbengewebe und zum Teil durch Fett ersetzt. Gefährliche Rhythmusstörungen aus den Herzkammern können schon auftreten, wenn das Herz noch relativ gut pumpt.\nDie klassische rechtsbetonte Form heißt arrhythmogene rechtsventrikuläre Kardiomyopathie (ARVC).",
     "ACM ist häufig erblich. Herzstolpern, eine Ohnmacht, ventrikuläre Rhythmusstörungen oder eine familiäre Vorbelastung können Anlass für eine Abklärung sein.",
     "Das MRT zeigt, wie sich der Herzmuskel verändert hat. Zur Abklärung gehören auch ein EKG, die Untersuchung des Herzrhythmus und Fragen zu Herzerkrankungen in der Familie."
   ],
   "en": [
-    "In arrhythmogenic cardiomyopathy (ACM), heart muscle is replaced by scar tissue and sometimes fat. Dangerous ventricular arrhythmias can occur while the heart is still pumping relatively well. The classic right-sided form is called arrhythmogenic right ventricular cardiomyopathy (ARVC).",
+    "In arrhythmogenic cardiomyopathy (ACM), heart muscle is replaced by scar tissue and sometimes fat. Dangerous ventricular arrhythmias can occur while the heart is still pumping relatively well.\nThe classic right-sided form is called arrhythmogenic right ventricular cardiomyopathy (ARVC).",
     "ACM is often inherited. Palpitations, fainting, ventricular arrhythmias or a relevant family history can prompt an evaluation.",
     "MRI shows how the heart muscle has changed. The evaluation also includes an ECG, assessment of heart rhythm and questions about heart disease in the family."
   ],
   "fa": [
-    "در کاردیومیوپاتی آریتموژنیک (ACM)، بخشی از میوکارد بطن‌ها با بافت فیبروزی یا فیبروچربی جایگزین می‌شود. این اسکار می‌تواند حتی با وجود عملکرد سیستولی حفظ‌شده، زمینه‌ساز آریتمی‌های بطنی خطرناک باشد. در فرم کلاسیک، درگیری بطن راست غالب است و به آن کاردیومیوپاتی آریتموژنیک بطن راست (ARVC) می‌گویند.",
+    "در کاردیومیوپاتی آریتموژنیک (ACM)، بخشی از میوکارد بطن‌ها با بافت فیبروزی یا فیبروچربی جایگزین می‌شود. این اسکار می‌تواند حتی با وجود عملکرد سیستولی حفظ‌شده، زمینه‌ساز آریتمی‌های بطنی خطرناک باشد.\nدر فرم کلاسیک، درگیری بطن راست غالب است و به آن کاردیومیوپاتی آریتموژنیک بطن راست (ARVC) می‌گویند.",
     "ACM اغلب زمینهٔ ارثی دارد. تپش قلب، سنکوپ، آریتمی بطنی یا سابقهٔ خانوادگی ACM یا مرگ ناگهانی قلبی می‌تواند شک به بیماری را مطرح کند.",
     "MRI قلب برای بررسی مورفولوژی، عملکرد و بافت میوکارد به کار می‌رود. یافته‌های آن را همراه با نوار قلب، پایش ریتم و سابقهٔ خانوادگی تفسیر کنید."
   ]

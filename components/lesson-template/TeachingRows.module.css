@@ -1,0 +1,37 @@
+dl.rows, dl.scale {
+  margin: 1em 0;
+  display: block;
+  line-height: 1.65;
+  text-align: start;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+dl:is(.rows,.scale) > div {
+  padding-block: .8em;
+  display: grid;
+  align-items: baseline;
+  gap: .22em 1.2em;
+  break-inside: avoid;
+}
+dl:is(.rows,.scale) > div + div { border-block-start: 1px solid var(--line); }
+dl:is(.rows,.scale) > div:first-child { padding-block-start: 0; }
+dl:is(.rows,.scale) > div:last-child { padding-block-end: 0; }
+dl:is(.rows,.scale) dt {
+  color: var(--lesson-accent-strong);
+  margin: 0;
+  font-weight: 750;
+  line-height: 1.45;
+}
+dl:is(.rows,.scale) dd { margin: 0; min-width: 0; }
+@container (min-width: 32rem) {
+  dl.rows > div { grid-template-columns: minmax(8rem,22%) minmax(0,1fr); }
+}
+dl.scale > div { grid-template-columns: 5.5em minmax(0,1fr); padding-block: .5em; gap: .75em; }
+dl.scale dt {
+  text-align: center;
+  font-size: .92em;
+  font-variant-numeric: tabular-nums;
+  background: var(--lesson-accent-soft);
+  border-radius: .4em;
+  padding: .2em .3em;
+}

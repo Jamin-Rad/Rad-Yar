@@ -13,7 +13,7 @@ const C = {
     intro: 'Die Diagnose entsteht aus Klinik und Bildgebung. Durchmesser oder ein einzelnes sekundäres Zeichen reichen nicht isoliert aus; Appendixdarstellung, Wand, Kompressibilität und das umgebende Fettgewebe gehören zusammen.',
     mechanism: 'Pathophysiologie kurz: Eine Lumeneinengung kann Sekretstau und Druckanstieg auslösen; Wandischämie/-schädigung begünstigt anschließend die bakterielle Invasion.',
     usTitle: 'Sonographie: Appendix gezielt darstellen', us: [
-      ['Direkte Beurteilung', 'Eine blind endende, nicht komprimierbare Struktur entlang des Appendixverlaufs suchen. Die Quelle nennt > 6 mm als Kriterium; Wand, Target-Zeichen, Doppler und lokaler Druckschmerz (Sono-McBurney) gehören zur Gesamtbeurteilung. Im Target-Zeichen liegt die echogene Mukosa/Submukosa innen, die ödematöse Muscularis propria ist hypoechogen, außen folgen Serosa und periappendikuläres Fett.'],
+      ['Direkte Beurteilung', 'Eine blind endende, nicht komprimierbare Struktur entlang des Appendixverlaufs suchen.\nDie Quelle nennt > 6 mm als Kriterium; Wand, Target-Zeichen, Doppler und lokaler Druckschmerz (Sono-McBurney) gehören zur Gesamtbeurteilung.\nIm Target-Zeichen liegt die echogene Mukosa/Submukosa innen, die ödematöse Muscularis propria ist hypoechogen, außen folgen Serosa und periappendikuläres Fett.'],
       ['Sekundäre Zeichen', 'Echogenes periappendikuläres Fett, lokale Flüssigkeit oder ein echoreicher Appendikolith mit Schallschatten können den Verdacht stützen.'],
       ['Grenzen', 'Eine nicht dargestellte Appendix ist kein negativer Befund. Körperbau, Darmgas und Erfahrung beeinflussen die Aussage.'],
     ],
@@ -28,7 +28,7 @@ const C = {
     ],
     pathwayTitle: 'Modalität an Population und Situation anpassen', pathway: [
       'Klinische Vortestwahrscheinlichkeit und Untersuchungsqualität berücksichtigen.',
-      'Bei Kindern und in der Schwangerschaft ist Ultraschall meist ein strahlenfreier erster Schritt. Bei nicht schlüssigem Befund können je nach Population und Verfügbarkeit MRT oder CT folgen; nicht automatisch eine starre Reihenfolge annehmen.',
+      'Bei Kindern und in der Schwangerschaft ist Ultraschall meist ein strahlenfreier erster Schritt.\nBei nicht schlüssigem Befund können je nach Population und Verfügbarkeit MRT oder CT folgen; nicht automatisch eine starre Reihenfolge annehmen.',
       'Bei Erwachsenen ist CT bei passender Fragestellung häufig geeignet; Protokoll und Strahlendosis an Alter und klinische Situation anpassen.',
       'Bei nicht dargestellter Appendix, uneindeutigen Zeichen oder hoher klinischer Diskrepanz die Unsicherheit ausdrücklich berichten.',
     ],
@@ -41,7 +41,7 @@ const C = {
     intro: 'Diagnosis combines clinical assessment and imaging. Diameter or one secondary sign is not sufficient in isolation; visualisation of the appendix, wall, compressibility and surrounding fat should be considered together.',
     mechanism: 'Mechanism in brief: luminal obstruction can cause secretion stasis and rising pressure; subsequent wall ischaemia/injury can enable bacterial invasion.',
     usTitle: 'Ultrasound: identify the appendix deliberately', us: [
-      ['Direct assessment', 'Find a blind-ending structure along the appendix that is non-compressible. The source gives > 6 mm as a criterion; assess the wall, target sign, Doppler and focal probe tenderness (Sono-McBurney) together. In the target sign, echogenic mucosa/submucosa is internal, the oedematous muscularis propria is hypoechoic, and serosa with periappendiceal fat is external.'],
+      ['Direct assessment', 'Find a blind-ending structure along the appendix that is non-compressible.\nThe source gives > 6 mm as a criterion; assess the wall, target sign, Doppler and focal probe tenderness (Sono-McBurney) together.\nIn the target sign, echogenic mucosa/submucosa is internal, the oedematous muscularis propria is hypoechoic, and serosa with periappendiceal fat is external.'],
       ['Secondary signs', 'Echogenic periappendiceal fat, local fluid or an echogenic appendicolith with acoustic shadowing may support suspicion.'],
       ['Limitations', 'A non-visualised appendix is not a negative examination. Body habitus, bowel gas and operator experience affect assessment.'],
     ],
@@ -56,7 +56,7 @@ const C = {
     ],
     pathwayTitle: 'Choose modality for the population and setting', pathway: [
       'Consider clinical pre-test probability and examination quality.',
-      'In children and pregnancy, ultrasound is commonly a radiation-free first step. After an inconclusive study, MRI or CT may follow depending on population and availability; do not assume one rigid sequence.',
+      'In children and pregnancy, ultrasound is commonly a radiation-free first step.\nAfter an inconclusive study, MRI or CT may follow depending on population and availability; do not assume one rigid sequence.',
       'In adults, CT is often appropriate for the relevant presentation; tailor protocol and radiation dose to age and clinical context.',
       'If the appendix is not visualised, findings are equivocal or clinical concern remains high, state the uncertainty explicitly.',
     ],
@@ -69,7 +69,7 @@ const C = {
     intro: 'تشخیص از ترکیب ارزیابی بالینی و تصویربرداری به‌دست می‌آید. قطر یا یک نشانه ثانویه به‌تنهایی کافی نیست؛ رؤیت آپاندیس، دیواره، قابلیت فشرده‌شدن و چربی اطراف باید با هم بررسی شوند.',
     mechanism: 'مرور کوتاه سازوکار: انسداد لومن می‌تواند باعث تجمع ترشحات و افزایش فشار شود؛ سپس ایسکمی یا آسیب دیواره زمینه را برای تهاجم باکتریایی فراهم می‌کند.',
     usTitle: 'سونوگرافی: آپاندیس را هدفمند دنبال کنید', us: [
-      ['ارزیابی مستقیم', 'ساختاری با انتهای بسته و غیرقابل‌فشرده‌شدن را در امتداد مسیر آپاندیس بیابید. PDF قطر بیش از ۶ میلی‌متر را ذکر می‌کند؛ دیواره، نمای هدف، داپلر و حساسیت به فشار موضعی (Sono-McBurney) را با هم بسنجید. در نمای هدف، مخاط و زیرمخاط اکوژن در داخل، لایهٔ عضلانی ادماتو هیپواکو در میانه، و سروزا و چربی اطراف آپاندیس در خارج قرار دارند.'],
+      ['ارزیابی مستقیم', 'ساختاری با انتهای بسته و غیرقابل‌فشرده‌شدن را در امتداد مسیر آپاندیس بیابید.\nPDF قطر بیش از ۶ میلی‌متر را ذکر می‌کند؛ دیواره، نمای هدف، داپلر و حساسیت به فشار موضعی (Sono-McBurney) را با هم بسنجید.\nدر نمای هدف، مخاط و زیرمخاط اکوژن در داخل، لایهٔ عضلانی ادماتو هیپواکو در میانه، و سروزا و چربی اطراف آپاندیس در خارج قرار دارند.'],
       ['نشانه‌های ثانویه', 'چربی اکوژن اطراف آپاندیس، مایع موضعی یا آپاندیکولیت اکوژن همراه با سایه صوتی می‌توانند شک را تقویت کنند.'],
       ['محدودیت‌ها', 'دیده‌نشدن آپاندیس به معنی بررسی منفی نیست. جثه بیمار، گاز روده و تجربه اپراتور بر ارزیابی اثر دارند.'],
     ],
@@ -84,7 +84,7 @@ const C = {
     ],
     pathwayTitle: 'روش تصویربرداری را با جمعیت و شرایط تطبیق دهید', pathway: [
       'احتمال پیش‌آزمون بالینی و کیفیت بررسی را در نظر بگیرید.',
-      'در کودکان و بارداری، سونوگرافی معمولاً گام نخست بدون پرتو است. اگر نتیجه قطعی نبود، بسته به جمعیت و امکانات MRI یا CT را در نظر بگیرید و یک ترتیب ثابت را مفروض نگیرید.',
+      'در کودکان و بارداری، سونوگرافی معمولاً گام نخست بدون پرتو است.\nاگر نتیجه قطعی نبود، بسته به جمعیت و امکانات MRI یا CT را در نظر بگیرید و یک ترتیب ثابت را مفروض نگیرید.',
       'در بزرگسالان، برای تابلوی مناسب CT اغلب کاربرد دارد؛ پروتکل و دوز پرتو را با سن و زمینه بالینی تطبیق دهید.',
       'اگر آپاندیس دیده نمی‌شود، یافته‌ها مبهم‌اند یا شک بالینی بالاست، عدم قطعیت را صریح گزارش کنید.',
     ],

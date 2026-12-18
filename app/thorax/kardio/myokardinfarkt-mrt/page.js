@@ -72,7 +72,7 @@ const sections = [
     id: 'thrombus', number: '04', title: L('Wandständiger Thrombus', 'Mural (apposition) thrombus', 'ترومبوس جداری (Apposition thrombus)'),
     paragraphs: [
       L('Eine dunkle, nicht anreichernde Struktur innerhalb der Ventrikelhöhle, die der Infarktwand anliegt, lässt an einen muralen beziehungsweise Appositionsthrombus denken.', 'A dark, non-enhancing structure in the ventricular cavity that adheres to the infarcted wall suggests a mural or apposition thrombus.', 'ساختاری تیره و بدون enhancement در حفرهٔ بطن که به دیوارهٔ انفارکت‌شده چسبیده باشد، مطرح‌کنندهٔ mural یا apposition thrombus است.'),
-      L('Ein klassisches Beispiel ist ein apikaler Thrombus nach großem Vorderwandinfarkt. Entscheidend ist die Lage: MVO liegt innerhalb des Myokards, ein Thrombus ragt in die Ventrikelhöhle.', 'An apical thrombus after a large anterior infarct is a classic example. Location matters: MVO lies within the myocardium, whereas thrombus is in the ventricular cavity.', 'نمونهٔ کلاسیک، ترومبوس اپیکال پس از انفارکت بزرگ دیوارهٔ قدامی است. محل ضایعه مهم است: MVO داخل میوکارد قرار دارد، اما ترومبوس در حفرهٔ بطن است.'),
+      L('Ein klassisches Beispiel ist ein apikaler Thrombus nach großem Vorderwandinfarkt.\nEntscheidend ist die Lage: MVO liegt innerhalb des Myokards, ein Thrombus ragt in die Ventrikelhöhle.', 'An apical thrombus after a large anterior infarct is a classic example.\nLocation matters: MVO lies within the myocardium, whereas thrombus is in the ventricular cavity.', 'نمونهٔ کلاسیک، ترومبوس اپیکال پس از انفارکت بزرگ دیوارهٔ قدامی است.\nمحل ضایعه مهم است: MVO داخل میوکارد قرار دارد، اما ترومبوس در حفرهٔ بطن است.'),
     ],
   },
   {

@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useLanguage } from '@/providers/LanguageProvider'
+import reading from '@/components/lesson-template/LessonReading.module.css'
 import styles from './LessonPublicPreview.module.css'
 
 // Import only the standalone opening chapters. Never import full lesson pages
@@ -18,7 +19,7 @@ export default function PublicFirstChapter({ path, title }) {
   const { lang } = useLanguage()
   const Opening = openings[path]
   if (!Opening) return null
-  return <section className={styles.opening} aria-labelledby="first-chapter-title" data-public-chapter="">
+  return <section className={`${styles.opening} ${reading.reading}`} aria-labelledby="first-chapter-title" data-public-chapter="">
     <h2 id="first-chapter-title">{title[lang] || title.de}</h2>
     <Opening lang={lang} />
   </section>

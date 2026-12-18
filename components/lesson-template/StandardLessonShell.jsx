@@ -19,6 +19,7 @@ import BookCheckpoint from '@/components/book-view/BookCheckpoint'
 import { LessonViewProvider, LessonViewToggle, useLessonView } from '@/components/book-view/BookViewContext'
 import { BOOK_VIEW_PILOTS, questionIdsForSection } from '@/components/book-view/pilots'
 import { observeLessonHash } from '@/lib/lessonHashNavigation'
+import reading from '@/components/lesson-template/LessonReading.module.css'
 import styles from './StandardLessonShell.module.css'
 
 const LessonShellContext = createContext(null)
@@ -231,7 +232,7 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
       <span><strong>{emphasis ? summaryTitle : (title || section?.label)}</strong></span>
       <span className={`${styles.toggle} ${open ? styles.toggleOpen : ''}`} aria-hidden="true"><Icon name="chevron" /></span>
     </button>}
-    <div id={`${id}-panel`} data-book-body={presentationEnabled ? '' : undefined} hidden={!open} className={`${styles.sectionBody} ${bodyClassName}`}>
+    <div id={`${id}-panel`} data-book-body={presentationEnabled ? '' : undefined} hidden={!open} className={`${styles.sectionBody} ${emphasis || presentationQuestion ? '' : reading.reading} ${bodyClassName}`}>
       {children}
       {!staticHeading && readControl}
     </div>

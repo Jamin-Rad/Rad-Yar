@@ -122,9 +122,9 @@ export const AVM_LESSON = {
       "fa": "تصویر آموزشی AVM مغزی با شریان تغذیه‌کننده، نیدوس و ورید تخلیه‌کننده"
     },
     "lead": {
-      "de": "Die AVM verbindet zuführende Arterien über einen dysplastischen Nidus direkt mit drainierenden Venen. Das normale Kapillarbett fehlt. Für die Einordnung werden alle drei Komponenten und das angrenzende Hirngewebe beurteilt.",
-      "en": "An AVM connects feeding arteries directly to draining veins through a dysplastic nidus. The normal capillary bed is absent. Assess all three components and adjacent brain tissue for characterization.",
-      "fa": "AVM شریان‌های تغذیه‌کننده را از طریق نیدوس دیسپلاستیک مستقیماً به وریدهای تخلیه‌کننده مرتبط می‌کند. بستر مویرگی طبیعی وجود ندارد. برای تعیین ویژگی‌ها، هر سه جزء و بافت مغزی مجاور ارزیابی می‌شوند."
+      "de": "Die AVM verbindet zuführende Arterien über einen dysplastischen Nidus direkt mit drainierenden Venen. Das normale Kapillarbett fehlt.\nFür die Einordnung werden alle drei Komponenten und das angrenzende Hirngewebe beurteilt.",
+      "en": "An AVM connects feeding arteries directly to draining veins through a dysplastic nidus. The normal capillary bed is absent.\nAssess all three components and adjacent brain tissue for characterization.",
+      "fa": "AVM شریان‌های تغذیه‌کننده را از طریق نیدوس دیسپلاستیک مستقیماً به وریدهای تخلیه‌کننده مرتبط می‌کند. بستر مویرگی طبیعی وجود ندارد.\nبرای تعیین ویژگی‌ها، هر سه جزء و بافت مغزی مجاور ارزیابی می‌شوند."
     },
     "visualAlt": {
       "de": "Schema: zuführende Arterie, Nidus und drainierende Vene",
@@ -295,9 +295,9 @@ export const AVM_LESSON = {
       "fa": "تظاهر اولیهٔ خونریزی در متاآنالیز پیش‌بینی‌کنندهٔ مستقل و قوی خونریزی بعدی بود. سن و ویژگی‌های عروقی دیگر نیز می‌توانند اهمیت داشته باشند؛ اسپتزلر–مارتین عمدتاً خطر میکروجراحی را برآورد می‌کند. نرخ‌های مطالعه پیش‌بینی قطعی فردی یا مادام‌العمر نیستند."
     },
     "assessment": {
-      "de": "Rhythmische fokale Zuckungen mit Ausbreitung können einen motorischen Anfall anzeigen; das klinische Ereignis wird unabhängig von einer vorschnellen Ursachenzuschreibung beurteilt. Bei plötzlich neuem starkem Kopfschmerz, Erbrechen oder Defizit ist eine akute Blutungsbeurteilung nötig, häufig zunächst mit rasch verfügbarer nativer CT.",
-      "en": "Rhythmic focal jerking with spread may indicate a motor seizure; assess the clinical event without prematurely attributing its cause. Sudden new severe headache, vomiting or deficit requires acute haemorrhage assessment, often initially with promptly available noncontrast CT.",
-      "fa": "پرش‌های ریتمیک کانونی با گسترش می‌توانند تشنج حرکتی را مطرح کنند؛ رویداد بالینی بدون نسبت‌دادن زودهنگام علت ارزیابی می‌شود. سردرد شدید جدید و ناگهانی، استفراغ یا نقص عصبی به بررسی حاد خونریزی نیاز دارد، اغلب ابتدا با CT بدون تزریقِ سریعاً در دسترس."
+      "de": "Rhythmische fokale Zuckungen mit Ausbreitung können einen motorischen Anfall anzeigen; das klinische Ereignis wird unabhängig von einer vorschnellen Ursachenzuschreibung beurteilt.\nBei plötzlich neuem starkem Kopfschmerz, Erbrechen oder Defizit ist eine akute Blutungsbeurteilung nötig, häufig zunächst mit rasch verfügbarer nativer CT.",
+      "en": "Rhythmic focal jerking with spread may indicate a motor seizure; assess the clinical event without prematurely attributing its cause.\nSudden new severe headache, vomiting or deficit requires acute haemorrhage assessment, often initially with promptly available noncontrast CT.",
+      "fa": "پرش‌های ریتمیک کانونی با گسترش می‌توانند تشنج حرکتی را مطرح کنند؛ رویداد بالینی بدون نسبت‌دادن زودهنگام علت ارزیابی می‌شود.\nسردرد شدید جدید و ناگهانی، استفراغ یا نقص عصبی به بررسی حاد خونریزی نیاز دارد، اغلب ابتدا با CT بدون تزریقِ سریعاً در دسترس."
     }
   },
   "spetzler": {
@@ -492,9 +492,9 @@ export const AVM_LESSON = {
       ]
     },
     "key": {
-      "de": "Der Score schätzt das Risiko einer mikrochirurgischen Resektion ein. Er ist keine eigenständige Therapieempfehlung und kein direkter Blutungsrisiko-Score. Maximalen Nidusdurchmesser und jede tiefe Drainagekomponente dokumentieren, auch bei zusätzlich oberflächlichem Abfluss.",
-      "en": "The score estimates microsurgical resection risk. It is not a stand-alone treatment recommendation or a direct haemorrhage-risk score. Document maximum nidus diameter and any deep drainage component, including additional superficial outflow.",
-      "fa": "این امتیاز خطر رزکسیون میکروجراحی را برآورد می‌کند. توصیهٔ مستقل درمان یا امتیاز مستقیم خطر خونریزی نیست. قطر حداکثر نیدوس و هر جزء درناژ عمقی، حتی همراه خروج سطحی، مستند شوند."
+      "de": "Der Score schätzt das Risiko einer mikrochirurgischen Resektion ein. Er ist keine eigenständige Therapieempfehlung und kein direkter Blutungsrisiko-Score.\nMaximalen Nidusdurchmesser und jede tiefe Drainagekomponente dokumentieren, auch bei zusätzlich oberflächlichem Abfluss.",
+      "en": "The score estimates microsurgical resection risk. It is not a stand-alone treatment recommendation or a direct haemorrhage-risk score.\nDocument maximum nidus diameter and any deep drainage component, including additional superficial outflow.",
+      "fa": "این امتیاز خطر رزکسیون میکروجراحی را برآورد می‌کند. توصیهٔ مستقل درمان یا امتیاز مستقیم خطر خونریزی نیست.\nقطر حداکثر نیدوس و هر جزء درناژ عمقی، حتی همراه خروج سطحی، مستند شوند."
     }
   },
   "bildgebung": {

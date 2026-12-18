@@ -217,9 +217,9 @@ export const HIE_LESSON = {
       { title: L('6. Vorsichtige Einordnung', '6. Cautious conclusion', '۶. جمع‌بندی محتاطانه'), text: L('Ausdehnung und Schwere beschreiben, aber keine definitive Einzelmodalitätsprognose formulieren.', 'Describe extent and severity without making a definitive single-modality prognosis.', 'وسعت و شدت آسیب بیان شود، اما پیش‌آگهی قطعی فقط بر اساس تصویربرداری داده نشود.') },
     ],
     guideline: L(
-      'Nach Kreislaufstillstand soll die neurologische Prognose multimodal, ohne Sedierungs-/Temperaturkonfounder und im Regelfall frühestens 72 Stunden nach ROSC beziehungsweise Wiedererwärmung erfolgen. CT oder MRT nach mehr als 48 Stunden gelten nur als moderat verlässliche Bausteine.',
-      'After cardiac arrest, neuroprognostication should be multimodal, free of sedation/temperature confounders and generally delayed until at least 72 hours after ROSC or rewarming. CT or MRI after more than 48 hours are only moderately reliable components.',
-      'پس از ایست قلبی، پیش‌آگهی نورولوژیک باید چندوجهی، بدون اثر مخدوش‌کننده داروهای آرام‌بخش یا دما و معمولاً حداقل ۷۲ ساعت پس از بازگشت گردش خون یا گرم‌کردن مجدد انجام شود. CT یا MRI پس از بیش از ۴۸ ساعت فقط یکی از اجزای با قابلیت اطمینان متوسط هستند.'
+      'Nach Kreislaufstillstand soll die neurologische Prognose multimodal, ohne Sedierungs-/Temperaturkonfounder und im Regelfall frühestens 72 Stunden nach ROSC beziehungsweise Wiedererwärmung erfolgen.\nCT oder MRT nach mehr als 48 Stunden gelten nur als moderat verlässliche Bausteine.',
+      'After cardiac arrest, neuroprognostication should be multimodal, free of sedation/temperature confounders and generally delayed until at least 72 hours after ROSC or rewarming.\nCT or MRI after more than 48 hours are only moderately reliable components.',
+      'پس از ایست قلبی، پیش‌آگهی نورولوژیک باید چندوجهی، بدون اثر مخدوش‌کننده داروهای آرام‌بخش یا دما و معمولاً حداقل ۷۲ ساعت پس از بازگشت گردش خون یا گرم‌کردن مجدد انجام شود.\nCT یا MRI پس از بیش از ۴۸ ساعت فقط یکی از اجزای با قابلیت اطمینان متوسط هستند.'
     ),
   },
   cases: {

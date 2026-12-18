@@ -1,0 +1,63 @@
+/* Only teaching copy. Keep the chapter controls, citations and practice UI separate. */
+@media screen {
+  .reading {
+    --reading-rule: color-mix(in srgb, var(--lesson-accent-strong) 21%, transparent);
+    --reading-tone: var(--lesson-accent-strong);
+  }
+  .reading :where(p,dd,li):not(:where(button *, nav *, table *, figure *, form *, [role="alert"] *, [role="status"], [role="tablist"] *)) {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .reading :where(h3,h4) {
+    text-wrap: balance;
+    scroll-margin-block-start: 6rem;
+  }
+  .reading :where(p,ul,ol,dl,table) + :is(h3,h4) { margin-block-start: 1.55em; }
+  .reading :where(h3,h4) + p { margin-block-start: .45em; }
+
+  /* Continuous explanatory prose, including the unboxed legacy chapters. */
+  .reading > p:not(:has(> img,> a:only-child)) {
+    max-inline-size: 80ch;
+    line-height: 1.78;
+    margin-block-end: .9em;
+  }
+  .reading > p + p:not(:has(a, img)),
+  .reading :where(article,section,aside,div[role="tabpanel"]) > p + p:not(:has(a, img)) {
+    margin-block-start: .85em;
+  }
+  .reading :where(p,dd):not(:where(button *,figure *,table *,[role="status"])) > :is(strong,b):first-child { color: var(--reading-tone); }
+
+  /* Native markers preserve the actual start value, list type and nesting. */
+  .reading :where(ol,ul):not(:where(nav *,table *,figure *,[role],:has(> li :is(button,input)))) > li::marker {
+    color: var(--reading-tone);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  .reading :where(ol,ul):not([class],[role],nav *,table *,figure *,:has(button,input)) {
+    padding-inline-start: 1.45em;
+    margin-block: .75em;
+    line-height: 1.68;
+  }
+  .reading ul:not([class],[role],nav *,table *,figure *,:has(button,input)) > li + li { margin-block-start: .52em; }
+  .reading ol:not([class],[role],nav *,table *,figure *,:has(button,input)) > li + li {
+    margin-block-start: .6em;
+    padding-block-start: .6em;
+    border-block-start: 1px solid var(--reading-rule);
+  }
+  .reading :where(dl:not([class])) dt { font-weight: 750; color: var(--reading-tone); }
+  .reading :where(dl:not([class])) dd { margin: .2em 0 .85em; }
+
+  /* Distinguish an opening statement from the material it introduces. */
+  .reading > p:first-child:has(+ :is(div,section,figure,table,aside,ul,ol)):not(:has(a,button,img)) {
+    border-inline-start: 3px solid var(--reading-rule);
+    padding-inline-start: .9em;
+    margin-block: 0 1.15em;
+  }
+  /* A short rule anchors a finding to its explanation in a comparison grid. */
+  .reading :where(div,section):has(> article + article) > article > h3:first-child:has(+ p):not(:has(button,a,svg)) {
+    padding-block-end: .45em;
+    border-block-end: 1px solid var(--reading-rule);
+    margin-block-end: .55em;
+  }
+}

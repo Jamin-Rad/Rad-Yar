@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import TeachingRows from '@/components/lesson-template/TeachingRows'
 import StandardLessonShell, { LessonSection, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { CONTRAST_GROUPS, CONTRAST_QUESTIONS, getContrastGroup } from '@/data/contrastMedia'
@@ -92,7 +93,8 @@ function ContentBlock({ block, lang, ui, withLang, onOpen }) {
   if (block.type === 'callout') return (
     <div className={`${styles.callout} ${block.variant === 'cave' ? styles.calloutCave : ''}`} data-book-note>
       <strong>{localizeContrast(block.title, lang) || (block.variant === 'cave' ? ui.cave : ui.key)}</strong>
-      <p>{localizeContrast(block.text, lang)}</p>
+      {block.intro ? <p>{localizeContrast(block.intro, lang)}</p> : null}
+      {block.rows ? <TeachingRows rows={localizeContrast(block.rows, lang)} /> : <p>{localizeContrast(block.text, lang)}</p>}
     </div>
   )
   if (block.type === 'prose') return (

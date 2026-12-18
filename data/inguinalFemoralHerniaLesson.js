@@ -73,9 +73,9 @@ export const INGUINAL_FEMORAL_HERNIA_LESSON = {
           "fa": "فتق فمورال از پایین رباط اینگوینال و از کانال فمورال خارج می‌شود."
         },
         {
-          "de": "Der Bruchsack liegt typischerweise medial der Vena femoralis. Beurteilen Sie diese Beziehung in der passenden Ebene und verfolgen Sie den Hals bis zum Austritt.",
-          "en": "The hernia sac is typically medial to the femoral vein. Assess this relationship in the appropriate plane and trace the neck to its exit.",
-          "fa": "ساک فتق معمولاً در مدیال ورید فمورال قرار دارد. این رابطه را در صفحهٔ مناسب بسنجید و گردن فتق را تا محل خروج دنبال کنید."
+          "de": "Der Bruchsack liegt typischerweise medial der Vena femoralis.\nBeurteilen Sie diese Beziehung in der passenden Ebene und verfolgen Sie den Hals bis zum Austritt.",
+          "en": "The hernia sac is typically medial to the femoral vein.\nAssess this relationship in the appropriate plane and trace the neck to its exit.",
+          "fa": "ساک فتق معمولاً در مدیال ورید فمورال قرار دارد.\nاین رابطه را در صفحهٔ مناسب بسنجید و گردن فتق را تا محل خروج دنبال کنید."
         },
         {
           "de": "Die Lage unterhalb des Leistenbandes und medial der Femoralvene hilft, eine Femoralhernie von einer Inguinalhernie abzugrenzen.",
@@ -94,9 +94,9 @@ export const INGUINAL_FEMORAL_HERNIA_LESSON = {
       },
       "paragraphs": [
         {
-          "de": "Eine klinisch eindeutige Leistenhernie benötigt häufig keine zusätzliche Bildgebung. Bei unklarem oder okkultem Befund ergänzen klinische Untersuchung und dynamische Sonographie, etwa unter Valsalva, einander. Bei anhaltendem Verdacht nach nichtdiagnostischem Ultraschall kann dynamische MRT oder CT folgen. Im Befund die Beziehung zu Leistenband, epigastrischen Gefäßen und Femoralvene beschreiben.",
-          "en": "A clinically evident groin hernia often needs no additional imaging. For uncertain or occult findings, clinical examination and dynamic ultrasound, for example with Valsalva, complement each other. Persistent suspicion after nondiagnostic ultrasound may warrant dynamic MRI or CT. Describe the relationship to the inguinal ligament, epigastric vessels and femoral vein.",
-          "fa": "فتق واضح کشالهٔ ران در معاینه اغلب به تصویربرداری تکمیلی نیاز ندارد. در یافتهٔ مبهم یا فتق مخفی، معاینه و سونوگرافی دینامیک، برای مثال با والسالوا، مکمل یکدیگرند. در شک پایدار پس از سونوگرافی غیردیاگنوستیک، MRI یا CT دینامیک می‌تواند بررسی را تکمیل کند. رابطه با رباط اینگوینال، عروق اپی‌گاستریک و ورید فمورال گزارش شود."
+          "de": "Eine klinisch eindeutige Leistenhernie benötigt häufig keine zusätzliche Bildgebung.\nBei unklarem oder okkultem Befund ergänzen klinische Untersuchung und dynamische Sonographie, etwa unter Valsalva, einander.\nBei anhaltendem Verdacht nach nichtdiagnostischem Ultraschall kann dynamische MRT oder CT folgen.\nIm Befund die Beziehung zu Leistenband, epigastrischen Gefäßen und Femoralvene beschreiben.",
+          "en": "A clinically evident groin hernia often needs no additional imaging.\nFor uncertain or occult findings, clinical examination and dynamic ultrasound, for example with Valsalva, complement each other.\nPersistent suspicion after nondiagnostic ultrasound may warrant dynamic MRI or CT.\nDescribe the relationship to the inguinal ligament, epigastric vessels and femoral vein.",
+          "fa": "فتق واضح کشالهٔ ران در معاینه اغلب به تصویربرداری تکمیلی نیاز ندارد.\nدر یافتهٔ مبهم یا فتق مخفی، معاینه و سونوگرافی دینامیک، برای مثال با والسالوا، مکمل یکدیگرند.\nدر شک پایدار پس از سونوگرافی غیردیاگنوستیک، MRI یا CT دینامیک می‌تواند بررسی را تکمیل کند.\nرابطه با رباط اینگوینال، عروق اپی‌گاستریک و ورید فمورال گزارش شود."
         },
         {
           "de": "Bei Verdacht auf Komplikation nennt die Quelle als CT-Merkmale eine Wandverdickung der hernierten Darmschlinge, vermindertes oder fehlendes Enhancement der Darmwand sowie Ödem des umgebenden Fettgewebes.",

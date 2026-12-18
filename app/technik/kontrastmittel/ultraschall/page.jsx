@@ -1,5 +1,6 @@
 'use client'
 
+import TeachingRows from '@/components/lesson-template/TeachingRows'
 import LessonReferenceShell from '@/components/LessonReferenceShell'
 import { CONTRAST_QUESTIONS } from '@/data/contrastMedia'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -57,17 +58,106 @@ export default function UltrasoundContrastPage() {
     </>} lang={lang} lessonId="kontrastmittel-ultraschall" title={title} diagram="ultrasound" goals={goals} check={check} summary={summary} quizHref={quizHref} flashcardsHref={flashcardsHref} presentationQuestions={CONTRAST_QUESTIONS[lang] || CONTRAST_QUESTIONS.de}>
     <section aria-labelledby="ceus-principle">
       <h3 id="ceus-principle">{fa ? 'از میکروحباب تا سیگنال' : en ? 'From microbubble to signal' : 'Vom Mikrobläschen zum Signal'}</h3>
-      <p>{fa ? "میکروحباب از هستهٔ گازی و پوستهٔ پایدارکننده تشکیل می‌شود. در SonoVue پوستهٔ فسفولیپیدی، هگزافلورید گوگرد (SF₆) را دربر می‌گیرد؛ گاز یا پوستهٔ فرآورده‌های دیگر می‌تواند متفاوت باشد. PDF اندازهٔ ۱–۱۰ میکرومتر و EMA میانگین SonoVue را حدود ۲٫۵ میکرومتر ذکر می‌کند. حباب در برابر پالس صوتی منبسط و منقبض می‌شود. این نوسان غیرخطی مؤلفه‌های هارمونیک می‌سازد که روش‌های اختصاصی کنتراست از سیگنال بافت جدا می‌کنند. خود بافت هم می‌تواند هارمونیک تولید کند. شاخص مکانیکی پایین (MI) تخریب حباب را محدود و مشاهدهٔ پیوستهٔ ورود و شست‌وشوی ماده را ممکن می‌کند." : en ? "A microbubble consists of a gas core and a stabilising shell. SonoVue encloses sulphur hexafluoride (SF₆) within a phospholipid shell; other preparations may use different gases or shells. The PDF gives 1–10 micrometres, while EMA reports a SonoVue mean near 2.5 micrometres. The bubble expands and contracts under the sound pulse. Nonlinear oscillation produces harmonic components that contrast-specific techniques separate from tissue signals. Tissue can also generate harmonics. A low mechanical index (MI) limits bubble destruction and permits continuous observation of wash-in and wash-out." : "Ein Mikrobläschen besteht aus einem Gaskern und einer stabilisierenden Hülle. Bei SonoVue umgibt eine Phospholipidhülle Schwefelhexafluorid (SF₆); andere Präparate können andere Gase oder Hüllen verwenden. Die PDF nennt 1–10 µm, die EMA für SonoVue im Mittel etwa 2,5 µm. Unter dem Schallpuls dehnt sich die Blase aus und zieht sich zusammen. Die nichtlineare Schwingung erzeugt harmonische Signalanteile, die kontrastspezifische Verfahren vom Gewebesignal trennen. Auch Gewebe kann Harmonische erzeugen. Ein niedriger mechanischer Index (MI) begrenzt die Bläschenzerstörung und ermöglicht die fortlaufende Beobachtung der Anflutung und Auswaschung."}</p>
+      <TeachingRows rows={[
+        [L("Aufbau und Größe", "Structure and size", "ساختار و اندازه")[lang], L(
+          "Ein Mikrobläschen besteht aus einem Gaskern und einer stabilisierenden Hülle. Bei SonoVue umgibt eine Phospholipidhülle Schwefelhexafluorid (SF₆); andere Präparate können andere Gase oder Hüllen verwenden. Die PDF nennt 1–10 µm, die EMA für SonoVue im Mittel etwa 2,5 µm.",
+          "A microbubble consists of a gas core and a stabilising shell. SonoVue encloses sulphur hexafluoride (SF₆) within a phospholipid shell; other preparations may use different gases or shells. The PDF gives 1–10 micrometres, while EMA reports a SonoVue mean near 2.5 micrometres.",
+          "میکروحباب از هستهٔ گازی و پوستهٔ پایدارکننده تشکیل می‌شود. در SonoVue پوستهٔ فسفولیپیدی، هگزافلورید گوگرد (SF₆) را دربر می‌گیرد؛ گاز یا پوستهٔ فرآورده‌های دیگر می‌تواند متفاوت باشد. PDF اندازهٔ ۱–۱۰ میکرومتر و EMA میانگین SonoVue را حدود ۲٫۵ میکرومتر ذکر می‌کند."
+        )[lang]],
+        [L("Signalentstehung", "Signal generation", "ایجاد سیگنال")[lang], L(
+          "Unter dem Schallpuls dehnt sich die Blase aus und zieht sich zusammen. Die nichtlineare Schwingung erzeugt harmonische Signalanteile, die kontrastspezifische Verfahren vom Gewebesignal trennen. Auch Gewebe kann Harmonische erzeugen.",
+          "The bubble expands and contracts under the sound pulse. Nonlinear oscillation produces harmonic components that contrast-specific techniques separate from tissue signals. Tissue can also generate harmonics.",
+          "حباب در برابر پالس صوتی منبسط و منقبض می‌شود. این نوسان غیرخطی مؤلفه‌های هارمونیک می‌سازد که روش‌های اختصاصی کنتراست از سیگنال بافت جدا می‌کنند. خود بافت هم می‌تواند هارمونیک تولید کند."
+        )[lang]],
+        [L("Mechanischer Index", "Mechanical index", "شاخص مکانیکی")[lang], L(
+          "Ein niedriger mechanischer Index (MI) begrenzt die Bläschenzerstörung und ermöglicht die fortlaufende Beobachtung der Anflutung und Auswaschung.",
+          "A low mechanical index (MI) limits bubble destruction and permits continuous observation of wash-in and wash-out.",
+          "شاخص مکانیکی پایین (MI) تخریب حباب را محدود و مشاهدهٔ پیوستهٔ ورود و شست‌وشوی ماده را ممکن می‌کند."
+        )[lang]]
+      ]} />
       <BubbleDiagram lang={lang}/>
-      <p>{fa ? "پس از تزریق وریدی، میکروحباب سالم در خون می‌ماند؛ برخلاف مواد خارج‌سلولیِ معمول CT و MRI، وارد فضای بینابینی نمی‌شود. پس تغییر سیگنال، پرفیوژن را بلادرنگ نشان می‌دهد. SF₆ در SonoVue از ریه بازدم می‌شود و اجزای پوسته مسیر پردازش جداگانه دارند. SonoVue ید ندارد و دفع گاز به فیلتراسیون گلومرولی نیاز ندارد. این ویژگی کاربرد آن در اختلال کلیه را توضیح می‌دهد، اما منع مصرف‌های اختصاصی فرآورده را از بین نمی‌برد." : en ? "After intravenous injection, intact microbubbles remain in the blood pool: unlike usual extracellular CT and MRI agents, they do not distribute into the interstitium. Signal changes therefore depict perfusion in real time. SonoVue’s SF₆ is exhaled through the lungs; shell components are processed separately. SonoVue contains no iodine and gas elimination does not require glomerular filtration. This explains its value in impaired renal function while leaving product-specific contraindications relevant." : "Nach intravenöser Gabe bleiben intakte Mikrobläschen im Blutpool: Im Gegensatz zu üblichen extrazellulären CT- und MRT-Mitteln verteilen sie sich nicht im Interstitium. Die Signaländerung zeigt daher die Durchblutung in Echtzeit. Das SF₆ von SonoVue wird über die Lunge abgeatmet; die Hüllbestandteile werden anders verarbeitet. SonoVue enthält kein Jod und benötigt für die Gaselimination keine glomeruläre Filtration. Das erklärt seinen Nutzen bei eingeschränkter Nierenfunktion, hebt aber die präparatspezifischen Gegenanzeigen nicht auf."}</p>
+      <TeachingRows rows={[
+        [L("Verteilung", "Distribution", "توزیع")[lang], L(
+          "Nach intravenöser Gabe bleiben intakte Mikrobläschen im Blutpool: Im Gegensatz zu üblichen extrazellulären CT- und MRT-Mitteln verteilen sie sich nicht im Interstitium. Die Signaländerung zeigt daher die Durchblutung in Echtzeit.",
+          "After intravenous injection, intact microbubbles remain in the blood pool: unlike usual extracellular CT and MRI agents, they do not distribute into the interstitium. Signal changes therefore depict perfusion in real time.",
+          "پس از تزریق وریدی، میکروحباب سالم در خون می‌ماند؛ برخلاف مواد خارج‌سلولیِ معمول CT و MRI، وارد فضای بینابینی نمی‌شود. پس تغییر سیگنال، پرفیوژن را بلادرنگ نشان می‌دهد."
+        )[lang]],
+        [L("Elimination", "Elimination", "دفع")[lang], L(
+          "Das SF₆ von SonoVue wird über die Lunge abgeatmet; die Hüllbestandteile werden anders verarbeitet.",
+          "SonoVue’s SF₆ is exhaled through the lungs; shell components are processed separately.",
+          "SF₆ در SonoVue از ریه بازدم می‌شود و اجزای پوسته مسیر پردازش جداگانه دارند."
+        )[lang]],
+        [L("Nierenfunktion", "Renal function", "عملکرد کلیه")[lang], L(
+          "SonoVue enthält kein Jod und benötigt für die Gaselimination keine glomeruläre Filtration. Das erklärt seinen Nutzen bei eingeschränkter Nierenfunktion, hebt aber die präparatspezifischen Gegenanzeigen nicht auf.",
+          "SonoVue contains no iodine and gas elimination does not require glomerular filtration. This explains its value in impaired renal function while leaving product-specific contraindications relevant.",
+          "SonoVue ید ندارد و دفع گاز به فیلتراسیون گلومرولی نیاز ندارد. این ویژگی کاربرد آن در اختلال کلیه را توضیح می‌دهد، اما منع مصرف‌های اختصاصی فرآورده را از بین نمی‌برد."
+        )[lang]]
+      ]} />
     </section>
     <section aria-labelledby="ceus-indications">
       <h3 id="ceus-indications">{fa ? 'کاربرد با مجوز یکسان نیست' : en ? 'Clinical use is not the same as authorisation' : 'Anwendung ist nicht gleich Zulassung'}</h3>
-      <p>{fa ? "PDF ضایعات کبدی (HCC، متاستاز، FNH و همانژیوم)، کیست کلیه با ارزیابی Bosniak، ضایعات پستان و کاربردهای قلبی را نام می‌برد. در کبد، زمان و الگوی فضاییِ تقویت شریانی و احتمال wash-out به مشخصه‌یابی کمک می‌کند؛ یک تصویر روشن به‌تنهایی کافی نیست. این کاربردهای بالینی را از مجوز جدا کنید. اطلاعات EMA برای SonoVue (مارس ۲۰۲۶) بررسی بدون مادهٔ حاجبِ غیرقطعی را شرط می‌داند و در بزرگسالان نمایش حفره‌ها/مرز بطن چپ، داپلر عروق منتخب و عروق ضایعات کبد و پستان را ذکر می‌کند. مشخصه‌یابی کیست کلیه و پرفیوژن میوکارد در آن اندیکاسیون وریدیِ مجاز نیستند. بررسی رفلاکس کودکان از مسیر داخل مثانه است، نه تزریق وریدی." : en ? "The PDF lists liver lesions (HCC, metastases, FNH and haemangioma), renal cysts with Bosniak assessment, breast lesions and cardiac applications. For liver lesions, the timing and spatial pattern of arterial enhancement and possible wash-out aid characterisation; one bright image is insufficient. Distinguish these clinical applications from authorisation. EMA’s SonoVue information (March 2026) requires inconclusive unenhanced imaging and lists adult chamber opacification/LV border delineation, selected vascular Doppler examinations and vascularity of liver and breast lesions. Renal cyst characterisation and myocardial perfusion are not labelled IV indications there. Paediatric reflux assessment uses intravesical administration, not intravenous injection." : "Die PDF nennt Leberläsionen (HCC, Metastasen, FNH, Hämangiom), Nierenzysten mit Bosniak-Einordnung, Brustläsionen und kardiale Anwendungen. Bei der Leber helfen zeitlicher Verlauf und räumliches Muster der arteriellen Anreicherung sowie ein mögliches Wash-out bei der Charakterisierung; ein einzelnes helles Bild genügt nicht. Diese klinischen Einsatzfelder sind von der Zulassung zu trennen. Die EMA-Fachinformation für SonoVue (März 2026) fordert eine nicht schlüssige Untersuchung ohne Kontrastmittel und nennt bei Erwachsenen Herzkammerdarstellung/LV-Abgrenzung, ausgewählte Doppler-Gefäßuntersuchungen sowie die Vaskularität von Leber- und Brustläsionen. Nierenzysten-Charakterisierung und Myokardperfusion sind dort keine zugelassenen IV-Indikationen. Die Refluxdiagnostik bei Kindern erfolgt intravesikal, nicht intravenös."}</p>
+      <TeachingRows rows={[
+        [L("Anwendungsfelder", "Applications", "کاربردها")[lang], L(
+          "Die PDF nennt Leberläsionen (HCC, Metastasen, FNH, Hämangiom), Nierenzysten mit Bosniak-Einordnung, Brustläsionen und kardiale Anwendungen.",
+          "The PDF lists liver lesions (HCC, metastases, FNH and haemangioma), renal cysts with Bosniak assessment, breast lesions and cardiac applications.",
+          "PDF ضایعات کبدی (HCC، متاستاز، FNH و همانژیوم)، کیست کلیه با ارزیابی Bosniak، ضایعات پستان و کاربردهای قلبی را نام می‌برد."
+        )[lang]],
+        [L("Leber", "Liver", "کبد")[lang], L(
+          "Bei der Leber helfen zeitlicher Verlauf und räumliches Muster der arteriellen Anreicherung sowie ein mögliches Wash-out bei der Charakterisierung; ein einzelnes helles Bild genügt nicht.",
+          "For liver lesions, the timing and spatial pattern of arterial enhancement and possible wash-out aid characterisation; one bright image is insufficient.",
+          "در کبد، زمان و الگوی فضاییِ تقویت شریانی و احتمال wash-out به مشخصه‌یابی کمک می‌کند؛ یک تصویر روشن به‌تنهایی کافی نیست."
+        )[lang]],
+        [L("EMA-Zulassung", "EMA indications", "موارد تأییدشدهٔ EMA")[lang], L(
+          "Diese klinischen Einsatzfelder sind von der Zulassung zu trennen. Die EMA-Fachinformation für SonoVue (März 2026) fordert eine nicht schlüssige Untersuchung ohne Kontrastmittel und nennt bei Erwachsenen Herzkammerdarstellung/LV-Abgrenzung, ausgewählte Doppler-Gefäßuntersuchungen sowie die Vaskularität von Leber- und Brustläsionen.",
+          "Distinguish these clinical applications from authorisation. EMA’s SonoVue information (March 2026) requires inconclusive unenhanced imaging and lists adult chamber opacification/LV border delineation, selected vascular Doppler examinations and vascularity of liver and breast lesions.",
+          "این کاربردهای بالینی را از مجوز جدا کنید. اطلاعات EMA برای SonoVue (مارس ۲۰۲۶) بررسی بدون مادهٔ حاجبِ غیرقطعی را شرط می‌داند و در بزرگسالان نمایش حفره‌ها/مرز بطن چپ، داپلر عروق منتخب و عروق ضایعات کبد و پستان را ذکر می‌کند."
+        )[lang]],
+        [L("Außerhalb der IV-Zulassung", "Outside the IV indication", "خارج از مجوز وریدی")[lang], L(
+          "Nierenzysten-Charakterisierung und Myokardperfusion sind dort keine zugelassenen IV-Indikationen.",
+          "Renal cyst characterisation and myocardial perfusion are not labelled IV indications there.",
+          "مشخصه‌یابی کیست کلیه و پرفیوژن میوکارد در آن اندیکاسیون وریدیِ مجاز نیستند."
+        )[lang]],
+        [L("Kinder", "Children", "کودکان")[lang], L(
+          "Die Refluxdiagnostik bei Kindern erfolgt intravesikal, nicht intravenös.",
+          "Paediatric reflux assessment uses intravesical administration, not intravenous injection.",
+          "بررسی رفلاکس کودکان از مسیر داخل مثانه است، نه تزریق وریدی."
+        )[lang]]
+      ]} />
     </section>
     <section aria-labelledby="ceus-safety">
       <h3 id="ceus-safety">{fa ? 'ایمنی به فرآورده و مسیر وابسته است' : en ? 'Safety depends on product and route' : 'Sicherheit hängt von Präparat und Applikationsweg ab'}</h3>
-      <p>{fa ? 'حساسیت شناخته‌شده به مادهٔ مؤثره یا مواد جانبی SonoVue منع مصرف است. به‌طور جداگانه، برای تزریق وریدی، شانت راست‌به‌چپ، پرفشاری شدید ریوی، پرفشاری سیستمیک کنترل‌نشده و ARDS نیز منع مصرف‌اند. مصرف هم‌زمان با دوبوتامین در بیمارانی که دوبوتامین برایشان ممنوع است نباید انجام شود. ACS اخیر، بیماری ایسکمیک ناپایدار و نارسایی قلبی NYHA III–IV نیازمند ارزیابی دقیق سود و خطر و پایش هستند؛ این‌ها را با منع مصرف مطلق یکی ندانید. نظارت دست‌کم ۳۰ دقیقه پس از تزریق لازم است. در بارداری به‌عنوان اقدام احتیاطی ترجیحاً اجتناب می‌شود؛ شیردهی می‌تواند ۲–۳ ساعت بعد از SonoVue ازسر گرفته شود. مسیر داخل مثانه در کودکان جداگانه است.' : en ? 'Known hypersensitivity to SonoVue’s active substance or excipients is a contraindication. Separately, for intravenous use, right-to-left shunt, severe pulmonary hypertension, uncontrolled systemic hypertension and ARDS are contraindications. Do not combine with dobutamine when dobutamine itself is contraindicated. Recent ACS, unstable ischaemic disease and NYHA III–IV heart failure require careful risk–benefit assessment and monitoring; they are not simply absolute contraindications. Close supervision for at least 30 minutes is required. As a precaution, avoid use during pregnancy where possible; breastfeeding may resume 2–3 hours after SonoVue. Paediatric intravesical administration is a separate route.' : 'Eine bekannte Überempfindlichkeit gegen Wirkstoff oder Hilfsstoffe von SonoVue ist eine Kontraindikation. Davon getrennt sind bei intravenöser Anwendung Rechts-links-Shunt, schwere pulmonale Hypertonie, unkontrollierte systemische Hypertonie und ARDS kontraindiziert. Die Kombination mit Dobutamin darf nicht erfolgen, wenn Dobutamin selbst kontraindiziert ist. Ein kürzliches ACS, instabile ischämische Erkrankung und Herzinsuffizienz NYHA III–IV erfordern sorgfältige Nutzen-Risiko-Abwägung und Überwachung; sie sind nicht pauschal absolute Kontraindikationen. Die Fachinformation verlangt mindestens 30 Minuten engmaschige Überwachung. In der Schwangerschaft soll SonoVue vorsorglich möglichst vermieden werden; Stillen kann 2–3 Stunden danach wieder aufgenommen werden. Die intravesikale Anwendung bei Kindern ist ein separater Applikationsweg.'}</p>
+      <TeachingRows rows={[
+        [L("Überempfindlichkeit", "Hypersensitivity", "حساسیت")[lang], L(
+          "Eine bekannte Überempfindlichkeit gegen Wirkstoff oder Hilfsstoffe von SonoVue ist eine Kontraindikation.",
+          "Known hypersensitivity to SonoVue’s active substance or excipients is a contraindication.",
+          "حساسیت شناخته‌شده به مادهٔ مؤثره یا مواد جانبی SonoVue منع مصرف است."
+        )[lang]],
+        [L("IV-Kontraindikationen", "IV contraindications", "موارد منع تزریق وریدی")[lang], L(
+          "Davon getrennt sind bei intravenöser Anwendung Rechts-links-Shunt, schwere pulmonale Hypertonie, unkontrollierte systemische Hypertonie und ARDS kontraindiziert.",
+          "Separately, for intravenous use, right-to-left shunt, severe pulmonary hypertension, uncontrolled systemic hypertension and ARDS are contraindications.",
+          "به‌طور جداگانه، برای تزریق وریدی، شانت راست‌به‌چپ، پرفشاری شدید ریوی، پرفشاری سیستمیک کنترل‌نشده و ARDS نیز منع مصرف‌اند."
+        )[lang]],
+        [L("Dobutamin", "Dobutamine", "دوبوتامین")[lang], L(
+          "Die Kombination mit Dobutamin darf nicht erfolgen, wenn Dobutamin selbst kontraindiziert ist.",
+          "Do not combine with dobutamine when dobutamine itself is contraindicated.",
+          "مصرف هم‌زمان با دوبوتامین در بیمارانی که دوبوتامین برایشان ممنوع است نباید انجام شود."
+        )[lang]],
+        [L("Abwägung und Überwachung", "Risk and monitoring", "ارزیابی خطر و پایش")[lang], L(
+          "Ein kürzliches ACS, instabile ischämische Erkrankung und Herzinsuffizienz NYHA III–IV erfordern sorgfältige Nutzen-Risiko-Abwägung und Überwachung; sie sind nicht pauschal absolute Kontraindikationen. Die Fachinformation verlangt mindestens 30 Minuten engmaschige Überwachung.",
+          "Recent ACS, unstable ischaemic disease and NYHA III–IV heart failure require careful risk–benefit assessment and monitoring; they are not simply absolute contraindications. Close supervision for at least 30 minutes is required.",
+          "ACS اخیر، بیماری ایسکمیک ناپایدار و نارسایی قلبی NYHA III–IV نیازمند ارزیابی دقیق سود و خطر و پایش هستند؛ این‌ها را با منع مصرف مطلق یکی ندانید. نظارت دست‌کم ۳۰ دقیقه پس از تزریق لازم است."
+        )[lang]],
+        [L("Schwangerschaft und Stillzeit", "Pregnancy and breastfeeding", "بارداری و شیردهی")[lang], L(
+          "In der Schwangerschaft soll SonoVue vorsorglich möglichst vermieden werden; Stillen kann 2–3 Stunden danach wieder aufgenommen werden.",
+          "As a precaution, avoid use during pregnancy where possible; breastfeeding may resume 2–3 hours after SonoVue.",
+          "در بارداری به‌عنوان اقدام احتیاطی ترجیحاً اجتناب می‌شود؛ شیردهی می‌تواند ۲–۳ ساعت بعد از SonoVue ازسر گرفته شود."
+        )[lang]],
+        [L("Kinder", "Children", "کودکان")[lang], L(
+          "Die intravesikale Anwendung bei Kindern ist ein separater Applikationsweg.",
+          "Paediatric intravesical administration is a separate route.",
+          "مسیر داخل مثانه در کودکان جداگانه است."
+        )[lang]]
+      ]} />
 
       <p><span>Dietrich et al., How to perform Contrast-Enhanced Ultrasound (CEUS), Ultrasound International Open (2017)</span></p>
       <p>{fa ? "منبع: Technik.pdf، صفحات فایل ۱۳۳–۱۳۴ (شمارهٔ چاپی ۱۳۲–۱۳۳). اطلاعات رسمی جاری SonoVue، مطالب مجوز و ایمنی منبع را تکمیل می‌کند." : en ? "PDF source: Technik.pdf, PDF pages 133–134 (printed pages 132–133). Current SonoVue product information supplements its authorisation and safety statements." : "PDF-Quelle: Technik.pdf, PDF-Seiten 133–134 (gedruckte Seiten 132–133). Die aktuelle SonoVue-Fachinformation ergänzt die dortigen Angaben zu Zulassung und Sicherheit."}</p>

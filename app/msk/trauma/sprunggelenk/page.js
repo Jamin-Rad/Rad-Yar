@@ -40,7 +40,7 @@ export const CONTENT = {
     ],
     imaging: {
       title: 'Bildgebung beim Sprunggelenktrauma',
-      lead: 'Die konventionelle Röntgendiagnostik ist die Basis. Die übliche Serie umfasst AP, Mortise und seitlich. MSK.pdf beschreibt auf S. 34 zwei Ebenen (seitlich und AP in 15–20° Innenrotation); diese Quellenangabe ist nicht mit der üblichen Drei-Ansichten-Serie gleichzusetzen.',
+      lead: 'Die konventionelle Röntgendiagnostik ist die Basis. Die übliche Serie umfasst AP, Mortise und seitlich.\nMSK.pdf beschreibt auf S. 34 zwei Ebenen (seitlich und AP in 15–20° Innenrotation); diese Quellenangabe ist nicht mit der üblichen Drei-Ansichten-Serie gleichzusetzen.',
       rows: [
         ['AP', 'neutrale a.-p. Projektion', 'Ausrichtung, Frakturen und Gelenkflächen'],
         ['Mortise', 'AP-Projektion mit 15–20° Innenrotation', 'Gelenkgabel, medialer und superiorer Gelenkspalt, Syndesmose'],
@@ -173,7 +173,7 @@ export const CONTENT = {
     ],
     imaging: {
       title: 'Imaging ankle trauma',
-      lead: 'Plain radiographs are the foundation. A typical series includes AP, mortise and lateral views. MSK.pdf p. 34 describes two projections (lateral and AP with 15–20° internal rotation); that source wording is distinct from the typical three-view series.',
+      lead: 'Plain radiographs are the foundation. A typical series includes AP, mortise and lateral views.\nMSK.pdf p. 34 describes two projections (lateral and AP with 15–20° internal rotation); that source wording is distinct from the typical three-view series.',
       rows: [
         ['AP', 'neutral anteroposterior projection', 'alignment, fractures and joint surfaces'],
         ['Mortise', 'AP projection with 15–20° internal rotation', 'mortise, medial and superior clear spaces, syndesmosis'],
@@ -309,7 +309,7 @@ CONTENT.fa = {
   ],
   imaging: {
     title: 'تصویربرداری در ترومای مچ پا',
-    lead: 'رادیوگرافی ساده پایهٔ بررسی است. سری رایج شامل نماهای AP، Mortise و جانبی است. MSK.pdf در صفحهٔ ۳۴ دو نما را توصیف می‌کند (جانبی و AP با ۱۵–۲۰ درجه چرخش داخلی)؛ این عبارت منبع با سری رایج سه‌نمایی یکی نیست.',
+    lead: 'رادیوگرافی ساده پایهٔ بررسی است. سری رایج شامل نماهای AP، Mortise و جانبی است.\nMSK.pdf در صفحهٔ ۳۴ دو نما را توصیف می‌کند (جانبی و AP با ۱۵–۲۰ درجه چرخش داخلی)؛ این عبارت منبع با سری رایج سه‌نمایی یکی نیست.',
     rows: [
       ['AP', 'نمای قدامی‌ـ‌خلفی خنثی', 'راستای مفصل، شکستگی‌ها و سطوح مفصلی'],
       ['Mortise', 'نمای AP با ۱۵–۲۰ درجه چرخش داخلی', 'مفصل مچ، فضای مفصلی داخلی و فوقانی، سندسموز'],

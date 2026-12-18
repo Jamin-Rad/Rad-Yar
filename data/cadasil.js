@@ -103,9 +103,9 @@ export const CADASIL_LESSON = {
   mrt: {
     title: L('MRT: das diagnostische Muster', 'MRI: the diagnostic pattern', 'MRI: الگوی تشخیصی'),
     lead: L(
-      'Die MRT ist sensitiv, aber nicht allein beweisend. Entscheidend ist die Kombination aus symmetrischen Marklagerläsionen, charakteristischen Prädilektionsstellen und lakunären Infarkten.',
-      'MRI is sensitive but not diagnostic on its own. The combination of symmetric white-matter lesions, characteristic predilection sites and lacunar infarcts is key.',
-      'MRI حساس است اما به‌تنهایی قطعی نیست. ترکیب ضایعات متقارن ماده سفید، محل‌های تیپیک و انفارکت‌های لاکونار کلیدی است.'
+      'Die MRT ist sensitiv, aber nicht allein beweisend.\nEntscheidend ist die Kombination aus symmetrischen Marklagerläsionen, charakteristischen Prädilektionsstellen und lakunären Infarkten.',
+      'MRI is sensitive but not diagnostic on its own.\nThe combination of symmetric white-matter lesions, characteristic predilection sites and lacunar infarcts is key.',
+      'MRI حساس است اما به‌تنهایی قطعی نیست.\nترکیب ضایعات متقارن ماده سفید، محل‌های تیپیک و انفارکت‌های لاکونار کلیدی است.'
     ),
     headers: [
       L('Befund', 'Finding', 'یافته'),

@@ -214,9 +214,9 @@ export const FRAKTUR_KINDER_LESSON = {
       ],
     },
     key: L(
-      'Torus zeigt eine kortikale Aufwerfung ohne vollständige Unterbrechung; bei der Grünholzfraktur ist eine Kortikalis gebrochen und die Gegenseite gebogen. Achte auf die Ebene, in der die Veränderung am besten sichtbar ist.',
-      'Torus shows cortical buckling without complete disruption; in a greenstick fracture one cortex is broken and the opposite side is bent. Check which view best shows the abnormality.',
-      'در توروس کورتکس برجسته/تاخورده است اما کاملاً قطع نشده؛ در گرین‌استیک یک کورتکس شکسته و سمت مقابل خمیده است. به نمایی توجه کنید که تغییر در آن واضح‌تر دیده می‌شود.'
+      'Torus zeigt eine kortikale Aufwerfung ohne vollständige Unterbrechung; bei der Grünholzfraktur ist eine Kortikalis gebrochen und die Gegenseite gebogen.\nAchte auf die Ebene, in der die Veränderung am besten sichtbar ist.',
+      'Torus shows cortical buckling without complete disruption; in a greenstick fracture one cortex is broken and the opposite side is bent.\nCheck which view best shows the abnormality.',
+      'در توروس کورتکس برجسته/تاخورده است اما کاملاً قطع نشده؛ در گرین‌استیک یک کورتکس شکسته و سمت مقابل خمیده است.\nبه نمایی توجه کنید که تغییر در آن واضح‌تر دیده می‌شود.'
     ),
   },
 
@@ -295,9 +295,9 @@ export const FRAKTUR_KINDER_LESSON = {
     triplane: {
       title: L('Triplane-Fraktur', 'Triplane Fracture', 'شکستگی سه‌صفحه‌ای'),
       text: L(
-        'Frakturlinien verlaufen in drei Ebenen: sagittal durch die Epiphyse, transversal durch die Physis und koronal durch die posteriore Metaphyse. In der AP-Projektion kann das Muster wie Typ III/Tillaux, lateral wie Typ IV (teils auch Typ II) erscheinen. CT kann die räumliche Fragmentkonfiguration ergänzen, wenn die Röntgenbilder dafür nicht ausreichen.',
-        'Fracture lines run in three planes: sagittally through the epiphysis, transversely through the physis, and coronally through the posterior metaphysis. On AP projection the pattern may resemble type III/Tillaux, while laterally it may resemble type IV (sometimes type II). CT can add spatial detail when radiographs are insufficient.',
-        'خطوط شکستگی در سه صفحه قرار دارند: ساژیتال از اپی‌فیز، عرضی از فیزیس و کرونال از متافیز خلفی می‌گذرند. در نمای AP الگو ممکن است شبیه نوع III/تیلو و در نمای لترال شبیه نوع IV (گاهی نوع II) باشد. اگر رادیوگرافی کافی نباشد، CT می‌تواند جزئیات فضایی قطعات را تکمیل کند.'
+        'Frakturlinien verlaufen in drei Ebenen: sagittal durch die Epiphyse, transversal durch die Physis und koronal durch die posteriore Metaphyse.\nIn der AP-Projektion kann das Muster wie Typ III/Tillaux, lateral wie Typ IV (teils auch Typ II) erscheinen.\nCT kann die räumliche Fragmentkonfiguration ergänzen, wenn die Röntgenbilder dafür nicht ausreichen.',
+        'Fracture lines run in three planes: sagittally through the epiphysis, transversely through the physis, and coronally through the posterior metaphysis.\nOn AP projection the pattern may resemble type III/Tillaux, while laterally it may resemble type IV (sometimes type II).\nCT can add spatial detail when radiographs are insufficient.',
+        'خطوط شکستگی در سه صفحه قرار دارند: ساژیتال از اپی‌فیز، عرضی از فیزیس و کرونال از متافیز خلفی می‌گذرند.\nدر نمای AP الگو ممکن است شبیه نوع III/تیلو و در نمای لترال شبیه نوع IV (گاهی نوع II) باشد.\nاگر رادیوگرافی کافی نباشد، CT می‌تواند جزئیات فضایی قطعات را تکمیل کند.'
       ),
       age: L('13–15 Jahre', '13–15 years', '۱۳–۱۵ سال'),
       schema: {
@@ -329,9 +329,9 @@ export const FRAKTUR_KINDER_LESSON = {
     twoPlane: {
       title: L('Zwei-Ebenen-Muster (PDF-Bezeichnung)', 'Two-plane pattern (PDF wording)', 'الگوی دوصفحه‌ای (اصطلاح PDF)'),
       text: L(
-        'Die PDF beschreibt eine sagittale Frakturlinie durch die Epiphyse und eine transversale Linie durch die Physis, ohne das für das klassische Triplane-Muster charakteristische posteriore metaphysäre Fragment. Beschreibe die tatsächlich betroffenen Ebenen; die Bezeichnung allein ersetzt keine Morphologie.',
-        'The PDF describes a sagittal fracture line through the epiphysis and a transverse line through the physis, without the posterior metaphyseal fragment characteristic of the classic triplane pattern. Describe the actual planes involved; the label alone does not replace morphology.',
-        'PDF خط شکستگی ساژیتال از اپی‌فیز و خط عرضی از فیزیس را توصیف می‌کند، بدون قطعهٔ متافیزی خلفی که مشخصهٔ الگوی کلاسیک سه‌صفحه‌ای است. صفحات درگیر را بر اساس مورفولوژی واقعی توصیف کنید؛ نام به‌تنهایی جایگزین مورفولوژی نیست.'
+        'Die PDF beschreibt eine sagittale Frakturlinie durch die Epiphyse und eine transversale Linie durch die Physis, ohne das für das klassische Triplane-Muster charakteristische posteriore metaphysäre Fragment.\nBeschreibe die tatsächlich betroffenen Ebenen; die Bezeichnung allein ersetzt keine Morphologie.',
+        'The PDF describes a sagittal fracture line through the epiphysis and a transverse line through the physis, without the posterior metaphyseal fragment characteristic of the classic triplane pattern.\nDescribe the actual planes involved; the label alone does not replace morphology.',
+        'PDF خط شکستگی ساژیتال از اپی‌فیز و خط عرضی از فیزیس را توصیف می‌کند، بدون قطعهٔ متافیزی خلفی که مشخصهٔ الگوی کلاسیک سه‌صفحه‌ای است.\nصفحات درگیر را بر اساس مورفولوژی واقعی توصیف کنید؛ نام به‌تنهایی جایگزین مورفولوژی نیست.'
       ),
     },
     cave: L(

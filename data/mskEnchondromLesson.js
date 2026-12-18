@@ -14,9 +14,9 @@ export const MSK_ENCHONDROM_LESSON = {
       id: 'pattern', icon: 'clinical',
       title: L('Welches Muster suche ich im Bild?', 'Which imaging pattern should I look for?', 'در تصویر دنبال چه الگویی باشم؟'),
       lead: L(
-        "Ein Enchondrom ist ein gutartiger Knorpeltumor im Markraum. Im Röntgenbild findet sich eine gut begrenzte medulläre Läsion, teils mit ring- und bogenförmiger Mineralisation der knorpeligen Matrix.",
-        'An enchondroma is a benign cartilaginous tumour within the medullary cavity. On radiographs, look for a well-defined medullary lesion, sometimes with ring-and-arc mineralisation of its chondroid matrix.',
-        'انکندروم تومور خوش‌خیم غضروفی در حفرهٔ مغز استخوان است. در رادیوگرافی به‌دنبال ضایعه‌ای مدولاری با حاشیهٔ مشخص و گاهی کلسیفیکاسیون حلقه‌ای و قوسی ماتریکس کندروئید باشید.'
+        "Ein Enchondrom ist ein gutartiger Knorpeltumor im Markraum.\nIm Röntgenbild findet sich eine gut begrenzte medulläre Läsion, teils mit ring- und bogenförmiger Mineralisation der knorpeligen Matrix.",
+        'An enchondroma is a benign cartilaginous tumour within the medullary cavity.\nOn radiographs, look for a well-defined medullary lesion, sometimes with ring-and-arc mineralisation of its chondroid matrix.',
+        'انکندروم تومور خوش‌خیم غضروفی در حفرهٔ مغز استخوان است.\nدر رادیوگرافی به‌دنبال ضایعه‌ای مدولاری با حاشیهٔ مشخص و گاهی کلسیفیکاسیون حلقه‌ای و قوسی ماتریکس کندروئید باشید.'
       ),
       rows: [
         [L('Lokalisation', 'Location', 'محل'), L('Häufig in der Hand, besonders an den Phalangen; auch in langen Röhrenknochen. Zentrale Läsionen im Becken oder Schulterblatt sind schwieriger einzuordnen.', 'Common in the hand, especially phalanges; also occurs in long bones. Central lesions in the pelvis or scapula are harder to classify.', 'بیشتر در دست، به‌ویژه فالانژها دیده می‌شود و در استخوان‌های بلند هم رخ می‌دهد. طبقه‌بندی ضایعات مرکزی لگن یا اسکاپولا دشوارتر است.')],
@@ -29,7 +29,7 @@ export const MSK_ENCHONDROM_LESSON = {
     {
       id: 'imaging', icon: 'imaging',
       title: L('Welche Frage beantwortet jede Modalität?', 'What question does each modality answer?', 'هر روش تصویربرداری به چه پرسشی پاسخ می‌دهد؟'),
-      lead: L('Das Röntgenbild ist der Startpunkt für Muster und chondroide Matrix. CT zeigt Verkalkungen und Kortikalis genauer; MRT hilft bei Markraum, Scalloping und Weichteilausdehnung.', 'Radiographs are the starting point for overall pattern and chondroid matrix. CT depicts mineralisation and cortex; MRI helps assess marrow, scalloping and soft-tissue extension.', 'رادیوگرافی نقطهٔ شروع برای ارزیابی الگوی کلی و ماتریکس غضروفی است. CT کلسیفیکاسیون و کورتکس را بهتر نشان می‌دهد؛ MRI در ارزیابی مغز استخوان، scalloping و گسترش بافت نرم کمک می‌کند.'),
+      lead: L('Das Röntgenbild ist der Startpunkt für Muster und chondroide Matrix.\nCT zeigt Verkalkungen und Kortikalis genauer; MRT hilft bei Markraum, Scalloping und Weichteilausdehnung.', 'Radiographs are the starting point for overall pattern and chondroid matrix.\nCT depicts mineralisation and cortex; MRI helps assess marrow, scalloping and soft-tissue extension.', 'رادیوگرافی نقطهٔ شروع برای ارزیابی الگوی کلی و ماتریکس غضروفی است.\nCT کلسیفیکاسیون و کورتکس را بهتر نشان می‌دهد؛ MRI در ارزیابی مغز استخوان، scalloping و گسترش بافت نرم کمک می‌کند.'),
       rows: [
         [L('T1', 'T1', 'T1'), L('Isointens bis leicht hyperintens zum Muskel.', 'Isointense to slightly hyperintense relative to muscle.', 'هم‌سیگنال تا اندکی پرسیگنال‌تر از عضله.')],
         [L('T2', 'T2', 'T2'), L('Wegen des hohen Wassergehalts der Knorpelmatrix meist deutlich hyperintens und gelappt.', 'Usually markedly hyperintense and lobulated because of the high water content of the cartilage matrix.', 'به‌دلیل محتوای آب بالای ماتریکس غضروفی، معمولاً به‌وضوح پرسیگنال و لوبوله است.')],

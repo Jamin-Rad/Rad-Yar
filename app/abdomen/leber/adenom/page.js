@@ -1,5 +1,6 @@
 'use client'
 
+import TeachingRows from '@/components/lesson-template/TeachingRows'
 import { hcaCoverage } from '@/data/assessmentQuality/atvHca'
 import LessonReferenceShell from '@/components/LessonReferenceShell'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -53,7 +54,7 @@ const C = {
       ]
     ],
     "mriTitle": "MRT: Fett, dynamische Phasen und hepatobiliäre Phase",
-    "mriText": "Die multiphasische MRT ist für die Charakterisierung besonders hilfreich. Natives T1 kann durch Fett oder Blutungsanteile hyperintens sein; ein Signalabfall in der Out-of-phase-Aufnahme spricht für intrazelluläres Fett. T2 ist meist leicht hyperintens. Diese Merkmale variieren zwischen Läsionen und Subtypen.",
+    "mriText": "Die multiphasische MRT ist für die Charakterisierung besonders hilfreich.\nNatives T1 kann durch Fett oder Blutungsanteile hyperintens sein; ein Signalabfall in der Out-of-phase-Aufnahme spricht für intrazelluläres Fett.\nT2 ist meist leicht hyperintens.\nDiese Merkmale variieren zwischen Läsionen und Subtypen.",
     "figureAlt": "Sechs MRT-Aufnahmen eines hepatozellulären Adenoms aus Abdomen.pdf, Seite 17. Die beschrifteten T2-, In-/Out-of-phase- und dynamischen T1-Bilder zeigen die Läsion im rechten Leberlappen zum Vergleich von Fett-Signalabfall und Kontrastmittelverhalten.",
     "figureCaption": "Abdomen.pdf, physische PDF-Seite 17 (Druckseite 16). Verfolgen Sie die Läsion im rechten Leberlappen über T1 In-/Out-of-phase und die dynamischen T1-Phasen; die hepatobiliäre Phase ist auf dieser Bildtafel nicht enthalten.",
     "mriHeaders": [
@@ -89,9 +90,16 @@ const C = {
       ]
     ],
     "ddTitle": "Differenzialdiagnose: HCA oder FNH?",
-    "dd": "Die hepatobiliäre Phase hilft besonders: FNH nimmt gadoxetat-/hepatobiliär-spezifisches Kontrastmittel meist auf und bleibt iso- bis hyperintens; die meisten Adenome bleiben hypointens. Das Muster ist nicht absolut. Manche Adenom-Subtypen können atypisch aufnehmen, und β-Catenin-aktivierte Adenome können bildmorphologisch mit HCC überlappen. Bei untypischem oder malignitätsverdächtigem Befund ist die Bildgebung nicht immer abschließend; die weitere Einordnung gehört in den klinischen und multidisziplinären Kontext.",
+    "dd": "Die hepatobiliäre Phase hilft besonders: FNH nimmt gadoxetat-/hepatobiliär-spezifisches Kontrastmittel meist auf und bleibt iso- bis hyperintens; die meisten Adenome bleiben hypointens.\nDas Muster ist nicht absolut. Manche Adenom-Subtypen können atypisch aufnehmen, und β-Catenin-aktivierte Adenome können bildmorphologisch mit HCC überlappen.\nBei untypischem oder malignitätsverdächtigem Befund ist die Bildgebung nicht immer abschließend; die weitere Einordnung gehört in den klinischen und multidisziplinären Kontext.",
     "clinicalTitle": "Klinische Faktoren verändern die Konsequenz",
-    "clinical": "Die ältere Managementgrafik im PDF wird nicht als aktuelle Empfehlung übernommen. Die ACG-Leitlinie 2024 ordnet die Entscheidung nach Geschlecht, Größe, Wachstum, Subtyp, Malignitätsmerkmalen und Schwangerschaft: Bei Frauen mit asymptomatischen Läsionen <5 cm werden Hormonabsetzen, Gewichtsreduktion falls angezeigt und kontrastverstärkte Kontrollen alle 6 Monate für 2 Jahre, danach jährlich, vorgeschlagen. Bei Frauen mit Läsionen ≥5 cm sind zunächst 6–12 Monate Beobachtung und Risikofaktor-Anpassung vertretbar, sofern keine bildgebenden Malignitätsmerkmale vorliegen und kein β-Catenin-aktivierter Subtyp bekannt ist; bei Malignitätsverdacht soll sofort behandelt werden. Bleibt die Läsion danach ≥5 cm, soll eine definitive Behandlung erfolgen. β-Catenin-mutierte Adenome sollen unabhängig von der Größe reseziert werden; bei Männern soll eine Resektion unabhängig von der Größe erwogen werden. In der Schwangerschaft wird eine regelmäßige Überwachung empfohlen; bei Wachstum auf >6,5 cm oder hohem Rupturrisiko soll die Läsion behandelt werden. Das ist ein Lernüberblick und keine individuelle Therapieanweisung.",
+    "clinical": "Die ältere Managementgrafik im PDF wird nicht als aktuelle Empfehlung übernommen. Die ACG-Leitlinie 2024 ordnet die Entscheidung nach Geschlecht, Größe, Wachstum, Subtyp, Malignitätsmerkmalen und Schwangerschaft.",
+    "clinicalRows": [
+        ["Frauen · <5 cm", "Bei Frauen mit asymptomatischen Läsionen <5 cm werden Hormonabsetzen, Gewichtsreduktion falls angezeigt und kontrastverstärkte Kontrollen alle 6 Monate für 2 Jahre, danach jährlich, vorgeschlagen."],
+        ["Frauen · ≥5 cm", "Bei Frauen mit Läsionen ≥5 cm sind zunächst 6–12 Monate Beobachtung und Risikofaktor-Anpassung vertretbar, sofern keine bildgebenden Malignitätsmerkmale vorliegen und kein β-Catenin-aktivierter Subtyp bekannt ist; bei Malignitätsverdacht soll sofort behandelt werden. Bleibt die Läsion danach ≥5 cm, soll eine definitive Behandlung erfolgen."],
+        ["Mutation und Geschlecht", "β-Catenin-mutierte Adenome sollen unabhängig von der Größe reseziert werden; bei Männern soll eine Resektion unabhängig von der Größe erwogen werden."],
+        ["Schwangerschaft", "In der Schwangerschaft wird eine regelmäßige Überwachung empfohlen; bei Wachstum auf >6,5 cm oder hohem Rupturrisiko soll die Läsion behandelt werden."]
+      ],
+    "clinicalNote": "Das ist ein Lernüberblick und keine individuelle Therapieanweisung.",
     "sourcesTitle": "Quellen und Bildherkunft",
     "source": "Aktuelle diagnostische und klinische Einordnung: ACG Clinical Guideline: Focal Liver Lesions (2024).",
     "guideline": "ACG-Leitlinie 2024 öffnen",
@@ -159,7 +167,7 @@ const C = {
       ]
     ],
     "mriTitle": "MRI: fat, dynamic phases and hepatobiliary phase",
-    "mriText": "Multiphasic MRI is particularly useful for characterisation. Native T1 signal may be high because of fat or haemorrhagic components; signal loss on out-of-phase imaging supports intracellular fat. T2 is usually mildly hyperintense. These features vary among lesions and subtypes.",
+    "mriText": "Multiphasic MRI is particularly useful for characterisation.\nNative T1 signal may be high because of fat or haemorrhagic components; signal loss on out-of-phase imaging supports intracellular fat.\nT2 is usually mildly hyperintense.\nThese features vary among lesions and subtypes.",
     "figureAlt": "Six MRI images of a hepatocellular adenoma from Abdomen.pdf, page 17. The labelled T2, in-/out-of-phase and dynamic T1 images show the right-lobe lesion for comparison of fat-related signal loss and enhancement behaviour.",
     "figureCaption": "Abdomen.pdf, physical PDF page 17 (printed page 16). Follow the right-lobe lesion across T1 in-/out-of-phase and dynamic T1 images; the hepatobiliary phase is not included in this figure.",
     "mriHeaders": [
@@ -195,9 +203,16 @@ const C = {
       ]
     ],
     "ddTitle": "Differential: HCA or FNH?",
-    "dd": "The hepatobiliary phase is especially useful: FNH usually takes up hepatobiliary-specific contrast and remains iso- to hyperintense, while most adenomas remain hypointense. This is not absolute. Some adenoma subtypes may show atypical uptake, and β-catenin-activated adenomas may overlap with HCC on imaging. When findings are atypical or concerning for malignancy, imaging may not be definitive; further assessment belongs in the clinical and multidisciplinary context.",
+    "dd": "The hepatobiliary phase is especially useful: FNH usually takes up hepatobiliary-specific contrast and remains iso- to hyperintense, while most adenomas remain hypointense.\nThis is not absolute. Some adenoma subtypes may show atypical uptake, and β-catenin-activated adenomas may overlap with HCC on imaging.\nWhen findings are atypical or concerning for malignancy, imaging may not be definitive; further assessment belongs in the clinical and multidisciplinary context.",
     "clinicalTitle": "Clinical factors change management",
-    "clinical": "The older management diagram in the PDF is not carried forward as current advice. The 2024 ACG guideline frames decisions by sex, size, growth, subtype, malignant features and pregnancy: for women with asymptomatic lesions <5 cm, it suggests stopping exogenous hormones, weight reduction when appropriate and contrast-enhanced surveillance every 6 months for 2 years, then annually. For women with lesions ≥5 cm, 6–12 months of observation and risk-factor modification may be considered when there are no imaging features concerning for malignancy and no known β-catenin-activated subtype; concerning features call for immediate treatment. Definitive treatment should be pursued if size remains ≥5 cm. β-catenin-mutated adenomas should be resected regardless of size; resection should be considered for men regardless of size. During pregnancy, regular monitoring is recommended; if the lesion grows beyond 6.5 cm or has high-risk features for rupture, it should be treated. This is an educational overview, not individual treatment advice.",
+    "clinical": "The older management diagram in the PDF is not carried forward as current advice. The 2024 ACG guideline frames decisions by sex, size, growth, subtype, malignant features and pregnancy.",
+    "clinicalRows": [
+        ["Women · <5 cm", "for women with asymptomatic lesions <5 cm, it suggests stopping exogenous hormones, weight reduction when appropriate and contrast-enhanced surveillance every 6 months for 2 years, then annually."],
+        ["Women · ≥5 cm", "For women with lesions ≥5 cm, 6–12 months of observation and risk-factor modification may be considered when there are no imaging features concerning for malignancy and no known β-catenin-activated subtype; concerning features call for immediate treatment. Definitive treatment should be pursued if size remains ≥5 cm."],
+        ["Mutation and sex", "β-catenin-mutated adenomas should be resected regardless of size; resection should be considered for men regardless of size."],
+        ["Pregnancy", "During pregnancy, regular monitoring is recommended; if the lesion grows beyond 6.5 cm or has high-risk features for rupture, it should be treated."]
+      ],
+    "clinicalNote": "This is an educational overview, not individual treatment advice.",
     "sourcesTitle": "Sources and image provenance",
     "source": "Current diagnostic and clinical context: ACG Clinical Guideline: Focal Liver Lesions (2024).",
     "guideline": "Open the 2024 ACG guideline",
@@ -265,7 +280,7 @@ const C = {
       ]
     ],
     "mriTitle": "MRI: چربی، فازهای دینامیک و فاز هپاتوبیلیاری",
-    "mriText": "MRI چندفازی برای مشخصه‌یابی بسیار کمک‌کننده است. سیگنال T1 ناتیو ممکن است به‌علت چربی یا اجزای خونریزی بالا باشد؛ افت سیگنال در out-of-phase از وجود چربی داخل‌سلولی حمایت می‌کند. T2 معمولاً کمی پرسیگنال است. این ویژگی‌ها بین ضایعات و زیرگروه‌ها تفاوت دارند.",
+    "mriText": "MRI چندفازی برای مشخصه‌یابی بسیار کمک‌کننده است.\nسیگنال T1 ناتیو ممکن است به‌علت چربی یا اجزای خونریزی بالا باشد؛ افت سیگنال در out-of-phase از وجود چربی داخل‌سلولی حمایت می‌کند.\nT2 معمولاً کمی پرسیگنال است.\nاین ویژگی‌ها بین ضایعات و زیرگروه‌ها تفاوت دارند.",
     "figureAlt": "شش تصویر MRI آدنوم هپاتوسلولار از Abdomen.pdf صفحهٔ ۱۷. تصاویر برچسب‌خوردهٔ T2، in-/out-of-phase و T1 دینامیک، ضایعهٔ لوب راست کبد را برای مقایسهٔ افت سیگنال ناشی از چربی و رفتار تقویت نشان می‌دهند.",
     "figureCaption": "Abdomen.pdf، صفحهٔ فیزیکی ۱۷ (صفحهٔ چاپی ۱۶). ضایعهٔ لوب راست کبد را در تصاویر T1 in-/out-of-phase و T1 دینامیک دنبال کنید؛ فاز هپاتوبیلیاری در این تصویر وجود ندارد.",
     "mriHeaders": [
@@ -301,9 +316,16 @@ const C = {
       ]
     ],
     "ddTitle": "افتراق: HCA یا FNH؟",
-    "dd": "فاز هپاتوبیلیاری به‌ویژه کمک‌کننده است: FNH معمولاً ماده حاجب اختصاصی هپاتوبیلیاری را جذب می‌کند و ایزو تا پرسیگنال می‌ماند؛ بیشتر آدنوم‌ها کم‌سیگنال می‌مانند. این قاعده مطلق نیست. برخی زیرگروه‌های آدنوم ممکن است جذب غیرمعمول داشته باشند و آدنوم‌های فعال‌شده با β-catenin در تصویربرداری با HCC همپوشانی کنند. اگر یافته‌ها آتیپیک یا مشکوک به بدخیمی باشند، تصویربرداری ممکن است قطعی نباشد؛ ارزیابی بیشتر باید در زمینه بالینی و تیم چندرشته‌ای انجام شود.",
+    "dd": "فاز هپاتوبیلیاری به‌ویژه کمک‌کننده است: FNH معمولاً ماده حاجب اختصاصی هپاتوبیلیاری را جذب می‌کند و ایزو تا پرسیگنال می‌ماند؛ بیشتر آدنوم‌ها کم‌سیگنال می‌مانند.\nاین قاعده مطلق نیست. برخی زیرگروه‌های آدنوم ممکن است جذب غیرمعمول داشته باشند و آدنوم‌های فعال‌شده با β-catenin در تصویربرداری با HCC همپوشانی کنند.\nاگر یافته‌ها آتیپیک یا مشکوک به بدخیمی باشند، تصویربرداری ممکن است قطعی نباشد؛ ارزیابی بیشتر باید در زمینه بالینی و تیم چندرشته‌ای انجام شود.",
     "clinicalTitle": "عوامل بالینی بر پیامد اثر می‌گذارند",
-    "clinical": "نمودار مدیریت قدیمی PDF به‌عنوان توصیه جاری منتقل نشده است. راهنمای ACG سال ۲۰۲۴ تصمیم را بر اساس جنس، اندازه، رشد، زیرگروه، نشانه‌های بدخیمی و بارداری تنظیم می‌کند: برای زنان با ضایعات بدون علامت و کوچک‌تر از ۵ سانتی‌متر، قطع هورمون، کاهش وزن در صورت لزوم و پایش با تصویربرداری تزریقی هر ۶ ماه به‌مدت ۲ سال و سپس سالانه پیشنهاد می‌شود. برای زنان با ضایعات ۵ سانتی‌متر یا بزرگ‌تر، در نبود نشانهٔ تصویری بدخیمی و زیرگروه شناخته‌شدهٔ فعال‌شده با β-catenin، مشاهدهٔ ۶ تا ۱۲ماهه همراه با اصلاح عوامل خطر قابل‌بررسی است؛ وجود نشانهٔ بدخیمی نیازمند درمان فوری است. اگر ضایعه پس از مشاهده همچنان حداقل ۵ سانتی‌متر باشد، درمان قطعی باید پیگیری شود. آدنوم‌های جهش‌یافتهٔ β-catenin باید مستقل از اندازه برداشته شوند؛ برای مردان نیز رزکسیون مستقل از اندازه باید مدنظر باشد. در بارداری پایش منظم توصیه می‌شود و در صورت رشد بیش از ۶٫۵ سانتی‌متر یا وجود ویژگی‌های پرخطر پارگی، ضایعه باید درمان شود. این مرور آموزشی است، نه توصیه درمانی فردی.",
+    "clinical": "نمودار مدیریت قدیمی PDF به‌عنوان توصیه جاری منتقل نشده است. راهنمای ACG سال ۲۰۲۴ تصمیم را بر اساس جنس، اندازه، رشد، زیرگروه، نشانه‌های بدخیمی و بارداری تنظیم می‌کند.",
+    "clinicalRows": [
+        ["زنان · کمتر از ۵ سانتی‌متر", "برای زنان با ضایعات بدون علامت و کوچک‌تر از ۵ سانتی‌متر، قطع هورمون، کاهش وزن در صورت لزوم و پایش با تصویربرداری تزریقی هر ۶ ماه به‌مدت ۲ سال و سپس سالانه پیشنهاد می‌شود."],
+        ["زنان · ۵ سانتی‌متر یا بیشتر", "برای زنان با ضایعات ۵ سانتی‌متر یا بزرگ‌تر، در نبود نشانهٔ تصویری بدخیمی و زیرگروه شناخته‌شدهٔ فعال‌شده با β-catenin، مشاهدهٔ ۶ تا ۱۲ماهه همراه با اصلاح عوامل خطر قابل‌بررسی است؛ وجود نشانهٔ بدخیمی نیازمند درمان فوری است. اگر ضایعه پس از مشاهده همچنان حداقل ۵ سانتی‌متر باشد، درمان قطعی باید پیگیری شود."],
+        ["جهش و جنسیت", "آدنوم‌های جهش‌یافتهٔ β-catenin باید مستقل از اندازه برداشته شوند؛ برای مردان نیز رزکسیون مستقل از اندازه باید مدنظر باشد."],
+        ["بارداری", "در بارداری پایش منظم توصیه می‌شود و در صورت رشد بیش از ۶٫۵ سانتی‌متر یا وجود ویژگی‌های پرخطر پارگی، ضایعه باید درمان شود."]
+      ],
+    "clinicalNote": "این مرور آموزشی است، نه توصیه درمانی فردی.",
     "sourcesTitle": "منابع و منشأ تصویر",
     "source": "چارچوب تشخیصی و بالینی جاری: راهنمای بالینی ACG درباره ضایعات کانونی کبد (۲۰۲۴).",
     "guideline": "بازکردن راهنمای ACG سال ۲۰۲۴",
@@ -357,7 +379,7 @@ export default function HepaticAdenomaPage() {
         {rows(c.mriHeaders, c.mriRows)}
       </section>
       <section className={styles.section}><h3>{c.ddTitle}</h3><p>{c.dd}</p></section>
-      <section className={styles.callout}><h3>{c.clinicalTitle}</h3><p>{c.clinical}</p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">{c.guideline}</a></section>
+      <section className={styles.callout}><h3>{c.clinicalTitle}</h3><p>{c.clinical}</p><TeachingRows rows={c.clinicalRows} /><p>{c.clinicalNote}</p><a href="https://doi.org/10.14309/ajg.0000000000002857" target="_blank" rel="noreferrer">{c.guideline}</a></section>
 
     </main>
   </LessonReferenceShell>

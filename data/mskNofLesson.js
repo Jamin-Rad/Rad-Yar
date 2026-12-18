@@ -45,9 +45,9 @@ export const MSK_NOF_LESSON = {
       id: 'next-step', icon: 'differential',
       title: L('Wann reichen Röntgenbilder, wann braucht es mehr?', 'When are radiographs enough, and when is more needed?', 'چه زمانی رادیوگرافی کافی است و چه وقت بررسی بیشتر لازم است؟'),
       lead: L(
-        'Bei klinisch und radiologisch klassischem Erscheinungsbild ist der Befund meist eine Zufallsentdeckung; weitere Bildgebung oder Biopsie ist in der Regel nicht nötig. Bei unklarer Morphologie, Schmerzen ohne plausible Erklärung oder möglicher Fraktur hilft MRT, die Läsion und Begleitbefunde einzuordnen.',
-        'With a clinically and radiographically classic appearance, this is usually an incidental finding; additional imaging or biopsy is generally unnecessary. If morphology is atypical, pain lacks a plausible explanation or fracture is suspected, MRI can help assess the lesion and associated findings.',
-        'اگر ظاهر بالینی و رادیوگرافیک کلاسیک باشد، معمولاً یافته‌ای اتفاقی است و تصویربرداری بیشتر یا بیوپسی لازم نیست. در مورفولوژی نامشخص، درد بدون توضیح قابل‌قبول یا شک به شکستگی، MRI می‌تواند به ارزیابی ضایعه و یافته‌های همراه کمک کند.'
+        'Bei klinisch und radiologisch klassischem Erscheinungsbild ist der Befund meist eine Zufallsentdeckung; weitere Bildgebung oder Biopsie ist in der Regel nicht nötig.\nBei unklarer Morphologie, Schmerzen ohne plausible Erklärung oder möglicher Fraktur hilft MRT, die Läsion und Begleitbefunde einzuordnen.',
+        'With a clinically and radiographically classic appearance, this is usually an incidental finding; additional imaging or biopsy is generally unnecessary.\nIf morphology is atypical, pain lacks a plausible explanation or fracture is suspected, MRI can help assess the lesion and associated findings.',
+        'اگر ظاهر بالینی و رادیوگرافیک کلاسیک باشد، معمولاً یافته‌ای اتفاقی است و تصویربرداری بیشتر یا بیوپسی لازم نیست.\nدر مورفولوژی نامشخص، درد بدون توضیح قابل‌قبول یا شک به شکستگی، MRI می‌تواند به ارزیابی ضایعه و یافته‌های همراه کمک کند.'
       ),
       rows: [
         [L('Klassischer Befund', 'Classic appearance', 'ظاهر کلاسیک'), L('Röntgenmuster im passenden Alter und Ort; weitere Abklärung meist nicht erforderlich.', 'Typical radiographic pattern for age and location; further work-up is usually unnecessary.', 'الگوی تیپیک رادیوگرافی متناسب با سن و محل؛ بررسی بیشتر معمولاً لازم نیست.')],

@@ -38,19 +38,19 @@ const CLINICAL_NOTES = {
     screening: 'Bei genetisch erhöhtem Risiko oder einem berechneten Lebenszeitrisiko ab 20 % wird ein MRT-Beginn zwischen 25 und 30 Jahren empfohlen. Ab wann zusätzlich mammographiert wird, hängt von der Risikokonstellation ab.',
     roi: 'ADC gezielt messen: eine kleine ROI im geeigneten dunkelsten ADC-Bereich des anreichernden soliden Läsionsanteils platzieren und mit DWI korrelieren. Nekrose, nicht anreichernde oder verrauschte Voxel und Artefakte vermeiden. Der ADC allein bestimmt keine Diagnose.',
     subtraction: 'Bewegung zwischen Prä- und Postkontrastbildern kann helle und dunkle Kanten in der Subtraktion erzeugen. Vor Enhancement- oder Kinetikbeurteilung Quellbilder und Registrierung prüfen.',
-    historical: 'Alte Berichte: „Focus“ bezeichnete ein Enhancement unter 5 mm, zu klein für verlässliche Form-/Randanalyse. Das bedeutete nicht automatisch benign. Seit BI-RADS v2025 ist Focus keine eigenständige Befundkategorie mehr; kleine Befunde werden morphologisch eingeordnet.',
+    historical: 'Alte Berichte: „Focus“ bezeichnete ein Enhancement unter 5 mm, zu klein für verlässliche Form-/Randanalyse. Das bedeutete nicht automatisch benign.\nSeit BI-RADS v2025 ist Focus keine eigenständige Befundkategorie mehr; kleine Befunde werden morphologisch eingeordnet.',
   },
   en: {
     screening: 'For women with genetic risk or a calculated lifetime risk of at least 20%, MRI screening is recommended from age 25 to 30. The age at which mammography is added depends on the risk profile.',
     roi: 'Target ADC measurement: place a small ROI in the appropriate darkest ADC region of the enhancing solid lesion component and correlate with DWI. Avoid necrosis, non-enhancing or noisy voxels, and artifact. ADC alone does not determine the diagnosis.',
     subtraction: 'Motion between pre- and post-contrast images can create bright and dark subtraction edges. Check source images and registration before interpreting enhancement or kinetics.',
-    historical: 'Older reports: “focus” meant enhancement under 5 mm, too small for reliable shape/margin analysis. It did not automatically mean benign. Since BI-RADS v2025, focus is no longer a separate finding category; small findings are classified morphologically.',
+    historical: 'Older reports: “focus” meant enhancement under 5 mm, too small for reliable shape/margin analysis. It did not automatically mean benign.\nSince BI-RADS v2025, focus is no longer a separate finding category; small findings are classified morphologically.',
   },
   fa: {
     screening: 'در زنان با خطر ژنتیکی بالا یا خطر مادام‌العمر محاسبه‌شدهٔ حداقل ۲۰ درصد، شروع غربالگری با MRI بین ۲۵ تا ۳۰ سالگی توصیه می‌شود. زمان اضافه کردن ماموگرافی به نوع خطر بستگی دارد.',
     roi: 'اندازه‌گیری هدفمند ADC: یک ROI کوچک در تیره‌ترین ناحیهٔ مناسب ADC در بخش جامد دارای تقویت قرار دهید و با DWI تطبیق دهید. از نکروز، وکسل‌های بدون تقویت یا پرنویز و آرتیفکت دوری کنید. ADC به‌تنهایی تشخیص را تعیین نمی‌کند.',
     subtraction: 'حرکت بین تصاویر پیش و پس از تزریق می‌تواند در تفریق لبه‌های روشن و تیره ایجاد کند. پیش از تفسیر تقویت یا کینتیک، تصاویر اصلی و هم‌ترازی را بررسی کنید.',
-    historical: 'گزارش‌های قدیمی: «کانون» به تقویت زیر ۵ میلی‌متر گفته می‌شد که برای تحلیل مطمئن شکل/حاشیه بیش از حد کوچک بود؛ این اصطلاح خودبه‌خود به معنی خوش‌خیمی نبود. از BI-RADS v2025 کانون دیگر دستهٔ مستقل یافته نیست و یافته‌های کوچک مورفولوژیک طبقه‌بندی می‌شوند.',
+    historical: 'گزارش‌های قدیمی: «کانون» به تقویت زیر ۵ میلی‌متر گفته می‌شد که برای تحلیل مطمئن شکل/حاشیه بیش از حد کوچک بود؛ این اصطلاح خودبه‌خود به معنی خوش‌خیمی نبود.\nاز BI-RADS v2025 کانون دیگر دستهٔ مستقل یافته نیست و یافته‌های کوچک مورفولوژیک طبقه‌بندی می‌شوند.',
   },
 }
 

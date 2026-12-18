@@ -226,7 +226,7 @@ const CONTENT = {
       "lightBulbTitle": "Zentrale Narbe",
       "lightBulbText": "Eine erkennbare zentrale Narbe ist meist T2-hyperintens und T1-hypointens und reichert extrazelluläres Kontrastmittel verzögert an. Sie kann fehlen oder nicht erkennbar sein, besonders bei kleinen FNH.",
       "dwiTitle": "Hepatobiliäre Phase und Adenom",
-      "dwiText": "Die hepatobiliäre Phase unterstützt die FNH/HCA-Abgrenzung. Auch bestimmte HCA-Subtypen können iso-/hyperintens sein; HBP-Helligkeit allein beweist FNH nicht. Bei vermuteter FNH empfiehlt ACG zur HCA-Abgrenzung eine multiphasische MRT mit hepatobiliär-spezifischem Kontrastmittel.",
+      "dwiText": "Die hepatobiliäre Phase unterstützt die FNH/HCA-Abgrenzung. Auch bestimmte HCA-Subtypen können iso-/hyperintens sein; HBP-Helligkeit allein beweist FNH nicht.\nBei vermuteter FNH empfiehlt ACG zur HCA-Abgrenzung eine multiphasische MRT mit hepatobiliär-spezifischem Kontrastmittel.",
       "key": "Kräftige homogene arterielle Kontrastmittelaufnahme + fehlendes Wash-out + ggf. zentrale Narbe = typisches Muster der FNH."
     },
     "atypical": {
@@ -265,7 +265,7 @@ const CONTENT = {
         ]
       ],
       "cave": "Bleibt die Zuordnung nach technisch ausreichender, geeigneter Bildgebung unklar, folgt die spezialisierte MDT-Einordnung; gegebenenfalls wird eine gezielte Biopsie erwogen. Heterogenität, Fett oder fehlende Narbe allein sind keine automatische Resektionsindikation.",
-      "key": "Sicher typische asymptomatische FNH: keine Behandlung oder Routinekontrolle. EASL nennt vaskuläre Lebererkrankungen als Ausnahme. Unklare atypische Befunde und relevante Symptome getrennt spezialisiert beurteilen."
+      "key": "Sicher typische asymptomatische FNH: keine Behandlung oder Routinekontrolle.\nEASL nennt vaskuläre Lebererkrankungen als Ausnahme. Unklare atypische Befunde und relevante Symptome getrennt spezialisiert beurteilen."
     },
     "takehome": {
       "title": "Merksätze",
@@ -503,7 +503,7 @@ const CONTENT = {
       "lightBulbTitle": "Central scar",
       "lightBulbText": "A visible central scar is usually T2 hyperintense and T1 hypointense and shows delayed enhancement with extracellular contrast. It may be absent or not visible, particularly in small FNH.",
       "dwiTitle": "Hepatobiliary phase and adenoma",
-      "dwiText": "The hepatobiliary phase supports FNH/HCA differentiation. Certain HCA subtypes can also be iso-/hyperintense; HBP brightness alone does not prove FNH. When FNH is suspected, ACG recommends multiphase MRI with hepatobiliary-specific contrast to distinguish it from HCA.",
+      "dwiText": "The hepatobiliary phase supports FNH/HCA differentiation. Certain HCA subtypes can also be iso-/hyperintense; HBP brightness alone does not prove FNH.\nWhen FNH is suspected, ACG recommends multiphase MRI with hepatobiliary-specific contrast to distinguish it from HCA.",
       "key": "Strong homogeneous arterial enhancement + no wash-out + possible central scar = typical pattern of FNH."
     },
     "atypical": {
@@ -542,7 +542,7 @@ const CONTENT = {
         ]
       ],
       "cave": "If classification remains uncertain after technically adequate, appropriate imaging, obtain specialist MDT review; targeted biopsy may be considered. Heterogeneity, fat or an absent scar alone do not automatically indicate resection.",
-      "key": "Confidently typical asymptomatic FNH: no treatment or routine follow-up. EASL identifies vascular liver disease as an exception. Indeterminate atypical findings and relevant symptoms need separate specialist assessment."
+      "key": "Confidently typical asymptomatic FNH: no treatment or routine follow-up.\nEASL identifies vascular liver disease as an exception. Indeterminate atypical findings and relevant symptoms need separate specialist assessment."
     },
     "takehome": {
       "title": "Take-home rules",
@@ -780,7 +780,7 @@ const CONTENT = {
       "lightBulbTitle": "اسکار مرکزی",
       "lightBulbText": "اسکار مرکزی قابل‌مشاهده معمولاً در T2 هایپرسیگنال و در T1 هیپوسیگنال است و مادهٔ حاجب خارج‌سلولی را با تأخیر جذب می‌کند. اسکار ممکن است وجود نداشته باشد یا دیده نشود، به‌ویژه در FNH کوچک.",
       "dwiTitle": "فاز هپاتوبیلیاری و آدنوم",
-      "dwiText": "فاز هپاتوبیلیاری به افتراق FNH از HCA کمک می‌کند. برخی زیرگروه‌های HCA نیز می‌توانند ایزو/هایپرسیگنال باشند؛ روشن‌بودن HBP به‌تنهایی FNH را ثابت نمی‌کند. هنگام شک به FNH، راهنمای ACG برای افتراق از HCA انجام MRI چندفازی با مادهٔ حاجب اختصاصی هپاتوبیلیاری را توصیه می‌کند.",
+      "dwiText": "فاز هپاتوبیلیاری به افتراق FNH از HCA کمک می‌کند. برخی زیرگروه‌های HCA نیز می‌توانند ایزو/هایپرسیگنال باشند؛ روشن‌بودن HBP به‌تنهایی FNH را ثابت نمی‌کند.\nهنگام شک به FNH، راهنمای ACG برای افتراق از HCA انجام MRI چندفازی با مادهٔ حاجب اختصاصی هپاتوبیلیاری را توصیه می‌کند.",
       "key": "تقویت شریانی قوی و هموژن + بدون واش‌اوت + احتمال اسکار مرکزی = الگوی تیپیک FNH."
     },
     "atypical": {
@@ -819,7 +819,7 @@ const CONTENT = {
         ]
       ],
       "cave": "اگر پس از تصویربرداری مناسب با کیفیت کافی تعیین ماهیت نامشخص بماند، ارزیابی در تیم تخصصی انجام می‌شود و ممکن است بیوپسی هدفمند مطرح شود. ناهمگنی، چربی یا نبود اسکار به‌تنهایی اندیکاسیون خودکار رزکسیون نیستند.",
-      "key": "FNH بی‌علامت و تیپیک با تشخیص مطمئن: بدون درمان یا پیگیری روتین. EASL بیماری عروقی کبد را استثنا می‌داند. یافته‌های آتیپیک نامشخص و علائم مرتبط نیازمند ارزیابی تخصصی جداگانه‌اند."
+      "key": "FNH بی‌علامت و تیپیک با تشخیص مطمئن: بدون درمان یا پیگیری روتین.\nEASL بیماری عروقی کبد را استثنا می‌داند. یافته‌های آتیپیک نامشخص و علائم مرتبط نیازمند ارزیابی تخصصی جداگانه‌اند."
     },
     "takehome": {
       "title": "نکته‌های کلیدی",

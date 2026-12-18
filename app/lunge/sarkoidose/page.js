@@ -79,7 +79,7 @@ const CONTENT = {
     ],
     "basics": {
       "title": "Klinische Grundlagen",
-      "lead": "Die Sarkoidose ist eine systemische granulomatöse Erkrankung unbekannter Ätiologie. Histologisch typisch sind nicht-verkäsende Granulome. Radiologisch ist der Thorax der wichtigste Befundort.",
+      "lead": "Die Sarkoidose ist eine systemische granulomatöse Erkrankung unbekannter Ätiologie.\nHistologisch typisch sind nicht-verkäsende Granulome.\nRadiologisch ist der Thorax der wichtigste Befundort.",
       "items": [
         {
           "title": "Definition",
@@ -139,7 +139,7 @@ const CONTENT = {
     },
     "hrct": {
       "title": "HRCT: Lymphknoten und Parenchymmuster",
-      "lead": "Die HRCT ist eine zentrale Methode zur Charakterisierung des Lungenparenchyms. Ein typisches Bildmuster allein beweist keine Sarkoidose; klinischer Kontext und mögliche Alternativdiagnosen bleiben entscheidend.",
+      "lead": "Die HRCT ist eine zentrale Methode zur Charakterisierung des Lungenparenchyms.\nEin typisches Bildmuster allein beweist keine Sarkoidose; klinischer Kontext und mögliche Alternativdiagnosen bleiben entscheidend.",
       "lymphTitle": "Lymphknoten",
       "lymph": [
         {
@@ -413,7 +413,7 @@ const CONTENT = {
     ],
     "basics": {
       "title": "Clinical basics",
-      "lead": "Sarcoidosis is a systemic granulomatous disease of unknown cause. Histology typically shows non-caseating granulomas. The thorax is the most important imaging site.",
+      "lead": "Sarcoidosis is a systemic granulomatous disease of unknown cause.\nHistology typically shows non-caseating granulomas.\nThe thorax is the most important imaging site.",
       "items": [
         {
           "title": "Definition",
@@ -473,7 +473,7 @@ const CONTENT = {
     },
     "hrct": {
       "title": "HRCT: lymph nodes and parenchymal pattern",
-      "lead": "HRCT is a key method for characterizing lung parenchyma. A typical imaging pattern alone does not prove sarcoidosis; clinical context and alternative diagnoses remain important.",
+      "lead": "HRCT is a key method for characterizing lung parenchyma.\nA typical imaging pattern alone does not prove sarcoidosis; clinical context and alternative diagnoses remain important.",
       "lymphTitle": "Lymph nodes",
       "lymph": [
         {
@@ -747,7 +747,7 @@ const CONTENT = {
     ],
     "basics": {
       "title": "مبانی بالینی",
-      "lead": "سارکوئیدوز یک بیماری سیستمیک گرانولوماتوز با علت ناشناخته است. از نظر هیستولوژی، گرانولوم‌های بدون نکروز پنیری تیپیک هستند. توراکس مهم‌ترین محل درگیری در تصویربرداری است.",
+      "lead": "سارکوئیدوز یک بیماری سیستمیک گرانولوماتوز با علت ناشناخته است.\nاز نظر هیستولوژی، گرانولوم‌های بدون نکروز پنیری تیپیک هستند.\nتوراکس مهم‌ترین محل درگیری در تصویربرداری است.",
       "items": [
         {
           "title": "تعریف",
@@ -807,7 +807,7 @@ const CONTENT = {
     },
     "hrct": {
       "title": "HRCT: لنف‌نود و الگوی پارانشیم",
-      "lead": "HRCT روشی کلیدی برای مشخص‌کردن الگوی پارانشیم ریه است. الگوی تصویربرداری تیپیک به‌تنهایی سارکوئیدوز را ثابت نمی‌کند؛ زمینهٔ بالینی و تشخیص‌های جایگزین همچنان مهم‌اند.",
+      "lead": "HRCT روشی کلیدی برای مشخص‌کردن الگوی پارانشیم ریه است.\nالگوی تصویربرداری تیپیک به‌تنهایی سارکوئیدوز را ثابت نمی‌کند؛ زمینهٔ بالینی و تشخیص‌های جایگزین همچنان مهم‌اند.",
       "lymphTitle": "لنف‌نودها",
       "lymph": [
         {

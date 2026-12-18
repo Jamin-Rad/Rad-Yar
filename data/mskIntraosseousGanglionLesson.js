@@ -14,9 +14,9 @@ export const INTRAOSSEOUS_GANGLION_LESSON = {
       id: 'pattern', icon: 'clinical',
       title: L('Welche Grundidee passt zum Ganglion?', 'What is the core pattern of a ganglion?', 'الگوی اصلی گانگلیون چیست؟'),
       lead: L(
-        'Ein intraossäres Ganglion ist laut Kursquelle eine gutartige, zystische Läsion im Markraum und histologisch identisch mit einem Weichteilganglion. Es ist häufig asymptomatisch; eine größere Läsion oder mechanischer Druck auf die Gelenkfläche kann belastungsabhängige Schmerzen verursachen.',
-        'The course source describes an intraosseous ganglion as a benign cystic lesion in the medullary cavity, histologically identical to a soft-tissue ganglion. It is often asymptomatic; a larger lesion or mechanical pressure on the articular surface may cause pain with loading.',
-        'طبق منبع آموزشی، گانگلیون داخل‌استخوانی ضایعه‌ای کیستیک و خوش‌خیم در مغز استخوان است و از نظر بافت‌شناسی با گانگلیون بافت نرم یکسان است. اغلب بی‌علامت است؛ ضایعهٔ بزرگ‌تر یا فشار مکانیکی بر سطح مفصل ممکن است درد وابسته به تحمل وزن ایجاد کند.'
+        'Ein intraossäres Ganglion ist laut Kursquelle eine gutartige, zystische Läsion im Markraum und histologisch identisch mit einem Weichteilganglion.\nEs ist häufig asymptomatisch; eine größere Läsion oder mechanischer Druck auf die Gelenkfläche kann belastungsabhängige Schmerzen verursachen.',
+        'The course source describes an intraosseous ganglion as a benign cystic lesion in the medullary cavity, histologically identical to a soft-tissue ganglion.\nIt is often asymptomatic; a larger lesion or mechanical pressure on the articular surface may cause pain with loading.',
+        'طبق منبع آموزشی، گانگلیون داخل‌استخوانی ضایعه‌ای کیستیک و خوش‌خیم در مغز استخوان است و از نظر بافت‌شناسی با گانگلیون بافت نرم یکسان است.\nاغلب بی‌علامت است؛ ضایعهٔ بزرگ‌تر یا فشار مکانیکی بر سطح مفصل ممکن است درد وابسته به تحمل وزن ایجاد کند.'
       ),
       rows: [
         [L('Lage', 'Location', 'محل'), L('Typischerweise epiphysär oder metaphysär und gelenknah. Genannte Stellen sind der mediale Malleolus, Femurkopf/Acetabulum und die Carpalknochen, besonders Scaphoid und Lunatum.', 'Typically epiphyseal or metaphyseal and close to a joint. Listed sites are the medial malleolus, femoral head/acetabulum and carpal bones, especially the scaphoid and lunate.', 'معمولاً اپی‌فیزی یا متافیزی و نزدیک مفصل است. محل‌های ذکرشده قوزک داخلی، سر فمور/استابولوم و استخوان‌های کارپ، به‌ویژه اسکافوئید و لونیت هستند.')],

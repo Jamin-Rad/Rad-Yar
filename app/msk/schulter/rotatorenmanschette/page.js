@@ -1,4 +1,5 @@
 'use client'
+import TeachingRows from '@/components/lesson-template/TeachingRows'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 
 import { useMemo, useState, useEffect } from 'react'
@@ -44,7 +45,7 @@ const CONTENT = {
         { "title": "Critical Zone", "text": "Ansatznaher Bereich der Supraspinatussehne, historisch als relativ minderdurchblutet beschrieben. Die Perfusion variiert regional und mit Belastung; keine stets avaskuläre Zone oder alleinige Rupturursache." },
         { "title": "Kräftepaare", "text": "Vordere und hintere Manschette tragen zu einem ausbalancierten Kraftpaar und zur Zentrierung des Humeruskopfes bei. Subscapularis und Infraspinatus sind dafür wichtige Komponenten; der Beitrag einzelner Muskeln hängt von Armstellung und Belastung ab." }
       ],
-      "key": "Die Critical Zone bezeichnet eine ansatznahe Region, keinen bildgebenden Beweis einer Minderdurchblutung. Bei der Befundung Sehnenverlauf, Faserdefekt und Oberflächenkontakt beschreiben."
+      "key": "Die Critical Zone bezeichnet eine ansatznahe Region, keinen bildgebenden Beweis einer Minderdurchblutung.\nBei der Befundung Sehnenverlauf, Faserdefekt und Oberflächenkontakt beschreiben."
     },
     "mri": {
       "title": "MRT-Technik & Normalbefund",
@@ -52,9 +53,9 @@ const CONTENT = {
       "tableHeaders": ["Sequenz", "Ebene", "Wertigkeit"],
       "tableRows": [["PD/T2 fs","koronar-schräg","Sehnendefekte und flüssigkeitssensitive Strukturbeurteilung"],["PD fs","axial","Subscapularissehne, lange Bizepssehne und Pulley"],["T1","sagittal-schräg (Y-Aufnahme)","Muskelvolumen, Fettinfiltration und Tangentenzeichen"],["PD/T2 fs","sagittal-schräg","Defektausdehnung und ergänzende Beurteilung von Muskulatur, Bursa und Marködem"]],
       "lightBulbTitle": "Normalbefund der Supraspinatussehne",
-      "lightBulbText": "Normales Sehnengewebe ist auf üblichen Sequenzen überwiegend signalarm. Eine Signalzunahme auf kurzen TE-Aufnahmen kann orientierungsbedingt oder degenerativ sein. TE, Faserkontinuität und Defektmorphologie gemeinsam prüfen, bevor eine Ruptur angenommen wird.",
+      "lightBulbText": "Normales Sehnengewebe ist auf üblichen Sequenzen überwiegend signalarm. Eine Signalzunahme auf kurzen TE-Aufnahmen kann orientierungsbedingt oder degenerativ sein.\nTE, Faserkontinuität und Defektmorphologie gemeinsam prüfen, bevor eine Ruptur angenommen wird.",
       "dwiTitle": "Magic-Angle-Phänomen",
-      "dwiText": "Nahe55° zu B0 kann normales Sehnengewebe auf kurzen TE-Aufnahmen signalreich erscheinen. Bei längerem TE nimmt der Effekt ab. Entscheidend sind TE und Orientierung, nicht die Bezeichnung T1/PD/T2 allein; Morphologie und weitere Ebenen mitprüfen.",
+      "dwiText": "Nahe55° zu B0 kann normales Sehnengewebe auf kurzen TE-Aufnahmen signalreich erscheinen.\nBei längerem TE nimmt der Effekt ab.\nEntscheidend sind TE und Orientierung, nicht die Bezeichnung T1/PD/T2 allein; Morphologie und weitere Ebenen mitprüfen.",
       "key": "Mehrplanare flüssigkeitssensitive Bilder und T1-Aufnahmen ergänzen sich. Ein helles Sehnensignal allein ist kein Rupturbeweis; den Faserdefekt und seine Beziehung zu Gelenk und Bursa suchen."
     },
     "partial": {
@@ -68,7 +69,7 @@ const CONTENT = {
         ["Tendinopathie", "degenerative Sehnenveränderung", "Signalzunahme unterhalb von Flüssigkeitssignal, teils auch auf T2; ohne klaren Faserdefekt, gegebenenfalls Verdickung"]
       ],
       "irisTitle": "Sehnendicke und klinischer Kontext",
-      "irisText": "Bei PASTA-Läsionen die Defekttiefe als Anteil der Sehnendicke angeben, nicht als beliebige Footprint-Fläche oder anteroposteriore Breite. Der medial-laterale freiliegende Footprint kann die Tiefe arthroskopisch abschätzen. Eine Läsion > 50 % Sehnendicke ist ein Behandlungsfaktor, keine alleinige OP-Indikation: Symptome, Funktion und Ansprechen auf nichtoperative Therapie mitbeurteilen.",
+      "irisText": "Bei PASTA-Läsionen die Defekttiefe als Anteil der Sehnendicke angeben, nicht als beliebige Footprint-Fläche oder anteroposteriore Breite.\nDer medial-laterale freiliegende Footprint kann die Tiefe arthroskopisch abschätzen.\nEine Läsion > 50 % Sehnendicke ist ein Behandlungsfaktor, keine alleinige OP-Indikation: Symptome, Funktion und Ansprechen auf nichtoperative Therapie mitbeurteilen.",
       "key": "Die Einteilung richtet sich nach Faserdefekt und Oberflächenkontakt: bursaseitig, artikulär oder rein intratendinös. Unspezifische T2-Hyperintensität allein trennt diese Muster nicht von Degeneration oder Artefakt."
     },
     "full": {
@@ -83,9 +84,20 @@ const CONTENT = {
         ["Humeruskopfhochstand", "verminderter akromiohumeraler Abstand (< 7 mm) bei chronischer Massenruptur"]
       ],
       "lightBulbTitle": "Patte-Retraktionsgrad",
-      "lightBulbText": "Grad 1: Sehnenstumpf nahe am Footprint. Grad 2: Stumpf auf Höhe des Humeruskopfes. Grad 3: Stumpf auf Höhe des Glenoids - je höher der Grad, desto schwieriger die spannungsfreie Rekonstruktion.",
+      "patteRows": [
+        ["Grad 1", "Sehnenstumpf nahe am Footprint."],
+        ["Grad 2", "Stumpf auf Höhe des Humeruskopfes."],
+        ["Grad 3", "Stumpf auf Höhe des Glenoids - je höher der Grad, desto schwieriger die spannungsfreie Rekonstruktion."]
+      ],
       "dwiTitle": "Goutallier: Fettinfiltration",
-      "dwiText": "Grad 0: keine Fettinfiltration. Grad 1: vereinzelte Fettstreifen. Grad 2: Fett < Muskel. Grad 3: Fett = Muskel. Grad 4: Fett > Muskel. Ein hoher Fettinfiltrationsgrad erschwert die Planung, schließt eine funktionelle Besserung nach Rekonstruktion aber nicht pauschal aus. Ausgewählte Patientinnen und Patienten mit Grad 3–4 profitierten in einer klinischen Serie; Rekonstruierbarkeit und Behandlung bleiben individuell.",
+      "goutallierRows": [
+        ["Grad 0", "keine Fettinfiltration."],
+        ["Grad 1", "vereinzelte Fettstreifen."],
+        ["Grad 2", "Fett < Muskel."],
+        ["Grad 3", "Fett = Muskel."],
+        ["Grad 4", "Fett > Muskel."]
+      ],
+      "gradingNote": "Ein hoher Fettinfiltrationsgrad erschwert die Planung, schließt eine funktionelle Besserung nach Rekonstruktion aber nicht pauschal aus. Ausgewählte Patientinnen und Patienten mit Grad 3–4 profitierten in einer klinischen Serie; Rekonstruierbarkeit und Behandlung bleiben individuell.",
       "key": "Retraktion, Muskelvolumen und Fettinfiltration getrennt dokumentieren. Sie beeinflussen gemeinsam mit Defektmorphologie und Klinik die Planung; kein einzelner Grad legt Rekonstruierbarkeit oder individuellen Nutzen allein fest."
     },
     "begleit": {
@@ -146,7 +158,7 @@ const CONTENT = {
         { "title": "Critical zone", "text": "An insertional region of supraspinatus historically described as relatively poorly vascularised. Perfusion varies by region and loading; this is not an invariably avascular zone or a sole cause of tearing." },
         { "title": "Force couples", "text": "Anterior and posterior cuff contribute to a balanced force couple and humeral-head centring. Subscapularis and infraspinatus are important components; individual contributions depend on arm position and loading." }
       ],
-      "key": "The critical zone names an insertional region, not imaging proof of reduced blood flow. Report tendon course, fibre defect and surface communication."
+      "key": "The critical zone names an insertional region, not imaging proof of reduced blood flow.\nReport tendon course, fibre defect and surface communication."
     },
     "mri": {
       "title": "MRI technique & normal findings",
@@ -154,9 +166,9 @@ const CONTENT = {
       "tableHeaders": ["Sequence", "Plane", "Value"],
       "tableRows": [["PD/T2 fs","coronal oblique","tendon defects and fluid-sensitive structural assessment"],["PD fs","axial","subscapularis, long head of biceps and pulley"],["T1","sagittal oblique (Y view)","muscle bulk, fatty infiltration and tangent sign"],["PD/T2 fs","sagittal oblique","defect extent and complementary assessment of muscle, bursa and marrow oedema"]],
       "lightBulbTitle": "Normal appearance of the supraspinatus tendon",
-      "lightBulbText": "Normal tendon is predominantly low signal on routine sequences. Short-TE signal increase may reflect orientation or degeneration. Assess TE, fibre continuity and defect morphology together before diagnosing a tear.",
+      "lightBulbText": "Normal tendon is predominantly low signal on routine sequences. Short-TE signal increase may reflect orientation or degeneration.\nAssess TE, fibre continuity and defect morphology together before diagnosing a tear.",
       "dwiTitle": "Magic-angle phenomenon",
-      "dwiText": "Near 55° to B0, normal tendon can appear bright on short-TE acquisitions. The effect decreases at longer TE. TE and orientation matter, rather than the T1/PD/T2 label alone; also check morphology and other planes.",
+      "dwiText": "Near 55° to B0, normal tendon can appear bright on short-TE acquisitions.\nThe effect decreases at longer TE.\nTE and orientation matter, rather than the T1/PD/T2 label alone; also check morphology and other planes.",
       "key": "Multiplanar fluid-sensitive images and T1 acquisitions are complementary. Bright tendon signal alone does not prove a tear; look for a fibre defect and its relationship to joint and bursa."
     },
     "partial": {
@@ -170,7 +182,7 @@ const CONTENT = {
         ["Tendinopathy", "degenerative tendon change", "Signal increase below fluid intensity, sometimes on T2 as well, without a clear fibre defect; possible thickening"]
       ],
       "irisTitle": "Tendon thickness and clinical context",
-      "irisText": "For PASTA lesions, report tear depth as a proportion of tendon thickness, not arbitrary footprint area or anteroposterior width. Mediolateral exposed footprint can estimate depth arthroscopically. A tear >50% of tendon thickness is one treatment factor, not a stand-alone indication for surgery: also assess symptoms, function and response to nonoperative care.",
+      "irisText": "For PASTA lesions, report tear depth as a proportion of tendon thickness, not arbitrary footprint area or anteroposterior width.\nMediolateral exposed footprint can estimate depth arthroscopically.\nA tear >50% of tendon thickness is one treatment factor, not a stand-alone indication for surgery: also assess symptoms, function and response to nonoperative care.",
       "key": "Classification depends on fibre defect and surface communication: bursal, articular or purely intratendinous. Nonspecific T2 hyperintensity alone does not separate these patterns from degeneration or artefact."
     },
     "full": {
@@ -185,9 +197,20 @@ const CONTENT = {
         ["Superior migration of the humeral head", "decreased acromiohumeral distance (<7 mm) in chronic massive tears"]
       ],
       "lightBulbTitle": "Patte retraction grade",
-      "lightBulbText": "Grade 1: tendon stump close to the footprint. Grade 2: stump at the level of the humeral head. Grade 3: stump at the level of the glenoid - the higher the grade, the more difficult a tension-free repair becomes.",
+      "patteRows": [
+        ["Grade 1", "tendon stump close to the footprint."],
+        ["Grade 2", "stump at the level of the humeral head."],
+        ["Grade 3", "stump at the level of the glenoid - the higher the grade, the more difficult a tension-free repair becomes."]
+      ],
       "dwiTitle": "Goutallier: fatty infiltration",
-      "dwiText": "Grade 0: no fatty infiltration. Grade 1: scattered fatty streaks. Grade 2: fat < muscle. Grade 3: fat = muscle. Grade 4: fat > muscle. High-grade fatty infiltration complicates planning but does not categorically exclude functional improvement after repair. Selected patients with grades 3–4 improved in a clinical series; repairability and treatment remain individual.",
+      "goutallierRows": [
+        ["Grade 0", "no fatty infiltration."],
+        ["Grade 1", "scattered fatty streaks."],
+        ["Grade 2", "fat < muscle."],
+        ["Grade 3", "fat = muscle."],
+        ["Grade 4", "fat > muscle."]
+      ],
+      "gradingNote": "High-grade fatty infiltration complicates planning but does not categorically exclude functional improvement after repair. Selected patients with grades 3–4 improved in a clinical series; repairability and treatment remain individual.",
       "key": "Document retraction, muscle bulk and fatty infiltration separately. Along with defect morphology and clinical assessment, they inform planning; no single grade alone determines repairability or individual benefit."
     },
     "begleit": {
@@ -248,7 +271,7 @@ const CONTENT = {
         { "title": "ناحیه بحرانی (Critical Zone)", "text": "ناحیه‌ای نزدیک محل اتصال سوپراسپیناتوس که در توصیف‌های تاریخی خون‌رسانی نسبتاً کمتری داشته است. پرفیوژن با ناحیه و بارگذاری تغییر می‌کند؛ ناحیه‌ای همواره بدون عروق یا علت منفرد پارگی نیست." },
         { "title": "کوپل‌های نیرویی", "text": "بخش قدامی و خلفی کاف در زوج نیروی متعادل و مرکزی‌ماندن سر هومروس نقش دارند. ساب‌اسکاپولاریس و اینفراسپیناتوس اجزای مهم‌اند؛ سهم هر عضله به وضعیت بازو و بارگذاری وابسته است." }
       ],
-      "key": "ناحیهٔ بحرانی نام ناحیه‌ای نزدیک اتصال است، نه اثبات تصویری کاهش خون‌رسانی. در گزارش مسیر تاندون، نقص رشته‌ها و ارتباط سطحی را توصیف کنید."
+      "key": "ناحیهٔ بحرانی نام ناحیه‌ای نزدیک اتصال است، نه اثبات تصویری کاهش خون‌رسانی.\nدر گزارش مسیر تاندون، نقص رشته‌ها و ارتباط سطحی را توصیف کنید."
     },
     "mri": {
       "title": "تکنیک MRI و یافته‌های طبیعی",
@@ -256,9 +279,9 @@ const CONTENT = {
       "tableHeaders": ["سکانس", "پلان", "ارزش تشخیصی"],
       "tableRows": [["PD/T2 fs","کرونال مایل","نقص‌های تاندون و ارزیابی ساختاری حساس به مایع"],["PD fs","آگزیال","ساب‌اسکاپولاریس، سر بلند بایسپس و پولی"],["T1","ساژیتال مایل، نمای Y","حجم عضله، نفوذ چربی و علامت تانژانت"],["PD/T2 fs","ساژیتال مایل","وسعت نقص و ارزیابی مکمل عضله، بورس و ادم مغز استخوان"]],
       "lightBulbTitle": "یافته طبیعی تاندون سوپراسپیناتوس",
-      "lightBulbText": "تاندون طبیعی در سکانس‌های معمول عمدتاً کم‌سیگنال است. افزایش سیگنال در TE کوتاه می‌تواند وابسته به جهت یا ناشی از دژنراسیون باشد. پیش از تشخیص پارگی، TE، پیوستگی رشته‌ها و مورفولوژی نقص را با هم بررسی کنید.",
+      "lightBulbText": "تاندون طبیعی در سکانس‌های معمول عمدتاً کم‌سیگنال است. افزایش سیگنال در TE کوتاه می‌تواند وابسته به جهت یا ناشی از دژنراسیون باشد.\nپیش از تشخیص پارگی، TE، پیوستگی رشته‌ها و مورفولوژی نقص را با هم بررسی کنید.",
       "dwiTitle": "پدیده Magic Angle",
-      "dwiText": "نزدیک زاویهٔ ۵۵ درجه نسبت به B0، تاندون طبیعی می‌تواند در TE کوتاه پُرسیگنال شود. اثر در TE طولانی‌تر کاهش می‌یابد. TE و جهت اهمیت دارند، نه صرفاً نام T1 یا PD یا T2؛ مورفولوژی و نماهای دیگر را نیز بررسی کنید.",
+      "dwiText": "نزدیک زاویهٔ ۵۵ درجه نسبت به B0، تاندون طبیعی می‌تواند در TE کوتاه پُرسیگنال شود.\nاثر در TE طولانی‌تر کاهش می‌یابد.\nTE و جهت اهمیت دارند، نه صرفاً نام T1 یا PD یا T2؛ مورفولوژی و نماهای دیگر را نیز بررسی کنید.",
       "key": "تصاویر چندنمایی حساس به مایع و T1 مکمل یکدیگرند. سیگنال روشن تاندون به‌تنهایی پارگی را ثابت نمی‌کند؛ نقص رشته‌ها و ارتباط آن با مفصل و بورس را جست‌وجو کنید."
     },
     "partial": {
@@ -272,7 +295,7 @@ const CONTENT = {
         ["تاندینوپاتی", "تغییر دژنراتیو تاندون", "افزایش سیگنال کمتر از مایع، گاهی در T2 نیز، بدون نقص واضح رشته‌ها؛ ممکن است ضخیم‌شدن وجود داشته باشد"]
       ],
       "irisTitle": "ضخامت تاندون و زمینهٔ بالینی",
-      "irisText": "در ضایعهٔ PASTA، عمق نقص به‌صورت سهمی از ضخامت تاندون گزارش شود، نه مساحت دلخواه footprint یا عرض قدامی‌خلفی. پهنای داخلی‌خارجی footprint نمایان می‌تواند در آرتروسکوپی عمق را تخمین بزند. پارگی بیش از ۵۰٪ ضخامت تاندون یکی از عوامل تصمیم درمانی است، نه اندیکاسیون مستقل جراحی؛ علائم، عملکرد و پاسخ به درمان غیرجراحی نیز بررسی شوند.",
+      "irisText": "در ضایعهٔ PASTA، عمق نقص به‌صورت سهمی از ضخامت تاندون گزارش شود، نه مساحت دلخواه footprint یا عرض قدامی‌خلفی.\nپهنای داخلی‌خارجی footprint نمایان می‌تواند در آرتروسکوپی عمق را تخمین بزند.\nپارگی بیش از ۵۰٪ ضخامت تاندون یکی از عوامل تصمیم درمانی است، نه اندیکاسیون مستقل جراحی؛ علائم، عملکرد و پاسخ به درمان غیرجراحی نیز بررسی شوند.",
       "key": "طبقه‌بندی به نقص رشته‌ها و ارتباط سطحی وابسته است: بورسال، مفصلی یا صرفاً داخل تاندونی. هیپراینتنسیتهٔ غیراختصاصی T2 به‌تنهایی این الگوها را از دژنراسیون یا آرتیفکت جدا نمی‌کند."
     },
     "full": {
@@ -287,9 +310,20 @@ const CONTENT = {
         ["بالا رفتن سر هومروس", "کاهش فاصله آکرومیوهومرال (< ۷ میلی‌متر) در پارگی‌های وسیع مزمن"]
       ],
       "lightBulbTitle": "درجهٔ رتراکشن Patte",
-      "lightBulbText": "درجه ۱: انتهای تاندون نزدیک محل اتصال تاندون (footprint). درجه ۲: انتها در سطح سر هومروس. درجه ۳: انتها در سطح گلنوئید - هرچه درجه بالاتر، ترمیم بدون کشش دشوارتر می‌شود.",
+      "patteRows": [
+        ["درجه ۱", "انتهای تاندون نزدیک محل اتصال تاندون (footprint)."],
+        ["درجه ۲", "انتها در سطح سر هومروس."],
+        ["درجه ۳", "انتها در سطح گلنوئید - هرچه درجه بالاتر، ترمیم بدون کشش دشوارتر می‌شود."]
+      ],
       "dwiTitle": "Goutallier: نفوذ چربی",
-      "dwiText": "درجه ۰: بدون نفوذ چربی. درجه ۱: رگه‌های پراکنده چربی. درجه ۲: چربی < عضله. درجه ۳: چربی = عضله. درجه ۴: چربی > عضله. نفوذ چربی با درجهٔ بالا برنامه‌ریزی را دشوار می‌کند، اما بهبود عملکرد پس از ترمیم را به‌طور کلی منتفی نمی‌کند. در یک مجموعهٔ بالینی، بیماران منتخب با درجات ۳ تا ۴ بهبود یافتند؛ قابلیت ترمیم و درمان باید فردی ارزیابی شوند.",
+      "goutallierRows": [
+        ["درجه ۰", "بدون نفوذ چربی."],
+        ["درجه ۱", "رگه‌های پراکنده چربی."],
+        ["درجه ۲", "چربی کمتر از عضله است."],
+        ["درجه ۳", "چربی برابر با عضله است."],
+        ["درجه ۴", "چربی بیشتر از عضله است."]
+      ],
+      "gradingNote": "نفوذ چربی با درجهٔ بالا برنامه‌ریزی را دشوار می‌کند، اما بهبود عملکرد پس از ترمیم را به‌طور کلی منتفی نمی‌کند. در یک مجموعهٔ بالینی، بیماران منتخب با درجات ۳ تا ۴ بهبود یافتند؛ قابلیت ترمیم و درمان باید فردی ارزیابی شوند.",
       "key": "رتراکشن، حجم عضله و نفوذ چربی را جداگانه ثبت کنید. این موارد همراه مورفولوژی نقص و بالین بر برنامه‌ریزی اثر دارند؛ هیچ درجهٔ منفردی به‌تنهایی قابلیت بازسازی یا منفعت فردی را تعیین نمی‌کند."
     },
     "begleit": {
@@ -535,11 +569,12 @@ export default function RotatorenmanschettePage() {
             <div className={styles.splitGrid}>
               <div className={styles.infoCard}>
                 <h3>{copy.full.lightBulbTitle}</h3>
-                <p>{copy.full.lightBulbText}</p>
+                <TeachingRows scale rows={copy.full.patteRows} />
               </div>
               <div className={styles.infoCard}>
                 <h3>{copy.full.dwiTitle}</h3>
-                <p>{copy.full.dwiText}</p>
+                <TeachingRows scale rows={copy.full.goutallierRows} />
+                <p>{copy.full.gradingNote}</p>
               </div>
             </div>
             <Callout label={copy.keyLabel}>{copy.full.key}</Callout>

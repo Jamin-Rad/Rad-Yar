@@ -303,9 +303,9 @@ export const ICB_LESSON = {
       ]
     ],
     "cave": {
-      "de": "Ein unverhältnismäßig ausgeprägtes perifokales Ödem kann auf eine sekundäre Ursache wie Tumor oder hämorrhagischen Infarkt hinweisen. Bei jungem Alter, atypischer Lokalisation oder fehlenden Hinweisen auf eine hypertensive Mikroangiopathie sollte eine sekundäre vaskuläre Ursache gezielt erwogen werden; Auswahl und Zeitpunkt der Gefäßbildgebung richten sich nach dem klinisch-radiologischen Kontext.",
-      "en": "Disproportionate perilesional oedema may suggest a secondary cause such as tumour or haemorrhagic infarction. In a younger patient, atypical location or absence of small-vessel disease markers, consider a secondary vascular cause; the choice and timing of vascular imaging depend on the clinical and imaging context.",
-      "fa": "ادم پریفوکال نامتناسب ممکن است علت ثانویه‌ای مانند تومور یا انفارکت هموراژیک را مطرح کند. در بیمار جوان، محل غیرمعمول یا نبود نشانه‌های بیماری عروق کوچک، علت عروقی ثانویه را هدفمند بررسی کنید؛ انتخاب و زمان تصویربرداری عروقی به زمینهٔ بالینی و تصویربرداری بستگی دارد."
+      "de": "Ein unverhältnismäßig ausgeprägtes perifokales Ödem kann auf eine sekundäre Ursache wie Tumor oder hämorrhagischen Infarkt hinweisen.\nBei jungem Alter, atypischer Lokalisation oder fehlenden Hinweisen auf eine hypertensive Mikroangiopathie sollte eine sekundäre vaskuläre Ursache gezielt erwogen werden; Auswahl und Zeitpunkt der Gefäßbildgebung richten sich nach dem klinisch-radiologischen Kontext.",
+      "en": "Disproportionate perilesional oedema may suggest a secondary cause such as tumour or haemorrhagic infarction.\nIn a younger patient, atypical location or absence of small-vessel disease markers, consider a secondary vascular cause; the choice and timing of vascular imaging depend on the clinical and imaging context.",
+      "fa": "ادم پریفوکال نامتناسب ممکن است علت ثانویه‌ای مانند تومور یا انفارکت هموراژیک را مطرح کند.\nدر بیمار جوان، محل غیرمعمول یا نبود نشانه‌های بیماری عروق کوچک، علت عروقی ثانویه را هدفمند بررسی کنید؛ انتخاب و زمان تصویربرداری عروقی به زمینهٔ بالینی و تصویربرداری بستگی دارد."
     },
     "key": {
       "de": "Bei spontaner ICB sind hypertensive Arteriopathie und CAA wichtige Ursachen. Verteilung, Alter, Anamnese und weitere Bildgebungsmarker helfen bei der Einordnung; sekundäre Ursachen müssen im passenden Kontext mitbedacht werden.",
@@ -458,9 +458,9 @@ export const ICB_LESSON = {
       }
     ],
     "key": {
-      "de": "Natives CT: frisches Blut ist meist hyperdens. Mit der Resorption nimmt die Dichte ab und kann sich dem Hirnparenchym annähern; Zeitverlauf und HU sind variabel und erlauben keine lineare Datierung. Bei unspezifischer Randanreicherung Differenzialdiagnosen wie Infektion oder Tumor im Kontext prüfen.",
-      "en": "On non-contrast CT, fresh blood is usually hyperattenuating. Attenuation falls during resorption and may approach that of brain; timing and HU are variable and do not support linear age dating. If peripheral enhancement is present, assess alternatives such as infection or tumour in context.",
-      "fa": "در CT بدون کنتراست، خون تازه معمولاً پرچگال است. با جذب هماتوم دانسیته کاهش می‌یابد و ممکن است به دانسیتهٔ پارانشیم مغز نزدیک شود؛ زمان‌بندی و HU متغیرند و برای تعیین خطی سن خونریزی مناسب نیستند. در صورت تقویت محیطی، علل دیگری مانند عفونت یا تومور را در زمینهٔ بالینی بررسی کنید."
+      "de": "Natives CT: frisches Blut ist meist hyperdens. Mit der Resorption nimmt die Dichte ab und kann sich dem Hirnparenchym annähern; Zeitverlauf und HU sind variabel und erlauben keine lineare Datierung.\nBei unspezifischer Randanreicherung Differenzialdiagnosen wie Infektion oder Tumor im Kontext prüfen.",
+      "en": "On non-contrast CT, fresh blood is usually hyperattenuating. Attenuation falls during resorption and may approach that of brain; timing and HU are variable and do not support linear age dating.\nIf peripheral enhancement is present, assess alternatives such as infection or tumour in context.",
+      "fa": "در CT بدون کنتراست، خون تازه معمولاً پرچگال است. با جذب هماتوم دانسیته کاهش می‌یابد و ممکن است به دانسیتهٔ پارانشیم مغز نزدیک شود؛ زمان‌بندی و HU متغیرند و برای تعیین خطی سن خونریزی مناسب نیستند.\nدر صورت تقویت محیطی، علل دیگری مانند عفونت یا تومور را در زمینهٔ بالینی بررسی کنید."
     }
   },
   "mrt": {
@@ -470,9 +470,9 @@ export const ICB_LESSON = {
       "fa": "سیر سیگنال MRI · پاتوفیزیولوژی"
     },
     "lead": {
-      "de": "Das MRT-Signal einer ICB ist kein einfaches Befundmuster, sondern spiegelt die biochemische Umwandlung von Hämoglobin wider. Entscheidend ist die Oxidationsstufe des Hämoglobins und die Integrität der Erythrozyten.",
-      "en": "The MRI signal of ICB does not follow a simple pattern: it reflects the biochemical conversion of haemoglobin. The oxidation state of haemoglobin and erythrocyte integrity are the key determinants.",
-      "fa": "سیگنال MRI در ICB یک الگوی ساده نیست، بلکه تبدیل بیوشیمیایی هموگلوبین را منعکس می‌کند. وضعیت اکسیداسیون هموگلوبین و یکپارچگی اریتروسیت‌ها تعیین‌کننده‌های اصلی هستند."
+      "de": "Das MRT-Signal einer ICB ist kein einfaches Befundmuster, sondern spiegelt die biochemische Umwandlung von Hämoglobin wider.\nEntscheidend ist die Oxidationsstufe des Hämoglobins und die Integrität der Erythrozyten.",
+      "en": "The MRI signal of ICB does not follow a simple pattern: it reflects the biochemical conversion of haemoglobin.\nThe oxidation state of haemoglobin and erythrocyte integrity are the key determinants.",
+      "fa": "سیگنال MRI در ICB یک الگوی ساده نیست، بلکه تبدیل بیوشیمیایی هموگلوبین را منعکس می‌کند.\nوضعیت اکسیداسیون هموگلوبین و یکپارچگی اریتروسیت‌ها تعیین‌کننده‌های اصلی هستند."
     },
     "pathophysItems": [
       {
@@ -482,9 +482,9 @@ export const ICB_LESSON = {
           "fa": "Oxy-Hb · فوق‌حاد"
         },
         "text": {
-          "de": "Oxy-Hb ist diamagnetisch. Das typische Signalmodell beschreibt T1 als iso bis leicht hypointens und T2 als hyperintens; frühe Blutung kann in suszeptibilitätsgewichteten Sequenzen dennoch sichtbar sein. Einzelne Sequenzen und das exakte Alter reichen nicht allein zur Stadieneinteilung.",
-          "en": "Oxyhaemoglobin is diamagnetic. The typical signal model describes T1 as iso- to mildly hypointense and T2 as hyperintense; early haemorrhage may still be visible on susceptibility-sensitive sequences. A single sequence or exact age alone is insufficient for staging.",
-          "fa": "اکسی‌هموگلوبین دیامغناطیس است. الگوی معمول، T1 ایزو تا کمی کم‌سیگنال و T2 پرسیگنال را توصیف می‌کند؛ با این حال خونریزی زودرس ممکن است در توالی‌های حساس به سوسپتیبیلیتی هم دیده شود. یک توالی یا سن دقیق به‌تنهایی برای مرحله‌بندی کافی نیست."
+          "de": "Oxy-Hb ist diamagnetisch. Das typische Signalmodell beschreibt T1 als iso bis leicht hypointens und T2 als hyperintens; frühe Blutung kann in suszeptibilitätsgewichteten Sequenzen dennoch sichtbar sein.\nEinzelne Sequenzen und das exakte Alter reichen nicht allein zur Stadieneinteilung.",
+          "en": "Oxyhaemoglobin is diamagnetic. The typical signal model describes T1 as iso- to mildly hypointense and T2 as hyperintense; early haemorrhage may still be visible on susceptibility-sensitive sequences.\nA single sequence or exact age alone is insufficient for staging.",
+          "fa": "اکسی‌هموگلوبین دیامغناطیس است. الگوی معمول، T1 ایزو تا کمی کم‌سیگنال و T2 پرسیگنال را توصیف می‌کند؛ با این حال خونریزی زودرس ممکن است در توالی‌های حساس به سوسپتیبیلیتی هم دیده شود.\nیک توالی یا سن دقیق به‌تنهایی برای مرحله‌بندی کافی نیست."
         }
       },
       {
@@ -530,9 +530,9 @@ export const ICB_LESSON = {
           "fa": "هموسیدرین · مزمن"
         },
         "text": {
-          "de": "Hämosiderin/Ferritin können als Suszeptibilitätsrand persistieren. SWI/T2* ist besonders sensitiv für solche Residuen und kleine Blutprodukte; ob eine alte größere Blutung im CT noch sichtbar ist, hängt von der Residualmorphologie ab.",
-          "en": "Haemosiderin/ferritin may persist as a susceptibility rim. SWI/T2* is particularly sensitive to these residues and small blood products; whether a larger old haemorrhage remains visible on CT depends on its residual morphology.",
-          "fa": "هموسیدرین/فریتین ممکن است به‌شکل حاشیهٔ سوسپتیبیلیتی باقی بمانند. SWI/T2* برای این بقایا و محصولات خونی کوچک حساس است؛ دیده‌شدن خونریزی قدیمی بزرگ‌تر در CT به مورفولوژی باقی‌مانده بستگی دارد."
+          "de": "Hämosiderin/Ferritin können als Suszeptibilitätsrand persistieren.\nSWI/T2* ist besonders sensitiv für solche Residuen und kleine Blutprodukte; ob eine alte größere Blutung im CT noch sichtbar ist, hängt von der Residualmorphologie ab.",
+          "en": "Haemosiderin/ferritin may persist as a susceptibility rim.\nSWI/T2* is particularly sensitive to these residues and small blood products; whether a larger old haemorrhage remains visible on CT depends on its residual morphology.",
+          "fa": "هموسیدرین/فریتین ممکن است به‌شکل حاشیهٔ سوسپتیبیلیتی باقی بمانند.\nSWI/T2* برای این بقایا و محصولات خونی کوچک حساس است؛ دیده‌شدن خونریزی قدیمی بزرگ‌تر در CT به مورفولوژی باقی‌مانده بستگی دارد."
         }
       }
     ],
@@ -581,9 +581,9 @@ export const ICB_LESSON = {
           "fa": "فوق‌حاد / حاد → SWI / T2*"
         },
         "text": {
-          "de": "GRE/SWI erfasst Suszeptibilitätseffekte und ergänzt die Gesamtbeurteilung. CT ist häufig schneller verfügbar; eine geeignete, ohne Verzögerung verfügbare MRT kann akute Blutung ebenfalls erfassen. Sichtbarkeit hängt von Sequenz und Blutverteilung ab.",
-          "en": "GRE/SWI depicts susceptibility effects and complements overall assessment. CT is often more promptly available; suitable MRI available without delay can also detect acute haemorrhage. Visibility depends on sequence and blood distribution.",
-          "fa": "GRE/SWI اثرات سوسپتیبیلیتی را نشان می‌دهد و مکمل ارزیابی کلی است. CT اغلب سریع‌تر در دسترس است؛ MRI مناسب و بدون تأخیر نیز می‌تواند خونریزی حاد را آشکار کند. دیده‌شدن به سکانس و توزیع خون وابسته است."
+          "de": "GRE/SWI erfasst Suszeptibilitätseffekte und ergänzt die Gesamtbeurteilung.\nCT ist häufig schneller verfügbar; eine geeignete, ohne Verzögerung verfügbare MRT kann akute Blutung ebenfalls erfassen. Sichtbarkeit hängt von Sequenz und Blutverteilung ab.",
+          "en": "GRE/SWI depicts susceptibility effects and complements overall assessment.\nCT is often more promptly available; suitable MRI available without delay can also detect acute haemorrhage. Visibility depends on sequence and blood distribution.",
+          "fa": "GRE/SWI اثرات سوسپتیبیلیتی را نشان می‌دهد و مکمل ارزیابی کلی است.\nCT اغلب سریع‌تر در دسترس است؛ MRI مناسب و بدون تأخیر نیز می‌تواند خونریزی حاد را آشکار کند. دیده‌شدن به سکانس و توزیع خون وابسته است."
         }
       },
       {
@@ -617,9 +617,9 @@ export const ICB_LESSON = {
           "fa": "مزمن → افزودن SWI / T2*"
         },
         "text": {
-          "de": "SWI/T2* ist besonders sensitiv für kleine Residuen und Suszeptibilitätsränder. Die CT kann je nach verbliebener Morphologie weiterhin Veränderungen zeigen.",
-          "en": "SWI/T2* is particularly sensitive to small residues and susceptibility rims. CT may still show changes depending on residual morphology.",
-          "fa": "SWI/T2* برای بقایای کوچک و حاشیه‌های سوسپتیبیلیتی حساس است. CT نیز بسته به مورفولوژی باقی‌مانده ممکن است تغییرات را نشان دهد."
+          "de": "SWI/T2* ist besonders sensitiv für kleine Residuen und Suszeptibilitätsränder.\nDie CT kann je nach verbliebener Morphologie weiterhin Veränderungen zeigen.",
+          "en": "SWI/T2* is particularly sensitive to small residues and susceptibility rims.\nCT may still show changes depending on residual morphology.",
+          "fa": "SWI/T2* برای بقایای کوچک و حاشیه‌های سوسپتیبیلیتی حساس است.\nCT نیز بسته به مورفولوژی باقی‌مانده ممکن است تغییرات را نشان دهد."
         }
       }
     ],
@@ -631,9 +631,9 @@ export const ICB_LESSON = {
           "fa": "الگوی روشن-روشن (Bright-Bright) → متاستاز ملانوم؟"
         },
         "text": {
-          "de": "T1/T2-Hyperintensität ist unspezifisch und kann auch bei Melanin oder Fett vorkommen. SWI/T2*, fettunterdrückte Sequenzen, Morphologie, Verlauf und Klinik gemeinsam beurteilen; kein Einzelzeichen ist beweisend.",
-          "en": "T1/T2 hyperintensity is nonspecific and may also occur with melanin or fat. Assess SWI/T2*, fat-suppressed sequences, morphology, interval change and clinical context together; no single sign is definitive.",
-          "fa": "پرسیگنال‌شدن T1/T2 اختصاصی نیست و ممکن است در ملانین یا چربی نیز دیده شود. SWI/T2*، توالی‌های سرکوب چربی، مورفولوژی، تغییرات پیگیری و زمینهٔ بالینی را با هم ارزیابی کنید؛ هیچ علامت منفردی قطعی نیست."
+          "de": "T1/T2-Hyperintensität ist unspezifisch und kann auch bei Melanin oder Fett vorkommen.\nSWI/T2*, fettunterdrückte Sequenzen, Morphologie, Verlauf und Klinik gemeinsam beurteilen; kein Einzelzeichen ist beweisend.",
+          "en": "T1/T2 hyperintensity is nonspecific and may also occur with melanin or fat.\nAssess SWI/T2*, fat-suppressed sequences, morphology, interval change and clinical context together; no single sign is definitive.",
+          "fa": "پرسیگنال‌شدن T1/T2 اختصاصی نیست و ممکن است در ملانین یا چربی نیز دیده شود.\nSWI/T2*، توالی‌های سرکوب چربی، مورفولوژی، تغییرات پیگیری و زمینهٔ بالینی را با هم ارزیابی کنید؛ هیچ علامت منفردی قطعی نیست."
         }
       },
       {
@@ -643,9 +643,9 @@ export const ICB_LESSON = {
           "fa": "افزایش سیگنال حلقوی پس از کنتراست ← آبسه؟ تومور؟"
         },
         "text": {
-          "de": "Zentrale DWI-Hyperintensität mit niedrigem ADC stützt einen Abszess, ist aber nicht pathognomonisch; Tumorausnahmen kommen vor. Randaufnahme und Ödem allein trennen die Ursachen nicht. Klinik, Morphologie und gegebenenfalls Verlauf gemeinsam beurteilen.",
-          "en": "Central DWI hyperintensity with low ADC supports abscess but is not pathognomonic; tumour exceptions occur. Rim enhancement and oedema alone do not distinguish causes. Integrate clinical context, morphology and, where appropriate, follow-up.",
-          "fa": "روشن‌بودن مرکزی در DWI همراه ADC پایین از آبسه حمایت می‌کند، اما اختصاصی قطعی نیست؛ موارد استثنای توموری وجود دارند. جذب مادهٔ حاجب در حاشیه و ادم به‌تنهایی علت‌ها را جدا نمی‌کنند. زمینهٔ بالینی، مورفولوژی و در صورت لزوم پیگیری با هم ارزیابی شوند."
+          "de": "Zentrale DWI-Hyperintensität mit niedrigem ADC stützt einen Abszess, ist aber nicht pathognomonisch; Tumorausnahmen kommen vor. Randaufnahme und Ödem allein trennen die Ursachen nicht.\nKlinik, Morphologie und gegebenenfalls Verlauf gemeinsam beurteilen.",
+          "en": "Central DWI hyperintensity with low ADC supports abscess but is not pathognomonic; tumour exceptions occur. Rim enhancement and oedema alone do not distinguish causes.\nIntegrate clinical context, morphology and, where appropriate, follow-up.",
+          "fa": "روشن‌بودن مرکزی در DWI همراه ADC پایین از آبسه حمایت می‌کند، اما اختصاصی قطعی نیست؛ موارد استثنای توموری وجود دارند. جذب مادهٔ حاجب در حاشیه و ادم به‌تنهایی علت‌ها را جدا نمی‌کنند.\nزمینهٔ بالینی، مورفولوژی و در صورت لزوم پیگیری با هم ارزیابی شوند."
         }
       }
     ],

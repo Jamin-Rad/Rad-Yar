@@ -14,9 +14,9 @@ export const MSK_OSTEOCHONDROM_LESSON = {
       id: 'pattern', icon: 'clinical',
       title: L('Welches Grundmuster passt?', 'What is the defining pattern?', 'الگوی اصلی چیست؟'),
       lead: L(
-        'Ein Osteochondrom ist ein knorpelüberzogener knöcherner Auswuchs, meist an einer Metaphyse während des Wachstums. Entscheidend ist die Kontinuität von Kortikalis und Markraum mit dem Ursprungsknochen.',
-        'An osteochondroma is a cartilage-capped bony projection, usually metaphyseal and arising during growth. The defining imaging feature is continuity of both cortex and medullary canal with the parent bone.',
-        'استئوکندروم زائده‌ای استخوانی با پوشش غضروفی است که معمولاً در متافیز و هنگام رشد ایجاد می‌شود. ویژگی تعیین‌کنندهٔ تصویربرداری، پیوستگی هم کورتکس و هم کانال مدولاری ضایعه با استخوان مادر است.'
+        'Ein Osteochondrom ist ein knorpelüberzogener knöcherner Auswuchs, meist an einer Metaphyse während des Wachstums.\nEntscheidend ist die Kontinuität von Kortikalis und Markraum mit dem Ursprungsknochen.',
+        'An osteochondroma is a cartilage-capped bony projection, usually metaphyseal and arising during growth.\nThe defining imaging feature is continuity of both cortex and medullary canal with the parent bone.',
+        'استئوکندروم زائده‌ای استخوانی با پوشش غضروفی است که معمولاً در متافیز و هنگام رشد ایجاد می‌شود.\nویژگی تعیین‌کنندهٔ تصویربرداری، پیوستگی هم کورتکس و هم کانال مدولاری ضایعه با استخوان مادر است.'
       ),
       rows: [
         [L('Lokalisation', 'Location', 'محل'), L('Bevorzugt Metaphysen langer Röhrenknochen, besonders distal am Femur und proximal an Tibia und Humerus; der Auswuchs weist typischerweise von der Wachstumsfuge weg.', 'Favours metaphyses of long bones, especially the distal femur and proximal tibia or humerus; the projection typically points away from the growth plate.', 'بیشتر در متافیز استخوان‌های بلند، به‌ویژه انتهای دیستال فمور و متافیز پروگزیمال تیبیا یا هومروس دیده می‌شود؛ زائده معمولاً از صفحهٔ رشد دور می‌شود.')],

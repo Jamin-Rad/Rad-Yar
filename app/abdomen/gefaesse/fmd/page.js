@@ -8,7 +8,7 @@ import { FMD_QUESTIONS, FMD_LEARNING_GOALS } from '@/data/fmdAssessments'
 const C = {
   de: {
     title: 'Fibromuskuläre Dysplasie', subtitle: 'Renale FMD: Gefäßmorphologie, typische Verteilung und Grenzen der Bildgebung.',
-    intro: 'Die fibromuskuläre Dysplasie (FMD) ist eine nicht-atherosklerotische, nicht-entzündliche Erkrankung mittelgroßer Arterien. Für die Bildinterpretation ist wichtig: Eine typische Gefäßform kann FMD nahelegen, aber Morphologie allein zeigt nicht zuverlässig, wie hämodynamisch relevant eine Stenose ist.',
+    intro: 'Die fibromuskuläre Dysplasie (FMD) ist eine nicht-atherosklerotische, nicht-entzündliche Erkrankung mittelgroßer Arterien.\nFür die Bildinterpretation ist wichtig: Eine typische Gefäßform kann FMD nahelegen, aber Morphologie allein zeigt nicht zuverlässig, wie hämodynamisch relevant eine Stenose ist.',
     definition: 'Die Gefäßwand zeigt eine abnorme Zellproliferation und veränderte Architektur. FMD kann fokale oder multifokale Läsionen verursachen; Aneurysmen, Dissektionen und Tortuosität können begleitend vorkommen.',
     patternTitle: 'Morphologie: fokal oder multifokal', pattern: [
       ['Multifokal', 'Abwechselnde Stenosen und Dilatationen erzeugen das „string-of-beads“- beziehungsweise Perlschnurmuster. Es liegt häufig im mittleren oder distalen Abschnitt der Nierenarterie.'],
@@ -37,7 +37,7 @@ const C = {
   },
   en: {
     title: 'Fibromuscular dysplasia', subtitle: 'Renal FMD: vascular morphology, typical distribution, and limits of imaging.',
-    intro: 'Fibromuscular dysplasia (FMD) is a non-atherosclerotic, non-inflammatory disease of medium-sized arteries. A characteristic vascular shape may suggest FMD, but morphology alone does not reliably show how haemodynamically significant a stenosis is.',
+    intro: 'Fibromuscular dysplasia (FMD) is a non-atherosclerotic, non-inflammatory disease of medium-sized arteries.\nA characteristic vascular shape may suggest FMD, but morphology alone does not reliably show how haemodynamically significant a stenosis is.',
     definition: 'The arterial wall has abnormal cellular proliferation and distorted architecture. FMD may cause focal or multifocal lesions; aneurysms, dissections, and tortuosity may coexist.',
     patternTitle: 'Morphology: focal or multifocal', pattern: [
       ['Multifocal', 'Alternating stenoses and dilatations create the “string-of-beads” pattern. It commonly involves the middle or distal renal artery.'],
@@ -66,7 +66,7 @@ const C = {
   },
   fa: {
     title: 'دیسپلازی فیبروماسکولار', subtitle: 'FMD کلیوی: مورفولوژی عروقی، محل‌های شایع و محدودیت‌های تصویربرداری.',
-    intro: 'دیسپلازی فیبروماسکولار (FMD) بیماری غیرآترواسکلروتیک و غیرالتهابی عروق متوسط است. شکل شاخص عروق می‌تواند FMD را مطرح کند، اما مورفولوژی به‌تنهایی نشان نمی‌دهد تنگی از نظر همودینامیک چقدر اهمیت دارد.',
+    intro: 'دیسپلازی فیبروماسکولار (FMD) بیماری غیرآترواسکلروتیک و غیرالتهابی عروق متوسط است.\nشکل شاخص عروق می‌تواند FMD را مطرح کند، اما مورفولوژی به‌تنهایی نشان نمی‌دهد تنگی از نظر همودینامیک چقدر اهمیت دارد.',
     definition: 'در دیواره شریان، تکثیر غیرطبیعی سلولی و معماری مختل‌شده دیده می‌شود. FMD می‌تواند ضایعات کانونی یا چندکانونی ایجاد کند؛ آنوریسم، دیسکشن و پیچ‌خوردگی عروق نیز ممکن است همراه باشند.',
     patternTitle: 'مورفولوژی: کانونی یا چندکانونی', pattern: [
       ['چندکانونی', 'تنگی‌ها و اتساع‌های متناوب نمای «رشته مروارید» ایجاد می‌کنند. این الگو اغلب بخش میانی یا دیستال شریان کلیوی را درگیر می‌کند.'],

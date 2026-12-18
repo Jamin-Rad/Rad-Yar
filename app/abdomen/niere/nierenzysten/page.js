@@ -9,11 +9,11 @@ const C = {
   de: {
     title: 'Zystische Nierenmassen', subtitle: 'Erst Enhancement und Morphologie prüfen, dann Bosniak v2019 zuordnen.',
     goals: ['Zystische Masse von solidem Tumor mit zystischer Nekrose unterscheiden.', 'Wand, Septen und Noduli systematisch beschreiben.', 'Die zentrale Unterscheidung zwischen Bosniak I/II, IIF, III und IV anwenden.'],
-    lead: 'Einfache Nierenzysten sind häufig und meist unkompliziert. Bei komplexer Morphologie entscheidet vor allem, ob Wand, Septen oder ein Nodulus tatsächlich kontrastmittelaufnehmendes Gewebe enthalten.',
+    lead: 'Einfache Nierenzysten sind häufig und meist unkompliziert.\nBei komplexer Morphologie entscheidet vor allem, ob Wand, Septen oder ein Nodulus tatsächlich kontrastmittelaufnehmendes Gewebe enthalten.',
     methodTitle: 'Vor der Klassifikation: die Masse richtig einordnen', method: [
       ['Geltungsbereich', 'Bosniak v2019 ist für zystische Nierenmassen vorgesehen, nachdem infektiöse, entzündliche oder vaskuläre Ursachen und ein solider Tumor mit Nekrose ausgeschlossen wurden. Als zystisch gilt hier eine Masse mit weniger als etwa 25 % kontrastmittelaufnehmendem Gewebe.'],
-      ['Untersuchung', 'CT und MRT können verwendet werden. Für die Kategorie sind Morphologie und Enhancement entscheidend; eine arterielle und portalvenöse Phase allein ist keine vollständige Protokollvorgabe. Bei unklarer Enhancementfrage Untersuchungstechnik und Vergleichsaufnahmen mitbeurteilen.'],
-      ['Begriffe', 'Wand, Septen, Verkalkungen und protrudierende Komponenten beschreiben. „Enhancement“ nicht mit bloßer Dichte oder Signalintensität verwechseln. Für die Klassifikation die verwendete Version nennen.'],
+      ['Untersuchung', 'CT und MRT können verwendet werden.\nFür die Kategorie sind Morphologie und Enhancement entscheidend; eine arterielle und portalvenöse Phase allein ist keine vollständige Protokollvorgabe.\nBei unklarer Enhancementfrage Untersuchungstechnik und Vergleichsaufnahmen mitbeurteilen.'],
+      ['Begriffe', 'Wand, Septen, Verkalkungen und protrudierende Komponenten beschreiben. „Enhancement“ nicht mit bloßer Dichte oder Signalintensität verwechseln.\nFür die Klassifikation die verwendete Version nennen.'],
     ],
     classTitle: 'Bosniak v2019: welches Merkmal verschiebt die Kategorie?',
     classes: [
@@ -34,11 +34,11 @@ const C = {
   en: {
     title: 'Cystic renal masses', subtitle: 'Assess enhancement and morphology first, then assign Bosniak v2019.',
     goals: ['Distinguish a cystic mass from a solid tumour with cystic necrosis.', 'Describe the wall, septa and nodules systematically.', 'Apply the key distinction between Bosniak I/II, IIF, III and IV.'],
-    lead: 'Simple renal cysts are common and usually uncomplicated. In a complex mass, the key question is whether the wall, septa or a nodule contain genuinely enhancing tissue.',
+    lead: 'Simple renal cysts are common and usually uncomplicated.\nIn a complex mass, the key question is whether the wall, septa or a nodule contain genuinely enhancing tissue.',
     methodTitle: 'Before classification: define the mass', method: [
       ['Scope', 'Bosniak v2019 is intended for cystic renal masses after excluding infectious, inflammatory or vascular causes and a solid tumour with necrosis. In this system, a cystic mass contains less than approximately 25% enhancing tissue.'],
-      ['Examination', 'CT and MRI can be used. Morphology and enhancement determine the category; arterial and portal venous phases alone are not a complete protocol specification. If enhancement is uncertain, assess technique and comparison studies.'],
-      ['Terms', 'Describe the wall, septa, calcification and protruding components. Do not confuse enhancement with attenuation or signal intensity alone. State the classification version used.'],
+      ['Examination', 'CT and MRI can be used.\nMorphology and enhancement determine the category; arterial and portal venous phases alone are not a complete protocol specification.\nIf enhancement is uncertain, assess technique and comparison studies.'],
+      ['Terms', 'Describe the wall, septa, calcification and protruding components. Do not confuse enhancement with attenuation or signal intensity alone.\nState the classification version used.'],
     ],
     classTitle: 'Bosniak v2019: which feature changes the category?',
     classes: [
@@ -59,11 +59,11 @@ const C = {
   fa: {
     title: 'توده‌های کیستیک کلیه', subtitle: 'ابتدا تقویت و مورفولوژی را ارزیابی کنید، سپس بر پایه Bosniak v2019 طبقه‌بندی کنید.',
     goals: ['توده کیستیک را از تومور جامدی که نکروز کیستیک دارد جدا کنید.', 'دیواره، سپتا و ندول را به‌طور منظم توصیف کنید.', 'تفاوت کلیدی میان Bosniak I/II، IIF، III و IV را به‌کار ببرید.'],
-    lead: 'کیست‌های ساده کلیه شایع‌اند و اغلب بدون عارضه هستند. در توده پیچیده، پرسش اصلی این است که آیا دیواره، سپتا یا ندول واقعاً بافت تقویت‌شونده دارد.',
+    lead: 'کیست‌های ساده کلیه شایع‌اند و اغلب بدون عارضه هستند.\nدر توده پیچیده، پرسش اصلی این است که آیا دیواره، سپتا یا ندول واقعاً بافت تقویت‌شونده دارد.',
     methodTitle: 'پیش از طبقه‌بندی: ماهیت توده را مشخص کنید', method: [
       ['دامنه', 'Bosniak v2019 برای توده‌های کیستیک کلیه به‌کار می‌رود، پس از کنارگذاشتن علت عفونی، التهابی یا عروقی و نیز تومور جامدِ دارای نکروز. در این سامانه، کمتر از حدود ۲۵٪ توده از بافت تقویت‌شونده تشکیل شده است.'],
-      ['بررسی تصویری', 'CT و MRI قابل استفاده‌اند. مورفولوژی و تقویت، طبقه را تعیین می‌کنند؛ فاز شریانی و پورتوونوز به‌تنهایی دستورالعمل کامل پروتکل نیستند. اگر تقویت نامشخص است، کیفیت فنی و تصاویر قبلی را هم بسنجید.'],
-      ['واژگان', 'دیواره، سپتا، کلسیفیکاسیون و اجزای برجسته‌شده را توصیف کنید. تقویت را با دانسیته یا شدت سیگنال به‌تنهایی یکی ندانید. نسخه طبقه‌بندی را ذکر کنید.'],
+      ['بررسی تصویری', 'CT و MRI قابل استفاده‌اند.\nمورفولوژی و تقویت، طبقه را تعیین می‌کنند؛ فاز شریانی و پورتوونوز به‌تنهایی دستورالعمل کامل پروتکل نیستند.\nاگر تقویت نامشخص است، کیفیت فنی و تصاویر قبلی را هم بسنجید.'],
+      ['واژگان', 'دیواره، سپتا، کلسیفیکاسیون و اجزای برجسته‌شده را توصیف کنید. تقویت را با دانسیته یا شدت سیگنال به‌تنهایی یکی ندانید.\nنسخه طبقه‌بندی را ذکر کنید.'],
     ],
     classTitle: 'Bosniak v2019: کدام ویژگی طبقه را تغییر می‌دهد؟',
     classes: [

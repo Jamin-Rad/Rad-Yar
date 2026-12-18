@@ -62,9 +62,9 @@ export const RADIUSKOPF_LESSON = {
         icon: '🔗',
         title: L('Funktion des Radiusköpfchens', 'Function of the radial head', 'عملکرد سر رادیوس'),
         text: L(
-          'Lateraler Stabilisator gegen Valgusstress. Wichtiger Antagonist des medialen Kollateralbandes. Achsenstabilisierung des Unterarms (zusammen mit dem distalen Radioulnargelenk und der Membrana interossea).',
-          'Lateral stabiliser against valgus stress. Important antagonist to the medial collateral ligament. Axial stabilisation of the forearm (together with the distal radioulnar joint and interosseous membrane).',
-          'تثبیت‌کننده جانبی در برابر استرس والگوس. آنتاگونیست مهم رباط جانبی مدیال. پایداری محوری ساعد (همراه با مفصل رادیواولنار دیستال و غشای بین استخوانی).'
+          'Lateraler Stabilisator gegen Valgusstress.\nWichtiger Antagonist des medialen Kollateralbandes. Achsenstabilisierung des Unterarms (zusammen mit dem distalen Radioulnargelenk und der Membrana interossea).',
+          'Lateral stabiliser against valgus stress.\nImportant antagonist to the medial collateral ligament. Axial stabilisation of the forearm (together with the distal radioulnar joint and interosseous membrane).',
+          'تثبیت‌کننده جانبی در برابر استرس والگوس.\nآنتاگونیست مهم رباط جانبی مدیال. پایداری محوری ساعد (همراه با مفصل رادیواولنار دیستال و غشای بین استخوانی).'
         ),
       },
       {
@@ -122,9 +122,9 @@ export const RADIUSKOPF_LESSON = {
     fettkissen: {
       title: L('Fettkissenzeichen (Fat Pad Sign)', 'Fat Pad Sign', 'نشانه بالشتک چربی'),
       text: L(
-        'Im Normalfall ist nur das anteriore Fettkissen als schmale radioluzente Linie sichtbar. Bei Gelenkerguss / Hämarthros werden beide Fettkissen nach außen verdrängt:',
-        'Normally, only the anterior fat pad is visible as a thin radiolucent line. With joint effusion / haemarthrosis, both fat pads are displaced outward:',
-        'در حالت طبیعی، فقط بالشتک چربی قدامی به صورت یک خط رادیولوسنت باریک قابل مشاهده است. با افیوژن مفصلی / همارتروس، هر دو بالشتک چربی به سمت بیرون رانده می‌شوند:'
+        'Im Normalfall ist nur das anteriore Fettkissen als schmale radioluzente Linie sichtbar.\nBei Gelenkerguss / Hämarthros werden beide Fettkissen nach außen verdrängt:',
+        'Normally, only the anterior fat pad is visible as a thin radiolucent line.\nWith joint effusion / haemarthrosis, both fat pads are displaced outward:',
+        'در حالت طبیعی، فقط بالشتک چربی قدامی به صورت یک خط رادیولوسنت باریک قابل مشاهده است.\nبا افیوژن مفصلی / همارتروس، هر دو بالشتک چربی به سمت بیرون رانده می‌شوند:'
       ),
       items: [
         {
@@ -202,9 +202,9 @@ export const RADIUSKOPF_LESSON = {
       ],
     ],
     key: L(
-      "PDF-Kurzfassung: Typ I < 2 mm Gelenkstufe; Typ II > 2 mm ODER > 30 % Gelenkfläche; Typ III mehrfragmentär. Exakt 2 mm ohne > 30 % Beteiligung bleibt dort unzugeordnet. Diese quellenbezogenen Zahlengrenzen sind nicht universell: Teil- und Ganzkopfbeteiligung unterscheiden, die verwendete Modifikation nennen und Begleitluxation dokumentieren. Auch Typ II kann mehrfragmentär sein; Morphologie allein legt keine Therapie fest.",
-      "PDF summary: type I articular step < 2 mm; type II > 2 mm OR > 30% articular involvement; type III multifragmentary. Exactly 2 mm without > 30% involvement is unassigned there. These source-specific numerical boundaries are not universal: distinguish partial-head from whole-head involvement, name the modification used and document associated dislocation. Type II may also be multifragmentary; morphology alone does not prescribe treatment.",
-      "خلاصهٔ PDF: پلهٔ مفصلی نوع I کمتر از ۲ میلی‌متر؛ نوع II بیش از ۲ میلی‌متر یا درگیری بیش از ۳۰٪ سطح مفصلی؛ نوع III چندقطعه‌ای. پلهٔ دقیقاً ۲ میلی‌متر بدون درگیری بیش از ۳۰٪ در آن تعیین‌تکلیف نشده است. این آستانه‌های عددیِ منبع، همگانی نیستند: درگیری بخشی از سر را از تمام سر جدا کنید، نسخهٔ اصلاح‌شده را نام ببرید و دررفتگی همراه را ثبت کنید. نوع II نیز می‌تواند چندقطعه‌ای باشد؛ مورفولوژی به‌تنهایی درمان را تجویز نمی‌کند."
+      "PDF-Kurzfassung: Typ I < 2 mm Gelenkstufe; Typ II > 2 mm ODER > 30 % Gelenkfläche; Typ III mehrfragmentär.\nExakt 2 mm ohne > 30 % Beteiligung bleibt dort unzugeordnet. Diese quellenbezogenen Zahlengrenzen sind nicht universell: Teil- und Ganzkopfbeteiligung unterscheiden, die verwendete Modifikation nennen und Begleitluxation dokumentieren.\nAuch Typ II kann mehrfragmentär sein; Morphologie allein legt keine Therapie fest.",
+      "PDF summary: type I articular step < 2 mm; type II > 2 mm OR > 30% articular involvement; type III multifragmentary.\nExactly 2 mm without > 30% involvement is unassigned there. These source-specific numerical boundaries are not universal: distinguish partial-head from whole-head involvement, name the modification used and document associated dislocation.\nType II may also be multifragmentary; morphology alone does not prescribe treatment.",
+      "خلاصهٔ PDF: پلهٔ مفصلی نوع I کمتر از ۲ میلی‌متر؛ نوع II بیش از ۲ میلی‌متر یا درگیری بیش از ۳۰٪ سطح مفصلی؛ نوع III چندقطعه‌ای.\nپلهٔ دقیقاً ۲ میلی‌متر بدون درگیری بیش از ۳۰٪ در آن تعیین‌تکلیف نشده است. این آستانه‌های عددیِ منبع، همگانی نیستند: درگیری بخشی از سر را از تمام سر جدا کنید، نسخهٔ اصلاح‌شده را نام ببرید و دررفتگی همراه را ثبت کنید.\nنوع II نیز می‌تواند چندقطعه‌ای باشد؛ مورفولوژی به‌تنهایی درمان را تجویز نمی‌کند."
     ),
   },
 
@@ -254,9 +254,9 @@ export const RADIUSKOPF_LESSON = {
       },
     ],
     cave: L(
-      "Unnötig lange Ruhigstellung begünstigt eine Bewegungseinschränkung. Bei einfachen stabilen Verletzungen früh schmerzadaptiert üben; eine angeleitete Eigenübung kann genügen. Formale Physiotherapie ist nicht für jede isolierte gering verschobene Fraktur obligatorisch.",
-      "Unnecessarily prolonged immobilisation favours loss of motion. With simple stable injuries, start early pain-adapted exercises; instructed home exercise may suffice. Formal physiotherapy is not mandatory for every isolated minimally displaced fracture.",
-      "بی‌حرکتی غیرضروری و طولانی محدودیت حرکت را تشدید می‌کند. در آسیب ساده و پایدار، تمرین زودهنگام متناسب با درد آغاز شود؛ تمرین خانگی با آموزش مناسب ممکن است کافی باشد. فیزیوتراپی رسمی برای همهٔ شکستگی‌های منفرد با جابه‌جایی کم الزامی نیست."
+      "Unnötig lange Ruhigstellung begünstigt eine Bewegungseinschränkung.\nBei einfachen stabilen Verletzungen früh schmerzadaptiert üben; eine angeleitete Eigenübung kann genügen. Formale Physiotherapie ist nicht für jede isolierte gering verschobene Fraktur obligatorisch.",
+      "Unnecessarily prolonged immobilisation favours loss of motion.\nWith simple stable injuries, start early pain-adapted exercises; instructed home exercise may suffice. Formal physiotherapy is not mandatory for every isolated minimally displaced fracture.",
+      "بی‌حرکتی غیرضروری و طولانی محدودیت حرکت را تشدید می‌کند.\nدر آسیب ساده و پایدار، تمرین زودهنگام متناسب با درد آغاز شود؛ تمرین خانگی با آموزش مناسب ممکن است کافی باشد. فیزیوتراپی رسمی برای همهٔ شکستگی‌های منفرد با جابه‌جایی کم الزامی نیست."
     ),
   },
 
@@ -281,18 +281,18 @@ export const RADIUSKOPF_LESSON = {
         icon: '😱',
         title: L('Terrible Triad', 'Terrible Triad', 'سه‌گانه وحشتناک'),
         text: L(
-          "Ellenbogenluxation mit Radiusköpfchen- und Coronoidfraktur. Häufig instabil: nach Reposition Gelenkkongruenz, Bewegungsblock und Stabilität prüfen und die Frakturen meist im CT charakterisieren. Die orthopädische Therapie wird individuell geplant; sorgfältig ausgewählte stabile Verletzungen können unter engmaschiger Kontrolle nichtoperativ behandelt werden. Nicht jede Komponente erfordert automatisch eine Operation.",
-          "Elbow dislocation with radial-head and coronoid fractures. Often unstable: after reduction assess joint congruity, mechanical block and stability, and usually characterise the fractures with CT. Orthopaedic treatment is individualised; carefully selected stable injuries may be managed nonoperatively with close follow-up. Not every component automatically requires surgery.",
-          "دررفتگی آرنج همراه شکستگی سر رادیوس و کرونوئید. اغلب ناپایدار است؛ پس از جااندازی، تطابق مفصل، مانع مکانیکی حرکت و پایداری بررسی و شکستگی‌ها معمولاً با CT توصیف شوند. درمان ارتوپدی فردی‌سازی می‌شود؛ آسیب‌های پایدارِ با انتخاب دقیق ممکن است با پایش نزدیک غیرجراحی درمان شوند. هر مؤلفه به‌طور خودکار نیازمند جراحی نیست."
+          "Ellenbogenluxation mit Radiusköpfchen- und Coronoidfraktur.\nHäufig instabil: nach Reposition Gelenkkongruenz, Bewegungsblock und Stabilität prüfen und die Frakturen meist im CT charakterisieren.\nDie orthopädische Therapie wird individuell geplant; sorgfältig ausgewählte stabile Verletzungen können unter engmaschiger Kontrolle nichtoperativ behandelt werden. Nicht jede Komponente erfordert automatisch eine Operation.",
+          "Elbow dislocation with radial-head and coronoid fractures.\nOften unstable: after reduction assess joint congruity, mechanical block and stability, and usually characterise the fractures with CT.\nOrthopaedic treatment is individualised; carefully selected stable injuries may be managed nonoperatively with close follow-up. Not every component automatically requires surgery.",
+          "دررفتگی آرنج همراه شکستگی سر رادیوس و کرونوئید.\nاغلب ناپایدار است؛ پس از جااندازی، تطابق مفصل، مانع مکانیکی حرکت و پایداری بررسی و شکستگی‌ها معمولاً با CT توصیف شوند.\nدرمان ارتوپدی فردی‌سازی می‌شود؛ آسیب‌های پایدارِ با انتخاب دقیق ممکن است با پایش نزدیک غیرجراحی درمان شوند. هر مؤلفه به‌طور خودکار نیازمند جراحی نیست."
         ),
       },
       {
         icon: '🦴',
         title: L('Monteggia-Variante (Kinder)', 'Monteggia variant (children)', 'واریانت مونتگیا (کودکان)'),
         text: L(
-          'Bei Kindern: Ulnafraktur + Radiusköpfchenluxation (klassische Monteggia-Fraktur). Radiocapitellar Line prüfen! Übersehene Luxation → Deformität. Bei Kindern häufiger als beim Erwachsenen.',
-          'In children: ulna fracture + radial head dislocation (classic Monteggia fracture). Always check radiocapitellar line! Missed dislocation → deformity. More common in children than adults.',
-          'در کودکان: شکستگی اولنا + لوکساسیون سر رادیوس (شکستگی مونتگیای کلاسیک). همیشه خط رادیوکاپیتلار را بررسی کنید! لوکساسیون از دست رفته → تغییر شکل. در کودکان شایع‌تر از بزرگسالان.'
+          'Bei Kindern: Ulnafraktur + Radiusköpfchenluxation (klassische Monteggia-Fraktur).\nRadiocapitellar Line prüfen!\nÜbersehene Luxation → Deformität. Bei Kindern häufiger als beim Erwachsenen.',
+          'In children: ulna fracture + radial head dislocation (classic Monteggia fracture).\nAlways check radiocapitellar line!\nMissed dislocation → deformity. More common in children than adults.',
+          'در کودکان: شکستگی اولنا + لوکساسیون سر رادیوس (شکستگی مونتگیای کلاسیک).\nهمیشه خط رادیوکاپیتلار را بررسی کنید!\nلوکساسیون از دست رفته → تغییر شکل. در کودکان شایع‌تر از بزرگسالان.'
         ),
       },
       {

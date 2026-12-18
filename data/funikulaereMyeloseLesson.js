@@ -14,9 +14,9 @@ export const FUNIKULAERE_MYELOSE_LESSON = {
       id: 'clinical', icon: 'clinical',
       title: L('Welches klinische Muster passt?', 'Which clinical pattern fits?', 'کدام الگوی بالینی سازگار است؟'),
       lead: L(
-        'Bei Vitamin-B12-Mangel kann eine symmetrische Schädigung der Hinterstränge und der lateralen Bahnen entstehen. Das klinische Muster verbindet sensible Ataxie mit Pyramidenbahnzeichen.',
-        'Vitamin B12 deficiency can cause symmetric involvement of the posterior columns and lateral tracts. The clinical pattern combines sensory ataxia with pyramidal signs.',
-        'کمبود ویتامین B12 می‌تواند ستون‌های خلفی و راه‌های جانبی نخاع را به‌طور متقارن درگیر کند. الگوی بالینی، آتاکسی حسی را با نشانه‌های راه هرمی ترکیب می‌کند.'
+        'Bei Vitamin-B12-Mangel kann eine symmetrische Schädigung der Hinterstränge und der lateralen Bahnen entstehen.\nDas klinische Muster verbindet sensible Ataxie mit Pyramidenbahnzeichen.',
+        'Vitamin B12 deficiency can cause symmetric involvement of the posterior columns and lateral tracts.\nThe clinical pattern combines sensory ataxia with pyramidal signs.',
+        'کمبود ویتامین B12 می‌تواند ستون‌های خلفی و راه‌های جانبی نخاع را به‌طور متقارن درگیر کند.\nالگوی بالینی، آتاکسی حسی را با نشانه‌های راه هرمی ترکیب می‌کند.'
       ),
       rows: [
         [L('Hinterstränge', 'Posterior columns', 'ستون‌های خلفی'), L('Parästhesien sowie vermindertes Vibrations- und Lageempfinden; daraus kann eine sensible Ataxie entstehen.', 'Paraesthesia and impaired vibration and position sense; sensory ataxia may follow.', 'پارستزی و کاهش حس ارتعاش و وضعیت؛ در پی آن ممکن است آتاکسی حسی ایجاد شود.')],

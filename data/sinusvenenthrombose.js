@@ -24,7 +24,7 @@ export const SVT_LESSON = {
   ],
   grundlagen: {
     title: L('Definition & häufige Lokalisationen', 'Definition & common locations', 'تعریف و محل‌های شایع'),
-    lead: L('Die zerebrale Venenthrombose betrifft durale Sinus sowie kortikale oder tiefe Hirnvenen. Ein Abflussstau kann nichtterritoriale Läsionen und erhöhten Hirndruck verursachen.', 'Cerebral venous thrombosis affects dural sinuses as well as cortical or deep cerebral veins. Outflow obstruction can cause non-territorial lesions and raised intracranial pressure.', 'ترومبوز وریدی مغز سینوس‌های دورال و نیز وریدهای کورتیکال یا عمقی را درگیر می‌کند. اختلال خروج وریدی می‌تواند ضایعات غیرقلمروی و افزایش فشار داخل جمجمه ایجاد کند.'),
+    lead: L('Die zerebrale Venenthrombose betrifft durale Sinus sowie kortikale oder tiefe Hirnvenen.\nEin Abflussstau kann nichtterritoriale Läsionen und erhöhten Hirndruck verursachen.', 'Cerebral venous thrombosis affects dural sinuses as well as cortical or deep cerebral veins.\nOutflow obstruction can cause non-territorial lesions and raised intracranial pressure.', 'ترومبوز وریدی مغز سینوس‌های دورال و نیز وریدهای کورتیکال یا عمقی را درگیر می‌کند.\nاختلال خروج وریدی می‌تواند ضایعات غیرقلمروی و افزایش فشار داخل جمجمه ایجاد کند.'),
     headers: [L('Gefäßabschnitt', 'Venous segment', 'بخش وریدی'), L('Häufigkeit/Muster', 'Frequency/pattern', 'فراوانی/الگو'), L('Typische Folge', 'Typical consequence', 'پیامد تیپیک')],
     rows: [
       [L('Sinus transversus/sigmoideus', 'Transverse/sigmoid sinus', 'سینوس عرضی/سیگموئید'), L('Am häufigsten, oft kombiniert', 'Most common, often combined', 'شایع‌ترین، اغلب ترکیبی'), L('Temporale oder zerebelläre Stauungsveränderung', 'Temporal or cerebellar venous congestion', 'تغییرات احتقانی تمپورال یا مخچه')],

@@ -6,9 +6,9 @@ export const HCC_PLANNING = {
     "fa": "برای برنامه‌ریزی درمان چه لازم است؟"
   },
   "intro": {
-    "de": "Tumorlast, Gefäßinvasion, extrahepatische Ausbreitung, Leberfunktion und Allgemeinzustand gemeinsam im Tumorboard bewerten. Die Bildgebung liefert dafür die anatomische Grundlage.",
-    "en": "The tumour board integrates tumour burden, vascular invasion, extrahepatic spread, liver function and performance status. Imaging provides the anatomical basis.",
-    "fa": "تیم توموربورد بار تومور، تهاجم عروقی، انتشار خارج‌کبدی، عملکرد کبد و وضعیت عمومی را با هم ارزیابی می‌کند. تصویربرداری پایهٔ آناتومیک این تصمیم است."
+    "de": "Tumorlast, Gefäßinvasion, extrahepatische Ausbreitung, Leberfunktion und Allgemeinzustand gemeinsam im Tumorboard bewerten.\nDie Bildgebung liefert dafür die anatomische Grundlage.",
+    "en": "The tumour board integrates tumour burden, vascular invasion, extrahepatic spread, liver function and performance status.\nImaging provides the anatomical basis.",
+    "fa": "تیم توموربورد بار تومور، تهاجم عروقی، انتشار خارج‌کبدی، عملکرد کبد و وضعیت عمومی را با هم ارزیابی می‌کند.\nتصویربرداری پایهٔ آناتومیک این تصمیم است."
   },
   "rows": [
     [
@@ -54,9 +54,9 @@ export const HCC_PLANNING = {
         "fa": "SIRT / TARE"
       },
       {
-        "de": "Radioaktive Mikrosphären werden über die tumorversorgende Arterie appliziert. Bei ausgewählten HCC ist SIRT eine Option, auch ohne vorheriges TACE-Versagen; Gefäßplanung und Dosimetrie sind erforderlich.",
-        "en": "Radioactive microspheres are delivered through the tumour-feeding artery. SIRT is an option in selected HCC, including without prior TACE failure; vascular planning and dosimetry are required.",
-        "fa": "میکروسفرهای رادیواکتیو از طریق شریان تغذیه‌کنندهٔ تومور تزریق می‌شوند. SIRT در HCC منتخب، حتی بدون شکست قبلی TACE، یک گزینه است؛ برنامه‌ریزی عروقی و دوزیمتری لازم‌اند."
+        "de": "Radioaktive Mikrosphären werden über die tumorversorgende Arterie appliziert.\nBei ausgewählten HCC ist SIRT eine Option, auch ohne vorheriges TACE-Versagen; Gefäßplanung und Dosimetrie sind erforderlich.",
+        "en": "Radioactive microspheres are delivered through the tumour-feeding artery.\nSIRT is an option in selected HCC, including without prior TACE failure; vascular planning and dosimetry are required.",
+        "fa": "میکروسفرهای رادیواکتیو از طریق شریان تغذیه‌کنندهٔ تومور تزریق می‌شوند.\nSIRT در HCC منتخب، حتی بدون شکست قبلی TACE، یک گزینه است؛ برنامه‌ریزی عروقی و دوزیمتری لازم‌اند."
       }
     ]
   ],

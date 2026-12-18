@@ -53,9 +53,9 @@ export const AK_LUXATION_LESSON = {
         icon: '🔵',
         title: L('AC-Bänder (akromioklavikulär)', 'AC Ligaments (acromioclavicular)', 'رباط‌های AC (آکرومیوکلاویکولار)'),
         text: L(
-          'Oberes und unteres AC-Band stabilisieren das Gelenk gegen horizontale Kräfte (anteriore/posteriore Verschiebung). Wichtigste Stabilisatoren für die AP-Translationsstabilität.',
-          'Superior and inferior AC ligaments stabilise the joint against horizontal forces (anterior/posterior translation). Primary stabilisers for AP translational stability.',
-          'رباط‌های فوقانی و تحتانی AC مفصل را در برابر نیروهای افقی (جابجایی قدامی/خلفی) تثبیت می‌کنند. مهم‌ترین تثبیت‌کننده‌های پایداری AP.'
+          'Oberes und unteres AC-Band stabilisieren das Gelenk gegen horizontale Kräfte (anteriore/posteriore Verschiebung).\nWichtigste Stabilisatoren für die AP-Translationsstabilität.',
+          'Superior and inferior AC ligaments stabilise the joint against horizontal forces (anterior/posterior translation).\nPrimary stabilisers for AP translational stability.',
+          'رباط‌های فوقانی و تحتانی AC مفصل را در برابر نیروهای افقی (جابجایی قدامی/خلفی) تثبیت می‌کنند.\nمهم‌ترین تثبیت‌کننده‌های پایداری AP.'
         ),
       },
       {
@@ -70,7 +70,7 @@ export const AK_LUXATION_LESSON = {
       {
         icon: '💪',
         title: L('Muskuläre Stabilisatoren', 'Muscular Stabilisers', 'تثبیت‌کننده‌های عضلانی'),
-        text: L("Deltoideus und Trapezius sind mit der lateralen Klavikula und der deltotrapezialen Faszie verbunden. Bei ausgeprägten Verletzungen können diese faszialen Ansätze abgelöst sein; nicht mit einer vollständigen Ruptur des Muskelbauchs gleichsetzen.", "Deltoid and trapezius attach to the lateral clavicle and deltotrapezial fascia. Severe injuries may strip these fascial attachments; this is not synonymous with complete muscle-belly rupture.", "دلتوئید و تراپزیوس به بخش جانبی کلاویکول و فاسیای دلتوتراپزیوس متصل‌اند. در آسیب‌های شدید، این اتصالات فاسیایی ممکن است جدا شوند؛ این یافته معادل پارگی کامل شکم عضله نیست."),
+        text: L("Deltoideus und Trapezius sind mit der lateralen Klavikula und der deltotrapezialen Faszie verbunden.\nBei ausgeprägten Verletzungen können diese faszialen Ansätze abgelöst sein; nicht mit einer vollständigen Ruptur des Muskelbauchs gleichsetzen.", "Deltoid and trapezius attach to the lateral clavicle and deltotrapezial fascia.\nSevere injuries may strip these fascial attachments; this is not synonymous with complete muscle-belly rupture.", "دلتوئید و تراپزیوس به بخش جانبی کلاویکول و فاسیای دلتوتراپزیوس متصل‌اند.\nدر آسیب‌های شدید، این اتصالات فاسیایی ممکن است جدا شوند؛ این یافته معادل پارگی کامل شکم عضله نیست."),
       },
     ],
     key: L("CC-Bänder tragen wesentlich zur vertikalen, AC-Kapsel/Bänder besonders zur horizontalen Stabilität bei; ihre Beiträge hängen auch von Richtung und Ausmaß der Last ab. Rockwood berücksichtigt Bandverletzung sowie Richtung und Ausmaß der Verlagerung.", "CC ligaments substantially contribute to vertical stability and the AC capsule/ligaments particularly to horizontal stability; contributions also depend on load direction and magnitude. Rockwood incorporates ligament injury and displacement direction/extent.", "رباط‌های CC سهم مهمی در پایداری عمودی دارند و کپسول/رباط‌های AC به‌ویژه در پایداری افقی نقش دارند؛ سهم آن‌ها به جهت و مقدار بار نیز وابسته است. راک‌وود آسیب رباط و جهت و میزان جابجایی را در نظر می‌گیرد."),
@@ -146,9 +146,9 @@ export const AK_LUXATION_LESSON = {
     ccdNote: {
       title: L('CCD-Messung', 'CCD Measurement', 'اندازه‌گیری CCD'),
       text: L(
-      'Die PDF nennt 11–13 mm als Orientierungsbereich; publizierte radiologische Referenzen geben denselben Bereich an, weisen aber auf individuelle Varianz hin. Technik beachten und möglichst mit der Gegenseite vergleichen. Zur Zusatzklassifikation durch Belastungsaufnahmen ist die Evidenz widersprüchlich: Nordin et al. (online 2020, Ausgabe 2021; doi:10.1177/0284185120939270) fanden keinen signifikanten Klassifikationsgewinn; Ibrahim et al. (2015; doi:10.1016/j.injury.2015.06.028) berichteten einen Nutzen bilateraler gewichteter Aufnahmen. Die PDF-Angabe 10–15 kg pro Seite ist eine Quellangabe, keine Routineempfehlung; andere Referenzen nennen geringere Lasten.',
-      'The PDF gives 11–13 mm as an orienting range; published radiology references report the same range but note individual variation. Account for technique and compare with the other side when possible. Evidence on added classification from weighted views conflicts: Nordin et al. (online 2020, issue 2021; doi:10.1177/0284185120939270) found no significant classification gain, while Ibrahim et al. (2015; doi:10.1016/j.injury.2015.06.028) reported value from bilateral weighted views. The PDF’s 10–15 kg per-side load is a source-specific statement, not a routine recommendation; other references describe lower loads.',
-      'PDF محدوده ۱۱ تا ۱۳ میلی‌متر را به‌عنوان راهنما ذکر می‌کند؛ منابع منتشرشده رادیولوژی نیز همین محدوده را گزارش می‌کنند، اما به تفاوت فردی اشاره دارند. تکنیک را در نظر بگیرید و در صورت امکان طرف مقابل را مقایسه کنید. شواهد ارزش افزوده نماهای وزنه‌دار برای طبقه‌بندی متناقض است: نوردین و همکاران (انتشار آنلاین ۲۰۲۰، شماره ۲۰۲۱؛ doi:10.1177/0284185120939270) بهبود معناداری نیافتند، اما ابراهیم و همکاران (۲۰۱۵؛ doi:10.1016/j.injury.2015.06.028) برای نماهای وزنه‌دار دوطرفه ارزش گزارش کردند. بار ۱۰ تا ۱۵ کیلوگرم در هر طرف، نقل قول اختصاصی از PDF است و توصیه‌ای برای استفاده روتین نیست؛ منابع دیگر بار کمتری ذکر می‌کنند.'
+      'Die PDF nennt 11–13 mm als Orientierungsbereich; publizierte radiologische Referenzen geben denselben Bereich an, weisen aber auf individuelle Varianz hin.\nTechnik beachten und möglichst mit der Gegenseite vergleichen.\nZur Zusatzklassifikation durch Belastungsaufnahmen ist die Evidenz widersprüchlich: Nordin et al. (online 2020, Ausgabe 2021; doi:10.1177/0284185120939270) fanden keinen signifikanten Klassifikationsgewinn; Ibrahim et al. (2015; doi:10.1016/j.injury.2015.06.028) berichteten einen Nutzen bilateraler gewichteter Aufnahmen.\nDie PDF-Angabe 10–15 kg pro Seite ist eine Quellangabe, keine Routineempfehlung; andere Referenzen nennen geringere Lasten.',
+      'The PDF gives 11–13 mm as an orienting range; published radiology references report the same range but note individual variation.\nAccount for technique and compare with the other side when possible.\nEvidence on added classification from weighted views conflicts: Nordin et al. (online 2020, issue 2021; doi:10.1177/0284185120939270) found no significant classification gain, while Ibrahim et al. (2015; doi:10.1016/j.injury.2015.06.028) reported value from bilateral weighted views.\nThe PDF’s 10–15 kg per-side load is a source-specific statement, not a routine recommendation; other references describe lower loads.',
+      'PDF محدوده ۱۱ تا ۱۳ میلی‌متر را به‌عنوان راهنما ذکر می‌کند؛ منابع منتشرشده رادیولوژی نیز همین محدوده را گزارش می‌کنند، اما به تفاوت فردی اشاره دارند.\nتکنیک را در نظر بگیرید و در صورت امکان طرف مقابل را مقایسه کنید.\nشواهد ارزش افزوده نماهای وزنه‌دار برای طبقه‌بندی متناقض است: نوردین و همکاران (انتشار آنلاین ۲۰۲۰، شماره ۲۰۲۱؛ doi:10.1177/0284185120939270) بهبود معناداری نیافتند، اما ابراهیم و همکاران (۲۰۱۵؛ doi:10.1016/j.injury.2015.06.028) برای نماهای وزنه‌دار دوطرفه ارزش گزارش کردند.\nبار ۱۰ تا ۱۵ کیلوگرم در هر طرف، نقل قول اختصاصی از PDF است و توصیه‌ای برای استفاده روتین نیست؛ منابع دیگر بار کمتری ذکر می‌کنند.'
       ),
     },
     caseTitle: L('Fallbeispiel Normal / Typ I – AP-Aufnahme (rID:48600)', 'Case: Normal / Type I – AP view (rID:48600)', 'مورد: طبیعی / نوع I – نمای AP (rID:48600)'),
@@ -164,9 +164,9 @@ export const AK_LUXATION_LESSON = {
       },
     ],
     cave: L(
-      'Eine posteriore Dislokation (Typ IV) kann im AP-Bild schwer erkennbar sein. Bei klinischem oder radiologischem Verdacht ergänzt eine axiale/axilläre Projektion die Abklärung.',
-      'Posterior displacement (Type IV) can be difficult to see on the AP view. If clinically or radiographically suspected, add an axial/axillary projection for assessment.',
-      'جابجایی خلفی (نوع IV) ممکن است در نمای AP به‌سختی دیده شود. در صورت شک بالینی یا رادیوگرافیک، نمای محوری/آگزیلاری را برای ارزیابی اضافه کنید.'
+      'Eine posteriore Dislokation (Typ IV) kann im AP-Bild schwer erkennbar sein.\nBei klinischem oder radiologischem Verdacht ergänzt eine axiale/axilläre Projektion die Abklärung.',
+      'Posterior displacement (Type IV) can be difficult to see on the AP view.\nIf clinically or radiographically suspected, add an axial/axillary projection for assessment.',
+      'جابجایی خلفی (نوع IV) ممکن است در نمای AP به‌سختی دیده شود.\nدر صورت شک بالینی یا رادیوگرافیک، نمای محوری/آگزیلاری را برای ارزیابی اضافه کنید.'
     ),
   },
 
@@ -232,9 +232,9 @@ export const AK_LUXATION_LESSON = {
       'تاریخی: توسی I–III تقریباً با راک‌وود I–III مطابقت دارند؛ راک‌وود انواع IV–VI را بر اساس جهت/شدت اضافه می‌کند. این دو طبقه‌بندی در همه جزئیات کاملاً یکسان نیستند.'
     ),
     key: L(
-      'Typ I–II werden üblicherweise konservativ behandelt. Bei symptomatischen Typen IV–VI wird eine operative Versorgung häufig empfohlen/erwogen. Typ III bleibt umstritten; Entscheidung individuell nach Befund und Patientenzielen.',
-      'Types I–II are usually managed conservatively. Symptomatic Types IV–VI are commonly considered for operative treatment. Type III remains debated; decisions are individualised around findings and patient goals.',
-      'نوع I–II معمولاً به‌صورت محافظه‌کارانه درمان می‌شوند. برای انواع علامت‌دار IV–VI اغلب درمان جراحی مطرح یا توصیه می‌شود. درمان نوع III همچنان مورد اختلاف است و بر اساس یافته‌ها و اهداف بیمار فردی‌سازی می‌شود.'
+      'Typ I–II werden üblicherweise konservativ behandelt.\nBei symptomatischen Typen IV–VI wird eine operative Versorgung häufig empfohlen/erwogen.\nTyp III bleibt umstritten; Entscheidung individuell nach Befund und Patientenzielen.',
+      'Types I–II are usually managed conservatively.\nSymptomatic Types IV–VI are commonly considered for operative treatment.\nType III remains debated; decisions are individualised around findings and patient goals.',
+      'نوع I–II معمولاً به‌صورت محافظه‌کارانه درمان می‌شوند.\nبرای انواع علامت‌دار IV–VI اغلب درمان جراحی مطرح یا توصیه می‌شود.\nدرمان نوع III همچنان مورد اختلاف است و بر اساس یافته‌ها و اهداف بیمار فردی‌سازی می‌شود.'
     ),
   },
 

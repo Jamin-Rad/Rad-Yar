@@ -28,9 +28,9 @@ export const OSTEOSARKOM_LESSON = {
       id: 'radiograph', icon: 'imaging',
       title: L('Welche Röntgenzeichen gehören zusammen?', 'Which radiographic signs belong together?', 'کدام نشانه‌های رادیوگرافی را باید کنار هم دید؟'),
       lead: L(
-        'Beginne mit der Matrix und dem Ausmaß der Destruktion. Suche dann nach aggressiver Periostreaktion und einer verknöchernden Weichteilkomponente; die Kombination lenkt den Verdacht, ersetzt aber keine Gewebediagnose.',
-        'Start with the matrix and extent of destruction. Then look for an aggressive periosteal reaction and an ossifying soft-tissue component; the combination raises suspicion but does not replace tissue diagnosis.',
-        'از ماتریکس و وسعت تخریب شروع کن. سپس واکنش تهاجمی پریوست و جزء استخوان‌ساز بافت نرم را بررسی کن؛ ترکیب این یافته‌ها شک را تقویت می‌کند، اما جای تشخیص بافتی را نمی‌گیرد.'
+        'Beginne mit der Matrix und dem Ausmaß der Destruktion.\nSuche dann nach aggressiver Periostreaktion und einer verknöchernden Weichteilkomponente; die Kombination lenkt den Verdacht, ersetzt aber keine Gewebediagnose.',
+        'Start with the matrix and extent of destruction.\nThen look for an aggressive periosteal reaction and an ossifying soft-tissue component; the combination raises suspicion but does not replace tissue diagnosis.',
+        'از ماتریکس و وسعت تخریب شروع کن.\nسپس واکنش تهاجمی پریوست و جزء استخوان‌ساز بافت نرم را بررسی کن؛ ترکیب این یافته‌ها شک را تقویت می‌کند، اما جای تشخیص بافتی را نمی‌گیرد.'
       ),
       rows: [
         [L('Osteoidmatrix', 'Osteoid matrix', 'ماتریکس استئوئیدی'), L('Wolkig-flockig bis sklerosiert; die Quelle beschreibt Tumorknochen.', 'Cloud-like/fluffy to sclerotic; the source describes tumour bone.', 'از حالت ابری و پنبه‌ای تا اسکلروتیک؛ منبع آن را استخوان توموری توصیف می‌کند.')],
@@ -47,9 +47,9 @@ export const OSTEOSARKOM_LESSON = {
       id: 'extent', icon: 'management',
       title: L('Wie wird die lokale Ausdehnung erfasst?', 'How is local extent assessed?', 'وسعت موضعی چگونه ارزیابی می‌شود؟'),
       lead: L(
-        'Röntgen und CT zeigen Matrixmineralisation und Kortikalisdurchbruch. Für das lokale Staging ist MRT zentral: Markraum, Weichteilausdehnung, mögliche Skip-Läsionen im selben Knochen und die Beziehung zum neurovaskulären Bündel.',
-        'Radiographs and CT show matrix mineralisation and cortical breakthrough. MRI is central to local staging: marrow extent, soft-tissue spread, possible skip lesions in the same bone, and the relationship to the neurovascular bundle.',
-        'رادیوگرافی و CT معدنی‌شدن ماتریکس و تخریب کورتکس را نشان می‌دهند. MRI برای مرحله‌بندی موضعی محوری است: وسعت در مغز استخوان، گسترش بافت نرم، ضایعات جداگانه در همان استخوان و ارتباط با دستهٔ عروقی‌عصبی.'
+        'Röntgen und CT zeigen Matrixmineralisation und Kortikalisdurchbruch.\nFür das lokale Staging ist MRT zentral: Markraum, Weichteilausdehnung, mögliche Skip-Läsionen im selben Knochen und die Beziehung zum neurovaskulären Bündel.',
+        'Radiographs and CT show matrix mineralisation and cortical breakthrough.\nMRI is central to local staging: marrow extent, soft-tissue spread, possible skip lesions in the same bone, and the relationship to the neurovascular bundle.',
+        'رادیوگرافی و CT معدنی‌شدن ماتریکس و تخریب کورتکس را نشان می‌دهند.\nMRI برای مرحله‌بندی موضعی محوری است: وسعت در مغز استخوان، گسترش بافت نرم، ضایعات جداگانه در همان استخوان و ارتباط با دستهٔ عروقی‌عصبی.'
       ),
       rows: [
         [L('T1', 'T1', 'T1'), L('Tumor laut PDF hypointens.', 'Tumour is hypointense in the PDF.', 'طبق PDF تومور هیپواینتنس است.')],

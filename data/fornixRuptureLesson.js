@@ -120,9 +120,9 @@ export const FORNIX_LESSON = {
           "fa": "لخته، اختلالات مادرزادی تخلیه، بارداری و تروما نیز از علل هستند. علت انسداد ممکن است نامشخص بماند؛ اثبات نشت به‌تنهایی سنگ را اثبات نمی‌کند."
         },
         {
-          "de": "Perirenale und retroperitoneale Flüssigkeit bzw. Urinom erfassen. Gas kann bei begleitender Infektion vorkommen und verlangt klinische Einordnung. Die Bildmorphologie allein bestimmt keine Therapie.",
-          "en": "Record perirenal and retroperitoneal fluid/urinoma. Gas may occur with infection and requires clinical correlation. Imaging morphology alone does not determine treatment.",
-          "fa": "مایع یا اورینوم اطراف کلیه و رتروپریتوئن را ثبت کنید. گاز ممکن است با عفونت همراه باشد و نیاز به تطبیق بالینی دارد. مورفولوژی تصویر به‌تنهایی درمان را تعیین نمی‌کند."
+          "de": "Perirenale und retroperitoneale Flüssigkeit bzw. Urinom erfassen.\nGas kann bei begleitender Infektion vorkommen und verlangt klinische Einordnung. Die Bildmorphologie allein bestimmt keine Therapie.",
+          "en": "Record perirenal and retroperitoneal fluid/urinoma.\nGas may occur with infection and requires clinical correlation. Imaging morphology alone does not determine treatment.",
+          "fa": "مایع یا اورینوم اطراف کلیه و رتروپریتوئن را ثبت کنید.\nگاز ممکن است با عفونت همراه باشد و نیاز به تطبیق بالینی دارد. مورفولوژی تصویر به‌تنهایی درمان را تعیین نمی‌کند."
         }
       ],
       "takeaways": [

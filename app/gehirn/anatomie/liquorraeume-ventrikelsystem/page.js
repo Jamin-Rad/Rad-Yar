@@ -500,7 +500,7 @@ const GENERAL_CONTENT = {
     },
     assessment: {
       title: 'Ventrikelweite systematisch beurteilen',
-      lead: 'Die Ventrikelweite ist alters- und volumenabhängig. Entscheidend ist die Kombination aus Morphologie, Sulcusweite, zeitlichem Verlauf und Zeichen erhöhten intraventrikulären Drucks.',
+      lead: 'Die Ventrikelweite ist alters- und volumenabhängig.\nEntscheidend ist die Kombination aus Morphologie, Sulcusweite, zeitlichem Verlauf und Zeichen erhöhten intraventrikulären Drucks.',
       items: [
         { title: 'Symmetrie', text: 'Seitenventrikel, Foramina Monroi und Hörner auf asymmetrische Erweiterung oder Verlagerung prüfen.' },
         { title: 'Dilatationsmuster', text: 'Mono-, bi-, tri- oder tetraventrikulär beschreiben und daraus die mögliche Obstruktionshöhe ableiten.' },
@@ -627,7 +627,7 @@ const GENERAL_CONTENT = {
     },
     assessment: {
       title: 'Systematic assessment of ventricular size',
-      lead: 'Ventricular size depends on age and brain volume. Morphology, sulcal width, temporal change and pressure signs matter more than a single measurement.',
+      lead: 'Ventricular size depends on age and brain volume.\nMorphology, sulcal width, temporal change and pressure signs matter more than a single measurement.',
       items: [
         { title: 'Symmetry', text: 'Assess lateral ventricles, foramina of Monro and individual horns for asymmetric enlargement or displacement.' },
         { title: 'Pattern', text: 'Describe mono-, bi-, tri- or tetraventricular enlargement and infer the obstruction level.' },
@@ -754,7 +754,7 @@ const GENERAL_CONTENT = {
     },
     assessment: {
       title: 'ارزیابی سیستماتیک اندازه بطن‌ها',
-      lead: 'اندازه بطن‌ها به سن و حجم مغز وابسته است. شکل، اندازه شیارها، تغییر نسبت به قبل و نشانه‌های فشار از یک عدد منفرد مهم‌ترند.',
+      lead: 'اندازه بطن‌ها به سن و حجم مغز وابسته است.\nشکل، اندازه شیارها، تغییر نسبت به قبل و نشانه‌های فشار از یک عدد منفرد مهم‌ترند.',
       items: [
         { title: 'تقارن', text: 'بطن‌های جانبی، سوراخ‌های مونرو و شاخ‌ها را از نظر اتساع یا جابه‌جایی نامتقارن بررسی کنید.' },
         { title: 'الگوی اتساع', text: 'اتساع تک‌بطنی، دو بطنی، سه بطنی یا چهار بطنی را مشخص و محل انسداد را استنباط کنید.' },

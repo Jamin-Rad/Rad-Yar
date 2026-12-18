@@ -82,7 +82,7 @@ const CONTENT = {
       "lightBulbTitle": "Flow voids als Leitbefund",
       "lightBulbText": "Schnell fließendes Blut erzeugt in T1- und T2-gewichteten Sequenzen signalfreie, serpiginöse Strukturen (Flow voids) – ein direkter Hinweis auf dilatierte, hochflussige Gefäße im Bereich der AVM.",
       "dwiTitle": "THAD/THID richtig einordnen",
-      "dwiText": "Eine transiente, keilförmige Hyperperfusion/-intensität um eine AVM (THAD/THID) kann eine hypervaskuläre Raumforderung wie FNH oder HCC imitieren. Entscheidend ist der Nachweis des zugrunde liegenden Shunts mit Early venous filling.",
+      "dwiText": "Eine transiente, keilförmige Hyperperfusion/-intensität um eine AVM (THAD/THID) kann eine hypervaskuläre Raumforderung wie FNH oder HCC imitieren.\nEntscheidend ist der Nachweis des zugrunde liegenden Shunts mit Early venous filling.",
       "key": "Flow voids + Early venous filling sign + ggf. THAD/THID = typisches MRT-Muster einer hepatischen AVM."
     },
     "hht": {
@@ -179,7 +179,7 @@ const CONTENT = {
       "lightBulbTitle": "Flow voids as the key finding",
       "lightBulbText": "Rapidly flowing blood produces signal-void, serpiginous structures (flow voids) on T1- and T2-weighted sequences – a direct sign of dilated, high-flow vessels at the site of an AVM.",
       "dwiTitle": "Interpreting THAD/THID correctly",
-      "dwiText": "Transient, wedge-shaped hyperperfusion/hyperintensity around an AVM (THAD/THID) can mimic a hypervascular mass such as FNH or HCC. The key is demonstrating the underlying shunt with early venous filling.",
+      "dwiText": "Transient, wedge-shaped hyperperfusion/hyperintensity around an AVM (THAD/THID) can mimic a hypervascular mass such as FNH or HCC.\nThe key is demonstrating the underlying shunt with early venous filling.",
       "key": "Flow voids + early venous filling sign + possible THAD/THID = typical MRI pattern of a hepatic AVM."
     },
     "hht": {
@@ -276,7 +276,7 @@ const CONTENT = {
       "lightBulbTitle": "فقدان سیگنال جریان (flow void) به‌عنوان یافته کلیدی",
       "lightBulbText": "جریان سریع خون باعث ایجاد ساختارهای سرپیژینوس بدون سیگنال (فقدان سیگنال جریان (flow void)) در سکانس‌های T1 و T2 می‌شود - نشانه مستقیم عروق متسع با جریان بالا در محل AVM.",
       "dwiTitle": "تفسیر درست THAD/THID",
-      "dwiText": "هیپرپرفیوژن/هایپراینتنسیتی گذرای گوه‌ای‌شکل اطراف یک AVM (THAD/THID) می‌تواند یک توده هیپرواسکولار مانند FNH یا HCC را تقلید کند. نکته کلیدی، اثبات شانت زمینه‌ای با پرشدگی زودرس وریدی است.",
+      "dwiText": "هیپرپرفیوژن/هایپراینتنسیتی گذرای گوه‌ای‌شکل اطراف یک AVM (THAD/THID) می‌تواند یک توده هیپرواسکولار مانند FNH یا HCC را تقلید کند.\nنکته کلیدی، اثبات شانت زمینه‌ای با پرشدگی زودرس وریدی است.",
       "key": "فقدان سیگنال جریان (flow void) + علامت پرشدگی زودرس وریدی + احتمال THAD/THID = الگوی تیپیک MRI برای AVM کبدی."
     },
     "hht": {

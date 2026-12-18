@@ -29,9 +29,9 @@ export const MSK_FIBROESE_DYSPLASIE_LESSON = {
       id: 'radiograph-ct', icon: 'imaging',
       title: L('Welche Knochenmerkmale bilden das typische Muster?', 'What ties the bone pattern together?', 'چه چیزی الگوی استخوانی را به هم پیوند می‌دهد؟'),
       lead: L(
-        'Auf Röntgen und CT kann die Matrix wie fein granuliertes Milchglas wirken. Zusammen mit einer glatt begrenzten, expansiven Läsion und einer von innen ausgedünnten, aber oft erhaltenen Kortikalis ergibt sich ein typisches Muster. Die Ausprägung kann zwischen Läsionen variieren.',
-        'On radiographs and CT, the matrix may have a finely granular ground-glass appearance. With a smoothly marginated, expansile lesion and cortex thinned from within but often preserved, this forms a typical pattern. The appearance can vary between lesions.',
-        'در رادیوگرافی و CT، ماتریکس ممکن است ظاهر شیشه‌ماتِ دانه‌ریز داشته باشد. همراهی آن با ضایعه‌ای با گسترش و حاشیهٔ صاف و کورتکسی که از داخل نازک شده اما اغلب حفظ شده است، الگویی تیپیک می‌سازد. شدت این ویژگی‌ها بین ضایعات متفاوت است.'
+        'Auf Röntgen und CT kann die Matrix wie fein granuliertes Milchglas wirken. Zusammen mit einer glatt begrenzten, expansiven Läsion und einer von innen ausgedünnten, aber oft erhaltenen Kortikalis ergibt sich ein typisches Muster.\nDie Ausprägung kann zwischen Läsionen variieren.',
+        'On radiographs and CT, the matrix may have a finely granular ground-glass appearance. With a smoothly marginated, expansile lesion and cortex thinned from within but often preserved, this forms a typical pattern.\nThe appearance can vary between lesions.',
+        'در رادیوگرافی و CT، ماتریکس ممکن است ظاهر شیشه‌ماتِ دانه‌ریز داشته باشد. همراهی آن با ضایعه‌ای با گسترش و حاشیهٔ صاف و کورتکسی که از داخل نازک شده اما اغلب حفظ شده است، الگویی تیپیک می‌سازد.\nشدت این ویژگی‌ها بین ضایعات متفاوت است.'
       ),
       rows: [
         [L('Matrix', 'Matrix', 'ماتریکس'), L('Feingranuläre Milchglasopazität; interne Trabekel sind möglicherweise nicht deutlich abgrenzbar.', 'Fine granular ground-glass opacity; internal trabeculae may not be clearly delineated.', 'کدورت شیشه‌ماتِ دانه‌ریز؛ ترابکول‌های داخلی ممکن است به‌وضوح قابل تفکیک نباشند.')],
@@ -47,9 +47,9 @@ export const MSK_FIBROESE_DYSPLASIE_LESSON = {
       id: 'mri', icon: 'imaging',
       title: L('Warum kann die MRT in die Irre führen?', 'Why can MRI mislead?', 'چرا MRI می‌تواند گمراه‌کننده باشد؟'),
       lead: L(
-        'Das MRT-Signal hängt vom Anteil an fibrösem Gewebe, Knochenbälkchen, Zysten und Blutprodukten ab. In der PDF sind T1 und T2 meist signalarm bis intermediär beschrieben; zystische Anteile können T2-Signal anheben. Nach Kontrastmittel ist oft eine kräftige, heterogene Anreicherung zu sehen.',
-        'MRI signal depends on the proportions of fibrous tissue, bony trabeculae, cysts and blood products. The PDF describes T1 and T2 signal as usually low to intermediate; cystic components can raise T2 signal. Post-contrast enhancement is often avid and heterogeneous.',
-        'سیگنال MRI به نسبت بافت فیبروزی، ترابکول‌های استخوانی، کیست‌ها و فرآورده‌های خونی بستگی دارد. PDF سیگنال T1 و T2 را معمولاً پایین تا متوسط توصیف می‌کند؛ اجزای کیستیک می‌توانند سیگنال T2 را بالا ببرند. پس از تزریق مادهٔ حاجب، افزایش سیگنال اغلب شدید و ناهمگون است.'
+        'Das MRT-Signal hängt vom Anteil an fibrösem Gewebe, Knochenbälkchen, Zysten und Blutprodukten ab.\nIn der PDF sind T1 und T2 meist signalarm bis intermediär beschrieben; zystische Anteile können T2-Signal anheben.\nNach Kontrastmittel ist oft eine kräftige, heterogene Anreicherung zu sehen.',
+        'MRI signal depends on the proportions of fibrous tissue, bony trabeculae, cysts and blood products.\nThe PDF describes T1 and T2 signal as usually low to intermediate; cystic components can raise T2 signal.\nPost-contrast enhancement is often avid and heterogeneous.',
+        'سیگنال MRI به نسبت بافت فیبروزی، ترابکول‌های استخوانی، کیست‌ها و فرآورده‌های خونی بستگی دارد.\nPDF سیگنال T1 و T2 را معمولاً پایین تا متوسط توصیف می‌کند؛ اجزای کیستیک می‌توانند سیگنال T2 را بالا ببرند.\nپس از تزریق مادهٔ حاجب، افزایش سیگنال اغلب شدید و ناهمگون است.'
       ),
       note: L('Ein niedriges T1/T2-Signal mit deutlicher Kontrastmittelaufnahme kann aggressiv wirken. Prüfe die passende Knochenmatrix im Röntgen/CT und korreliere die Modalitäten, bevor du die MRT isoliert einordnest. Die PDF stellt die MRT nicht als Methode der Wahl dar.', 'Low T1/T2 signal with conspicuous enhancement can look aggressive. Check for the corresponding bone matrix on radiographs/CT and correlate modalities before interpreting MRI in isolation. The PDF does not present MRI as the modality of choice.', 'سیگنال پایین T1/T2 همراه با افزایش سیگنال واضح پس از تزریق می‌تواند تهاجمی به نظر برسد. پیش از تفسیر مستقل MRI، ماتریکس متناظر استخوانی را در رادیوگرافی/CT بررسی و روش‌ها را با هم تطبیق دهید. PDF، MRI را روش انتخابی معرفی نمی‌کند.'),
       image: '/educational/fibroese-dysplasie/msk-pdf-p116-mri.jpg',

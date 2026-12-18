@@ -210,7 +210,7 @@ const LESSONS = {
     ],
     basics: {
       title: 'Stabilität statt nur Höhenminderung',
-      lead: 'Thorakolumbale Frakturen werden nach Morphologie, posteriorem Bandkomplex und neurologischem Risiko eingeordnet. Die reine Prozentangabe der Höhenminderung reicht für einen guten Befund nicht aus.',
+      lead: 'Thorakolumbale Frakturen werden nach Morphologie, posteriorem Bandkomplex und neurologischem Risiko eingeordnet.\nDie reine Prozentangabe der Höhenminderung reicht für einen guten Befund nicht aus.',
       items: [
         { title: 'Mechanismus', text: 'Kompression, Berstung, Distraktion und Translation erzeugen unterschiedliche Stabilitätsrisiken.' },
         { title: 'Übergangszone', text: 'Der thorakolumbale Übergang ist besonders verletzungsanfällig und sollte bei Trauma großzügig mitbeurteilt werden.' },
@@ -484,7 +484,7 @@ const LOCALIZED_LESSONS = {
       sections: baseSections('en'),
       basics: {
         title: 'Stability, not just height loss',
-        lead: 'Thoracolumbar fractures are assessed by morphology, posterior ligamentous complex and neurologic risk. Percent height loss alone is not enough.',
+        lead: 'Thoracolumbar fractures are assessed by morphology, posterior ligamentous complex and neurologic risk.\nPercent height loss alone is not enough.',
         items: [
           { title: 'Mechanism', text: 'Compression, burst, distraction and translation produce different stability risks.' },
           { title: 'Junction zone', text: 'The thoracolumbar junction is vulnerable and should be assessed generously after trauma.' },
@@ -729,7 +729,7 @@ LOCALIZED_LESSONS.fa = {
     sections: baseSections('fa'),
     basics: {
       title: 'پایداری، نه فقط کاهش ارتفاع',
-      lead: 'شکستگی های توراکولومبار بر اساس مورفولوژی، کمپلکس رباطی خلفی و خطر عصبی ارزیابی می شوند. درصد کاهش ارتفاع به تنهایی کافی نیست.',
+      lead: 'شکستگی های توراکولومبار بر اساس مورفولوژی، کمپلکس رباطی خلفی و خطر عصبی ارزیابی می شوند.\nدرصد کاهش ارتفاع به تنهایی کافی نیست.',
       items: [
         { title: 'مکانیسم', text: 'کمپرشن، برست، دیستراکشن و ترانسلیشن خطرهای پایداری متفاوت ایجاد می کنند.' },
         { title: 'ناحیه گذار', text: 'محل اتصال توراکولومبار آسیب پذیر است و پس از تروما باید با دقت و در محدودهٔ کافی بررسی شود.' },
@@ -964,7 +964,6 @@ export default function SpineTraumaLesson({ topicId }) {
           <div className={styles.heroText}>
             <span className={styles.sourceBadge}>{copy.sourceLabel}</span>
             <h1>{topic.title}</h1>
-            <p>{topic.subtitle}</p>
             <div className={styles.actions}>
               <Link
                 href={withLang(`/ueben/quiz?fach=wirbelsaeule&n=10&themen=${topic.readId}&from=${encodeURIComponent(withLang(topic.href))}`)}

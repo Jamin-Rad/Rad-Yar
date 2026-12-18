@@ -9,9 +9,9 @@ export const CT_QUALITY_BLOCK = {
   id: 'ct-image-quality',
   title: L('Was bedeutet Bildqualität für die konkrete Aufgabe?', 'What does image quality mean for the task?', 'کیفیت تصویر برای پرسش مشخص چه معنایی دارد؟'),
   lead: L(
-    'Bildqualität hat mehrere, gegeneinander abzuwägende Aspekte: Kontrast, räumliche Auflösung und Rauschen. Entscheidend ist, ob das Bild die konkrete Frage beantwortet; ein einzelner Wert beschreibt die diagnostische Leistung nicht vollständig.',
-    'Image quality has several aspects that must be balanced: contrast, spatial resolution and noise. The question is whether the image answers the specific task; no single value fully describes diagnostic performance.',
-    'کیفیت تصویر چند جنبه دارد که باید با هم سنجیده شوند: کنتراست، تفکیک مکانی و نویز. معیار اصلی پاسخ‌دادن تصویر به پرسش مشخص است؛ هیچ عددی به‌تنهایی عملکرد تشخیصی را کامل توصیف نمی‌کند.'
+    'Bildqualität hat mehrere, gegeneinander abzuwägende Aspekte: Kontrast, räumliche Auflösung und Rauschen.\nEntscheidend ist, ob das Bild die konkrete Frage beantwortet; ein einzelner Wert beschreibt die diagnostische Leistung nicht vollständig.',
+    'Image quality has several aspects that must be balanced: contrast, spatial resolution and noise.\nThe question is whether the image answers the specific task; no single value fully describes diagnostic performance.',
+    'کیفیت تصویر چند جنبه دارد که باید با هم سنجیده شوند: کنتراست، تفکیک مکانی و نویز.\nمعیار اصلی پاسخ‌دادن تصویر به پرسش مشخص است؛ هیچ عددی به‌تنهایی عملکرد تشخیصی را کامل توصیف نمی‌کند.'
   ),
   rows: [
     [L('Kontrast', 'Contrast', 'کنتراست'), L('Unterschiede der Abschwächung helfen, Gewebe oder Läsionen abzugrenzen. Niedrigere Röhrenspannung kann den Iodkontrast erhöhen, häufig bei zugleich mehr Rauschen. Dosis und Bildwirkung hängen unter anderem von Patientengröße, automatischer Stromregelung, Rekonstruktion und Aufgabe ab.', 'Differences in attenuation help distinguish tissues or lesions. Lower tube voltage can increase iodine contrast, often with more noise. Dose and image effect also depend on patient size, automatic current modulation, reconstruction and task.', 'تفاوت تضعیف به تفکیک بافت یا ضایعه کمک می‌کند. ولتاژ پایین‌تر تیوب می‌تواند کنتراست ید را افزایش دهد و اغلب نویز را هم بیشتر می‌کند. دوز و اثر تصویری همچنین به اندازهٔ بیمار، کنترل خودکار جریان، بازسازی و پرسش وابسته‌اند.')],

@@ -93,9 +93,9 @@ const LESSON = {
   normal: {
     title: L('Normalanatomie des Aortenbogens', 'Normal anatomy of the aortic arch', 'آناتومی طبیعی قوس آئورت'),
     lead: L(
-      'Der normale Aortenbogen ist linksseitig, zieht über den linken Hauptbronchus und geht links paravertebral in die Aorta descendens über. In der Routine zählen Seitenlage, Abgangsmuster und Beziehung zu Trachea und Ösophagus.',
-      'The normal arch is left-sided, passes over the left main bronchus and continues as the left paravertebral descending aorta. Routine assessment focuses on side, branching pattern and relationship to the trachea and oesophagus.',
-      'قوس طبیعی معمولا چپ است، از روی برونش اصلی چپ عبور می کند و به آئورت نزولی چپ پاراورتبرال تبدیل می شود. در گزارش روتین، سمت قوس، الگوی شاخه ها و ارتباط با تراشه و مری مهم است.'
+      'Der normale Aortenbogen ist linksseitig, zieht über den linken Hauptbronchus und geht links paravertebral in die Aorta descendens über.\nIn der Routine zählen Seitenlage, Abgangsmuster und Beziehung zu Trachea und Ösophagus.',
+      'The normal arch is left-sided, passes over the left main bronchus and continues as the left paravertebral descending aorta.\nRoutine assessment focuses on side, branching pattern and relationship to the trachea and oesophagus.',
+      'قوس طبیعی معمولا چپ است، از روی برونش اصلی چپ عبور می کند و به آئورت نزولی چپ پاراورتبرال تبدیل می شود.\nدر گزارش روتین، سمت قوس، الگوی شاخه ها و ارتباط با تراشه و مری مهم است.'
     ),
     headers: [
       L('Merkmal', 'Feature', 'ویژگی'),
@@ -150,9 +150,9 @@ const LESSON = {
   variants: {
     title: L('Wichtige Normvarianten', 'Key normal variants', 'واریانت های مهم'),
     lead: L(
-      'Viele Aortenbogenvarianten sind Zufallsbefunde. Klinisch wichtig werden sie bei vaskulärem Ring, Kommerell-Divertikel, aneurysmatischer Erweiterung oder Interventionsplanung.',
-      'Many arch variants are incidental. They become clinically important with a vascular ring, Kommerell diverticulum, aneurysmal dilatation or procedural planning.',
-      'بسیاری از واریانت ها اتفاقی هستند. اهمیت بالینی زمانی است که حلقه عروقی، دیورتیکول کومرل، اتساع آنوریسمال یا برنامه ریزی مداخله وجود دارد.'
+      'Viele Aortenbogenvarianten sind Zufallsbefunde.\nKlinisch wichtig werden sie bei vaskulärem Ring, Kommerell-Divertikel, aneurysmatischer Erweiterung oder Interventionsplanung.',
+      'Many arch variants are incidental.\nThey become clinically important with a vascular ring, Kommerell diverticulum, aneurysmal dilatation or procedural planning.',
+      'بسیاری از واریانت ها اتفاقی هستند.\nاهمیت بالینی زمانی است که حلقه عروقی، دیورتیکول کومرل، اتساع آنوریسمال یا برنامه ریزی مداخله وجود دارد.'
     ),
     headers: [
       L('Variante', 'Variant', 'واریانت'),

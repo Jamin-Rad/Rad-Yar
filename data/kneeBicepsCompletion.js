@@ -2,7 +2,7 @@ export const KNEE_BICEPS_COMPLETION = {
   "de": {
     "title": "Biceps-femoris-Sehne: Ansatz und Kontinuität prüfen",
     "paragraphs": [
-      "Verfolge die distale Biceps-femoris-Sehne bis zum Fibulaköpfchen: Achte auf Faserunterbrechung, Retraktion und umgebendes Ödem. Beurteile die benachbarten PLC-Strukturen mit.",
+      "Verfolge die distale Biceps-femoris-Sehne bis zum Fibulaköpfchen: Achte auf Faserunterbrechung, Retraktion und umgebendes Ödem.\nBeurteile die benachbarten PLC-Strukturen mit.",
       "Eine Sehnenruptur kann ohne knöchernen Ausriss vorliegen. Das Arcuate Sign bezeichnet dagegen eine knöcherne Avulsion am Fibulaköpfchen."
     ],
     "caption": "Biceps-femoris-Verletzung: Ausgangsbilder links, Verlauf rechts mit der Quellenbeschriftung „8 Wochen nach Trauma“. Vergleiche die distale Sehne und das umgebende helle Ödem. Die Sehne bleibt im Verlauf signalverändert; daraus allein folgt keine gesicherte Heilung oder funktionelle Stabilität. Quelle: MSK.pdf, PDF-S. 59 (Druck-S. 58); Sequenz und Rupturgrad nicht angegeben.",
@@ -25,7 +25,7 @@ export const KNEE_BICEPS_COMPLETION = {
   "en": {
     "title": "Biceps femoris tendon: check insertion and continuity",
     "paragraphs": [
-      "Trace the distal biceps femoris tendon to the fibular head: look for fibre disruption, retraction and surrounding oedema. Assess the neighbouring PLC structures too.",
+      "Trace the distal biceps femoris tendon to the fibular head: look for fibre disruption, retraction and surrounding oedema.\nAssess the neighbouring PLC structures too.",
       "A tendon tear can occur without bony avulsion. The arcuate sign, in contrast, denotes a bony avulsion at the fibular head."
     ],
     "caption": "Biceps femoris injury: initial images on the left, follow-up on the right labelled “8 weeks after trauma” in the source. Compare the distal tendon and surrounding bright oedema. The tendon remains signal-altered on follow-up; this alone does not establish healing or functional stability. Source: MSK.pdf, physical p. 59 (printed p. 58); sequence and tear grade are not specified.",
@@ -48,7 +48,7 @@ export const KNEE_BICEPS_COMPLETION = {
   "fa": {
     "title": "تاندون بایسپس فموریس: محل اتصال و پیوستگی را بررسی کن",
     "paragraphs": [
-      "تاندون دیستال بایسپس فموریس را تا سر فیبولا دنبال کن: به قطع الیاف، عقب‌کشیدگی و ادم اطراف توجه کن. ساختارهای مجاور PLC را نیز ارزیابی کن.",
+      "تاندون دیستال بایسپس فموریس را تا سر فیبولا دنبال کن: به قطع الیاف، عقب‌کشیدگی و ادم اطراف توجه کن.\nساختارهای مجاور PLC را نیز ارزیابی کن.",
       "پارگی تاندون می‌تواند بدون آولسیون استخوانی رخ دهد. در مقابل، علامت آرکوات به آولسیون استخوانی در سر فیبولا اشاره دارد."
     ],
     "caption": "آسیب بایسپس فموریس: تصاویر اولیه در چپ و پیگیری در راست با برچسب منبع «۸ هفته پس از تروما». تاندون دیستال و ادم روشن اطراف را مقایسه کن. تغییر سیگنال تاندون در پیگیری باقی مانده است؛ این یافته به‌تنهایی ترمیم یا پایداری عملکردی را ثابت نمی‌کند. منبع: MSK.pdf، صفحهٔ PDF ۵۹ (چاپی ۵۸)؛ سکانس و درجهٔ پارگی ذکر نشده‌اند.",

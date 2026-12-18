@@ -14,3 +14,14 @@
 .retainedDiagram svg { display:block;width:100%;height:auto; }
 .retainedDiagram figcaption { margin-top:.6rem;color:var(--body);font-size:.9rem;line-height:1.6; }
 .summaryPrelude { margin-bottom:1rem;line-height:1.7; }
+
+@media screen {
+  .content > p:not(:has(> img,> a:only-child)) {
+    max-inline-size: 80ch;
+    line-height: 1.78;
+    overflow-wrap: anywhere;
+  }
+  .content > p:has(+ :is(div,section,figure,table,aside)):not(:has(a,button,img)) {
+    margin-block-end: 1.2em;
+  }
+}

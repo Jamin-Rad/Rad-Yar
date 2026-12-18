@@ -1,5 +1,6 @@
 'use client'
 
+import TeachingRows from '@/components/lesson-template/TeachingRows'
 import Link from 'next/link'
 import { useState } from 'react'
 import StandardLessonShell, { LessonSection, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
@@ -39,7 +40,7 @@ export default function BrainPatternsPage() {
       <div className={design.path}>{readingPath.map(item => <strong key={item}>{item}</strong>)}</div>
     </LessonSection>
     {lesson.topics.map(topic => <LessonSection id={topic.id} key={topic.id} bodyClassName={design.content}>
-      <p className={design.lead}>{pick(topic.text, lang)}</p>
+      <TeachingRows rows={pick(topic.rows, lang)} />
       <small>{lang === 'fa' ? `صفحهٔ PDF ${topic.pages}` : lang === 'en' ? `PDF page ${topic.pages}` : `PDF-Seite ${topic.pages}`}</small>
     </LessonSection>)}
     <LessonSection id="self-check" bodyClassName={design.content}>

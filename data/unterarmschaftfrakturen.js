@@ -160,9 +160,9 @@ export const UNTERARM_LESSON = {
   galeazzi: {
     title: L('Galeazzi-Fraktur-Luxation & DRUG-Verletzung', 'Galeazzi Fracture-Dislocation & DRUJ Injury', 'شکستگی-دررفتگی گالئاتزی و آسیب DRUJ'),
     lead: L(
-      'Die Galeazzi-Läsion besteht aus einer Fraktur des distalen Radiusschaftes mit Verletzung des distalen Radioulnargelenks. Entscheidend ist nicht nur die Radiusfraktur, sondern der Nachweis oder Ausschluss der DRUG-Instabilität.',
-      'A Galeazzi lesion consists of a distal radial shaft fracture with injury to the distal radioulnar joint. The key task is not only identifying the radial fracture but proving or excluding DRUJ instability.',
-      'ضایعه گالئاتزی شامل شکستگی تنه دیستال رادیوس همراه با آسیب مفصل رادیواولنار دیستال است. نکته اصلی فقط تشخیص شکستگی رادیوس نیست، بلکه اثبات یا رد ناپایداری DRUJ است.'
+      'Die Galeazzi-Läsion besteht aus einer Fraktur des distalen Radiusschaftes mit Verletzung des distalen Radioulnargelenks.\nEntscheidend ist nicht nur die Radiusfraktur, sondern der Nachweis oder Ausschluss der DRUG-Instabilität.',
+      'A Galeazzi lesion consists of a distal radial shaft fracture with injury to the distal radioulnar joint.\nThe key task is not only identifying the radial fracture but proving or excluding DRUJ instability.',
+      'ضایعه گالئاتزی شامل شکستگی تنه دیستال رادیوس همراه با آسیب مفصل رادیواولنار دیستال است.\nنکته اصلی فقط تشخیص شکستگی رادیوس نیست، بلکه اثبات یا رد ناپایداری DRUJ است.'
     ),
     caseTitle: L('Fallbeispiel Galeazzi-Fraktur-Luxation · Radiopaedia rID 15484', 'Case: Galeazzi fracture-dislocation · Radiopaedia rID 15484', 'کیس شکستگی-دررفتگی گالئاتزی · رادیوپدیا rID 15484'),
     radiopaediaUrl: 'https://radiopaedia.org/cases/15484',

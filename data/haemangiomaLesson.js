@@ -17,17 +17,17 @@ export const HEMANGIOMA_CHAPTERS = [
       {
         "type": "text",
         "text": {
-          "de": "Das Leberhämangiom ist eine gutartige vaskuläre Läsion mit kavernösen, blutgefüllten Räumen. Es ist die häufigste gutartige solide Leberläsion, bei Frauen häufiger und oft ein Zufallsbefund. Eine periphere Lage ist möglich, aber kein Diagnosekriterium.",
-          "en": "Hepatic haemangioma is a benign vascular lesion with cavernous blood-filled spaces. It is the most common benign solid liver lesion, more frequent in women and often incidental. A peripheral location is possible but is not a diagnostic criterion.",
-          "fa": "همانژیوم کبدی ضایعه‌ای عروقی و خوش‌خیم با فضاهای کاورنوز پُر از خون است. شایع‌ترین ضایعه جامد خوش‌خیم کبد است، در زنان بیشتر دیده می‌شود و اغلب اتفاقی کشف می‌شود. قرارگیری محیطی ممکن است، اما معیار تشخیص نیست."
+          "de": "Das Leberhämangiom ist eine gutartige vaskuläre Läsion mit kavernösen, blutgefüllten Räumen. Es ist die häufigste gutartige solide Leberläsion, bei Frauen häufiger und oft ein Zufallsbefund.\nEine periphere Lage ist möglich, aber kein Diagnosekriterium.",
+          "en": "Hepatic haemangioma is a benign vascular lesion with cavernous blood-filled spaces. It is the most common benign solid liver lesion, more frequent in women and often incidental.\nA peripheral location is possible but is not a diagnostic criterion.",
+          "fa": "همانژیوم کبدی ضایعه‌ای عروقی و خوش‌خیم با فضاهای کاورنوز پُر از خون است. شایع‌ترین ضایعه جامد خوش‌خیم کبد است، در زنان بیشتر دیده می‌شود و اغلب اتفاقی کشف می‌شود.\nقرارگیری محیطی ممکن است، اما معیار تشخیص نیست."
         }
       },
       {
         "type": "text",
         "text": {
-          "de": "Im Ultraschall ist das klassische kleine Hämangiom homogen echoreich, scharf begrenzt, mit dorsaler Schallverstärkung und ohne Halo. In einer verfetteten Leber kann es relativ echoarm wirken. Fehlendes Dopplersignal schließt es wegen des langsamen Blutflusses nicht aus.",
-          "en": "On ultrasound, a classic small haemangioma is homogeneously hyperechoic and sharply defined, with posterior enhancement and no halo. In a fatty liver it may appear relatively hypoechoic. Absent Doppler signal does not exclude it because flow is slow.",
-          "fa": "در سونوگرافی، همانژیوم کوچک تیپیک همگن و اکوژن است، مرز مشخص و تقویت صوتی خلفی دارد و هاله ندارد. در کبد چرب ممکن است نسبتاً هیپواکو باشد. نبود سیگنال داپلر به‌علت جریان آهسته، همانژیوم را رد نمی‌کند."
+          "de": "Im Ultraschall ist das klassische kleine Hämangiom homogen echoreich, scharf begrenzt, mit dorsaler Schallverstärkung und ohne Halo. In einer verfetteten Leber kann es relativ echoarm wirken.\nFehlendes Dopplersignal schließt es wegen des langsamen Blutflusses nicht aus.",
+          "en": "On ultrasound, a classic small haemangioma is homogeneously hyperechoic and sharply defined, with posterior enhancement and no halo. In a fatty liver it may appear relatively hypoechoic.\nAbsent Doppler signal does not exclude it because flow is slow.",
+          "fa": "در سونوگرافی، همانژیوم کوچک تیپیک همگن و اکوژن است، مرز مشخص و تقویت صوتی خلفی دارد و هاله ندارد. در کبد چرب ممکن است نسبتاً هیپواکو باشد.\nنبود سیگنال داپلر به‌علت جریان آهسته، همانژیوم را رد نمی‌کند."
         }
       },
       {
@@ -136,9 +136,9 @@ export const HEMANGIOMA_CHAPTERS = [
         "type": "note",
         "tone": "warning",
         "text": {
-          "de": "Ein glatter, durchgehender Randsaum ist nicht dasselbe wie einzelne periphere Kontrastknoten. Bei Rim-Enhancement oder echtem Washout das typische Hämangiommuster kritisch hinterfragen.",
-          "en": "A smooth continuous enhancing rim is different from separate peripheral nodules. Rim enhancement or true washout should prompt reassessment of a typical haemangioma diagnosis.",
-          "fa": "حاشیه صاف و پیوسته جذب کنتراست با ندول‌های مجزای محیطی یکسان نیست. در جذب حلقوی پیوسته یا washout واقعی، تشخیص همانژیوم تیپیک را دوباره بررسی کنید."
+          "de": "Ein glatter, durchgehender Randsaum ist nicht dasselbe wie einzelne periphere Kontrastknoten.\nBei Rim-Enhancement oder echtem Washout das typische Hämangiommuster kritisch hinterfragen.",
+          "en": "A smooth continuous enhancing rim is different from separate peripheral nodules.\nRim enhancement or true washout should prompt reassessment of a typical haemangioma diagnosis.",
+          "fa": "حاشیه صاف و پیوسته جذب کنتراست با ندول‌های مجزای محیطی یکسان نیست.\nدر جذب حلقوی پیوسته یا washout واقعی، تشخیص همانژیوم تیپیک را دوباره بررسی کنید."
         }
       }
     ]
@@ -304,9 +304,9 @@ export const HEMANGIOMA_CHAPTERS = [
         "type": "note",
         "tone": "warning",
         "text": {
-          "de": "„Atypisch“ bedeutet weder immer homogen arteriell hypervaskulär noch generell randständig diffusionsrestringiert. Bei fehlender eindeutiger Gesamtkonstellation den Befund als unklar einordnen und weiter charakterisieren.",
-          "en": "“Atypical” does not always mean homogeneous arterial hypervascularity or peripheral restricted diffusion. If the overall findings are not convincing, classify the lesion as indeterminate and characterise it further.",
-          "fa": "«غیرتیپیک» نه همیشه به معنی جذب شریانی همگن است و نه به معنی محدودیت انتشار محیطی. اگر مجموعه یافته‌ها قانع‌کننده نیست، ضایعه را نامعین گزارش کنید و بررسی تکمیلی انجام دهید."
+          "de": "„Atypisch“ bedeutet weder immer homogen arteriell hypervaskulär noch generell randständig diffusionsrestringiert.\nBei fehlender eindeutiger Gesamtkonstellation den Befund als unklar einordnen und weiter charakterisieren.",
+          "en": "“Atypical” does not always mean homogeneous arterial hypervascularity or peripheral restricted diffusion.\nIf the overall findings are not convincing, classify the lesion as indeterminate and characterise it further.",
+          "fa": "«غیرتیپیک» نه همیشه به معنی جذب شریانی همگن است و نه به معنی محدودیت انتشار محیطی.\nاگر مجموعه یافته‌ها قانع‌کننده نیست، ضایعه را نامعین گزارش کنید و بررسی تکمیلی انجام دهید."
         }
       }
     ]

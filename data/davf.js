@@ -103,9 +103,9 @@ export const DAVF_LESSON = {
       "fa": "مبانی و پاتوفیزیولوژی"
     },
     "lead": {
-      "de": "Die durale AV-Fistel ist eine direkte arteriovenöse Verbindung innerhalb der Dura mater. Im Gegensatz zur zerebralen AVM entsteht sie meist erworben und besitzt keinen Nidus.",
-      "en": "The dural arteriovenous fistula is a direct arteriovenous connection within the dura mater. Unlike cerebral AVM, it is mostly acquired and has no nidus.",
-      "fa": "فیستول دورال AV یک اتصال مستقیم شریانی-وریدی درون دورامتر است. بر خلاف AVM مغزی، معمولاً اکتسابی است و نیدوس ندارد."
+      "de": "Die durale AV-Fistel ist eine direkte arteriovenöse Verbindung innerhalb der Dura mater.\nIm Gegensatz zur zerebralen AVM entsteht sie meist erworben und besitzt keinen Nidus.",
+      "en": "The dural arteriovenous fistula is a direct arteriovenous connection within the dura mater.\nUnlike cerebral AVM, it is mostly acquired and has no nidus.",
+      "fa": "فیستول دورال AV یک اتصال مستقیم شریانی-وریدی درون دورامتر است.\nبر خلاف AVM مغزی، معمولاً اکتسابی است و نیدوس ندارد."
     },
     "items": [
       {
@@ -249,9 +249,9 @@ export const DAVF_LESSON = {
       ]
     ],
     "cave": {
-      "de": "Corticaler venöser Reflux kennzeichnet Cognard IIb, IIa+b, III und IV. Cognard V beschreibt spinalen venösen Abfluss. Blutungs- und neurologisches Risiko variieren unter anderem mit venöser Ektasie und klinischer Präsentation; pauschale Jahresraten sind hierfür nicht geeignet.",
-      "en": "Cortical venous reflux defines Cognard IIb, IIa+b, III and IV. Cognard V describes spinal venous drainage. Haemorrhagic and neurological risk varies with factors including venous ectasia and clinical presentation; one annual rate cannot represent every grade.",
-      "fa": "رفلاکس وریدی کورتیکال در درجات Cognard IIb، IIa+b، III و IV وجود دارد. Cognard V درناژ وریدی نخاعی را توصیف می‌کند. خطر خونریزی و علائم عصبی به عواملی مانند اکتازی وریدی و تظاهر بالینی وابسته است؛ یک نرخ سالانه برای همه درجات مناسب نیست."
+      "de": "Corticaler venöser Reflux kennzeichnet Cognard IIb, IIa+b, III und IV. Cognard V beschreibt spinalen venösen Abfluss.\nBlutungs- und neurologisches Risiko variieren unter anderem mit venöser Ektasie und klinischer Präsentation; pauschale Jahresraten sind hierfür nicht geeignet.",
+      "en": "Cortical venous reflux defines Cognard IIb, IIa+b, III and IV. Cognard V describes spinal venous drainage.\nHaemorrhagic and neurological risk varies with factors including venous ectasia and clinical presentation; one annual rate cannot represent every grade.",
+      "fa": "رفلاکس وریدی کورتیکال در درجات Cognard IIb، IIa+b، III و IV وجود دارد. Cognard V درناژ وریدی نخاعی را توصیف می‌کند.\nخطر خونریزی و علائم عصبی به عواملی مانند اکتازی وریدی و تظاهر بالینی وابسته است؛ یک نرخ سالانه برای همه درجات مناسب نیست."
     }
   },
   "cognard": {
@@ -376,9 +376,9 @@ export const DAVF_LESSON = {
       ]
     ],
     "key": {
-      "de": "CVD betrifft Cognard IIb, IIa+b, III und IV; V beschreibt spinalen perimedullären Abfluss. Borden I = Sinus ohne kortikalen Reflux (Cognard I/IIa), II = Sinus mit kortikalem Reflux (IIb/IIa+b), III = direkte kortikale Drainage ohne Sinusdrainage (III/IV). Klassifikation und klinische Präsentation gemeinsam beurteilen.",
-      "en": "CVD occurs in Cognard IIb, IIa+b, III and IV; V denotes spinal perimedullary drainage. Borden I = sinus without cortical reflux (Cognard I/IIa), II = sinus with cortical reflux (IIb/IIa+b), III = direct cortical drainage without sinus drainage (III/IV). Assess classification together with clinical presentation.",
-      "fa": "CVD در Cognard IIb، IIa+b، III و IV وجود دارد؛ V درناژ پری‌مدولاری نخاعی است. Borden I = سینوس بدون رفلاکس کورتیکال (Cognard I/IIa)، II = سینوس همراه رفلاکس کورتیکال (IIb/IIa+b)، III = درناژ مستقیم کورتیکال بدون درناژ سینوسی (III/IV). طبقه‌بندی همراه با تظاهر بالینی ارزیابی شود."
+      "de": "CVD betrifft Cognard IIb, IIa+b, III und IV; V beschreibt spinalen perimedullären Abfluss. Borden I = Sinus ohne kortikalen Reflux (Cognard I/IIa), II = Sinus mit kortikalem Reflux (IIb/IIa+b), III = direkte kortikale Drainage ohne Sinusdrainage (III/IV).\nKlassifikation und klinische Präsentation gemeinsam beurteilen.",
+      "en": "CVD occurs in Cognard IIb, IIa+b, III and IV; V denotes spinal perimedullary drainage. Borden I = sinus without cortical reflux (Cognard I/IIa), II = sinus with cortical reflux (IIb/IIa+b), III = direct cortical drainage without sinus drainage (III/IV).\nAssess classification together with clinical presentation.",
+      "fa": "CVD در Cognard IIb، IIa+b، III و IV وجود دارد؛ V درناژ پری‌مدولاری نخاعی است. Borden I = سینوس بدون رفلاکس کورتیکال (Cognard I/IIa)، II = سینوس همراه رفلاکس کورتیکال (IIb/IIa+b)، III = درناژ مستقیم کورتیکال بدون درناژ سینوسی (III/IV).\nطبقه‌بندی همراه با تظاهر بالینی ارزیابی شود."
     }
   },
   "bildgebung": {

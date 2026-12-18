@@ -14,9 +14,9 @@ export const CAROTID_BODY_PARAGANGLIOMA_LESSON = {
       id: 'location', icon: 'clinical',
       title: L('Wo liegt das Glomus caroticum?', 'Where is the carotid body tumour located?', 'تومور جسم کاروتید کجا قرار دارد؟'),
       lead: L(
-        'Die PDF beschreibt einen neuroendokrinen Tumor der Chemorezeptorzellen des Glomus caroticum an der Karotisbifurkation. Für die Bildsuche ist zuerst die Aufzweigung der A. carotis communis entscheidend.',
-        'The PDF describes a neuroendocrine tumour of the carotid-body chemoreceptor cells at the carotid bifurcation. On imaging, first identify the division of the common carotid artery.',
-        'PDF آن را تومور نورواندوکرین سلول‌های کمورسپتور جسم کاروتید در محل دوشاخه‌شدن شریان کاروتید می‌داند. در تصویر ابتدا محل انشعاب شریان کاروتید مشترک را پیدا کنید.'
+        'Die PDF beschreibt einen neuroendokrinen Tumor der Chemorezeptorzellen des Glomus caroticum an der Karotisbifurkation.\nFür die Bildsuche ist zuerst die Aufzweigung der A. carotis communis entscheidend.',
+        'The PDF describes a neuroendocrine tumour of the carotid-body chemoreceptor cells at the carotid bifurcation.\nOn imaging, first identify the division of the common carotid artery.',
+        'PDF آن را تومور نورواندوکرین سلول‌های کمورسپتور جسم کاروتید در محل دوشاخه‌شدن شریان کاروتید می‌داند.\nدر تصویر ابتدا محل انشعاب شریان کاروتید مشترک را پیدا کنید.'
       ),
       note: L(
         'Abgrenzung: Diese Lektion behandelt ausschließlich das extrakranielle Glomus caroticum. Das separat geführte Curriculum-Thema „Spinales Paragangliom“ ist nicht dasselbe Lernziel; aus dieser PDF-Seite werden keine spinalen MRT-Merkmale abgeleitet.',
@@ -28,9 +28,9 @@ export const CAROTID_BODY_PARAGANGLIOMA_LESSON = {
       id: 'imaging', icon: 'imaging',
       title: L('Welche Lage- und MRT-Zeichen nennt die Quelle?', 'Which location and MRI signs does the source describe?', 'منبع چه نشانه‌های مکانی و MRI را ذکر می‌کند؟'),
       lead: L(
-        'An der Karotisgabel spreizt die Raumforderung A. carotis interna und externa auseinander. Die PDF bezeichnet dies als Lyra- beziehungsweise Splaying-Zeichen. Im MRT beschreibt sie T1-Signal ähnlich bis niedriger als Muskel, T2-Hyperintensität und Salt-and-Pepper; laut PDF wird dieses Muster ab etwa 2 cm Tumorgröße beschrieben. Das ist eine Quellenangabe, keine diagnostische Größenschwelle.',
-        'At the carotid bifurcation, the mass splays the internal and external carotid arteries. The PDF calls this the lyre or splaying sign. On MRI it describes T1 signal similar to or lower than muscle, T2 hyperintensity and a salt-and-pepper pattern; the PDF notes this pattern from about 2 cm tumour size. This reports the source wording, not a diagnostic size threshold.',
-        'در محل دوشاخهٔ کاروتید، توده شریان‌های کاروتید داخلی و خارجی را از هم باز می‌کند. PDF این یافته را علامت Lyre یا Splaying می‌نامد. در MRI سیگنال T1 مشابه یا پایین‌تر از عضله، T2 پرسیگنال و الگوی Salt-and-pepper توصیف شده است؛ طبق PDF این الگو از اندازهٔ تومور حدود ۲ سانتی‌متر به بالا ذکر می‌شود. این فقط بازگویی منبع است و آستانهٔ تشخیصی اندازه نیست.'
+        'An der Karotisgabel spreizt die Raumforderung A. carotis interna und externa auseinander. Die PDF bezeichnet dies als Lyra- beziehungsweise Splaying-Zeichen.\nIm MRT beschreibt sie T1-Signal ähnlich bis niedriger als Muskel, T2-Hyperintensität und Salt-and-Pepper; laut PDF wird dieses Muster ab etwa 2 cm Tumorgröße beschrieben. Das ist eine Quellenangabe, keine diagnostische Größenschwelle.',
+        'At the carotid bifurcation, the mass splays the internal and external carotid arteries. The PDF calls this the lyre or splaying sign.\nOn MRI it describes T1 signal similar to or lower than muscle, T2 hyperintensity and a salt-and-pepper pattern; the PDF notes this pattern from about 2 cm tumour size. This reports the source wording, not a diagnostic size threshold.',
+        'در محل دوشاخهٔ کاروتید، توده شریان‌های کاروتید داخلی و خارجی را از هم باز می‌کند. PDF این یافته را علامت Lyre یا Splaying می‌نامد.\nدر MRI سیگنال T1 مشابه یا پایین‌تر از عضله، T2 پرسیگنال و الگوی Salt-and-pepper توصیف شده است؛ طبق PDF این الگو از اندازهٔ تومور حدود ۲ سانتی‌متر به بالا ذکر می‌شود. این فقط بازگویی منبع است و آستانهٔ تشخیصی اندازه نیست.'
       ),
       rows: [
         [L('CT-Lokalisation', 'CT localisation', 'موضع‌یابی در CT'), L('Raumforderung an der Karotisbifurkation; im PDF-Beispiel sagittale CT. Die Abbildung illustriert die Lage, nicht einen vollständigen CT-Algorithmus.', 'Mass at the carotid bifurcation; the PDF example is a sagittal CT. The image illustrates location, not a complete CT algorithm.', 'توده در محل دوشاخه‌شدن کاروتید؛ نمونهٔ PDF یک CT ساژیتال است. تصویر محل را نشان می‌دهد، نه یک الگوریتم کامل CT.')],

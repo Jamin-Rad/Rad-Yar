@@ -69,6 +69,7 @@ function InteractiveTeachingGroup({ group, resolve, direction, renderVisual, ren
                 <span className={styles.category}>{resolve(item.category)}</span>
                 <h4>{resolve(item.label)}</h4>
               </div>
+              {item.question ? <p className={styles.focusQuestion}>{resolve(item.question)}</p> : null}
               {item.text ? <p>{resolve(item.text)}</p> : null}
               {visual && group.visualPlacement === 'inline' ? <div className={styles.inlineVisual}>{visual}</div> : null}
               {item.details ? <dl className={styles.detailList}>{item.details.map(detail => <div key={detail.id}><dt>{resolve(detail.label)}</dt><dd>{resolve(detail.text)}</dd></div>)}</dl> : null}

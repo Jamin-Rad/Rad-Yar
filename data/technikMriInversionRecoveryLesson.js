@@ -4,9 +4,9 @@ export const MRI_INVERSION_RECOVERY_BLOCK = {
   id: 'mri-inversion-recovery',
   title: L('Inversion Recovery: STIR, FLAIR und DIR', 'Inversion recovery: STIR, FLAIR and DIR', 'Inversion Recovery: STIR، FLAIR و DIR'),
   lead: L(
-    'Ein Inversionspuls kehrt die longitudinale Magnetisierung um. Der Abstand bis zur Ausleseanregung (TI) bestimmt, welches Gewebe am Nullpunkt wenig Signal beiträgt: kurzes TI für Fett, langes TI für Liquor. Die PDF beschreibt meist T2-betonten Kontrast und tendenziell längere, artefaktanfälligere Messungen; Ausmaß und Artefakte hängen von Sequenz und Untersuchung ab.',
-    'An inversion pulse reverses longitudinal magnetization. The interval before readout excitation (TI) determines which tissue contributes little signal at its null point: short TI for fat, long TI for CSF. The PDF describes usually T2-weighted contrast and a tendency toward longer, more artefact-prone acquisitions; the extent depends on sequence and examination.',
-    'پالس وارونگی، مغناطش طولی را معکوس می‌کند. فاصله تا تحریک خوانش (TI) تعیین می‌کند سیگنال کدام بافت در نقطهٔ صفر کم شود: TI کوتاه برای چربی و TI بلند برای CSF. PDF معمولاً کنتراست T2 و تمایل به تصویربرداری طولانی‌تر و مستعد آرتیفکت را توصیف می‌کند؛ میزان آن به توالی و بررسی وابسته است.'
+    'Ein Inversionspuls kehrt die longitudinale Magnetisierung um. Der Abstand bis zur Ausleseanregung (TI) bestimmt, welches Gewebe am Nullpunkt wenig Signal beiträgt: kurzes TI für Fett, langes TI für Liquor.\nDie PDF beschreibt meist T2-betonten Kontrast und tendenziell längere, artefaktanfälligere Messungen; Ausmaß und Artefakte hängen von Sequenz und Untersuchung ab.',
+    'An inversion pulse reverses longitudinal magnetization. The interval before readout excitation (TI) determines which tissue contributes little signal at its null point: short TI for fat, long TI for CSF.\nThe PDF describes usually T2-weighted contrast and a tendency toward longer, more artefact-prone acquisitions; the extent depends on sequence and examination.',
+    'پالس وارونگی، مغناطش طولی را معکوس می‌کند. فاصله تا تحریک خوانش (TI) تعیین می‌کند سیگنال کدام بافت در نقطهٔ صفر کم شود: TI کوتاه برای چربی و TI بلند برای CSF.\nPDF معمولاً کنتراست T2 و تمایل به تصویربرداری طولانی‌تر و مستعد آرتیفکت را توصیف می‌کند؛ میزان آن به توالی و بررسی وابسته است.'
   ),
   rows: [
     [L('1 · Wie entsteht der Nullpunkt?', '1 · How does the null point form?', '۱ · نقطهٔ صفر چگونه ایجاد می‌شود؟'), L(

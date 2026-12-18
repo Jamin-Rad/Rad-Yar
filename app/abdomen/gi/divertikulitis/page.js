@@ -86,7 +86,7 @@ const CONTENT = {
     },
     cdd: {
       title: 'CDD-Klassifikation',
-      lead: 'Die Classification of Diverticular Disease verbindet klinische und bildgebende Befunde. Die folgende Tabelle verwendet die S3/DGVS-Fassung 2021 mit der 3-cm-Abszessgrenze. Für den Bericht ist die Trennung zwischen unkompliziert und kompliziert entscheidend.',
+      lead: 'Die Classification of Diverticular Disease verbindet klinische und bildgebende Befunde. Die folgende Tabelle verwendet die S3/DGVS-Fassung 2021 mit der 3-cm-Abszessgrenze.\nFür den Bericht ist die Trennung zwischen unkompliziert und kompliziert entscheidend.',
       headers: ['Typ', 'Bezeichnung', 'Bildgebung'],
       rows: [
         ['0', 'Asymptomatische Divertikulose', 'Divertikel ohne Entzündung'],
@@ -209,7 +209,7 @@ const CONTENT = {
     },
     cdd: {
       title: 'CDD classification',
-      lead: 'The Classification of Diverticular Disease combines clinical and imaging findings. The table uses the S3/DGVS 2021 version with the 3-cm abscess boundary. The crucial reporting distinction is uncomplicated versus complicated disease.',
+      lead: 'The Classification of Diverticular Disease combines clinical and imaging findings. The table uses the S3/DGVS 2021 version with the 3-cm abscess boundary.\nThe crucial reporting distinction is uncomplicated versus complicated disease.',
       headers: ['Type', 'Category', 'Imaging'],
       rows: [
         ['0', 'Asymptomatic diverticulosis', 'Diverticula without inflammation'],
@@ -416,7 +416,7 @@ CONTENT.fa = {
   },
   "cdd": {
     "title": "طبقه‌بندی CDD",
-    "lead": "طبقه‌بندی بیماری دیورتیکولی (CDD) یافته‌های بالینی و تصویربرداری را کنار هم قرار می‌دهد. جدول از نسخهٔ S3/DGVS 2021 با مرز ۳ سانتی‌متری آبسه استفاده می‌کند؛ این خلاصه جایگزین ارزیابی بالینی نیست.",
+    "lead": "طبقه‌بندی بیماری دیورتیکولی (CDD) یافته‌های بالینی و تصویربرداری را کنار هم قرار می‌دهد.\nجدول از نسخهٔ S3/DGVS 2021 با مرز ۳ سانتی‌متری آبسه استفاده می‌کند؛ این خلاصه جایگزین ارزیابی بالینی نیست.",
     "headers": [
       "نوع",
       "دسته‌بندی",

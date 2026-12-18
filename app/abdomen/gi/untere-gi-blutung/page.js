@@ -20,8 +20,8 @@ const C = {
       'Blutungszeichen in arterieller und portalvenöser Phase vergleichen; Untersuchungszeitpunkt und Bewegungsartefakte berücksichtigen.',
       'Bei positivem CTA-Befund die Lokalisation zeitnah an das behandelnde Team kommunizieren.',
     ],
-    contextTitle: 'Modalität an Blutungsaktivität anpassen', context: 'CTA ist eine Lokalisationsoption, aber kein starres Schema für alle. ESGE empfiehlt CTA bei Instabilität und vermuteter fortgesetzter Blutung vor einer Therapie; ASGE 2026 akzeptiert Koloskopie oder CT ± Angiographie als Erstuntersuchung, mit Koloskopie nach Stabilisierung und CT ± Angiographie bei anhaltender Instabilität. Nach positiver CT kann im passenden klinischen Kontext eine radiologische Intervention folgen.',
-    cave: 'CTA ist zeitabhängig: Wenn die Blutung pausiert oder intermittiert, kann die Untersuchung negativ bleiben. Ein negativer Befund ist deshalb kein allgemeiner Ausschluss und ersetzt keine klinische Risikoeinschätzung.',
+    contextTitle: 'Modalität an Blutungsaktivität anpassen', context: 'CTA ist eine Lokalisationsoption, aber kein starres Schema für alle.\nESGE empfiehlt CTA bei Instabilität und vermuteter fortgesetzter Blutung vor einer Therapie; ASGE 2026 akzeptiert Koloskopie oder CT ± Angiographie als Erstuntersuchung, mit Koloskopie nach Stabilisierung und CT ± Angiographie bei anhaltender Instabilität.\nNach positiver CT kann im passenden klinischen Kontext eine radiologische Intervention folgen.',
+    cave: 'CTA ist zeitabhängig: Wenn die Blutung pausiert oder intermittiert, kann die Untersuchung negativ bleiben.\nEin negativer Befund ist deshalb kein allgemeiner Ausschluss und ersetzt keine klinische Risikoeinschätzung.',
     angioTitle: 'Was folgt bei lokalisierter aktiver Blutung?',
     angioIntro: 'Zeigt die CTA eine Extravasation, kann bei anhaltender Blutung und passendem klinischem Kontext eine Katheterangiographie mit möglicher selektiver Embolisation folgen. Der PDF-Ausdruck „Goldstandard“ ist keine pauschale Handlungsregel: Stabilität, Blutungsaktivität und der lokale interdisziplinäre Pfad bestimmen das Vorgehen.',
     angioSteps: [
@@ -48,8 +48,8 @@ const C = {
       'Compare arterial and portal venous phases; account for timing and motion artefact.',
       'Communicate a positive CTA localisation promptly to the treating team.',
     ],
-    contextTitle: 'Match modality to bleeding activity', context: 'CTA is a localisation option, not a fixed pathway for everyone. ESGE recommends CTA before treatment when bleeding is ongoing and the patient is unstable; ASGE 2026 accepts colonoscopy or CT ± angiography initially, with colonoscopy after stabilisation and CT ± angiography for ongoing instability. After positive CT, radiologic intervention may follow in the appropriate clinical context.',
-    cave: 'CTA is time-dependent: if bleeding has stopped or is intermittent, the examination may be negative. A negative result is therefore not a general rule-out and does not replace clinical risk assessment.',
+    contextTitle: 'Match modality to bleeding activity', context: 'CTA is a localisation option, not a fixed pathway for everyone.\nESGE recommends CTA before treatment when bleeding is ongoing and the patient is unstable; ASGE 2026 accepts colonoscopy or CT ± angiography initially, with colonoscopy after stabilisation and CT ± angiography for ongoing instability.\nAfter positive CT, radiologic intervention may follow in the appropriate clinical context.',
+    cave: 'CTA is time-dependent: if bleeding has stopped or is intermittent, the examination may be negative.\nA negative result is therefore not a general rule-out and does not replace clinical risk assessment.',
     angioTitle: 'What follows when active bleeding is localised?',
     angioIntro: 'If CTA shows extravasation, catheter angiography with possible selective embolisation may follow when bleeding continues and the clinical context supports it. The PDF’s phrase “gold standard” is not a universal action rule: stability, bleeding activity and the local multidisciplinary pathway guide the next step.',
     angioSteps: [
@@ -76,8 +76,8 @@ const C = {
       'فازهای شریانی و پورتوونوس را مقایسه کنید و زمان تصویربرداری و آرتیفکت حرکتی را در نظر بگیرید.',
       'یافته مثبت CTA را سریع به تیم درمان اطلاع دهید.',
     ],
-    contextTitle: 'روش را با فعالیت خون‌ریزی تطبیق دهید', context: 'CTA یکی از روش‌های مکان‌یابی است و مسیر ثابتی برای همه نیست. ESGE در بیمار ناپایدار با شک به خون‌ریزی ادامه‌دار، CTA را پیش از درمان توصیه می‌کند؛ ASGE در ۲۰۲۶ کولونوسکوپی یا CT ± آنژیوگرافی را برای بررسی نخست می‌پذیرد، با کولونوسکوپی پس از پایدارشدن و CT ± آنژیوگرافی در صورت تداوم ناپایداری. پس از CT مثبت، در زمینهٔ بالینی مناسب ممکن است مداخلهٔ رادیولوژیک انجام شود.',
-    cave: 'CTA به زمان وابسته است: اگر خون‌ریزی متوقف یا متناوب باشد، بررسی ممکن است منفی شود. بنابراین نتیجه منفی قاعده‌ای برای رد کلی نیست و جایگزین ارزیابی خطر بالینی نمی‌شود.',
+    contextTitle: 'روش را با فعالیت خون‌ریزی تطبیق دهید', context: 'CTA یکی از روش‌های مکان‌یابی است و مسیر ثابتی برای همه نیست.\nESGE در بیمار ناپایدار با شک به خون‌ریزی ادامه‌دار، CTA را پیش از درمان توصیه می‌کند؛ ASGE در ۲۰۲۶ کولونوسکوپی یا CT ± آنژیوگرافی را برای بررسی نخست می‌پذیرد، با کولونوسکوپی پس از پایدارشدن و CT ± آنژیوگرافی در صورت تداوم ناپایداری.\nپس از CT مثبت، در زمینهٔ بالینی مناسب ممکن است مداخلهٔ رادیولوژیک انجام شود.',
+    cave: 'CTA به زمان وابسته است: اگر خون‌ریزی متوقف یا متناوب باشد، بررسی ممکن است منفی شود.\nبنابراین نتیجه منفی قاعده‌ای برای رد کلی نیست و جایگزین ارزیابی خطر بالینی نمی‌شود.',
     angioTitle: 'پس از مکان‌یابی خون‌ریزی فعال چه می‌شود؟',
     angioIntro: 'اگر CTA نشت مادهٔ حاجب را نشان دهد، در صورت تداوم خون‌ریزی و تناسب شرایط بالینی ممکن است آنژیوگرافی کاتتری و سپس آمبولیزاسیون انتخابی انجام شود. عبارت «استاندارد طلایی» در PDF قاعده‌ای همگانی برای اقدام نیست؛ پایداری بیمار، فعالیت خون‌ریزی و مسیر تصمیم‌گیری تیمی تعیین‌کننده‌اند.',
     angioSteps: [

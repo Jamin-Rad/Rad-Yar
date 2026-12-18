@@ -87,9 +87,9 @@ export const GEHIRN_NF1_CNS_LESSON = {
         "fa": "مسیر بینایی را نظام‌مند دنبال کنید"
       },
       "text": {
-        "de": "Beim Optikusbahn-Gliom beurteilen Sie Signal und Kaliber von N. opticus, Chiasma und Tractus; die PDF zeigt eine T2-hyperintense Auftreibung im Verlauf. Der Befund kann sich auf mehrere Abschnitte erstrecken. Klinische und ophthalmologische Beurteilung bleiben wesentlich; ein MRT-Merkmal allein entscheidet nicht über Verlauf oder Behandlung.",
-        "en": "For optic pathway glioma, assess signal and caliber of the optic nerves, chiasm, and tracts; the PDF shows T2-hyperintense enlargement along the pathway. Several segments may be involved. Clinical and ophthalmologic assessment remain essential; one MRI feature does not determine course or treatment.",
-        "fa": "در گلیوم مسیر بینایی، سیگنال و قطر عصب‌های بینایی، کیاسما و تراکت‌ها را بررسی کنید؛ PDF اتساع پرسیگنال T2 را در امتداد مسیر نشان می‌دهد. چند بخش مسیر ممکن است درگیر باشد. ارزیابی بالینی و چشم‌پزشکی اساسی است؛ یک ویژگی MRI به‌تنهایی سیر یا درمان را تعیین نمی‌کند."
+        "de": "Beim Optikusbahn-Gliom beurteilen Sie Signal und Kaliber von N. opticus, Chiasma und Tractus; die PDF zeigt eine T2-hyperintense Auftreibung im Verlauf. Der Befund kann sich auf mehrere Abschnitte erstrecken.\nKlinische und ophthalmologische Beurteilung bleiben wesentlich; ein MRT-Merkmal allein entscheidet nicht über Verlauf oder Behandlung.",
+        "en": "For optic pathway glioma, assess signal and caliber of the optic nerves, chiasm, and tracts; the PDF shows T2-hyperintense enlargement along the pathway. Several segments may be involved.\nClinical and ophthalmologic assessment remain essential; one MRI feature does not determine course or treatment.",
+        "fa": "در گلیوم مسیر بینایی، سیگنال و قطر عصب‌های بینایی، کیاسما و تراکت‌ها را بررسی کنید؛ PDF اتساع پرسیگنال T2 را در امتداد مسیر نشان می‌دهد. چند بخش مسیر ممکن است درگیر باشد.\nارزیابی بالینی و چشم‌پزشکی اساسی است؛ یک ویژگی MRI به‌تنهایی سیر یا درمان را تعیین نمی‌کند."
       },
       "image": {
         "src": "/educational/nf1/optic-pathway-glioma-case-7683.png",
