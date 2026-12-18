@@ -392,7 +392,7 @@ function LessonShell({
           <div className={styles.picker} ref={picker} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPathExpanded(false) }}
             onKeyDown={event => { if (event.key === 'Escape') { setPathExpanded(false); trigger.current?.focus() } }}>
             <button type="button" ref={trigger} className={styles.pathToggle} aria-expanded={pathExpanded} aria-controls="integrated-chapters" onClick={() => setPathExpanded(value => !value)}>
-              {renderIcon(trackedSections[activeIndex]?.icon)}<strong>{trackedSections[activeIndex]?.label || labels.path}</strong><i className={styles.pathChevron} aria-hidden="true" />
+              <strong>{trackedSections[activeIndex]?.label || labels.path}</strong><i className={styles.pathChevron} aria-hidden="true" />
             </button>
             <nav id="integrated-chapters" hidden={!pathExpanded} aria-label={labels.path}>
               {trackedSections.map(section => <button key={section.id} type="button" onClick={() => { setPathExpanded(false); trigger.current?.focus(); openSection(section.id) }}
