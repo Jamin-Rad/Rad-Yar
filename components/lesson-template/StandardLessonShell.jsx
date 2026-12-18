@@ -147,7 +147,7 @@ function IntegratedPath({ context, activeIndex, progress, lessonComplete, toggle
     <div className={styles.pathTitle}><strong>{labels.path}</strong></div>
     <button type="button" ref={trigger} className={styles.pathToggle} aria-expanded={expanded}
       aria-haspopup={mobile ? 'dialog' : undefined} aria-controls="integrated-chapters" onClick={toggle}>
-      {renderIcon(active?.icon || active?.id)}<strong>{active?.label || labels.path}</strong><i className={styles.pathChevron} aria-hidden="true" />
+      <strong>{active?.label || labels.path}</strong><i className={styles.pathChevron} aria-hidden="true" />
     </button>
     <button type="button" className={styles.allChapters} aria-pressed={showAll} onClick={() => { setExpanded(false); toggleAll() }}>
       {lang === 'fa' ? (showAll ? 'فقط فصل انتخاب‌شده' : 'نمایش همهٔ فصل‌ها') : lang === 'en' ? (showAll ? 'Selected chapter only' : 'Show all chapters') : (showAll ? 'Nur aktuelles Kapitel' : 'Alle Kapitel anzeigen')}
@@ -210,7 +210,7 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
   const { labels, trackedIds, openId, openSection, summaryOpen, toggleSummary, readSections, toggleSectionRead, sections, renderIcon, lehrMode, book, presentationEnabled } = context
   const section = sections.find(item => item.id === id)
   const emphasis = Boolean(section?.emphasis)
-  const summaryTitle = context.lang === 'fa' ? 'پیام نهایی' : 'Take Home Message'
+  const summaryTitle = context.lang === 'fa' && !context.integratedPath ? 'پیام نهایی' : 'Take Home Message'
   const open = book || lehrMode || context.showAll || (emphasis ? summaryOpen : openId === id)
   const nextId = trackedIds[trackedIds.indexOf(id) + 1]
   const staticHeading = context.integratedPath && !book
@@ -450,7 +450,7 @@ function LessonShell({
     '--lesson-hero-base': theme.heroBase,
   }
 
-  const summaryLabel = integratedPath ? (lang === 'fa' ? 'نکات کلیدی' : 'Take Home Message') : labels.takeHome
+  const summaryLabel = integratedPath ? 'Take Home Message' : labels.takeHome
   const quizAction = integratedPath && assessmentActions.mcq
     ? { ...assessmentActions.mcq, label: 'MCQ', trailingIcon: null }
     : assessmentActions.mcq
@@ -464,7 +464,11 @@ function LessonShell({
     <header className={styles.header}>
       <div className={styles.topline}>
         <nav className={styles.breadcrumb} aria-label={labels.contents}>{breadcrumbs.map((item, index) => <span key={`${item.label}-${index}`}>{index ? <i aria-hidden="true">/</i> : null}{item.href ? <Link href={item.href}>{item.label}</Link> : <strong>{item.label}</strong>}</span>)}</nav>
-        <span className={styles.author}>{author}</span>
+        {integratedPath ? (
+          <span className={styles.author} dir="ltr" lang="en">
+            <img className={styles.signature} src="/meniskus/dr-zia.svg" width="115" height="36" alt="Dr. Zia" />
+          </span>
+        ) : <span className={styles.author}>{author}</span>}
       </div>
       <div className={styles.semanticHero}><LessonHero lessonId={heroLessonId} title={title} imageSrc={heroImageSrc || theme.heroImage} imageAlt={heroImageAlt || title} visual={heroVisual} lang={lang} /></div>
       <div className={styles.actions}>

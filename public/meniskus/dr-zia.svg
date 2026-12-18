@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 51" fill="none">
+  <title>Dr. Zia</title>
+  <g stroke="#fff1d9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-4 82 25)">
+    <path d="M22 10Q18 19 10 36M4 20C3 9 44 -1 40 14C37 27 5 41 5 33Q5 30 17 26"/>
+    <path d="M29 33Q36 24 37 19Q32 17 34 31Q43 17 46 21Q43 26 49 24"/>
+    <path d="M52 32l1 -1"/>
+    <path d="M64 17C62 11 89 9 105 10C94 14 67 34 64 37C79 33 96 27 104 29"/>
+    <path d="M111 22C99 40 112 31 120 25M115 15l1 -1"/>
+    <path d="M133 23C127 16 114 33 120 34Q125 35 135 22C124 42 143 29 159 24"/>
+    <path stroke="#e8bf7b" stroke-width="1.25" d="M61 45Q96 36 151 38"/>
+  </g>
+</svg>
