@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { readBlocks, rectsFor, selectionMark } from './ranges'
 import css from './reader.module.css'
 
-export default function Ink({ root, marks, edit, invalid, label, editing, adjusting }) {
+export default function Ink({ enabled, root, marks, edit, invalid, label, editing, adjusting }) {
   const [lines, setLines] = useState([])
   const layer = useRef(null)
 
@@ -55,7 +55,7 @@ export default function Ink({ root, marks, edit, invalid, label, editing, adjust
   },[root,marks])
 
   useEffect(() => {
-    if (editing && !adjusting) return
+    if (!enabled || (editing && !adjusting)) return
     let timer, dragging = false
     function capture() {
       clearTimeout(timer)
@@ -82,13 +82,6 @@ export default function Ink({ root, marks, edit, invalid, label, editing, adjust
       clearTimeout(timer)
       timer = setTimeout(capture,e.pointerType === 'touch' ? 350 : 30)
     }
-    function press(event) {
-      if (event.target.closest('button,a,summary') || !window.getSelection()?.isCollapsed) return
-      const parent = root.getBoundingClientRect()
-      const x = event.clientX - parent.left, y = event.clientY - parent.top
-      const line = lines.find(r => x>=r.x && x<=r.x+r.width && y>=r.y-2 && y<=r.y+r.height+2)
-      if (line) edit(line.mark,{left:event.clientX,top:event.clientY,bottom:event.clientY,width:0})
-    }
     // Native selection handles can still move after the first long press.
     if (adjusting) {
       document.addEventListener('selectionchange',change)
@@ -101,23 +94,34 @@ export default function Ink({ root, marks, edit, invalid, label, editing, adjust
     document.addEventListener('pointerup',up)
     document.addEventListener('pointercancel',up)
     document.addEventListener('selectionchange',change)
-    root.addEventListener('click',press)
     return () => {
       clearTimeout(timer)
       root.removeEventListener('pointerdown',down)
       document.removeEventListener('pointerup',up)
       document.removeEventListener('pointercancel',up)
       document.removeEventListener('selectionchange',change)
-      root.removeEventListener('click',press)
     }
-  },[root,marks,editing,adjusting,lines,edit,invalid])
+  },[root,marks,editing,adjusting,enabled,edit,invalid])
+
+  useEffect(() => {
+    if (editing) return
+    function press(event) {
+      if (event.target.closest('button,a,summary') || !window.getSelection()?.isCollapsed) return
+      const parent = root.getBoundingClientRect()
+      const x = event.clientX - parent.left, y = event.clientY - parent.top
+      const line = lines.find(r => x>=r.x && x<=r.x+r.width && y>=r.y-2 && y<=r.y+r.height+2)
+      if (line && (enabled || line.mark.note)) edit(line.mark,{left:event.clientX,top:event.clientY,bottom:event.clientY,width:0},!!line.mark.note)
+    }
+    root.addEventListener('click',press)
+    return () => root.removeEventListener('click',press)
+  },[root,lines,enabled,editing,edit])
 
   return createPortal(<div data-ink={marks.length || undefined} ref={layer} className={css.layer} data-print-exclude="">
     {lines.map(({mark,x,y,width,height,note,margin},index) =>
       <div key={index} data-color={mark.color} className={css.stroke} data-style={mark.style}
         style={{left:x,top:y,width,height}}>
         {note && <button className={css.pin} style={{left:margin}} type="button" aria-label={label} title={label}
-          onClick={event=>edit(mark,event.currentTarget.getBoundingClientRect())}>
+          onClick={event=>{if (!editing) edit(mark,event.currentTarget.getBoundingClientRect(),true)}}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 3h16v13l-5 5H4zM8 8h8M8 12h6M14 21v-6h6" /></svg>
         </button>}
       </div>)}

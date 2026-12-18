@@ -3,32 +3,19 @@
 import { useAuth } from '@clerk/nextjs'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { colors, styles } from '@/lib/caaMarks.mjs'
+import ReaderTools, { Icon, MarkOptions } from './ReaderTools'
 import Ink from './Ink'
 import Visual from './Visual'
 import { reveal } from './ranges'
 import { copy } from './copy'
 import css from './reader.module.css'
 
-function Icon({ name }) {
-  const paths = {
-    file:'M6 2h8l5 5v15H5V2z M14 2v6h5 M9 12h6 M9 16h4',
-    mark:'m14 4 6 6-9 9-6-6z M5 13l-2 5 3 3 5-2 M3 22h17',
-    pen:'M4 20h4L21 7l-4-4L4 16z M14 6l4 4',
-    note:'M4 3h16v13l-5 5H4z M8 8h8 M8 12h6 M14 21v-6h6',
-    close:'m6 6 12 12M18 6 6 18', bin:'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
-    back:'M20 12H4m7-7-7 7 7 7', check:'m5 12 4 4L19 6',
-  }
-  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
-}
-
-function Editor({ draft, t, cancel, save, busy, error, reload }) {
+function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdit }) {
   const { mark, rect } = draft
   const [style,setStyle] = useState(mark.style)
   const [color,setColor] = useState(mark.color)
   const [note,setNote] = useState(mark.note)
-  const [writing,setWriting] = useState(!!mark.note)
+  const [writing,setWriting] = useState(!!mark.note || (!mark.id && draft.withNote))
   const [deleting,setDeleting] = useState(false)
   const box = useRef(null)
   const input = useRef(null)
@@ -72,29 +59,41 @@ function Editor({ draft, t, cancel, save, busy, error, reload }) {
       document.removeEventListener('pointerdown',outside,true)
     }
   },[cancel,busy,note,mark,error])
+  const startWriting = () => {
+    setWriting(true)
+    requestAnimationFrame(()=>input.current?.focus())
+  }
+  if (draft.reading) return <div ref={box} data-annotation-editor="" role="dialog" aria-label={t.personal}
+    className={css.editor+' '+css.noteCard} data-color={color} data-print-exclude="">
+    <div className={css.noteHead}>
+      <i><Icon name="note"/></i>
+      <div><strong>{t.personal}</strong><small>{[chapter,mark.anchors[0].heading].filter(Boolean).join(' · ')}</small></div>
+      <button title={t.done} aria-label={t.done} onClick={cancel}><Icon name="close"/></button>
+    </div>
+    <div className={css.paperNote} dir="auto">{mark.note}</div>
+    <div className={css.tools}>
+      <small><Icon name="lock"/>{t.private}</small>
+      <button className={css.apply} onClick={beginEdit}><Icon name="pen"/>{t.edit}</button>
+    </div>
+  </div>
   const submit = () => save({...mark,style,color,note:note.trim()},deleting)
-  return <div ref={box} data-annotation-editor="" role="dialog" aria-label={t.edit} className={css.editor} data-print-exclude="">
-    <div className={css.preview} data-color={color}>
-      <span data-style={style}>{mark.anchors.map(a=>a.quote).join(' ')}</span>
-      <button title={t.cancel} aria-label={t.cancel} onClick={cancel} disabled={busy}><Icon name="close"/></button>
+  return <div ref={box} data-annotation-editor="" role="dialog" aria-label={t.edit} className={css.editor} data-color={color} data-print-exclude="">
+    <div className={css.editorOptions}>
+      <button className={css.closeEditor} title={t.cancel} aria-label={t.cancel} onClick={cancel} disabled={busy}><Icon name="close"/></button>
+      <MarkOptions {...{color,style,t,setColor,setStyle}} />
     </div>
-    <div className={css.palette} role="group" aria-label={t.color}>
-      {colors.map((c,i)=><button key={c} title={t.colors[i]} aria-label={t.colors[i]} aria-pressed={c===color}
-        data-color={c} onClick={()=>setColor(c)}><i>{color===c && <Icon name="check"/>}</i></button>)}
-    </div>
-    <div className={css.choices} role="group" aria-label={t.line}>
-      {styles.map((s,i)=><button key={s} aria-label={t.styles[i]} title={t.styles[i]} aria-pressed={s===style}
-        onClick={()=>setStyle(s)}>{i===0 ? <><Icon name="mark"/>{t.styles[i]}</> : <span data-style={s}>A</span>}</button>)}
-    </div>
-    {writing && <textarea ref={input} dir="auto" aria-label={t.personal} placeholder={t.placeholder} value={note}
-      maxLength={1500} rows="3" onChange={e=>setNote(e.target.value)}
-      onKeyDown={e=>{ if ((e.ctrlKey || e.metaKey) && e.key==='Enter' && !busy && !deleting) submit() }} />}
+    {writing && <label className={css.notepad}>
+      <span><Icon name="note"/>{t.personal}<small dir="ltr">{note.length} / 1500</small></span>
+      <textarea ref={input} autoFocus={draft.focusNote} dir="auto" aria-label={t.personal} placeholder={t.placeholder} value={note}
+      maxLength={1500} rows="4" onChange={e=>setNote(e.target.value)}
+      onKeyDown={e=>{ if ((e.ctrlKey || e.metaKey) && e.key==='Enter' && !busy && !deleting) submit() }} />
+    </label>}
     {error && <div role="alert">{error} {error===t.stale && <button onClick={reload}>{t.retry}</button>}</div>}
     <div className={css.tools}>
       {mark.id && <button aria-label={deleting?t.cancel:t.remove} title={deleting?t.cancel:t.remove} disabled={busy}
         onClick={()=>setDeleting(!deleting)}><Icon name={deleting?'close':'bin'}/></button>}
-      {!deleting && <button aria-pressed={writing} onClick={()=>{setWriting(true);requestAnimationFrame(()=>input.current?.focus())}}>
-        <Icon name="note"/>{t.note}</button>}
+      {!deleting && (writing ? <small><Icon name="lock"/>{t.private}</small> :
+        <button onClick={startWriting}><Icon name="note"/>{t.add}</button>)}
       <button className={deleting?css.danger:css.apply} disabled={busy || error===t.stale} onClick={submit}>
         {busy?'…':deleting?t.confirm:t.save}</button>
     </div>
@@ -147,7 +146,7 @@ async function request(lang,userId,method='GET',body) {
   return response.json()
 }
 
-function AccountReader({ article, slot, sections, lang, renderIcon, review, setReview, openChapter, userId }) {
+function AccountReader({ article, slot, sections, lang, renderIcon, review, setReview, showAll, selectView, openChapter, userId }) {
   const t = copy[lang]
   const [marks,setMarks] = useState([])
   const [status,setStatus] = useState('loading')
@@ -155,7 +154,18 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
   const [busy,setBusy] = useState(false)
   const [error,setError] = useState('')
   const [message,setMessage] = useState('')
-  const [defaults,setDefaults] = useState({color:'amber',style:'highlight'})
+  const [enabled,setEnabled] = useState(false)
+  const [defaults,setDefaults] = useState({color:'amber',style:'highlight',withNote:false})
+  useLayoutEffect(()=>{
+    const root = article.current
+    if (!root || !enabled || review) return
+    root.setAttribute('data-marking','')
+    return () => {
+      root.removeAttribute('data-marking')
+      const selection = window.getSelection()
+      if (root.contains(selection?.anchorNode)) selection.removeAllRanges()
+    }
+  },[article,slot,enabled,review])
   const sequence = useRef(0)
   const notice = useCallback(text=>setMessage(text),[])
   const cancel = useCallback(()=>{
@@ -183,9 +193,10 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
     return ()=>clearTimeout(timer)
   },[message])
   const invalid = useCallback(()=>notice(t.long),[t,notice])
-  const edit = useCallback((mark,rect)=>{
+  const edit = useCallback((mark,rect,reading=false)=>{
     setError('')
-    setDraft({mark:{...defaults,note:'',...mark}, rect})
+    const {withNote,...options} = defaults
+    setDraft({mark:{...options,note:'',...mark}, rect, reading, withNote})
   },[defaults])
   async function save(mark,remove) {
     if (busy) return
@@ -194,19 +205,24 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
     try {
       const item = await request(lang,userId,remove?'DELETE':mark.id?'PATCH':'POST',mark)
       setMarks(prev=>[...prev.filter(m=>m.id!==item.id),...(remove?[]:[item])])
-      if (!remove) setDefaults({color:mark.color,style:mark.style})
+      if (!remove) setDefaults(prev=>({...prev,color:mark.color,style:mark.style}))
       setError('')
       cancel()
-      notice(remove?t.remove+' ✓':t.saved)
+      if (!remove && item.note && !review) edit(item,draft.rect,true)
+      else notice(remove?t.remove+' ✓':t.saved)
       if (status!=='ready') load()
     } catch (e) {
       setError(e.message==='409'?t.stale:e.message==='401'?t.login:t.fail)
     } finally {setBusy(false)}
   }
-  function toggle() {
-    if (busy) return
+  function changeView(mode) {
     cancel()
-    setReview(!review)
+    if (mode==='review') setEnabled(false)
+    selectView(mode)
+  }
+  function markMode(active) {
+    if (active && review) setReview(false)
+    setEnabled(active)
   }
   async function jump(mark) {
     setReview(false)
@@ -214,13 +230,14 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
     if (!await reveal(article.current,mark)) notice(t.moved)
   }
   return <>
-    {slot && createPortal(<button type="button" aria-label={t.title} aria-pressed={review}
-      title={t.title+' · '+t.select} onClick={toggle}>
-      <Icon name="file"/><span>{t.title}</span>{marks.length>0 && <b>{marks.length}</b>}
-    </button>,slot)}
-    {review ? <Review {...{marks,sections,renderIcon,lang,t,edit,jump,status}} close={toggle} reload={load} />
-      : slot && article.current && <Ink root={article.current} marks={marks} edit={edit} invalid={invalid} label={t.personal} editing={!!draft} adjusting={!!draft && !draft.mark.id && !busy && !error} />}
-    {draft && <Editor key={draft.mark.id || 'new'} {...{draft,t,cancel,save,busy,error}} reload={()=>{cancel();load()}} />}
+    {slot && createPortal(<ReaderTools t={t} mode={review?'review':showAll?'all':'single'} count={marks.length}
+      enabled={enabled} setEnabled={markMode} defaults={defaults} setDefaults={setDefaults}
+      changeView={changeView} disabled={busy || (!!draft && !draft.reading)}/>,slot)}
+    {review ? <Review {...{marks,sections,renderIcon,lang,t,edit,jump,status}} close={()=>setReview(false)} reload={load} />
+      : slot && article.current && <Ink enabled={enabled} root={article.current} marks={marks} edit={edit} invalid={invalid} label={t.personal} editing={!!draft} adjusting={!!draft && !draft.mark.id && !busy && !error} />}
+    {draft && <Editor key={(draft.mark.id || 'new') + (draft.reading?'read':'edit')}
+      beginEdit={()=>setDraft({...draft,reading:false,focusNote:true})}
+      chapter={sections.find(s=>s.id===draft.mark.chapter)?.label} {...{draft,t,cancel,save,busy,error}} reload={()=>{cancel();load()}} />}
     {message && <div className={css.toast} role="status">{message}</div>}
   </>
 }

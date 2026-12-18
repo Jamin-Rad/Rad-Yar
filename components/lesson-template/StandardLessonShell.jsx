@@ -104,6 +104,15 @@ function IntegratedPath({ readerSlot, context, activeIndex, progress, lessonComp
     return () => query.removeEventListener('change', update)
   }, [])
 
+  useEffect(() => {
+    if (!expanded || !readerSlot) return
+    const dismiss = event => {
+      if (!trigger.current?.parentElement?.contains(event.target) || event.target.closest('[data-reader-tools]')) setExpanded(false)
+    }
+    document.addEventListener('click', dismiss)
+    return () => document.removeEventListener('click', dismiss)
+  }, [expanded, readerSlot])
+
   const close = () => {
     drawer.current?.close()
     setExpanded(false)
@@ -156,7 +165,7 @@ function IntegratedPath({ readerSlot, context, activeIndex, progress, lessonComp
       aria-haspopup={mobile ? 'dialog' : undefined} aria-controls="integrated-chapters" onClick={toggle}>
       <span className={styles.pathCaption}><small>{labels.path}</small><strong>{active?.label || labels.path}</strong></span><i className={styles.pathChevron} aria-hidden="true" />
     </button>
-    {readerSlot && <span ref={readerSlot} className={styles.readerSlot} onClick={() => setExpanded(false)} />}
+    {readerSlot && <div ref={readerSlot} className={styles.readerSlot} />}
     <button type="button" className={styles.allChapters} title={allLabel} aria-label={allLabel} aria-pressed={showAll} onClick={() => { setExpanded(false); toggleAll() }}>
       <Icon name="list" /><span>{allLabel}</span>
     </button>
@@ -519,7 +528,15 @@ function LessonShell({
   const credits = <LessonCredits article={article} lang={lang} generated={generated} expanded={book || lehrMode}>{sources}</LessonCredits>
   const lessonContent = <>
     {Reader && <Reader key={lang} article={article} slot={readerSlot} lang={lang} sections={sections}
-      review={review} setReview={setReview} renderIcon={renderIcon}
+      review={review} setReview={setReview} showAll={showAll} renderIcon={renderIcon}
+      selectView={mode => {
+        setReview(mode === 'review')
+        if (mode !== 'review') {
+          setShowAll(mode === 'all')
+          setSummaryOpen(false)
+          replaceLessonHash(openId)
+        }
+      }}
       openChapter={id => id === summarySection?.id ? openSummary() : openSection(id)} />}
     <article className={styles.lesson} ref={article} hidden={review} data-annotation-root={Reader ? lessonId : undefined}><LessonShellContext.Provider value={context}>{children}</LessonShellContext.Provider></article>
     {presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{credits}</div> : credits}
