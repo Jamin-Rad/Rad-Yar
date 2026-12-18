@@ -253,7 +253,7 @@
   .mobilePathItemIcon { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--lesson-accent-strong); }
   .mobilePathPanel nav i { color: var(--lesson-secondary-strong); font-size: 13px; font-style: normal; font-weight: 900; text-align: center; }
   .mobilePathPanel nav .mobilePathCurrent { border-color: color-mix(in srgb,var(--lesson-accent) 25%,var(--line)); background: color-mix(in srgb,var(--lesson-accent-soft) 70%,transparent); }
-  .mobilePathPanel nav .mobilePathCurrent .mobilePathItemIcon { border-color: var(--lesson-accent-strong); color: #fff; background: var(--lesson-accent-strong); }
+  .mobilePathPanel nav .mobilePathCurrent .mobilePathItemIcon { border-color: var(--alloy); color: #fff; background: var(--alloy); }
 }
 
 @keyframes mobilePathIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
@@ -264,18 +264,6 @@
 .takeHomeStatic { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:start; gap:16px; padding:18px 20px; color:var(--ink); line-height:1.7; }
 
 @media screen {
-  :global(html[data-theme='dark']) .page {
-    /* The shell supplies the default theme tokens inline. */
-    --paper: #142634 !important;
-    --canvas: #10202d !important;
-    --ink: #edf5fa !important;
-    --body: #c5d6e0 !important;
-    --muted: #a9bfcd !important;
-    --line: #365162 !important;
-    --lesson-accent-strong: #8bd2eb !important;
-    --lesson-accent-soft: #223e4f !important;
-    --lesson-secondary-strong: #e0bc85 !important;
-  }
   :global(html[data-theme='dark']) .page :is(.section,.sidebar,.progressBar,.secondaryAction) {
     background: var(--paper);
   }
@@ -513,8 +501,8 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 
 .signature { display: block; width: clamp(86px, 9vw, 115px); height: auto; }
 .page.atlas {
-  --atlas-paper: #fbf2df;
-  --atlas-rule: #cbaa70;
+  --atlas-paper: var(--paper);
+  --atlas-rule: var(--line);
 }
 .page.atlas .semanticHero h1 {
   color: #fff3df;
@@ -535,20 +523,20 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 /* Integrated reading bars. Scale both sets of controls from the same type size. */
 .page.atlas :is(.integratedPath,.chapterActions) {
   --grain: url("/meniskus/paper-grain.svg");
-  --metal: linear-gradient(160deg,#77420b,#ffde88 14%,#fff5ce 24%,#bb771d 43%,#ffe4a0 60%,#a55b0b 82%,#ffecab);
-  --sheet: #f6e5cf;
-  --type: #280f2c;
+  --metal: var(--metal-glint);
+  --sheet: var(--atlas-paper);
+  --type: var(--ink);
   position: relative;
   padding: 7px 12px;
   padding-inline-start: 2.85em;
   column-gap: .85em;
   color: var(--type);
   font: 400 clamp(15px,1.24vw,17px)/1.2 Georgia,"Times New Roman",serif;
-  border: 1px solid #b78a54;
+  border: 1px solid var(--atlas-rule);
   border-radius: .62em;
-  background: var(--grain),linear-gradient(100deg,#a6703926,transparent 13%,transparent 93%,#96652f26),var(--sheet);
+  background: var(--grain),linear-gradient(100deg,color-mix(in srgb,var(--lesson-accent) 15%,transparent),transparent 16%,transparent 84%,color-mix(in srgb,var(--lesson-secondary-strong) 10%,transparent)),var(--sheet);
   box-shadow: inset 0 2px 1px #fff9,inset 0 -2px 4px #72421444,
-    0 1px #673a21,0 2px #ffe9ba,0 3px #391c30,0 4px #ebce9f,0 5px #805a38,0 7px 10px #0005;
+    0 1px var(--bronze),0 2px var(--reflection),0 3px var(--alloy),0 4px var(--reflection),0 5px var(--bronze),0 7px 10px #0005;
 }
 .integratedPath::before,.chapterActions::before {
   content: "";
@@ -562,20 +550,20 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
     linear-gradient(#fff9,transparent 7%,#62330044 45%,transparent 75%),
     repeating-linear-gradient(55deg,#fff3 0 1px,transparent 1px 2px),
     repeating-linear-gradient(-55deg,#51270040 0 1px,transparent 1px 2px),
-    linear-gradient(90deg,#804000,#ffdb70 10%,#c47b0f 18%,#ffcb5c 48%,#ac6007 84%,#ffdf89 93%,#763902);
+    linear-gradient(90deg,var(--bronze),var(--reflection) 10%,var(--bronze) 18%,var(--reflection) 48%,var(--bronze) 84%,var(--reflection) 93%,var(--bronze));
   box-shadow: inset 0 0 0 1px #53290088;
 }
 .chapterActions::before {
   height: 63%;
   background: linear-gradient(#ffffff60,transparent 13%),repeating-linear-gradient(55deg,#fff2 0 1px,transparent 1px 2px),
-    linear-gradient(90deg,#032829,#4a9297 10%,#104349 19%,#146169 62%,#022d32 91%,#38767a);
+    linear-gradient(90deg,var(--alloy),var(--polished) 10%,var(--alloy) 19%,var(--patina) 62%,var(--alloy) 91%,var(--polished));
 }
 .integratedPath .pathRing {
   width: 46px; height: 46px;
   border: 1px solid #89551b;
   box-shadow: inset 0 0 0 1px #ffe7b0,0 0 0 1px #fff8,0 1px 5px #592b0088;
   background: repeating-conic-gradient(#78582070 0deg 1deg,#fff9 1deg 2deg,transparent 2deg 10deg),
-    conic-gradient(#064349 var(--read),#ecd6b6 0);
+    conic-gradient(var(--alloy) var(--read),var(--reflection) 0);
 }
 .pathRing bdi {
   width: 75%; height: 75%; border: 1px solid #905619;
@@ -586,8 +574,8 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 .page[dir="ltr"] .pathTitle strong { font-style: italic; }
 .integratedPath .pathToggle {
   min-height: 38px; padding: .25em .75em; border-radius: .44em;
-  color: inherit; background: transparent; border: 1px solid #80521e;
-  box-shadow: inset 0 0 0 1px #fff2cc,inset 0 0 0 2px #ad8149,inset 0 2px 5px #65330052,0 1px 2px #60310077;
+  color: inherit; background: transparent; border: 1px solid var(--bronze);
+  box-shadow: inset 0 0 0 1px var(--reflection),inset 0 0 0 2px var(--atlas-rule),inset 0 2px 5px #65330052,0 1px 2px #60310077;
 }
 .integratedPath .pathToggle strong { font-weight: 500; }
 .integratedPath .pathChevron { width: .56em; height: .56em; border-color: currentColor; }
@@ -599,7 +587,7 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   justify-content:center; min-height:38px; padding:.32em .82em; gap:.45em;
   font: inherit; white-space:nowrap; color:#ffefd6; text-shadow:0 1px 2px #000;
   border:2px solid transparent; border-radius:.55em;
-  background:var(--grain) padding-box,linear-gradient(167deg,#155354,#003332 80%,#002423) padding-box,var(--metal) border-box;
+  background:var(--grain) padding-box,var(--metal-button) padding-box,var(--metal) border-box;
   box-shadow: inset 0 0 0 1px #03191a,inset 0 2px 2px #fff6,0 1px 0 1px #6c390a,0 3px 5px #4e250082;
 }
 .page.atlas :is(.pathContinue,.nextChapter) svg { width:1.04em; height:1.04em; }
@@ -611,7 +599,7 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   /* The accordion supplies its own top spacing when open. */
   .page.atlas .integratedPath { row-gap: 0; }
   .pathTitle,.integratedPath .allChapters {
-    border-inline:1px solid #b28852; padding-inline:.82em; border-radius:0;
+    border-inline:1px solid var(--atlas-rule); padding-inline:.82em; border-radius:0;
     min-height:2.1em; align-items:center;
   }
   .chapterActions .readButton { margin-inline-start:.44em; }
@@ -684,8 +672,6 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   transform: translateY(-.14em) scaleX(-1);
 }
 .page.atlas[dir="rtl"] :is(.pathContinue,.nextChapter) svg { transform:scaleX(-1); }
-:global(html[data-theme="dark"]) .page.atlas { --atlas-paper:#192d39; --atlas-rule:#927952; }
-:global(html[data-theme="dark"]) .page.atlas :is(.integratedPath,.chapterActions) { --sheet:#19303b; --type:#fff0d6; }
 :global(html[data-theme="dark"]) .page.atlas .chapterActions .readButtonDone { color:var(--ink); background:transparent; }
 @media(min-width:761px) {
   .page.atlas .semanticHero :global([data-lesson-hero]) { min-height:225px; }
@@ -700,10 +686,10 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 }
 
 .page.atlas .chapterHeading {
-  --gilt: linear-gradient(110deg, #98601b, #e4ab45 13%, #ffebac 26%, #bf8024 44%, #f8cf78 66%, #a4671e 83%, #f2c56e);
+  --gilt: var(--metal-glint);
   background:
     var(--gilt) bottom / 100% 3px no-repeat,
-    linear-gradient(112deg, #e2a53e38, #ffdb8110 39%, #d3953021),
+    linear-gradient(112deg,color-mix(in srgb,var(--reflection) 16%,transparent),transparent 40%,color-mix(in srgb,var(--patina) 12%,transparent)),
     var(--atlas-paper);
   color: var(--ink);
 }
@@ -723,42 +709,16 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   .page.atlas .actions > :is(a,button) > svg { display: none; }
 }
 
-/* Each finish supplies the same three tones for light and dark reading. */
-.page[data-lesson-shell="/mamma/bildgebung/mammographie/grundlagen"] { --alloy:#704837; --patina:#aa7962; --atlas-metal:#efc5ae; }
-.page[data-lesson-shell="/mamma/bildgebung/mammographie/verkalkungen"] { --alloy:#64522e; --patina:#a28b5b; --atlas-metal:#ead5a9; }
-.page[data-lesson-shell="/mamma/bildgebung/mrt/basics"] { --alloy:#713e53; --patina:#ac778b; --atlas-metal:#f0becd; }
-.page[data-lesson-shell="/mamma/bildgebung/mrt/besondere-mammakarzinome"] { --alloy:#564664; --patina:#9682a5; --atlas-metal:#dbc9e7; }
-.page[data-lesson-shell="/mamma/bildgebung/mrt/kaiser-score"] { --alloy:#235555; --patina:#618d89; --atlas-metal:#a9d8d1; }
-.page[data-lesson-shell="/mamma/bildgebung/mrt/laesionscharakterisierung"] { --alloy:#344f6a; --patina:#758fa7; --atlas-metal:#bfd9ef; }
+.page.atlas .chapterHeading { overflow-wrap: anywhere; hyphens: auto; }
+.page.atlas .sectionIcon { flex: none; }
 
-.page.atlas[data-lesson-shell^="/mamma/"] {
-  --lesson-atmosphere: var(--alloy) !important;
-  --lesson-accent: var(--patina) !important;
-  --lesson-accent-strong: var(--alloy) !important;
-  --lesson-accent-soft: color-mix(in srgb,var(--atlas-metal) 36%,white) !important;
-  --lesson-secondary: var(--atlas-metal) !important;
-  --lesson-secondary-strong: var(--alloy) !important;
-  --atlas-paper: color-mix(in srgb,var(--atlas-metal) 18%,white);
-  --atlas-rule: color-mix(in srgb,var(--patina) 55%,var(--line));
-}
-.page.atlas[data-lesson-shell^="/mamma/"] :is(.integratedPath,.chapterActions) {
-  --sheet: var(--atlas-paper);
-  --type: var(--ink);
-}
-.page.atlas[data-lesson-shell^="/mamma/"] .chapterHeading { overflow-wrap:anywhere; hyphens:auto; }
-.page.atlas[data-lesson-shell^="/mamma/"] .sectionIcon { flex:none; }
 @media screen {
-  :global(html[data-theme="dark"]) .page.atlas[data-lesson-shell^="/mamma/"] {
-    --paper: color-mix(in srgb,var(--alloy) 22%,#111923) !important;
-    --canvas: color-mix(in srgb,var(--alloy) 16%,#0d131b) !important;
-    --line: color-mix(in srgb,var(--atlas-metal) 26%,var(--paper)) !important;
-    --lesson-accent-strong: var(--atlas-metal) !important;
-    --lesson-secondary-strong: var(--atlas-metal) !important;
-    --lesson-accent-soft: color-mix(in srgb,var(--atlas-metal) 14%,var(--paper)) !important;
-    --atlas-paper: color-mix(in srgb,var(--atlas-metal) 8%,var(--paper));
-    --dark-action-fill: var(--alloy);
-  }
-}
-.page.atlas[data-lesson-shell^="/mamma/"] :is(.pathContinue,.nextChapter) {
-  background: var(--grain) padding-box,linear-gradient(165deg,var(--alloy),color-mix(in srgb,var(--alloy) 62%,black)) padding-box,var(--metal) border-box;
+  main.page[data-lesson-progress-managed] .progressBar { background: var(--reading-strip); border-color: var(--atlas-rule); }
+  main.page[data-lesson-progress-managed] .progressTrack i { background: linear-gradient(90deg,var(--lesson-accent-strong),var(--patina)); }
+  main.page[data-lesson-progress-managed] :is(.section,.sidebar) { background: var(--paper); border-color: var(--line); }
+  main.page[data-lesson-progress-managed] .sidebar .activeSideItem { color: var(--lesson-accent-strong); background: var(--lesson-accent-soft); }
+  main.page[data-lesson-progress-managed] .sectionIcon { background: var(--lesson-accent-soft); color: var(--lesson-accent-strong); }
+  main.page[data-lesson-progress-managed] .progressBar .continueButton { background: var(--metal-button); color: white; }
+  main.page[data-lesson-progress-managed]:not(.atlas) .actions .primaryAction { background: var(--metal-button); color: white; }
+  main.page[data-lesson-progress-managed]:not(.atlas) .actions :is(.secondaryAction,.takeHomeJump) { background: var(--atlas-paper); color: var(--lesson-accent-strong); }
 }

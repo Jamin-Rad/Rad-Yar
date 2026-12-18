@@ -491,3 +491,14 @@
 .compactCase .caseDescription{margin:0;color:var(--body);font-size:15px;line-height:1.75}
 
 .takeHomeStatic { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:start; gap:16px; padding:20px 0; color:var(--ink); line-height:1.7; }
+
+@media screen {
+  main.page[data-lesson-progress-managed] .progressBar { background: var(--reading-strip); border-color: var(--atlas-rule); }
+  main.page[data-lesson-progress-managed] .progressTrack i { background: linear-gradient(90deg,var(--lesson-accent-strong),var(--patina)); }
+  main.page[data-lesson-progress-managed] :is(.section,.sidebar) { background: var(--paper); border-color: var(--line); }
+  main.page[data-lesson-progress-managed] .sidebar .activeSideItem { color: var(--lesson-accent-strong); background: var(--lesson-accent-soft); }
+  main.page[data-lesson-progress-managed] .sectionIcon { background: var(--lesson-accent-soft); color: var(--lesson-accent-strong); }
+  main.page[data-lesson-progress-managed] .progressBar .continueButton { background: var(--metal-button); color: white; }
+  main.page[data-lesson-progress-managed] .actions .primaryAction { background: var(--metal-button); color: white; }
+  main.page[data-lesson-progress-managed] .actions :is(.secondaryAction,.takeHomeJump) { background: var(--atlas-paper); color: var(--lesson-accent-strong); }
+}

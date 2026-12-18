@@ -1,4 +1,5 @@
 'use client'
+import LessonSurface from '@/components/lesson-template/LessonSurface'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
 import { useEffect, useState } from 'react'
@@ -61,7 +62,7 @@ export default function RecistPage() {
   const markAll = () => { if (status.toggleRead()) setRead(status.isRead ? new Set() : new Set(IDS)) }
   const active = IDS.indexOf(open)
   const nav = () => CHAPTERS.map(chapter => <button key={chapter.id} type="button" aria-current={open === chapter.id ? 'location' : undefined} className={open === chapter.id ? reference.activeSideItem : ''} onClick={() => select(chapter.id)}><span className={reference.sideIcon}><Icon name={chapter.icon} /></span><strong>{(chapter.id === "takehome" ? summaryLabel(lang) : c(chapter.title))}{read.has(chapter.id) ? <span aria-label={c(COPY.marked)}> ✓</span> : null}</strong></button>)
-  return <><main className={`${reference.page} ${styles.page}`} dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang} data-lesson-progress-managed="true" data-disable-lesson-explorer="true">
+  return <><LessonSurface className={`${reference.page} ${styles.page}`} dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang} data-lesson-progress-managed="true" data-disable-lesson-explorer="true">
     <header className={reference.header}>
       <nav className={reference.breadcrumb} aria-label={c({ de: 'Seitennavigation', en: 'Breadcrumb', fa: 'مسیر صفحه' })}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/technik')}>{c({ de: 'Technik', en: 'Technique', fa: 'تکنیک' })}</Link><span>/</span><strong>{c(COPY.title)}</strong></nav>
       <LessonHero title={c(COPY.title)} imageSrc="/educational/recist-1-1-schematic.svg" imageAlt={c(COPY.heroAlt)} lang={lang} />
@@ -71,5 +72,5 @@ export default function RecistPage() {
     </header>
     <div className={reference.layout}><aside className={reference.sidebar}><h2>{c(COPY.path)}</h2><nav aria-label={c(COPY.path)}>{nav()}</nav></aside><article className={reference.lesson}>{CHAPTERS.map(chapter => <section id={chapter.id} key={chapter.id} className={`${reference.section} ${open === chapter.id ? reference.sectionOpen : ''} ${chapter.id === "takehome" ? reference.takeHomeSection : ''}`}><h2 className={styles.heading}><button type="button" className={reference.sectionHeader} aria-expanded={open === chapter.id} aria-controls={`${chapter.id}-panel`} onClick={() => select(chapter.id, true)}><span className={reference.sectionIcon}><Icon name={chapter.icon} /></span><strong>{(chapter.id === "takehome" ? summaryLabel(lang) : c(chapter.title))}</strong><span className={reference.toggle} aria-hidden="true">{open === chapter.id ? '−' : '+'}</span></button></h2><div id={`${chapter.id}-panel`} className={reference.sectionBody} hidden={open !== chapter.id}><Chapter id={chapter.id} lang={lang} /><button type="button" className={`${reference.readButton} ${read.has(chapter.id) ? reference.readButtonDone : ''}`} aria-pressed={read.has(chapter.id)} onClick={() => mark(chapter.id)}><Icon name="check" />{c(read.has(chapter.id) ? COPY.marked : COPY.mark)}</button></div></section>)}<details className={styles.sources}><summary>{c(COPY.sources)}</summary><p><span>Eisenhauer et al. · RECIST 1.1 · 2009 · §§3.1–3.2, 4.2–4.4 · DOI 10.1016/j.ejca.2008.10.026</span></p></details></article></div>
     <div className={styles.mobile}><button type="button" aria-expanded={mobile} aria-controls="recist-1-1-mobile-path" onClick={() => setMobile(value => !value)}>{c(COPY.path)} · {read.size}/{IDS.length}</button><nav id="recist-1-1-mobile-path" className={reference.sidebar} aria-label={c(COPY.path)} hidden={!mobile}>{nav()}</nav></div>
-  </main><Footer /></>
+  </LessonSurface><Footer /></>
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import LessonSurface from '@/components/lesson-template/LessonSurface'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { LessonActionIcon } from '@/components/lesson-template/StandardLessonShell'
@@ -149,7 +150,7 @@ export default function SinusvenenthrombosePage() {
   const navItems = () => SVT_LESSON.sections.filter(section => !section.emphasis).map(section => <button type="button" key={section.id} className={openSection === section.id ? reference.activeSideItem : ''} aria-current={openSection === section.id ? 'location' : undefined} onClick={() => selectSection(section.id)}><span className={reference.sideIcon} aria-hidden="true">{section.icon}</span><strong>{c(section.label)}{readSections.has(section.id) ? <span className={reference.readTick} aria-label={c(UI[lang].read)}> ✓</span> : null}</strong></button>)
   const sectionProps = id => ({ open: openSection === id, onToggle: () => toggleSection(id) })
 
-  return <main className={`${reference.page} ${styles.page}`} data-lesson-section-divider="true" data-lesson-progress-managed="true" dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
+  return <LessonSurface className={`${reference.page} ${styles.page}`} data-lesson-section-divider="true" data-lesson-progress-managed="true" dir={rtl ? 'rtl' : 'ltr'} lang={lang}>
     <InProgressBanner lang={lang} />
     <header className={reference.header}>
       <div className={reference.topline}><nav className={reference.breadcrumb} aria-label={c(L({de:'Seitennavigation',en:'Breadcrumb',fa:'مسیر صفحه'}, lang))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/gehirn')}>{c({de:'Kopf',en:'Head',fa:'سر'})}</Link><span>/</span><strong>{c(SVT_LESSON.breadcrumb)}</strong></nav><span className={reference.author}>{c(L({de:'Dr. Zia',en:'Dr. Zia',fa:'دکتر ضیا'}, lang))}</span></div>
@@ -172,5 +173,5 @@ export default function SinusvenenthrombosePage() {
     </div>
     <div className={reference.mobileLearningPath}><button type="button" className={reference.mobilePathButton} aria-expanded={mobileOpen} aria-controls="svt-mobile-path" onClick={() => setMobileOpen(value => !value)}><span className={reference.mobileCurrentIcon}>{SVT_LESSON.sections.find(section => section.id === active)?.icon || '🩸'}</span><span className={reference.mobilePathLabel}><strong>{c(SVT_LESSON.sections.find(section => section.id === active)?.label || SVT_LESSON.toc)}</strong><small>{readSections.size} / {trackedIds.length}</small></span></button><div id="svt-mobile-path" className={reference.mobilePathPanel} hidden={!mobileOpen}><header className={reference.learningPathHeading}><strong>{c(SVT_LESSON.toc)}</strong></header><nav>{navItems()}<button type="button" onClick={() => selectSection('takehome')}><span className={reference.mobilePathItemIcon}>🏁</span><strong>{summaryLabel(lang)}</strong></button></nav></div></div>
     {authError && <p className={styles.authError}>{UI[lang].auth} <Link href="/sign-in">{UI[lang].signIn}</Link></p>}
-  </main>
+  </LessonSurface>
 }

@@ -1,0 +1,62 @@
+/* Common reading surfaces, including lessons with their own chapter markup. */
+@media screen {
+  main.surface[lang] {
+    --paper: color-mix(in srgb,var(--polished) 12%,white);
+    --canvas: color-mix(in srgb,var(--polished) 24%,white);
+    --ink: color-mix(in srgb,var(--alloy) 44%,#10131c);
+    --body: color-mix(in srgb,var(--alloy) 46%,#424555);
+    --muted: color-mix(in srgb,var(--alloy) 36%,#626472);
+    --line: color-mix(in srgb,var(--patina) 35%,var(--paper));
+    --lesson-accent: var(--patina);
+    --lesson-accent-strong: var(--alloy);
+    --lesson-accent-soft: color-mix(in srgb,var(--polished) 39%,white);
+    --lesson-secondary: var(--reflection);
+    --lesson-secondary-strong: var(--bronze);
+    --lesson-hero-base: color-mix(in srgb,var(--alloy) 45%,#0a0c12);
+    --lesson-atmosphere: color-mix(in srgb,var(--patina) 60%,var(--alloy));
+    --atlas-paper: color-mix(in srgb,var(--reflection) 26%,var(--paper));
+    --atlas-rule: color-mix(in srgb,var(--bronze) 45%,var(--line));
+    --atlas-metal: var(--reflection);
+    --metal-glint: linear-gradient(110deg,var(--bronze),var(--reflection) 21%,#fff9e9 30%,var(--patina) 50%,var(--reflection) 72%,var(--bronze));
+    --metal-button: linear-gradient(160deg,var(--alloy),color-mix(in srgb,var(--alloy) 66%,black));
+    --reading-strip: var(--metal-glint) top / 100% 2px no-repeat, linear-gradient(110deg,var(--atlas-paper),var(--paper) 48%,var(--atlas-paper));
+    --dark-action-fill: var(--alloy);
+    --copy: var(--body);
+    --plum: var(--lesson-accent-strong);
+    --plum-deep: var(--alloy);
+    --plum-900: var(--alloy);
+    --plum-800: var(--alloy);
+    --plum-700: var(--lesson-accent-strong);
+    --plum-soft: var(--lesson-accent-soft);
+    --plum-100: var(--lesson-accent-soft);
+    --teal: var(--lesson-secondary-strong);
+    --teal-700: var(--lesson-secondary-strong);
+    --teal-soft: color-mix(in srgb,var(--reflection) 22%,var(--paper));
+    --teal-100: var(--teal-soft);
+  }
+  :global(html[data-theme="dark"]) main.surface[lang] {
+    --paper: color-mix(in srgb,var(--alloy) 40%,#0d131e);
+    --canvas: color-mix(in srgb,var(--alloy) 25%,#090f19);
+    --ink: color-mix(in srgb,var(--polished) 16%,white);
+    --body: color-mix(in srgb,var(--polished) 28%,#d1d8df);
+    --muted: color-mix(in srgb,var(--polished) 28%,#bac3cf);
+    --line: color-mix(in srgb,var(--polished) 28%,var(--paper));
+    --lesson-accent: var(--polished);
+    --lesson-accent-strong: var(--polished);
+    --lesson-secondary-strong: var(--reflection);
+    --lesson-accent-soft: color-mix(in srgb,var(--polished) 14%,var(--paper));
+    --lesson-atmosphere: var(--alloy);
+    --atlas-paper: color-mix(in srgb,var(--polished) 7%,var(--paper));
+    --atlas-rule: color-mix(in srgb,var(--reflection) 42%,var(--line));
+    --atlas-metal: var(--polished);
+  }
+  main.surface[lang]:has([data-lesson-hero])::before {
+    background-image:
+      radial-gradient(ellipse at 82% 10%,color-mix(in srgb,var(--lesson-atmosphere) 72%,transparent),transparent 72%),
+      linear-gradient(135deg,color-mix(in srgb,var(--bronze) 54%,transparent),#080a14bd),
+      var(--lesson-background-image,url('/andarun-galaxy-v3.png'));
+    background-position: center;
+    background-size: cover;
+    filter: brightness(.78) blur(.7px);
+  }
+}

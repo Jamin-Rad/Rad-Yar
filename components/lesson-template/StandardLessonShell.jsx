@@ -1,5 +1,6 @@
 'use client'
 
+import LessonSurface from '@/components/lesson-template/LessonSurface'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { lessonAssessmentActions } from '@/lib/lessonAssessmentLinks'
@@ -429,25 +430,10 @@ function LessonShell({
   }
   const progress = trackedIds.length ? (readSections.size / trackedIds.length) * 100 : 0
   const context = { integratedPath, showAll, lang, progressIncludesSummary, labels, trackedIds, openId, openSection, summaryOpen, toggleSummary, readSections, toggleSectionRead, sections, trackedSections, learningPathLinks, renderIcon, lehrMode, book, presentationEnabled, presentationQuestions, lessonId }
-  const atmosphereIndex = [...String(heroLessonId)].reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0) % 6
-  const atmosphere = ['#3a1e46', '#123a46', '#283d36', '#33254d', '#453028', '#1d304d'][atmosphereIndex]
   const shellStyle = {
-    '--paper': '#fff',
-    '--ink': '#181522',
-    '--body': '#505264',
-    '--muted': '#66687a',
-    '--line': '#dcdce4',
-    '--canvas': '#f5f4f7',
-    '--lesson-atmosphere': atmosphere,
     '--lesson-background-image': `url("${theme.backgroundImage}")`,
     '--lesson-hero-image': theme.heroImage ? `url("${theme.heroImage}")` : 'none',
     '--lesson-hero-image-opacity': theme.heroImageOpacity ?? .42,
-    '--lesson-accent': theme.accent,
-    '--lesson-accent-strong': theme.accentStrong,
-    '--lesson-accent-soft': theme.accentSoft,
-    '--lesson-secondary': theme.secondary,
-    '--lesson-secondary-strong': theme.secondaryStrong,
-    '--lesson-hero-base': theme.heroBase,
   }
 
   const summaryLabel = integratedPath ? 'Take Home Message' : labels.takeHome
@@ -460,7 +446,7 @@ function LessonShell({
 
   const lessonContent = <><article className={styles.lesson}><LessonShellContext.Provider value={context}>{children}</LessonShellContext.Provider></article>{sources ? (presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{sources}</div> : sources) : null}</>
 
-  return <main className={`${styles.page} ${integratedPath ? styles.atlas : ''} ${className} ${book ? styles.presentationPage : ''}`} style={shellStyle} data-lesson-shell={heroLessonId} data-lesson-progress-managed="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
+  return <LessonSurface className={`${styles.page} ${integratedPath ? styles.atlas : ''} ${className} ${book ? styles.presentationPage : ''}`} style={shellStyle} data-lesson-shell={heroLessonId} data-lesson-progress-managed="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
     <header className={styles.header}>
       <div className={styles.topline}>
         <nav className={styles.breadcrumb} aria-label={labels.contents}>{breadcrumbs.map((item, index) => <span key={`${item.label}-${index}`}>{index ? <i aria-hidden="true">/</i> : null}{item.href ? <Link href={item.href}>{item.label}</Link> : <strong>{item.label}</strong>}</span>)}</nav>
@@ -505,5 +491,5 @@ function LessonShell({
       </div>
     </div>
     {!book && !integratedPath ? <LessonShellContext.Provider value={context}><MobileLearningPath /></LessonShellContext.Provider> : null}
-  </main>
+  </LessonSurface>
 }

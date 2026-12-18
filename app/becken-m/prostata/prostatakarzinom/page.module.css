@@ -235,3 +235,11 @@
 .authMessage { margin-top: 12px; font-size: 13px; color: var(--copy); }
 .authMessage a { color: var(--plum); text-decoration: underline; }
 @media(max-width:760px) { .hero h1 { font-size: clamp(32px, 9vw, 53px); } }
+
+@media screen {
+  main.page[data-lesson-progress-managed] .progressBar { background: var(--reading-strip); border-color: var(--atlas-rule); }
+  main.page[data-lesson-progress-managed] .progressTrack i { background: linear-gradient(90deg,var(--lesson-accent-strong),var(--patina)); }
+  main.page[data-lesson-progress-managed] :is(.section,.sidebar) { background: var(--paper); border-color: var(--line); }
+  main.page[data-lesson-progress-managed] .primaryButton { background: var(--metal-button); color: white; }
+  main.page[data-lesson-progress-managed] .hero h1 { color: var(--lesson-accent-strong); }
+}

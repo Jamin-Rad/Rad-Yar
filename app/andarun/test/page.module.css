@@ -400,3 +400,14 @@
 /* Shared with real lessons: handwritten accents, readable teaching copy. */
 .author { composes: handwritten from '../../../components/LessonTypography.module.css'; font-size: 23px; line-height: 1.4; }
 .calloutLabel { composes: handwritten from '../../../components/LessonTypography.module.css'; font-size: 25px; font-weight: 600; line-height: 1.35; letter-spacing: 0; text-transform: none; }
+
+@media screen {
+  main.page[data-lesson-progress-managed] .progressBar { background: var(--reading-strip); border-color: var(--atlas-rule); }
+  main.page[data-lesson-progress-managed] .progressTrack i { background: linear-gradient(90deg,var(--lesson-accent-strong),var(--patina)); }
+  main.page[data-lesson-progress-managed] :is(.section,.sidebar) { background: var(--paper); border-color: var(--line); }
+  main.page[data-lesson-progress-managed] .sidebar .activeSideItem { color: var(--lesson-accent-strong); background: var(--lesson-accent-soft); }
+  main.page[data-lesson-progress-managed] .sectionIcon { background: var(--lesson-accent-soft); color: var(--lesson-accent-strong); }
+  main.page[data-lesson-progress-managed] .progressBar .continueButton { background: var(--metal-button); color: white; }
+  main.page[data-lesson-progress-managed] .actions .primaryAction { background: var(--metal-button); color: white; }
+  main.page[data-lesson-progress-managed] .actions :is(.secondaryAction,.takeHomeJump) { background: var(--atlas-paper); color: var(--lesson-accent-strong); }
+}

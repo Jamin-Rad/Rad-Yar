@@ -1,5 +1,6 @@
 'use client'
 
+import LessonSurface from '@/components/lesson-template/LessonSurface'
 import Link from 'next/link'
 import { LessonActionIcon } from '@/components/lesson-template/StandardLessonShell'
 import { LessonChapterIcon } from '@/components/lesson-template/LegacyLessonMigration'
@@ -145,7 +146,7 @@ export default function ProstateCancerLesson() {
     setReadSections(prev => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next })
   }
 
-  return <main className={styles.page} data-lesson-progress-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
+  return <LessonSurface className={styles.page} data-lesson-progress-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
     <div className={styles.shell}>
       <header className={styles.header}>
         <nav className={styles.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/becken-m')}>{c(COPY.head)}</Link><span>/</span><span>{c(COPY.chapter)}</span><span>/</span><strong>{c(PROSTATE_TITLE)}</strong></nav>
@@ -167,5 +168,5 @@ export default function ProstateCancerLesson() {
         </section>)}<div className={styles.bottomContinue}>{activeIndex >= 0 && activeIndex < IDS.length - 1 ? <button type="button" className={styles.secondaryButton} onClick={() => navigate(IDS[activeIndex + 1])}>{c(COPY.continue)}<Arrow /></button> : null}</div></div>
       </div>
     </div>
-  </main>
+  </LessonSurface>
 }

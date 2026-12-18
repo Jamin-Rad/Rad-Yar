@@ -1,4 +1,5 @@
 'use client'
+import LessonSurface from '@/components/lesson-template/LessonSurface'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
 import { useEffect, useState } from 'react'
@@ -53,7 +54,7 @@ export default function HivEncephalopathyPage() {
   const markAll = () => { if (status.toggleRead()) setRead(status.isRead ? new Set() : new Set(IDS)) }
   const active = IDS.indexOf(open)
   const nav = () => CHAPTERS.map(section => <button key={section.id} type="button" aria-current={open === section.id ? 'location' : undefined} className={open === section.id ? reference.activeSideItem : ''} onClick={() => select(section.id)}><span className={reference.sideIcon}><Icon name={section.icon}/></span><strong>{(section.id === "takehome" ? summaryLabel(lang) : c(section.title, lang))}{read.has(section.id) ? ' ✓' : ''}</strong></button>)
-  return <main className={`${reference.page} ${styles.page}`} dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang} data-lesson-progress-managed="true" data-disable-lesson-explorer="true">
+  return <LessonSurface className={`${reference.page} ${styles.page}`} dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang} data-lesson-progress-managed="true" data-disable-lesson-explorer="true">
     <header className={reference.header}>
       <nav className={reference.breadcrumb} aria-label={lang === 'de' ? 'Seitennavigation' : lang === 'en' ? 'Breadcrumb' : 'مسیر صفحه'}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/gehirn')}>{lang === 'de' ? 'Gehirn' : lang === 'en' ? 'Brain' : 'مغز'}</Link><span>/</span><strong>{c(COPY.title, lang)}</strong></nav>
       <LessonHero title={c(COPY.title, lang)} imageSrc="/educational/hiv-enzephalopathie/hero.svg" imageAlt={c(COPY.heroAlt, lang)} lang={lang}/>
@@ -63,5 +64,5 @@ export default function HivEncephalopathyPage() {
     </header>
     <div className={reference.layout}><aside className={reference.sidebar}><h2>{c(COPY.path, lang)}</h2><nav aria-label={c(COPY.path, lang)}>{nav()}</nav></aside><article className={reference.lesson}>{CHAPTERS.map(section => <section id={section.id} key={section.id} className={`${reference.section} ${open === section.id ? reference.sectionOpen : ''} ${section.id === "takehome" ? reference.takeHomeSection : ''}`}><h2 className={styles.heading}><button type="button" className={reference.sectionHeader} aria-expanded={open === section.id} aria-controls={`${section.id}-panel`} onClick={() => select(section.id, true)}><span className={reference.sectionIcon}><Icon name={section.icon}/></span><strong>{(section.id === "takehome" ? summaryLabel(lang) : c(section.title, lang))}</strong><span className={reference.toggle} aria-hidden="true">{open === section.id ? '−' : '+'}</span></button></h2><div id={`${section.id}-panel`} className={reference.sectionBody} hidden={open !== section.id}><LessonContent id={section.id} lang={lang}/><button type="button" className={`${reference.readButton} ${read.has(section.id) ? reference.readButtonDone : ''}`} aria-pressed={read.has(section.id)} onClick={() => mark(section.id)}><Icon name="check"/>{c(read.has(section.id) ? COPY.marked : COPY.mark, lang)}</button></div></section>)}<details className={styles.sources}><summary>{c(COPY.sources, lang)}</summary><p>{lang === 'de' ? 'Gehirn.pdf · PDF-S. 63–64.' : lang === 'en' ? 'Gehirn.pdf · PDF pp. 63–64.' : 'Gehirn.pdf · صفحات PDF ۶۳–۶۴.'}</p><ul><li><a href="https://link.springer.com/article/10.1186/s42466-026-00519-y" target="_blank" rel="noopener noreferrer">Hahn et al. · DGN-Leitlinie HIV-1-assoziierte neurologische Erkrankungen · 2026</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5619320/" target="_blank" rel="noopener noreferrer">Haziot et al. · Neuroimaging of HIV-associated neurocognitive disorders · 2015</a></li></ul></details></article></div>
     <div className={styles.mobile}><button type="button" aria-expanded={mobile} aria-controls="hiv-mobile-path" onClick={() => setMobile(value => !value)}>{c(COPY.path, lang)} · {read.size}/{IDS.length}</button><nav id="hiv-mobile-path" className={reference.sidebar} aria-label={c(COPY.path, lang)} hidden={!mobile}>{nav()}</nav></div>
-  </main>
+  </LessonSurface>
 }

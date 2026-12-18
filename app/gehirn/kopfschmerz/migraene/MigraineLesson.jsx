@@ -1,5 +1,6 @@
 'use client'
 
+import LessonSurface from '@/components/lesson-template/LessonSurface'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -224,7 +225,7 @@ export default function MigraineLesson() {
     return next
   })
 
-  return <main className={`${reference.page} ${styles.page}`} data-lesson-section-divider="true" data-lesson-progress-managed="true" data-disable-lesson-explorer="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
+  return <LessonSurface className={`${reference.page} ${styles.page}`} data-lesson-section-divider="true" data-lesson-progress-managed="true" data-disable-lesson-explorer="true" data-lehr-sections-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
     <header className={reference.header}>
       <div className={reference.topline}><nav className={reference.breadcrumb} aria-label={c(L('Seitennavigation', 'Breadcrumb', 'مسیر صفحه'))}><Link href={withLang('/')}>RadYar</Link><span>/</span><Link href={withLang('/lernen/gehirn')}>{c(COPY.head)}</Link><span>/</span><strong>{c(MIGRAINE_TITLE)}</strong></nav><span className={reference.author}>Dr. Zia</span></div>
       <LessonHero title={c(MIGRAINE_TITLE)} imageSrc="/educational/migraine-hero-schematic.png" imageAlt={c(L('Illustratives Migräne-Schema: intakte Hirnrinde mit einer symbolischen Welle für Aura, kein MRT-Befund', 'Illustrative migraine schematic: intact cortex with a symbolic aura wave, not an MRI finding', 'شماتیک آموزشی میگرن: قشر سالم مغز با موج نمادین اورا، نه یافته MRI'))} lang={lang} />
@@ -252,5 +253,5 @@ export default function MigraineLesson() {
       </article>
     </div>
     <MobileLearningPath lang={lang} openId={openId} readSections={readSections} onSelect={selectSection} />
-  </main>
+  </LessonSurface>
 }
