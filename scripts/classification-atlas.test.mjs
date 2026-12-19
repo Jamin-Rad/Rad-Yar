@@ -23,3 +23,10 @@ test('aliases, punctuation, Arabic characters and misspellings', () => {
     assert.deepEqual(searchClassifications(items, q, 'de').map(i => i.id), [id])
   }
 })
+
+test('each classification has its own icon', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { classificationIcon } = await import('../lib/classificationAtlas.js')
+  const icons = items.map(({ id }) => readFileSync(new URL('../public' + classificationIcon(id), import.meta.url), 'base64'))
+  assert.equal(new Set(icons).size, items.length)
+})

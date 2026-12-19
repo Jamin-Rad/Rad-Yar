@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { REF_COPY, REF_DATA, tx } from '@/data/referenzen'
-import { buildClassificationTopics, logos } from '@/lib/classificationAtlas'
+import { buildClassificationTopics, classificationIcon, logos } from '@/lib/classificationAtlas'
 import styles from './KlassDetailPage.module.css'
 
 function referenceHref(href, lang) {
@@ -342,7 +342,7 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
         {/* Hauptinhalt */}
         <article className={styles.content} style={{ '--ref-color': color }}>
           {!isAnatomie && <div className={styles.atlasTopic}>
-            <ClassificationTopicLogo topicId={activeTopic.id} size={42}/>
+            <Image src={classificationIcon(item.id)} alt="" width={54} height={54}/>
             {tx(activeTopic.name, lang)}
           </div>}
           <h1 className={styles.heading}>{tx(item.name, lang)}</h1>

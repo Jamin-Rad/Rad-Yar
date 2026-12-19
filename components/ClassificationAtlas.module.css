@@ -116,3 +116,15 @@
   .card a { min-height: 152px; padding-top: 14px; }
 
 }
+
+.dialog { margin: auto; padding: 0; width: min(390px, 92vw); border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.dialog::backdrop { background: rgb(2 9 20 / 72%); backdrop-filter: blur(5px); }
+.dialog > div { padding: 36px 26px 30px; text-align: center; }
+.dialog button { position: absolute; inset-inline-end: 8px; top: 8px; width: 42px; height: 42px; }
+.dialog > div > svg { color: var(--mint); width: 32px; height: 32px; }
+.dialog h2 { margin-top: 12px; font-size: 23px; }
+.dialog p { margin: 12px 0 24px; color: var(--muted); line-height: 1.65; }
+.dialog a { display: inline-block; padding: 12px 18px; margin: 4px; font-weight: 700; border: 1px solid var(--line); border-radius: 12px; }
+.dialog a:first-of-type { background: var(--mint); color: var(--bg); }
+.dialog a:focus-visible { outline-color: var(--ink); outline-offset: 1px; }
+.card button:disabled { cursor: wait; }
