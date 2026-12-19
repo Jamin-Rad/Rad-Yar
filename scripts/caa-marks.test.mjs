@@ -106,3 +106,17 @@ test('Concurrent additions keep selection order and failed additions leave no hi
   h = historyReducer(h,{type:'resolve',id:'a',row:null})
   assert.deepEqual(h.undo.map(s=>s.mark.id),[identity.id,'c'])
 })
+
+test('Point notes round-trip through the same account API without becoming text selections', () => {
+  const point = {type:'point', surface:'figure',block:2, x:0.23,y:0.76,chapterX:0.35,chapterY:0.09,
+    tabs:[1],heading:'Bild',visual:'vessel:1',tool:'vessel'}
+  const saved = {...mark,anchors:[point]}
+  assert.deepEqual(parseMark('POST',{...saved,anchors:[{...point,selector:'#foreign'}]}),saved)
+  assert.equal(locate(point,[{...point,text:'Bild'}]),null)
+  assert.deepEqual(parseMark('POST',undoRequest('delete',{...saved,...identity}).body),saved)
+  assert.equal(parseMark('POST',{...saved,note:'  '}),null)
+  assert.equal(parseMark('POST',{...saved,anchors:[point,anchor]}),null)
+  for (const change of [{x:-0.001},{y:1.02},{x:NaN},{chapterX:'1'},{surface:'script'},{block:-1},{tabs:[NaN]}]) {
+    assert.equal(parseMark('POST',{...saved,anchors:[{...point,...change}]}),null)
+  }
+})

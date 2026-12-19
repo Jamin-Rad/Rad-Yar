@@ -1,12 +1,13 @@
 'use client'
 
 import { useAuth } from '@clerk/nextjs'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useReducer } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useReducer, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { emptyHistory, historyReducer } from '@/lib/caaHistory.mjs'
 import { colors, styles, undoRequest } from '@/lib/caaMarks.mjs'
 import ReaderTools, { Icon, MarkOptions, Toolbar, HistoryButtons } from './ReaderTools'
 import Ink from './Ink'
+import Outline from './Outline'
 import Visual from './Visual'
 import { reveal } from './ranges'
 import { copy } from './copy'
@@ -14,6 +15,7 @@ import css from './reader.module.css'
 
 function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdit, paper, choosePaper }) {
   const { mark, rect } = draft
+  const point = mark.anchors[0].type==='point'
   const [style,setStyle] = useState(mark.style)
   const [color,setColor] = useState(mark.color)
   const [note,setNote] = useState(mark.note)
@@ -84,15 +86,15 @@ function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdi
       <button className={css.apply} onClick={beginEdit}><Icon name="pen"/>{t.edit}</button>
     </div>
   </div>
-  const canSave = !busy && !mark.pending && error!==t.stale && (mark.id ? changed : !!note.trim())
+  const canSave = !busy && !mark.pending && error!==t.stale && (mark.id ? changed && (!point || !!note.trim()) : !!note.trim())
   const submit = () => { if (canSave) save({...mark,style,color,note:note.trim()}) }
   return <div ref={box} data-annotation-editor="" role="dialog" aria-label={draft.noteOnly?t.personal:t.edit} className={css.editor} data-paper={paper} data-color={color} data-print-exclude="">
     <div className={css.editorOptions}>
       <button className={css.closeEditor} title={t.cancel} aria-label={t.cancel} onClick={cancel} disabled={busy}><Icon name="close"/></button>
-      {draft.noteOnly ? <strong>{t.personal}</strong> : <MarkOptions {...{color,style,t,setColor,setStyle}} />}
+      {draft.noteOnly || point ? <strong>{t.personal}</strong> : <MarkOptions {...{color,style,t,setColor,setStyle}} />}
     </div>
     {writing && <label className={css.notepad}>
-      <span><Icon name="note"/>{draft.noteOnly ? chapter : t.personal}<small dir="ltr">{note.length} / 1500</small></span>
+      <span><Icon name="note"/>{draft.noteOnly || point ? chapter : t.personal}<small dir="ltr">{note.length} / 1500</small></span>
       <textarea ref={input} autoFocus={draft.focusNote} dir="auto" aria-label={t.personal} placeholder={t.placeholder} value={note}
       maxLength={1500} rows="4" onChange={e=>setNote(e.target.value)}
       onKeyDown={e=>{ if ((e.ctrlKey || e.metaKey) && e.key==='Enter') submit() }} />
@@ -103,7 +105,7 @@ function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdi
     </div>}
     {error && <div role="alert">{error} {error===t.stale && <button onClick={reload}>{t.retry}</button>}</div>}
     <div className={css.tools}>
-      {mark.id && !draft.noteOnly && <button className={css.remove} aria-label={t.remove} title={t.remove}
+      {mark.id && (!draft.noteOnly || point) && <button className={css.remove} aria-label={t.remove} title={t.remove}
         disabled={busy || !!mark.pending || error===t.stale} onClick={()=>save(mark,true)}><Icon name="bin"/></button>}
       {writing ? <small><Icon name="lock"/>{t.private}</small> :
         <button className={css.addNote} onClick={startWriting}><Icon name="note"/>{t.add}</button>}
@@ -113,10 +115,11 @@ function Editor({ draft, t, cancel, save, busy, error, reload, chapter, beginEdi
   </div>
 }
 
-function Review({ marks, sections, renderIcon, lang, t, close, edit, jump, status, reload, paper, undo, redo, children, editing }) {
+function Review({ lesson, marks, sections, renderIcon, lang, t, close, edit, jump, status, reload, paper, undo, redo, children, editing }) {
   const [filter,setFilter] = useState(0)
   const book = useRef(null)
-  const visible = filter===2 ? marks.filter(m=>m.note) : marks
+  const visible = useMemo(()=>filter===2 ? marks.filter(m=>m.note)
+    : filter===1 ? marks.filter(m=>m.anchors[0].type!=='point') : marks,[marks,filter])
   useLayoutEffect(()=>{
     const node = book.current
     const mobile = matchMedia('(max-width:700px)')
@@ -147,7 +150,7 @@ function Review({ marks, sections, renderIcon, lang, t, close, edit, jump, statu
     </div>
     {status !== 'ready' ? <div className={css.empty}>{t[status]} {status==='offline' && <button onClick={reload}>{t.retry}</button>}</div>
       : !visible.length ? <div className={css.empty}><Icon name="mark"/><h3>{filter===2?t.noNotes:t.empty}</h3><p>{t.hint}</p></div> : null}
-    {sections.map(section=>{
+    {filter!==2 ? <Outline {...{lesson,marks:visible,t,jump,edit,editing}} notes={filter===0}/> : sections.map(section=>{
       const list = visible.filter(m=>m.chapter===section.id).sort((a,b)=>a.anchors[0].block-b.anchors[0].block || a.anchors[0].offset-b.anchors[0].offset)
       if (!list.length) return null
       const shown = new Set()
@@ -160,7 +163,7 @@ function Review({ marks, sections, renderIcon, lang, t, close, edit, jump, statu
             <div className={css.extract}>
               {m.anchors.map((a,i)=><div key={i}>
                 {a.heading && a.heading!==m.anchors[i-1]?.heading && a.heading!==a.quote && <h4>{a.heading}</h4>}
-                <p><span data-style={m.style}>{a.quote}</span></p>
+                {a.quote && <p><span data-style={m.style}>{a.quote}</span></p>}
               </div>)}
               {filter!==1 && m.note && <aside><Icon name="note"/><span dir="auto">{m.note}</span></aside>}
               <div className={css.links}>
@@ -197,7 +200,7 @@ async function request(lang,userId,method='GET',body) {
   return response.json()
 }
 
-function AccountReader({ article, slot, sections, lang, renderIcon, review, setReview, showAll, selectView, openChapter, userId }) {
+function AccountReader({ lesson, article, slot, sections, lang, renderIcon, review, setReview, showAll, selectView, openChapter, userId }) {
   const t = copy[lang]
   const [marks,setMarks] = useState([])
   const [status,setStatus] = useState('loading')
@@ -224,8 +227,11 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
     try { localStorage.setItem('caa-tools:'+userId,JSON.stringify({color,style,paper})) } catch {}
   },[userId,color,style,paper])
   useEffect(()=>{ if (!showAll) setFocus(false) },[showAll])
+  // The article is a sibling rendered after the reader. Its ref is assigned
+  // after layout effects when returning from the notebook.
+  const [root,setRoot] = useState(null)
+  useEffect(()=>{setRoot(review ? null : article.current)},[article,review,slot])
   useLayoutEffect(()=>{
-    const root = article.current
     if (!root || !enabled || review) return
     root.setAttribute('data-marking','')
     return () => {
@@ -233,7 +239,7 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
       const selection = window.getSelection()
       if (root.contains(selection?.anchorNode)) selection.removeAllRanges()
     }
-  },[article,slot,enabled,review])
+  },[root,enabled,review])
   const sequence = useRef(0)
   const notice = useCallback(text=>setMessage(text),[])
   const cancel = useCallback(()=>{
@@ -301,7 +307,16 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
 
   function apply(mark,rect) {
     if (!enabled || draft || busy) return
-    const {color,style,withNote} = defaults
+    const {color,style,withNote,tool} = defaults
+    if (tool==='sample' && mark.id) {
+      setDefaults(prev=>({...prev,tool:null,color:mark.color,style:mark.style}))
+      notice(t.copied)
+      return
+    }
+    if (tool==='erase' && mark.id && !mark.note) {
+      save(mark,true)
+      return
+    }
     if (withNote) setDefaults(prev=>({...prev,withNote:false}))
     const target = mark.id ? mark : {...mark,color,style,note:''}
     if (mark.id || withNote) edit(target,rect,false,withNote)
@@ -316,7 +331,7 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
     try {
       const item = await request(lang,userId,remove?'DELETE':mark.id?'PATCH':'POST',mark)
       setMarks(prev=>[...prev.filter(m=>m.id!==item.id),...(remove?[]:[item])])
-      dispatch({type:'record',step:{kind:remove?'delete':mark.id?'edit':'add',mark:item,before:draft.mark}})
+      dispatch({type:'record',step:{kind:remove?'delete':mark.id?'edit':'add',mark:item,before:draft?.mark || mark}})
       if (!remove && item.note) setFolded(false)
       if (!enabled && !review) setUndoHint({text:remove?(item.note?t.erasedNote:t.erased):t.saved})
       cancel()
@@ -379,13 +394,13 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
     setUndoHint(null)
     if (active && review) setReview(false)
     setEnabled(active)
-    if (!active) setDefaults(prev=>({...prev,withNote:false}))
+    if (!active) setDefaults(prev=>({...prev,withNote:false,tool:null}))
   }
   async function jump(mark) {
     setFocus(false)
     setReview(false)
     openChapter(mark.chapter)
-    if (!await reveal(article.current,mark)) notice(t.moved)
+    if (!await reveal(article,mark)) notice(t.moved)
   }
   const disabled = busy || !!draft
   const mode = review?'review':focus?'focus':showAll?'all':'single'
@@ -401,11 +416,11 @@ function AccountReader({ article, slot, sections, lang, renderIcon, review, setR
   </>
   return <>
     {slot && createPortal(<ReaderTools {...{t,mode,enabled,changeView,disabled}} count={marks.length} setEnabled={markMode}/>,slot)}
-    {review ? <Review {...{marks,sections,renderIcon,lang,t,edit,jump,status,paper,undo,redo}} editing={disabled}
+    {review ? <Review {...{lesson,marks,sections,renderIcon,lang,t,edit,jump,status,paper,undo,redo}} editing={disabled}
       close={()=>setReview(false)} reload={load}>{overlay}</Review> : <>
       <Toolbar {...{t,defaults,setDefaults,enabled,undo,redo,focus,disabled,folded,setFolded}}
         empty={!marks.length} hasNotes={marks.some(m=>m.note)} setEnabled={markMode} exitFocus={()=>setFocus(false)}/>
-      {slot && article.current && <Ink {...{enabled,marks,edit,apply,invalid,focus,paper,folded}} root={article.current}
+      {slot && root && <Ink {...{enabled,marks,edit,apply,invalid,focus,paper,folded}} root={root} tool={enabled?(defaults.withNote?'note':defaults.tool):null}
         label={t.personal} editing={disabled} activeNote={draft?.mark.id}/>}
       {overlay}
     </>}

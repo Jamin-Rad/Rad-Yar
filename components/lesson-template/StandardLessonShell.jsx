@@ -526,9 +526,10 @@ function LessonShell({
   const generated = Boolean(LESSON_DESIGN_HEROES[pathname] || generatedHero)
   const article = useRef(null)
   const credits = <LessonCredits article={article} lang={lang} generated={generated} expanded={book || lehrMode}>{sources}</LessonCredits>
+  const lessonArticle = <article className={styles.lesson} ref={article} data-annotation-root={Reader ? lessonId : undefined}><LessonShellContext.Provider value={review ? {...context,showAll:true} : context}>{children}</LessonShellContext.Provider></article>
   const lessonContent = <>
     {Reader && <Reader key={lang} article={article} slot={readerSlot} lang={lang} sections={sections}
-      review={review} setReview={setReview} showAll={showAll} renderIcon={renderIcon}
+      lesson={lessonArticle} review={review} setReview={setReview} showAll={showAll} renderIcon={renderIcon}
       selectView={mode => {
         setReview(mode === 'review')
         if (mode !== 'review') {
@@ -538,7 +539,7 @@ function LessonShell({
         }
       }}
       openChapter={id => id === summarySection?.id ? openSummary() : openSection(id)} />}
-    <article className={styles.lesson} ref={article} hidden={review} data-annotation-root={Reader ? lessonId : undefined}><LessonShellContext.Provider value={context}>{children}</LessonShellContext.Provider></article>
+    {!review && lessonArticle}
     {presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{credits}</div> : credits}
   </>
 

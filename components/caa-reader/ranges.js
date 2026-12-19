@@ -65,6 +65,63 @@ export function readBlocks(chapter) {
   return [...map.values()]
 }
 
+const surfaces = {
+  figure:'[data-lesson-print-case-viewport],figure,img',
+  block:blockSelector,
+  section:'section,[role="tabpanel"],[data-learning-tool]',
+}
+const relative = (value,start,size)=>Math.max(0,Math.min(1,(value-start)/size))
+function marginBox(chapter) {
+  const box = chapter.getBoundingClientRect()
+  const article = chapter.closest('article').getBoundingClientRect()
+  return {left:article.left,width:article.width,top:box.top,height:box.height}
+}
+
+// Positions are relative to the clicked surface. Within a tabbed tool, index
+// only its own blocks so switching an unrelated tab cannot move a note.
+export function pointMark(chapter,target,x,y) {
+  const box = chapter.getBoundingClientRect()
+  let surface = chapter.contains(target)?'chapter':'margin', el = chapter, block = 0
+  for (const [kind,selector] of Object.entries(surfaces)) {
+    const candidate = target.closest(selector)
+    if (!candidate || candidate===chapter || !chapter.contains(candidate)) continue
+    const rect = candidate.getBoundingClientRect()
+    if (!rect.width || !rect.height) continue
+    const scope = candidate.closest('[data-learning-tool]') || chapter
+    surface = kind
+    el = candidate
+    block = [scope,...scope.querySelectorAll(selector)].indexOf(el)
+    break
+  }
+  const rect = surface==='margin'?marginBox(chapter):el.getBoundingClientRect()
+  return {chapter:chapter.id,anchors:[{
+    type:'point',surface,block,x:relative(x,rect.left,rect.width),y:relative(y,rect.top,rect.height),
+    chapterX:relative(x,box.left,box.width),chapterY:relative(y,box.top,box.height),
+    heading:headingFor(el),visual:visualFor(el),tool:el.closest('[data-learning-tool]')?.dataset.learningTool || '',tabs:tabsFor(el),
+  }]}
+}
+
+export function pointLocation(chapter,a) {
+  const scope = a.tool ? [...chapter.querySelectorAll('[data-learning-tool]')].find(t=>t.dataset.learningTool===a.tool) : chapter
+  if (!scope) return null
+  const el = a.surface==='chapter' || a.surface==='margin' ? chapter : [scope,...scope.querySelectorAll(surfaces[a.surface])][a.block]
+  if (el && (el.closest('[hidden]') || tabsFor(el).join()!==a.tabs.join() ||
+      (el.closest('[data-learning-tool]')?.dataset.learningTool || '')!==a.tool)) return null
+  if (!el && a.tabs.length) return null
+  if (a.visual.startsWith('case:') && el && visualFor(el)!==a.visual) return null
+  const rect = a.surface==='margin'?marginBox(chapter):(el || chapter).getBoundingClientRect()
+  if (!rect.width || !rect.height) return null
+  return {left:rect.left+(el?a.x:a.chapterX)*rect.width, top:rect.top+(el?a.y:a.chapterY)*rect.height}
+}
+
+export function paragraphMark(root,target,marks) {
+  const el = target.closest(blockSelector)
+  if (!el || el.closest(excluded)) return null
+  const range = document.createRange()
+  range.selectNodeContents(el)
+  return selectionMark(root,range,marks)
+}
+
 export function selectionMark(root, range, marks) {
   const chapter = range.startContainer.parentElement?.closest('[data-lesson-chapter]')
   if (!chapter || !root.contains(chapter) || !chapter.contains(range.endContainer)) return null
@@ -114,8 +171,10 @@ export function rectsFor(anchor, blocks, coverage) {
 }
 
 const frame = () => new Promise(resolve => requestAnimationFrame(resolve))
-export async function reveal(root, mark) {
+export async function reveal(article, mark) {
   await frame()
+  const root = article.current
+  if (!root) return false
   const chapter = document.getElementById(mark.chapter)
   if (!chapter || !root.contains(chapter)) return false
   const a = mark.anchors[0]
@@ -127,6 +186,24 @@ export async function reveal(root, mark) {
       button.click()
       await frame()
     }
+  }
+  if (a.type==='point') {
+    if (a.visual.startsWith('case:')) {
+      const [,id,index] = a.visual.split(':')
+      const panel = chapter.querySelector('[data-case-id]')
+      if (panel?.dataset.caseId===id) panel.querySelector('[data-lesson-print-case-viewport]')?.dispatchEvent(
+        new CustomEvent('lesson:show-frame',{detail:Number(index)}))
+    }
+    // Switching the image frame is asynchronous. Wait for the selected
+    // slice to appear before measuring the position of its note.
+    let pos
+    for (let i=0;i<12 && !pos && chapter.isConnected;i++) {
+      await frame()
+      pos = pointLocation(chapter,a)
+    }
+    if (!pos) return false
+    window.scrollBy({top:pos.top-innerHeight/2,behavior:'instant'})
+    return true
   }
   for (const details of chapter.querySelectorAll('details')) {
     if (details.textContent.includes(a.quote)) details.open = true

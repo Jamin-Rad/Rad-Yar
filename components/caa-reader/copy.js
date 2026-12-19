@@ -1,7 +1,7 @@
 export const copy = {
   de: {
     marks:'Markierungen', enable:'Markieren', view:'Ansicht', single:'Kapitel für Kapitel', expand:'Alle Kapitel öffnen',
-    off:'Markieren ist ausgeschaltet', withNote:'Nächste Markierung mit Notiz', close:'Schließen', undo:'Rückgängig', erased:'Markierung entfernt', erasedNote:'Markierung und Notiz entfernt', add:'Notiz hinzufügen', private:'Nur für dich',
+    off:'Markieren ist ausgeschaltet', withNote:'Notiz platzieren', pinHint:'Im Kapitel auf Text, Bild oder eine freie Stelle tippen.', more:'Weitere Werkzeuge', erase:'Radierer', sample:'Farbe und Stil übernehmen', paragraph:'Ganzen Absatz markieren', copied:'Farbe und Stil übernommen', close:'Schließen', undo:'Rückgängig', erased:'Markierung entfernt', erasedNote:'Markierung und Notiz entfernt', add:'Notiz hinzufügen', private:'Nur für dich',
     focus:'Fokusmodus', exitFocus:'Fokus beenden', redo:'Wiederholen', filters:['Alle','Markierungen','Notizen'],
     noNotes:'Noch keine Notizen', fold:'Notizen einklappen', unfold:'Notizen ausklappen', paper:'Papierfarbe', papers:['Pergament','Salbei','Eisblau'],
     title:'Mein Lernbuch', all:'Zurück zur Lektion', empty:'Noch keine Markierungen',
@@ -16,7 +16,7 @@ export const copy = {
   },
   en: {
     marks:'Markings', enable:'Mark text', view:'View', single:'One chapter at a time', expand:'Open all chapters',
-    off:'Marking is off', withNote:'Add a note to the next mark', close:'Close', undo:'Undo', erased:'Mark removed', erasedNote:'Mark and note removed', add:'Add note', private:'Only you can see this',
+    off:'Marking is off', withNote:'Place note', pinHint:'Tap text, a figure or empty space in the chapter.', more:'More tools', erase:'Eraser', sample:'Pick colour and style', paragraph:'Mark whole paragraph', copied:'Colour and style copied', close:'Close', undo:'Undo', erased:'Mark removed', erasedNote:'Mark and note removed', add:'Add note', private:'Only you can see this',
     focus:'Focus mode', exitFocus:'Exit focus', redo:'Redo', filters:['All','Markings','Notes'],
     noNotes:'No notes yet', fold:'Fold notes', unfold:'Unfold notes', paper:'Paper colour', papers:['Parchment','Sage','Ice blue'],
     title:'My notebook', all:'Back to lesson', empty:'No markings yet',
@@ -31,7 +31,7 @@ export const copy = {
   },
   fa: {
     marks:'علامت‌گذاری', enable:'انتخاب متن', view:'نوع نمایش', single:'فصل به فصل', expand:'نمایش همهٔ فصل‌ها',
-    off:'انتخاب متن غیرفعال است', withNote:'برای علامت بعدی یادداشت بنویس', close:'بستن', undo:'بازگردانی', erased:'علامت پاک شد', erasedNote:'علامت و یادداشت پاک شدند', add:'افزودن یادداشت', private:'فقط برای تو',
+    off:'انتخاب متن غیرفعال است', withNote:'گذاشتن یادداشت', pinHint:'در فصل روی متن، تصویر یا فضای خالی بزن.', more:'ابزارهای بیشتر', erase:'پاک‌کن', sample:'برداشتن رنگ و مدل', paragraph:'علامت‌گذاری کل بند', copied:'رنگ و مدل کپی شد', close:'بستن', undo:'بازگردانی', erased:'علامت پاک شد', erasedNote:'علامت و یادداشت پاک شدند', add:'افزودن یادداشت', private:'فقط برای تو',
     focus:'حالت تمرکز', exitFocus:'خروج از تمرکز', redo:'انجام دوباره', filters:['همه','علامت‌ها','یادداشت‌ها'],
     noNotes:'هنوز یادداشتی نداری', fold:'تا کردن یادداشت‌ها', unfold:'باز کردن یادداشت‌ها', paper:'رنگ کاغذ', papers:['کاهی','سبز ملایم','آبی یخی'],
     title:'جزوهٔ من', all:'بازگشت به درس', empty:'هنوز چیزی علامت نزده‌ای',

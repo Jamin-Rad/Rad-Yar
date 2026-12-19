@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { dimUnmarked, readBlocks, rectsFor, selectionMark } from './ranges'
+import { pointLocation, pointMark, paragraphMark, dimUnmarked, readBlocks, rectsFor, selectionMark } from './ranges'
 import css from './reader.module.css'
 
 function NoteSlip({block, mark, edit, editing, label, top, paper, folded}) {
@@ -26,7 +26,7 @@ function NoteSlip({block, mark, edit, editing, label, top, paper, folded}) {
   return top==null ? createPortal(button,host) : button
 }
 
-export default function Ink({ enabled, root, marks, edit, apply, invalid, label, editing, activeNote, focus, paper, folded }) {
+export default function Ink({ enabled, tool, root, marks, edit, apply, invalid, label, editing, activeNote, focus, paper, folded }) {
   const [lines, setLines] = useState([])
   const layer = useRef(null)
   const [wide,setWide] = useState(false)
@@ -37,6 +37,7 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
     media.addEventListener('change',update)
     return ()=>media.removeEventListener('change',update)
   },[])
+  const pins = lines.filter(line=>line.point)
   const slips = lines.filter(line=>line.noteBlock).sort((a,b)=>a.y-b.y)
   const margin = wide && slips.length>0
   let bottom = 0
@@ -62,6 +63,13 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
       for (const mark of marks) {
         const chapter = document.getElementById(mark.chapter)
         if (!chapter || chapter.hidden || !root.contains(chapter)) continue
+        const first = mark.anchors[0]
+        if (first.type==='point') {
+          const pos = pointLocation(chapter,first)
+          if (pos) result.push({mark,point:true,x:pos.left-parent.left,y:pos.top-parent.top,
+            right:parent.right-pos.left<200,above:parent.bottom-pos.top<85})
+          continue
+        }
         if (!chapters.has(chapter)) chapters.set(chapter, readBlocks(chapter))
         const rects = mark.anchors.flatMap(a => rectsFor(a, chapters.get(chapter),coverage))
         rects.forEach((rect,i) => result.push({
@@ -69,8 +77,8 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
           x: rect.left-parent.left, y: rect.top-parent.top, width: rect.width, height: rect.height,
         }))
       }
-      if (focus) {
-        clearFocus?.()
+      clearFocus?.()
+      if (focus && result.some(item=>!item.point)) {
         for (const chapter of root.querySelectorAll('[data-lesson-chapter]:not([hidden])')) {
           if (!chapters.has(chapter)) chapters.set(chapter,readBlocks(chapter))
         }
@@ -86,7 +94,7 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
       if (list.some(change => !layer.current?.contains(change.target))) schedule()
     })
     observer.observe(root, { subtree:true, childList:true, characterData:true, attributes:true,
-      attributeFilter:['class','hidden','open','aria-selected'] })
+      attributeFilter:['class','hidden','open','aria-selected','aria-hidden','aria-valuetext'] })
     const resize = new ResizeObserver(schedule)
     resize.observe(root)
     root.querySelectorAll('[data-lesson-chapter]').forEach(node => resize.observe(node))
@@ -114,7 +122,7 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
   })
 
   useEffect(() => {
-    if (!enabled || editing) return
+    if (!enabled || editing || (tool && tool!=='note')) return
     let timer, dragging = false, touch = false
     function capture() {
       const selection = window.getSelection()
@@ -159,28 +167,60 @@ export default function Ink({ enabled, root, marks, edit, apply, invalid, label,
       document.removeEventListener('pointercancel',up)
       document.removeEventListener('selectionchange',change)
     }
-  },[root,editing,enabled])
+  },[root,editing,enabled,tool])
 
   useEffect(() => {
     if (editing) return
     function press(event) {
-      if (event.detail > 1 || event.target.closest('button,a,summary') || !window.getSelection()?.isCollapsed) return
+      if (event.detail>1 || !window.getSelection()?.isCollapsed) return
+      const target = event.target
+      if (target.closest('button,a,summary,input,textarea,select,[role="tab"]') &&
+        !(tool==='note' && target.closest('figure,img') && !target.closest('a,figcaption,[role="tab"]'))) return
+      const {lines, marks, edit, apply, invalid} = current.current
+      const rect = {left:event.clientX,top:event.clientY,bottom:event.clientY,width:0}
+      if (tool==='note') {
+        const chapter = target.closest('[data-lesson-chapter]') ||
+          [...root.querySelectorAll('[data-lesson-chapter]:not([hidden])')].find(el=>{
+            const r = el.getBoundingClientRect()
+            return rect.top>=r.top && rect.top<=r.bottom
+          })
+        if (!chapter) return
+        event.preventDefault()
+        event.stopPropagation()
+        apply(pointMark(chapter,target,rect.left,rect.top),rect)
+        return
+      }
       const parent = root.getBoundingClientRect()
       const x = event.clientX - parent.left, y = event.clientY - parent.top
-      const {lines, marks, edit} = current.current
-      const line = lines.findLast(r => x>=r.x && x<=r.x+r.width && y>=r.y-3 && y<=r.y+r.height+4)
-      if (!line || !marks.includes(line.mark)) return
-      edit(line.mark,{left:event.clientX,top:event.clientY,bottom:event.clientY,width:0})
+      const line = lines.findLast(r => !r.point && x>=r.x && x<=r.x+r.width && y>=r.y-3 && y<=r.y+r.height+4)
+      if (line && marks.includes(line.mark)) {
+        if (tool==='erase' || tool==='sample') apply(line.mark,rect)
+        else edit(line.mark,rect)
+      } else if (tool==='paragraph') {
+        const mark = paragraphMark(root,target,marks)
+        if (!mark) return
+        if (mark.anchors.length>24 || mark.anchors.reduce((n,a)=>n+a.quote.length,0)>3000) invalid()
+        else apply(mark,rect)
+      }
     }
-    root.addEventListener('click',press)
-    return () => root.removeEventListener('click',press)
-  },[root,editing])
+    root.addEventListener('click',press,true)
+    return ()=>root.removeEventListener('click',press,true)
+  },[root,editing,tool])
 
   return <>
-    {createPortal(<div data-ink={marks.length || undefined} ref={layer} className={css.layer} data-margin={margin||undefined} data-folded={folded||undefined} data-print-exclude="">
-      {lines.map(({mark,x,y,width,height},index) =>
+    {createPortal(<div data-ink={marks.length || undefined} ref={layer} data-tool={tool||undefined} className={css.layer} data-margin={margin||undefined} data-folded={folded||undefined} data-print-exclude="">
+      {lines.map(({mark,x,y,width,height,point},index) => !point &&
         <div key={index} data-current={activeNote===mark.id||undefined} data-color={mark.color} className={css.stroke} data-style={mark.style}
           style={{left:x,top:y,width,height}}/>)}
+      {pins.map(({mark,x,y,right,above})=>
+        <div key={mark.id} className={css.pin} data-current={activeNote===mark.id||undefined}
+          data-right={right||undefined} data-above={above||undefined} style={{left:x,top:y}}>
+          <button type="button" className={css.slip} data-paper={paper} data-folded={folded||undefined}
+            disabled={editing} aria-haspopup="dialog" aria-label={label+' · '+mark.note.slice(0,90)}
+            onClick={e=>edit(mark,e.currentTarget.getBoundingClientRect(),true)}>
+            <span dir="auto" data-preview={mark.note.slice(0,140)}/>
+          </button>
+        </div>)}
       {margin && notes}
     </div>,root)}
     {!margin && notes}

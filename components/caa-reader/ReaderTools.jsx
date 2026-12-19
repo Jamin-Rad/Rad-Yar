@@ -4,6 +4,10 @@ import css from './reader.module.css'
 
 export function Icon({ name }) {
   const paths = {
+    more:'M5 12h.2M12 12h.2M19 12h.2',
+    erase:'M3 13 14 2l8 8-11 11H9l-6-6zM8 8l8 8M9 21h12',
+    sample:'m14 6 4 4M12 8l6 6M13 9l-9 9-1 3 3-1 9-9M15 7l4-4a2 2 0 0 1 3 3l-4 4',
+    paragraph:'M19 4H5m14 5H5m14 5H5m8 5H5',
     focus:'M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
     redo:'m15 5 6 6-6 6M21 11H10a6 6 0 0 0-6 6v2',
     fold:'M3 4h18v16H3z M15 4v16 M7 12h5m-3-3 3 3-3 3',
@@ -19,7 +23,7 @@ export function Icon({ name }) {
     undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2', back:'M20 12H4m7-7-7 7 7 7', check:'m5 12 4 4L19 6',
   }
   return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
+    strokeWidth={name==='more'?3.5:1.8} strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
 }
 
 export function MarkOptions({ t, color, style, setColor, setStyle }) {
@@ -43,8 +47,29 @@ export function HistoryButtons({t,undo,redo}) {
 }
 
 export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,focus,exitFocus,disabled,folded,setFolded,hasNotes,empty}) {
+  const [more,setMore] = useState(false)
+  const menu = useRef(null)
+  const tool = defaults.withNote?'withNote':defaults.tool
+  function choose(changes) {
+    setMore(false)
+    setDefaults(prev=>({...prev,tool:null,withNote:false,...changes}))
+  }
+  useEffect(()=>{
+    if (!enabled) {setMore(false);return}
+    const outside = e=>{if (!menu.current?.contains(e.target)) setMore(false)}
+    const escape = e=>{
+      if (e.key!=='Escape' || disabled) return
+      if (more) setMore(false)
+      else setDefaults(prev=>({...prev,withNote:false,tool:null}))
+    }
+    document.addEventListener('keydown',escape)
+    document.addEventListener('pointerdown',outside)
+    return ()=>{
+      document.removeEventListener('keydown',escape)
+      document.removeEventListener('pointerdown',outside)
+    }
+  },[enabled,disabled,more,setDefaults])
   if (!enabled && !focus) return null
-  const choose = changes=>setDefaults(prev=>({...prev,...changes}))
   const foldLabel = folded?t.unfold:t.fold
   return <div className={css.dock} data-reader-dock="" data-print-exclude="">
     <div className={css.bar} role="group" aria-label={enabled?t.marks:t.focus} aria-description={enabled?t.select:undefined}>
@@ -58,7 +83,21 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
         <button className={css.withNote} aria-label={t.withNote} title={t.withNote} aria-pressed={defaults.withNote}
           onClick={()=>choose({withNote:!defaults.withNote})}><Icon name="note"/></button>
       </>}
-      {hasNotes && <button className={css.fold} title={foldLabel} aria-label={foldLabel} aria-pressed={folded}
+      {enabled && <div className={css.extra} ref={menu}>
+        <button type="button" className={css.more} aria-label={t.more} aria-expanded={more} title={t.more}
+          data-active={defaults.tool||undefined} onClick={()=>setMore(!more)}>
+          <Icon name={defaults.tool || 'more'}/>
+        </button>
+        {more && <div className={css.toolMenu} role="group" aria-label={t.more}>
+          {['paragraph','sample','erase'].map(key=>
+            <button type="button" key={key} aria-pressed={tool===key} onClick={()=>choose({tool:tool===key?null:key})}>
+              <Icon name={key}/>{t[key]}{tool===key && <Icon name="check"/>}
+            </button>)}
+          {hasNotes && <button type="button" aria-pressed={folded} onClick={()=>{setFolded(!folded);setMore(false)}}>
+            <Icon name="fold"/>{foldLabel}</button>}
+        </div>}
+      </div>}
+      {hasNotes && !enabled && <button className={css.fold} title={foldLabel} aria-label={foldLabel} aria-pressed={folded}
         onClick={()=>setFolded(!folded)}><Icon name="fold"/></button>}
       {enabled && <>
         <HistoryButtons {...{t,undo,redo}}/>
@@ -66,6 +105,10 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
           onClick={()=>setEnabled(false)}><Icon name="close"/></button>
       </>}
     </div>
+    {enabled && tool && !more && <div className={css.toolHint} role="status">
+      {defaults.withNote?t.pinHint:t[tool]}
+      <button aria-label={t.cancel} onClick={()=>choose({})}><Icon name="close"/></button>
+    </div>}
   </div>
 }
 

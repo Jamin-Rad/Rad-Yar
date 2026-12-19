@@ -49,6 +49,17 @@ export function CaseSequence({ lang, caseData, onFrameChange }) {
     onFrameChange?.(next)
   }, [frames.length, onFrameChange])
 
+  // Returning from an annotation should also restore the referenced slice.
+  useEffect(()=>{
+    const viewer = viewerRef.current
+    if (!viewer?.closest('[data-annotation-root]')) return
+    const show = event=>{
+      if (Number.isInteger(event.detail) && event.detail>=0 && event.detail<frames.length) selectFrame(event.detail)
+    }
+    viewer.addEventListener('lesson:show-frame',show)
+    return ()=>viewer.removeEventListener('lesson:show-frame',show)
+  },[frames.length,selectFrame])
+
   const moveFrame = useCallback(delta => selectFrame(frameIndexRef.current + delta), [selectFrame])
 
   useEffect(() => {
