@@ -57,15 +57,18 @@ function Palette({t,color,setColor,compact}) {
     return <button type="button" key={c} title={name} aria-label={name} aria-pressed={c===color}
       data-color={c} onClick={()=>{setColor(c);setOpen(false)}}><i>{color===c && <Icon name="check"/>}</i></button>
   }
-  const extended=colors.indexOf(color)>=5
-  return <div ref={ref} className={css.palette} role="group" aria-label={t.color}>
-    {(compact?colors.slice(0,5):colors).map(swatch)}
-    {compact && <button type="button" className={css.expandColors} aria-expanded={open} aria-label={t.moreColors}
-      data-color={extended?color:undefined} title={t.moreColors} onClick={()=>setOpen(!open)}>
-      <i>{extended?<Icon name="check"/>:'+'}</i>
-    </button>}
-    {open && <div className={css.colorPanel}>
-      {colors.slice(5).map(swatch)}
+  const name=t.colors[colors.indexOf(color)]
+  if (!compact) return <div className={css.palette} role="group" aria-label={t.color}>{colors.map(swatch)}</div>
+  return <div ref={ref} className={css.palette} onBlur={e=>{
+    if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+  }}>
+    <button type="button" className={css.expandColors} aria-expanded={open} aria-label={t.moreColors}
+      data-color={color} title={t.color+' · '+name} aria-description={name} onClick={()=>setOpen(!open)}>
+      <i aria-hidden="true"/><span>{t.color}</span><Icon name="down"/>
+    </button>
+    {open && <div className={css.colorPanel} role="group" aria-label={t.color}>
+      <div className={css.colorTitle}><strong>{t.color}</strong><span>{name}</span></div>
+      {colors.map(swatch)}
     </div>}
   </div>
 }
@@ -92,6 +95,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
   const menu = useRef(null)
   const tool = defaults.withNote?'withNote':defaults.tool
   const drawing = tools.includes(tool)
+  const hint = defaults.withNote?t.pinHint:tool==='erase'?t.eraseHint:tool==='cloud'?t.adjust:tool?t[tool]:t.select
   function choose(changes) {
     setMore(false)
     setDefaults(prev=>({...prev,tool:null,withNote:false,...changes}))
@@ -114,8 +118,8 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
   if (!enabled && !focus) return null
   const foldLabel = folded?t.unfold:t.fold
   return <div className={css.dock} data-reader-dock="" data-print-exclude="">
-    <div className={css.bar} role="group" aria-label={enabled?t.marks:t.focus} aria-description={enabled?t.select:undefined}>
-      {focus && <button className={css.focusButton} aria-label={t.exitFocus} title={t.exitFocus} onClick={exitFocus}>
+    <div className={css.bar} role="group" aria-label={enabled?t.marks:t.focus} aria-description={enabled?hint:undefined} data-enabled={enabled||undefined}>
+      {focus && !enabled && <button className={css.focusButton} aria-label={t.exitFocus} title={t.exitFocus} onClick={exitFocus}>
         <Icon name="focus"/><span>{t.focus}</span><Icon name="close"/></button>}
       {focus && empty && !enabled && <button className={css.startMark} onClick={()=>setEnabled(true)}>
         <Icon name="mark"/>{t.enable}</button>}
@@ -123,16 +127,22 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
         <MarkOptions compact t={t} color={defaults.color} style={tool?null:defaults.style}
           setColor={color=>choose({color,tool:drawing?tool:null})} setStyle={style=>choose({style})}/>
         <div className={css.drawingTools} role="group" aria-label={t.drawing} data-color={defaults.color}>
-          {[...tools,'erase'].map(key=>
+          {tools.map(key=>
             <button type="button" key={key} aria-label={t[key]} title={t[key]} data-draw-tool={key}
               aria-pressed={tool===key} onClick={()=>choose({tool:tool===key?null:key})}>
               <Icon name={key}/>
             </button>)}
         </div>
+        <button type="button" data-draw-tool="erase" className={css.eraser} aria-label={t.erase} title={t.erase}
+          aria-pressed={tool==='erase'} onClick={()=>choose({tool:tool==='erase'?null:'erase'})}>
+          <Icon name="erase"/>
+        </button>
         <button className={css.withNote} aria-label={t.withNote} title={t.withNote} aria-pressed={defaults.withNote}
-          onClick={()=>choose({withNote:!defaults.withNote})}><Icon name="note"/></button>
+          onClick={()=>choose({withNote:!defaults.withNote})}><Icon name="note"/><span>{t.note}</span></button>
       </>}
-      {enabled && <div className={css.extra} ref={menu}>
+      {enabled && <div className={css.extra} ref={menu} onBlur={e=>{
+        if (!e.currentTarget.contains(e.relatedTarget)) setMore(false)
+      }}>
         <button type="button" className={css.more} aria-label={t.more} aria-expanded={more} title={t.more}
           data-active={(!drawing && tool!=='erase' && defaults.tool)||undefined} onClick={()=>setMore(!more)}>
           <Icon name={!drawing && tool!=='erase' && defaults.tool || 'more'}/>
@@ -142,6 +152,8 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
             <button type="button" key={key} aria-pressed={tool===key} onClick={()=>choose({tool:tool===key?null:key})}>
               <Icon name={key}/>{t[key]}{tool===key && <Icon name="check"/>}
             </button>)}
+          {focus && <button type="button" onClick={()=>{exitFocus();setMore(false)}}>
+            <Icon name="focus"/>{t.exitFocus}</button>}
           {hasNotes && <button type="button" aria-pressed={folded} onClick={()=>{setFolded(!folded);setMore(false)}}>
             <Icon name="fold"/>{foldLabel}</button>}
         </div>}
@@ -154,10 +166,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
           onClick={()=>setEnabled(false)}><Icon name="close"/></button>
       </>}
     </div>
-    {enabled && tool && !drawing && !more && <div className={css.toolHint} role="status">
-      {defaults.withNote?t.pinHint:tool==='erase'?t.eraseHint:t[tool]}
-      <button aria-label={t.cancel} onClick={()=>choose({})}><Icon name="close"/></button>
-    </div>}
+    {enabled && tool && <span className={css.toolHint} role="status">{hint}</span>}
   </div>
 }
 
