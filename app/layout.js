@@ -60,6 +60,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
     : 'http://localhost:3000')
 
 export const metadata = {
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   metadataBase: new URL(siteUrl),
   title: 'RadYar | Learn Radiology',
   description: 'Structured knowledge, clinical cases, and exam preparation for radiologists.',

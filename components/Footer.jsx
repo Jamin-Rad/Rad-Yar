@@ -40,6 +40,8 @@ export default function Footer() {
     <footer className={styles.footer} data-print-exclude data-radyar-footer>
       <div className={styles.brandLeft}>
         <RadYarMark size={28} />
+        <Link prefetch={false} href={lang === 'de' ? '/klassifikationen' : '/klassifikationen?lang=' + lang} className={styles.brandLink}>{lang === 'fa' ? 'طبقه‌بندی‌ها' : lang === 'en' ? 'Classifications' : 'Klassifikationen'}</Link>
+        <Link prefetch={false} href={lang === 'de' ? '/rechner' : '/rechner?lang=' + lang} className={styles.brandLink}>{lang === 'fa' ? 'ماشین‌حساب‌ها' : lang === 'en' ? 'Calculators' : 'Rechner'}</Link>
         <Link href="/ueber-radyar" className={styles.brandLink}>{texts.footerLegalLink}</Link>
         <button type="button" className={styles.privacyButton} onClick={() => window.dispatchEvent(new CustomEvent('radyar:open-privacy-settings'))}>{privacyLabel}</button>
       </div>

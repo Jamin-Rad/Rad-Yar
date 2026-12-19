@@ -1,11 +1,15 @@
 import PaduaCalculator from './PaduaCalculator'
+import Guide from '@/components/rechner/Guide'
+import { LanguageProvider } from '@/providers/LanguageProvider'
+import { pageLang, referenceMetadata } from '@/lib/referenceSeo'
 
-export const metadata = {
-  title: 'ACM-Rechner · ETF 2023 | RadYar',
-  description: 'Interaktiver Rechner für arrhythmogene Kardiomyopathie. ACM-Befunde erfassen und nach den ETF-Kriterien 2023 einordnen.',
-  alternates: { canonical: '/padua-rechner' },
+export async function generateMetadata({ searchParams }) {
+  return referenceMetadata('/padua-rechner', pageLang(await searchParams))
 }
 
-export default function PaduaPage() {
-  return <PaduaCalculator/>
+export default async function Page({ searchParams }) {
+  const lang = pageLang(await searchParams)
+  return <LanguageProvider key={lang} initialLang={lang}>
+    <Guide id="padua"><PaduaCalculator/></Guide>
+  </LanguageProvider>
 }

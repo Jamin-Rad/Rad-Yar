@@ -1,11 +1,15 @@
 import ProstateCalculator from '@/components/prostate-calculator/ProstateCalculator'
+import Guide from '@/components/rechner/Guide'
+import { LanguageProvider } from '@/providers/LanguageProvider'
+import { pageLang, referenceMetadata } from '@/lib/referenceSeo'
 
-export const metadata = {
-  title: 'PI-RADS v2.1 Rechner | RadYar',
-  description: 'PI-RADS v2.1 für periphere und Transitionszone mit nachvollziehbarer T2-, DWI- und DCE-Kombination.',
-  alternates: { canonical: '/pi-rads' },
+export async function generateMetadata({ searchParams }) {
+  return referenceMetadata('/pi-rads', pageLang(await searchParams))
 }
 
-export default function PiradsPage() {
-  return <ProstateCalculator tool="pirads" />
+export default async function Page({ searchParams }) {
+  const lang = pageLang(await searchParams)
+  return <LanguageProvider key={lang} initialLang={lang}>
+    <Guide id="pi-rads"><ProstateCalculator tool="pirads" /></Guide>
+  </LanguageProvider>
 }

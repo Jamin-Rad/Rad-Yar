@@ -42,15 +42,15 @@ function getInitialBrowserLang() {
   return isCalculatorPath(window.location.pathname) ? 'en' : 'de'
 }
 
-export function LanguageProvider({ children }) {
+export function LanguageProvider({ children, initialLang }) {
   // Server und erster Client-Render müssen identisch sein. Die gewünschte
   // Sprache wird direkt nach dem Mount aus URL beziehungsweise Storage gesetzt.
-  const [lang, setLangState] = useState('de')
+  const [lang, setLangState] = useState(initialLang || 'de')
 
   useEffect(() => {
-    const resolved = getInitialBrowserLang()
+    const resolved = initialLang || getInitialBrowserLang()
     if (resolved !== lang) setLangState(resolved)
-  }, [])
+  }, [initialLang])
 
   const setLang = (nextLang) => {
     const safeLang = normalizeLang(nextLang) || 'de'

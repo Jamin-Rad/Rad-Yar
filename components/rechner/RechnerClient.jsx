@@ -11,6 +11,7 @@ import Icon from './Icons'
 import styles from './rechner.module.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import Guide from './Guide'
 import OrbitDirectory from './OrbitDirectory'
 
 const CalculatorEngine = dynamic(() => import('./CalculatorEngine'), { loading: () => <div className={styles.loading} aria-busy="true">•••</div> })
@@ -35,11 +36,12 @@ function ToolWorkspace({ tool, lang, ui }) {
       <div className={styles.engine}><CalculatorEngine key={`${tool.id}-${revision}`} id={tool.id} lang={lang}/></div>
       <p className={styles.privacy}>{ui.privacy}</p>
     </section>
+    <Guide id={tool.id}/>
     {related.length ? <section className={styles.related}><h2>{ui.related}</h2><div className={styles.toolList}>{related.map(item => <ToolRow key={item.id} tool={item} lang={lang}/>)}</div></section> : null}
   </>
 }
 
-export default function RechnerClient({ toolId }) {
+export default function RechnerClient({ toolId, children }) {
   const { lang } = useLanguage()
   const ui = COPY[lang] || COPY.de
   const params = useSearchParams()
@@ -51,6 +53,7 @@ export default function RechnerClient({ toolId }) {
         <main className={styles.main}><ToolWorkspace key={tool.id} tool={tool} lang={lang} ui={ui}/></main>
       </div> : <OrbitDirectory lang={lang} ui={ui} initialGroup={params.get('group') || 'urogenital'} initialQuery={params.get('q') || ''}/>}
     </div>
+    {children}
     <Footer/>
   </>
 }

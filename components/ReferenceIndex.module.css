@@ -1,0 +1,43 @@
+.index, .guide {
+  --accent: #006e69;
+  --line: #cbd9df;
+  --ink: #122e45;
+  --body: #435867;
+  --surface: #f4f8fa;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 48px max(5vw, (100% - 1080px)/2);
+  line-height: 1.65;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+:global(html[data-theme="dark"]) :is(.index,.guide) {
+  --accent: #60e2cd;
+  --line: #294354;
+  --ink: #f2f7fb;
+  --body: #c1d0da;
+  --surface: #081728;
+}
+.index h1 { font-size: clamp(1.7rem,4vw,2.7rem); line-height: 1.25; }
+.index :is(h1,h2,h3), .guide h2 { color: var(--ink); margin: 0 0 12px; }
+.index section { margin-top: 32px; }
+.index input {
+  width: min(100%, 560px);
+  padding: 14px 18px;
+  margin-top: 20px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 1rem;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); gap: 12px; }
+.grid a { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; }
+.grid a:hover, .grid a:focus-visible { border-color: var(--accent); }
+.grid strong, .guide a { color: var(--accent); }
+.grid span { display: block; font-size: .9rem; margin-top: 6px; }
+.index p, .grid span, .guide p { color: var(--body); }
+.guide { padding: 28px max(5vw, (100% - 840px)/2); }
+.guide h2 { font-size: 1.18rem; }
+.guide small { display: block; margin: 12px 0; }
+@media print { .guide { display: none; } }

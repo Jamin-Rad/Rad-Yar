@@ -233,16 +233,15 @@ function ImageStack({ images, copy, setZoomSrc }) {
             <img src={image.src} alt={image.alt} className={styles.image} />
             <span className={styles.zoomHint}>{copy.zoomImage || 'Vergroessern'}</span>
           </button>
-          {images.length > 1 && (
-            <figcaption className={styles.imageCaption}>{index + 1}. {image.alt}</figcaption>
-          )}
-          {image.attribution && (
-            <figcaption className={styles.imageCaption}>
+          <figcaption className={styles.imageCaption}>
+            {images.length > 1 && (index + 1) + '. '}{image.alt}
+            {image.attribution && <>
+              <br/>
               Case courtesy of <strong>{image.attribution.name}</strong>,{' '}
               <a href={image.attribution.sourceUrl} target="_blank" rel="noopener noreferrer">Radiopaedia.org</a>.
               From the case <a href={image.attribution.caseUrl} target="_blank" rel="noopener noreferrer">rID: {image.attribution.caseId}</a>
-            </figcaption>
-          )}
+            </>}
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -407,32 +406,7 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
 
             {/* Bilder rechts (optional) */}
             {!imageBeforeTables && images.length > 0 && (
-              <div className={styles.imageStack}>
-                {images.map((image, index) => (
-                  <figure className={styles.imageFigure} key={image.src}>
-                    <button
-                      type="button"
-                      className={styles.imageBtn}
-                      onClick={() => setZoomSrc({ src: image.src, alt: image.alt })}
-                      aria-label={copy.zoomImage || 'Vergrößern'}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={image.src} alt={image.alt} className={styles.image} />
-                      <span className={styles.zoomHint}>🔍 {copy.zoomImage || 'Vergrößern'}</span>
-                    </button>
-                    {images.length > 1 && (
-                      <figcaption className={styles.imageCaption}>{index + 1}. {image.alt}</figcaption>
-                    )}
-                    {image.attribution && (
-                      <figcaption className={styles.imageCaption}>
-                        Case courtesy of <strong>{image.attribution.name}</strong>,{' '}
-                        <a href={image.attribution.sourceUrl} target="_blank" rel="noopener noreferrer">Radiopaedia.org</a>.
-                        From the case <a href={image.attribution.caseUrl} target="_blank" rel="noopener noreferrer">rID: {image.attribution.caseId}</a>
-                      </figcaption>
-                    )}
-                  </figure>
-                ))}
-              </div>
+              <ImageStack images={images} copy={copy} setZoomSrc={setZoomSrc} />
             )}
           </div>
 
