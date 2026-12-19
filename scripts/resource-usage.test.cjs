@@ -121,14 +121,17 @@ function progressSync(localScores, remoteScores, localCards, remoteCards) {
   const local = storage(), requests = []
   local.setItem('radyar_mcq_scores', JSON.stringify(localScores))
   local.setItem('radyar_leitner_test-user', JSON.stringify(localCards))
-  const sync = load(read('utils/syncProgressToServer.js'), {
+  const mocks = {
     './progressCache.js': { activateUserCache() {}, getUserCacheToken: () => 'token', isUserCacheCurrent: () => true, persistCurrentUserCache() {} },
     './readProgressStore.js': { mergeReadState: () => ({ state: { records: {} }, server: { records: {} } }), readVersion: () => 0 },
     './progressSync.js': { flushPendingProgress: async () => true, progressWriteVersion: () => null },
     './activityStorage.js': { syncActivityToServer: async () => ({}) },
-  }, { window: { dispatchEvent() {} }, navigator: { onLine: true }, CustomEvent: class {}, localStorage: local, sessionStorage: storage(),
+  }
+  const globals = { window: { dispatchEvent() {} }, navigator: { onLine: true }, CustomEvent: class {}, localStorage: local, sessionStorage: storage(),
     fetch: async (url, options = {}) => { requests.push({ url, options }); return { ok: true, json: async () => url.includes('mcq-results') ? { scores: remoteScores } : url.includes('leitner') ? { cards: remoteCards } : {} } },
-  })
+  }
+  mocks['./readStatus.js'] = load(read('utils/readStatus.js'), mocks, globals)
+  const sync = load(read('utils/syncProgressToServer.js'), mocks, globals)
   return { sync: sync.syncLocalProgressToServer, requests }
 }
 test('stops repeatedly writing unchanged quizzes and cards', async () => {
@@ -666,4 +669,15 @@ test('English exam time reaches the English section and overall total without do
     assert.equal(combined.sections.english, 247)
     assert.equal(combined.sections.math, 90)
   }
+})
+
+test('background lesson sync skips practice data and duplicate focus, while a forced profile sync stays fresh', async () => {
+  const h = progressSync({}, {}, {}, {})
+  const lesson = { lessonOnly: true, background: true }
+  await h.sync('test-user', lesson)
+  await h.sync('test-user', lesson)
+  assert.deepEqual(h.requests.map(r => r.url), ['/api/progress/read-status'])
+  assert.equal(h.requests[0].options.headers['X-Radyar-Read-View'], 'lessons')
+  await h.sync('test-user', { force: true, throwOnError: true })
+  assert.deepEqual(h.requests.slice(1).map(r => r.url), ['/api/progress/read-status','/api/progress/mcq-results','/api/progress/leitner'])
 })

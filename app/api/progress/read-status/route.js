@@ -12,8 +12,9 @@ export async function GET(request) {
   if (!identity) return NextResponse.json({ error: 'Nicht angemeldet' }, { status: 401 })
   if (identity.storageUnavailable || !isSupabaseAdminConfigured || !supabaseAdmin) return unavailable()
   try {
-    const snapshot = await loadLearningReadSnapshot(supabaseAdmin, identity.lookupIds)
-    return NextResponse.json(snapshot, { headers: { 'Cache-Control': 'no-store' } })
+    const owner = request.headers.get('x-radyar-read-view') === 'lessons' ? identity.userId : null
+    const snapshot = await loadLearningReadSnapshot(supabaseAdmin, identity.lookupIds, owner)
+    return NextResponse.json(snapshot, { headers: { 'Cache-Control': 'private, no-store' } })
   } catch {
     return unavailable()
   }

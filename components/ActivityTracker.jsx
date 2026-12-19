@@ -39,7 +39,11 @@ export default function ActivityTracker() {
     const token = getUserCacheToken(userId)
     const foreground = () => document.visibilityState === 'visible' && isUserCacheCurrent(userId, token) && navigator.onLine
     const sync = () => {
-      if (foreground()) void syncLocalProgressToServer(userId)
+      if (!foreground()) return
+      // Keep practice history off the lesson loading path. Durable
+      // writes still drain on reconnect and via the retry below.
+      const lessonOnly = Boolean(document.querySelector?.('[data-lesson-shell]'))
+      void syncLocalProgressToServer(userId, { background: true, lessonOnly })
     }
     sync()
     const interval = window.setInterval(sync, 5 * 60_000)
@@ -58,7 +62,7 @@ export default function ActivityTracker() {
       window.removeEventListener('focus', sync)
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [isLoaded, userId])
+  }, [isLoaded, userId, pathname])
 
   // Signed-in learning progress is a product feature. It is independent of
   // optional site analytics, which has its own consent check and endpoint.

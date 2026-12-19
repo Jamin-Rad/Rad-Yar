@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "app/api/progress/*/route.js": { "regions": ["dub1"] }
+  },
   "crons": [
     {
       "path": "/api/keepalive",

@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'RadYar Handwritten';
-  src: url('/fonts/lesson-accents/caveat-600.ttf') format('truetype');
+  src: url('../public/fonts/core/caveat-600.woff2') format('woff2');
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: 'RadYar Calligraphic';
-  src: url('/fonts/lesson-accents/noto-naskh-arabic-600.ttf') format('truetype');
+  src: url('../public/fonts/core/noto-naskh-arabic-600.woff2') format('woff2');
   font-style: normal;
   font-weight: 600;
   font-display: swap;

@@ -1,6 +1,7 @@
 import localFont from 'next/font/local'
 import { ClerkProvider } from '@clerk/nextjs'
 import './globals.css'
+import './font-ranges.css'
 import { ThemeProvider } from '@/providers/ThemeProvider'
 import { LanguageProvider } from '@/providers/LanguageProvider'
 import RobotAssistantGate from '@/components/RobotAssistantGate'
@@ -16,10 +17,10 @@ import HomeScene from '@/components/HomeScene'
 const fraunces = localFont({
   preload: false,
   src: [
-    { path: '../public/fonts/Fraunces-normal.woff2', weight: '100 900', style: 'normal' },
-    { path: '../public/fonts/Fraunces-italic.woff2', weight: '100 900', style: 'italic' }
+    { path: '../public/fonts/core/Fraunces-normal.woff2', weight: '100 900', style: 'normal' },
+    { path: '../public/fonts/core/Fraunces-italic.woff2', weight: '100 900', style: 'italic' }
   ],
-  variable: '--font-fraunces',
+  variable: '--font-fraunces-core',
   display: 'swap',
   adjustFontFallback: 'Times New Roman',
 })
@@ -36,10 +37,10 @@ const manrope = localFont({
 const newsreader = localFont({
   preload: false,
   src: [
-    { path: '../public/fonts/Newsreader-normal.woff2', weight: '200 800', style: 'normal' },
-    { path: '../public/fonts/Newsreader-italic.woff2', weight: '200 800', style: 'italic' }
+    { path: '../public/fonts/core/Newsreader-normal.woff2', weight: '200 800', style: 'normal' },
+    { path: '../public/fonts/core/Newsreader-italic.woff2', weight: '200 800', style: 'italic' }
   ],
-  variable: '--font-newsreader',
+  variable: '--font-newsreader-core',
   display: 'swap',
   adjustFontFallback: 'Times New Roman',
 })
@@ -47,9 +48,9 @@ const newsreader = localFont({
 const inter = localFont({
   preload: false,
   src: [
-    { path: '../public/fonts/Inter-normal.woff2', weight: '100 900', style: 'normal' }
+    { path: '../public/fonts/core/Inter-normal.woff2', weight: '100 900', style: 'normal' }
   ],
-  variable: '--font-inter',
+  variable: '--font-inter-core',
   display: 'swap',
   adjustFontFallback: 'Arial',
 })

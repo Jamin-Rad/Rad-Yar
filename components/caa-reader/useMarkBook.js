@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react'
+import {emptyBookCheckedAt, READ_FRESH_MS} from '@/utils/readStatus'
 import {emptyBook, visibleMarks, stageMark, prepareBatch, acknowledge, mergeRemote} from '@/lib/caaQueue.mjs'
 
 let db
@@ -87,10 +88,22 @@ export default function useMarkBook(userId,lessonId,lang,notice,t,dispatch) {
       await chain
       if (!live || reading || writing) return
       if (hasWork()) return flush()
-      if (!force && Date.now()-book.checked<120000) return
+      if (!force && Date.now()-book.checked<READ_FRESH_MS) return
       const version = book.version
       reading = true
       try {
+        // Never clear a locally populated book from a cached negative lookup.
+        // Keep the index timestamp so navigating cannot extend its freshness.
+        if (!force && !Object.keys(book.rows).length) {
+          const checked = await emptyBookCheckedAt(userId,lessonId,lang)
+          if (!live || book.version!==version) return
+          if (checked) {
+            await transaction(b=>{
+              if (b.version===version && !Object.keys(b.rows).length) b.checked = checked
+            })
+            return
+          }
+        }
         const rows = await request()
         const previous = book.rows
         const merged = await transaction(b=>mergeRemote(b,rows,version))

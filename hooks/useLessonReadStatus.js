@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useAuth } from '@clerk/nextjs'
-import { pullReadStatusFromServer } from '@/utils/readStatus'
+import { pullReadStatusFromServer, READ_FRESH_MS } from '@/utils/readStatus'
 import { persistProgressWrite } from '@/utils/progressSync'
 import { activateUserCache, isUserCacheActive } from '@/utils/progressCache'
 import { changeReadStatus, loadReadState, projectReadState } from '@/utils/readProgressStore'
@@ -37,7 +37,7 @@ export function useLessonReadStatus(topicId) {
   useEffect(() => {
     if (!isLoaded || !userId || !topicId) return
     let cancelled = false
-    pullReadStatusFromServer(userId)
+    pullReadStatusFromServer(userId, READ_FRESH_MS)
       .then(result => {
         if (cancelled || !result) return
         setIsRead(Number(result.articles[topicId] || 0) >= 1)

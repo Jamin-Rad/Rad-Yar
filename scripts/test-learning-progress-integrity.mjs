@@ -35,6 +35,9 @@ await db.exec(`
 `)
 const migration = await readFile(resolve(root, 'supabase/migrations/0022_learning_progress_integrity.sql'), 'utf8')
 await db.exec(migration)
+for (const name of ['20261218170000_private_lesson_annotations','20261219180000_web_read_snapshot']) {
+  await db.exec(await readFile(resolve(root, 'supabase/migrations/' + name + '.sql'), 'utf8'))
+}
 
 function query(table) {
   const where = [], params = [], order = []
@@ -63,6 +66,10 @@ const supabase = {
   async rpc(name, args) {
     if (failDatabase) return { error: { message: 'Injected database outage' } }
     try {
+      if (name === 'web_read_snapshot') {
+        const result = await db.query('select web_read_snapshot($1,array(select jsonb_array_elements_text($2::jsonb))) as snapshot', [args.account_id, JSON.stringify(args.lookup_ids)])
+        return { data: result.rows[0].snapshot, error: null }
+      }
       if (name === 'claim_learning_legacy_ids') {
         const result = await db.query('select claim_learning_legacy_ids($1,array(select jsonb_array_elements_text($2::jsonb))) ids', [args.p_user_id,JSON.stringify(args.p_legacy_ids)])
         return { data: result.rows[0].ids, error: null }
@@ -101,8 +108,8 @@ for (const name of ['read-status', 'activity']) {
   await mod.link(name => serverModules.get(name)); await mod.evaluate(); routes[name] = mod.namespace
 }
 const user = id => ({ id: `user_${id}`, primaryEmailAddressId: 'primary', emailAddresses: [{ id: 'primary', emailAddress: `${id.toLowerCase()}@example.test`, verification: { status: 'verified' } }] })
-async function api(name, method, who, payload, expectedId = who?.id) {
-  return session.run(who, () => routes[name][method]({ headers: { get: () => expectedId || null }, json: async () => payload }))
+async function api(name, method, who, payload, expectedId = who?.id, view = null) {
+  return session.run(who, () => routes[name][method]({ headers: { get: key => key === 'x-radyar-read-view' ? view : expectedId || null }, json: async () => payload }))
 }
 
 await check('additive migration preserves lessons, original learned dates, and old activity', async () => {
@@ -113,6 +120,23 @@ await check('additive migration preserves lessons, original learned dates, and o
   assert.equal(res.body.read['clerk-history'], true)
   assert.equal(res.body.read['b-only'], undefined)
   assert.equal((await api('activity', 'GET', user('A'))).body.days['2026-01-01'].activeSeconds, 100)
+})
+
+await check('combined lesson read preserves legacy progress and discloses only owned book keys', async () => {
+  await db.exec(`
+    insert into lesson_annotations(user_id,lesson,lang,chapter,color,style,anchors,note)
+      select owner,lesson,lang,'one','mint','solid','[{}]','private'
+      from (values ('user_A','caa','de'),('user_A','caa','de'),('user_A','meniskus','fa'),
+        ('user_B','foreign','de'),('email:a@example.test','alias','de')) as t(owner,lesson,lang);
+  `)
+  const legacy = await api('read-status','GET',user('A'))
+  const combined = await api('read-status','GET',user('A'),null,'user_A','lessons')
+  const { books, ...progress } = plain(combined.body)
+  assert.deepEqual(progress, plain(legacy.body))
+  assert.deepEqual(books.sort(), ['de:caa','fa:meniskus'])
+  assert.deepEqual(plain((await api('read-status','GET',user('Z'),null,'user_Z','lessons')).body.books),[])
+  const roles = await db.query("select has_function_privilege(role,'public.web_read_snapshot(text,text[])','execute') as allowed from (values ('anon'),('authenticated'),('service_role')) as t(role)")
+  assert.deepEqual(roles.rows.map(row => row.allowed),[false,false,true])
 })
 
 await check('GET, POST and reset reject mismatched accounts before any database access', async () => {
@@ -206,7 +230,7 @@ class Device {
       if (device.offline) throw new Error('Offline')
       const endpoint = url.split('/').at(-1)
       let response
-      if (routes[endpoint]) response = await api(endpoint, options.method || 'GET', device.user, options.body ? JSON.parse(options.body) : {}, options.headers?.['X-Radyar-User-Id'])
+      if (routes[endpoint]) response = await api(endpoint, options.method || 'GET', device.user, options.body ? JSON.parse(options.body) : {}, options.headers?.['X-Radyar-User-Id'], options.headers?.['X-Radyar-Read-View'])
       else response = { ok: true, status: 200, json: async () => ({}) }
       if (device.loseResponse) { device.loseResponse = false; throw new Error('Acknowledgement lost') }
       return response
@@ -269,6 +293,37 @@ await check('lost acknowledgements retry safely without lost lessons or doubled 
   await device.sync(); await device.sync()
   assert.equal((await device.summary()).totalSeconds, 45)
   assert.equal((await api('read-status', 'GET', user('F'))).body.read['lost-response'], true)
+})
+
+await check('lesson entry, quick refocus and an empty notebook share one account-scoped request', async () => {
+  const d = new Device('R')
+  await d.activate('R')
+  const read = await d.exports('utils/readStatus.js')
+  const progress = await d.exports('utils/syncProgressToServer.js')
+  const sync = () => progress.syncLocalProgressToServer('user_R', {background:true,lessonOnly:true,throwOnError:true})
+  const [, , emptyAt] = await Promise.all([sync(), read.pullReadStatusFromServer('user_R',read.READ_FRESH_MS),read.emptyBookCheckedAt('user_R','caa','de')])
+  assert.equal(emptyAt, d.clock)
+  d.clock += read.READ_FRESH_MS - 1
+  await sync()
+  assert.equal(await read.emptyBookCheckedAt('user_R','meniskus','fa'),emptyAt)
+  assert.deepEqual(d.requests.map(r=>r.url), ['/api/progress/read-status'])
+  d.clock++
+  await sync()
+  assert.equal(d.requests.length,2)
+  await d.activate('A')
+  assert.equal(await read.emptyBookCheckedAt('user_A','caa','de'),0)
+  assert.equal(await read.emptyBookCheckedAt('user_A','meniskus','fa'),0)
+  assert.equal(await read.emptyBookCheckedAt('user_A','meniskus','en'),d.clock)
+  assert.equal(d.requests.length,3)
+  await d.activate('R')
+  d.offline=true
+  assert.equal(await read.emptyBookCheckedAt('user_R','caa','de'),0)
+  d.offline=false
+  assert.equal(await read.emptyBookCheckedAt('user_R','caa','de'),d.clock)
+  assert.equal(d.requests.length,5)
+  await d.sync()
+  assert.ok(d.requests.some(r=>r.url.endsWith('/leitner')))
+  assert.ok(d.requests.some(r=>r.url.endsWith('/mcq-results')))
 })
 
 await check('late server pulls preserve newer local edits; switching accounts never imports their history', async () => {

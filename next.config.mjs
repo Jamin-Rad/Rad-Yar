@@ -2,6 +2,17 @@ import { SHOULDER_MRI_PATH, shoulderMriTopics } from './data/shoulderMriChapter.
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async headers() {
+    // Limit caching to public assets. Authenticated HTML and progress APIs
+    // must never inherit these headers. Unversioned artwork can be replaced.
+    const headers = [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }]
+    return [
+      { source: '/:folder(educational|meniskus|abdomen|mamma|gehirn|msk|technik|thorax|sinusvenenthrombose)/:asset(.+\\.(?:webp|png|jpe?g|avif|svg))', headers },
+      { source: '/body-anatomy-clean.webp', headers },
+      { source: '/lesson-galaxy.webp', headers },
+      { source: '/fonts/:asset(.+\\.woff2)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+    ]
+  },
   async redirects() {
     return [
       { source: '/body-anatomy-clean.png', destination: '/body-anatomy-clean.webp', permanent: true },
