@@ -1,8 +1,8 @@
-:is(.stroke,.fragment,.entry,.palette button,.editor,.choices)[data-color="amber"] { --tone:#ffbe27; }
-:is(.stroke,.fragment,.entry,.palette button,.editor,.choices)[data-color="mint"] { --tone:#28c999; }
-:is(.stroke,.fragment,.entry,.palette button,.editor,.choices)[data-color="sky"] { --tone:#56adff; }
-:is(.stroke,.fragment,.entry,.palette button,.editor,.choices)[data-color="rose"] { --tone:#ff7898; }
-:is(.stroke,.fragment,.entry,.palette button,.editor,.choices)[data-color="violet"] { --tone:#ac8bff; }
+:is(.stroke,.fragment,.entry,.palette button,.editor,.choices,.drawingTools,.drawing)[data-color="amber"] { --tone:#ffbe27; }
+:is(.stroke,.fragment,.entry,.palette button,.editor,.choices,.drawingTools,.drawing)[data-color="mint"] { --tone:#28c999; }
+:is(.stroke,.fragment,.entry,.palette button,.editor,.choices,.drawingTools,.drawing)[data-color="sky"] { --tone:#56adff; }
+:is(.stroke,.fragment,.entry,.palette button,.editor,.choices,.drawingTools,.drawing)[data-color="rose"] { --tone:#ff7898; }
+:is(.stroke,.fragment,.entry,.palette button,.editor,.choices,.drawingTools,.drawing)[data-color="violet"] { --tone:#ac8bff; }
 .stroke,.fragment,.entry,.choices,.editor {
   --marker:color-mix(in srgb,var(--tone) 38%, transparent);
   --line-color:color-mix(in srgb,var(--tone) 84%, var(--ink));
@@ -265,6 +265,7 @@ button.slip:hover,button.slip:focus-visible { transform:rotate(0); box-shadow:1p
   position:sticky; top:calc(var(--jaminova-header-height,0px) + 72px); z-index:6;
   width:fit-content; max-width:100%; justify-self:center; align-self:start; pointer-events:none;
 }
+.dock:has(.choices) { width:100%; }
 .bar {
   display:flex; align-items:center; justify-content:center; gap:8px; padding:6px 10px;
   pointer-events:auto; border:1px solid var(--atlas-rule); border-radius:15px;
@@ -332,7 +333,7 @@ dialog.review {
 }
 @media(max-width:700px) {
   .dock { position:fixed; top:auto; bottom:max(8px,env(safe-area-inset-bottom)); inset-inline:8px; margin:auto; }
-  .dock:has(.choices) { width:min(440px,100% - 16px); }
+  .dock:has(.choices) { width:calc(100% - 24px); inset-inline:12px; }
   .bar:has(.choices) { display:grid; grid-template-columns:minmax(0,1fr) repeat(3,38px); gap:4px; padding:7px; }
   .bar .palette { grid-area:1 / 1; }
   .bar .palette button { width:20%; min-width:0; }
@@ -346,8 +347,8 @@ dialog.review {
   .bar .choices button { min-width:0; }
   .bar .history { grid-area:2 / 3 / 3 / 5; padding:0; border:0; }
   .bar:has(.choices) .focusButton { position:absolute; bottom:calc(100% + 6px); inset-inline-end:0; padding:0 12px; }
-  .dock ~ .toast { bottom:135px; }
-  .dock:has(.choices) ~ :global([data-annotation-root]) { padding-bottom:115px; }
+  .dock ~ .toast { bottom:178px; }
+  .dock:has(.choices) ~ :global([data-annotation-root]) { padding-bottom:162px; }
   .dock:has(~ .editor) { visibility:hidden; }
   :global(html):has(.review:modal) { overflow:hidden; }
   dialog.review:modal {
@@ -419,11 +420,15 @@ dialog.review {
   .bar:has(.extra [aria-expanded=true]) .focusButton,.dock:has(.toolHint) .bar:has(.choices) .focusButton { visibility:hidden; }
 }
 
-/* Preserve the live lesson layout, including native tabs and case controls. */
+/* Keep the original chapter, heading and callout styling in the notebook. */
 .outline { min-width:0; }
 .outline [data-lesson-chapter] { content-visibility:visible; }
-.outline [data-trimmed],.outline :is(ul,ol):has(>[data-trimmed]):not(:has(>li:not([data-trimmed]))) { display:none !important; }
-.outline [data-blank-cell] { visibility:hidden; }
+.outline:not([data-ready]) { visibility:hidden; }
+.outline [data-trimmed] { display:none !important; }
+.outline [data-single-branch] { grid-template-columns:minmax(0,1fr) !important; }
+.outline .otherTabs .visual { width:min(100%,360px); margin:12px auto 0; }
+.outline .otherTabs .visual figure { margin:0; width:100%; min-height:0; }
+.outline .fragment > strong { display:block; line-height:1.55; margin-bottom:5px; }
 .outline [data-excerpt] { overflow-wrap:anywhere; }
 .outline .fragment { position:relative; display:block; padding-inline-end:30px; color:inherit; line-height:1.9; white-space:normal; }
 .fragment+.fragment { margin-top:5px; }
@@ -450,3 +455,43 @@ button.slip[data-note-id]:active { cursor:grabbing; }
   transition:none; transform:none; box-shadow:1px 9px 18px #24170c52; opacity:.87;
 }
 button.slip[data-note-id]:focus-visible { outline:2px solid var(--lesson-accent-strong); outline-offset:3px; }
+
+.bar:has(.drawingTools) { justify-content:space-between; }
+.drawingTools {
+  display:flex; flex:1; justify-content:space-evenly; align-items:center; min-width:0;
+  border-inline:1px solid var(--line); padding-inline:6px;
+}
+.bar .drawingTools button { min-width:0; flex:1; max-width:52px; padding:0; position:relative; }
+.drawingTools svg { width:20px; height:20px; }
+.bar .drawingTools button[aria-pressed=true] {
+  background:var(--ink); color:var(--paper); box-shadow:inset 0 -3px var(--tone);
+}
+.bar .drawingTools button[data-draw-tool=erase][aria-pressed=true] { box-shadow:none; }
+@media (min-width:701px) and (max-width:1060px) {
+  .bar:has(.drawingTools) { flex-wrap:wrap; gap:4px; padding:5px 8px; }
+  .bar:has(.drawingTools) button { min-width:30px; padding:0 4px; }
+  .bar:has(.drawingTools) .palette button { width:34px; }
+  .bar .drawingTools { order:2; flex:1 0 100%; padding:3px 0 0; border:0; border-top:1px solid var(--line); }
+}
+@media (max-width:700px) {
+  .drawingTools { grid-area:3 / 1 / 4 / -1; padding:3px 0 0; border:0; border-top:1px solid var(--line); }
+  .drawingTools svg { width:18px; height:18px; }
+}
+
+.dock ~ :global([data-annotation-root][data-drawing]) [data-lesson-chapter] {
+  touch-action:pinch-zoom; cursor:crosshair; -webkit-touch-callout:none;
+}
+.dock ~ :global([data-annotation-root][data-drawing]) [data-lesson-chapter] :not(button,input,a,summary) {
+  user-select:none !important; -webkit-user-select:none !important; cursor:crosshair;
+}
+.sketches { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
+.sketches[data-selectable] [data-drawing-id] { pointer-events:stroke; cursor:pointer; }
+.drawing:not([data-kind=marker]) { filter:drop-shadow(0 1px 1px #11243c42); }
+.drawing[data-kind=magic] { filter:drop-shadow(0 0 4px var(--tone)); }
+.magic { animation:evaporate 3s ease-in forwards; }
+@keyframes evaporate { 0%,55% { opacity:1 } 100% { opacity:0 } }
+.fragment button.sketchLink {
+  display:inline-flex; gap:12px; align-items:center; background:var(--lesson-accent-soft);
+  padding:6px 12px; border:1px solid var(--line); font-size:14px; border-radius:10px;
+}
+.drawingPreview { width:80px; height:45px; overflow:visible; }

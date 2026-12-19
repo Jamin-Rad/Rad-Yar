@@ -101,18 +101,23 @@ export function pointMark(chapter,target,x,y) {
   }]}
 }
 
-export function pointLocation(chapter,a) {
+export function pointElement(chapter,a) {
   const scope = a.tool ? [...chapter.querySelectorAll('[data-learning-tool]')].find(t=>t.dataset.learningTool===a.tool) : chapter
   if (!scope) return null
   const el = a.surface==='chapter' || a.surface==='margin' ? chapter : [scope,...scope.querySelectorAll(surfaces[a.surface])][a.block]
   if (el && (el.closest('[hidden]') || tabsFor(el).join()!==a.tabs.join() ||
       (el.closest('[data-learning-tool]')?.dataset.learningTool || '')!==a.tool)) return null
-  if (!el && a.tabs.length) return null
+  return el
+}
+
+export function pointLocation(chapter,a) {
+  const el = pointElement(chapter,a)
+  if (el===null || (!el && a.tabs.length)) return null
   if (a.visual.startsWith('case:') && el && visualFor(el)!==a.visual) return null
   const rect = a.surface==='margin'?marginBox(chapter):(el || chapter).getBoundingClientRect()
   if (!rect.width || !rect.height) return null
   return {left:rect.left+(el?a.x:a.chapterX)*rect.width, top:rect.top+(el?a.y:a.chapterY)*rect.height,
-    image:el && a.surface==='figure' ? rect : null}
+    width:rect.width,height:rect.height,image:el && a.surface==='figure' ? rect : null}
 }
 
 export function paragraphMark(root,target,marks) {
@@ -188,7 +193,7 @@ export async function reveal(article, mark) {
       await frame()
     }
   }
-  if (a.type==='point') {
+  if (a.type==='point' || a.type==='drawing') {
     if (a.visual.startsWith('case:')) {
       const [,id,index] = a.visual.split(':')
       const panel = chapter.querySelector('[data-case-id]')

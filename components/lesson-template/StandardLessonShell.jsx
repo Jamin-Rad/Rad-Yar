@@ -224,6 +224,7 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
   const context = useContext(LessonShellContext)
   if (!context) throw new Error('LessonSection must be rendered inside StandardLessonShell')
 
+  if (context.reviewIds && !context.reviewIds.has(id)) return null
   const { labels, trackedIds, openId, openSection, summaryOpen, toggleSummary, readSections, toggleSectionRead, sections, renderIcon, lehrMode, book, presentationEnabled } = context
   const section = sections.find(item => item.id === id)
   const emphasis = Boolean(section?.emphasis)
@@ -235,7 +236,7 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
 
   const hidden = staticHeading && (!open || (summaryOpen && !emphasis && !context.showAll && !lehrMode))
 
-  const readControl = !book && trackedIds.includes(id) ? <button type="button" className={`${styles.readButton} ${isRead ? styles.readButtonDone : ''}`} aria-pressed={isRead} onClick={() => toggleSectionRead(id)}>{staticHeading ? <ReadMark /> : <Icon name="check" />}{isRead ? labels.completed : labels.complete}</button> : null
+  const readControl = !context.reviewIds && !book && trackedIds.includes(id) ? <button type="button" className={`${styles.readButton} ${isRead ? styles.readButtonDone : ''}`} aria-pressed={isRead} onClick={() => toggleSectionRead(id)}>{staticHeading ? <ReadMark /> : <Icon name="check" />}{isRead ? labels.completed : labels.complete}</button> : null
   return <><section id={id} data-lesson-chapter="" hidden={hidden} data-book-section={presentationEnabled ? '' : undefined} data-book-question={presentationEnabled && presentationQuestion ? id : undefined} className={`${styles.section} ${open ? styles.sectionOpen : ''} ${emphasis ? styles.takeHomeSection : ''}`}>
     {staticHeading ? <h2 className={styles.chapterHeading}><span className={styles.sectionIcon}>{renderIcon(icon || section?.icon || id)}</span>{emphasis ? summaryTitle : (title || section?.label)}</h2> : <button type="button" data-book-heading={presentationEnabled ? '' : undefined} className={styles.sectionHeader} onClick={() => { if (!lehrMode && !book) (emphasis ? toggleSummary() : openSection(id)) }} aria-expanded={open} aria-controls={`${id}-panel`} data-lehr-section-managed>
       <span className={styles.sectionIcon}>{renderIcon(icon || section?.icon || id)}</span>
@@ -526,7 +527,7 @@ function LessonShell({
   const generated = Boolean(LESSON_DESIGN_HEROES[pathname] || generatedHero)
   const article = useRef(null)
   const credits = <LessonCredits article={article} lang={lang} generated={generated} expanded={book || lehrMode}>{sources}</LessonCredits>
-  const lessonArticle = <article className={styles.lesson} ref={article} data-annotation-root={Reader ? lessonId : undefined}><LessonShellContext.Provider value={review ? {...context,showAll:true} : context}>{children}</LessonShellContext.Provider></article>
+  const lessonArticle = reviewIds => <article className={styles.lesson} ref={article} data-annotation-root={Reader ? lessonId : undefined}><LessonShellContext.Provider value={reviewIds ? {...context,reviewIds,showAll:true} : context}>{children}</LessonShellContext.Provider></article>
   const lessonContent = <>
     {Reader && <Reader key={lang} article={article} slot={readerSlot} lang={lang} sections={sections}
       lesson={lessonArticle} review={review} setReview={setReview} showAll={showAll} renderIcon={renderIcon}
@@ -539,7 +540,7 @@ function LessonShell({
         }
       }}
       openChapter={id => id === summarySection?.id ? openSummary() : openSection(id)} />}
-    {!review && lessonArticle}
+    {!review && lessonArticle()}
     {presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{credits}</div> : credits}
   </>
 

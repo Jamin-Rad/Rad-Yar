@@ -1,9 +1,17 @@
 import { useEffect, useRef, useState, useId } from 'react'
 import { colors, styles } from '@/lib/caaMarks.mjs'
+import { tools } from '@/lib/caaDrawing.mjs'
 import css from './reader.module.css'
 
 export function Icon({ name }) {
   const paths = {
+    draw:'M3 17q2-9 5-9t-1 8q-2 4 2 3l6-3q3-1 5 2M12 12l1-4 6-6 3 3-6 6-4 1z',
+    magic:'m4 20 12-12 2 2L6 22zM6 3v6M3 6h6M18 1v4M16 3h4M19 14v7M15.5 17.5h7',
+    marker:'M3 21h11M4 17l3-4 4 4-4 2H4zM7 13l9-10 5 5-10 9M13 6l5 5',
+    arrow:'M4 20 20 4M8 4h12v12',
+    rectangle:'M3 5h18v14H3z',
+    circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',
+    cloud:'M5 8C1 5 8 1 10 5Q14 0 17 6Q23 5 21 10Q25 14 20 16Q21 21 15 19Q12 23 9 19Q2 21 4 16Q0 15 3 11Q1 8 5 8Z',
     more:'M5 12h.2M12 12h.2M19 12h.2',
     erase:'M3 13 14 2l8 8-11 11H9l-6-6zM8 8l8 8M9 21h12',
     sample:'m14 6 4 4M12 8l6 6M13 9l-9 9-1 3 3-1 9-9M15 7l4-4a2 2 0 0 1 3 3l-4 4',
@@ -26,16 +34,16 @@ export function Icon({ name }) {
     strokeWidth={name==='more'?3.5:1.8} strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
 }
 
-export function MarkOptions({ t, color, style, setColor, setStyle }) {
+export function MarkOptions({ t, color, style, setColor, setStyle, colorsOnly }) {
   return <>
     <div className={css.palette} role="group" aria-label={t.color}>
       {colors.map((c,i)=><button key={c} title={t.colors[i]} aria-label={t.colors[i]} aria-pressed={c===color}
         data-color={c} onClick={()=>setColor(c)}><i>{color===c && <Icon name="check"/>}</i></button>)}
     </div>
-    <div className={css.choices} data-color={color} role="group" aria-label={t.line}>
+    {!colorsOnly && <div className={css.choices} data-color={color} role="group" aria-label={t.line}>
       {styles.map((s,i)=><button key={s} aria-label={t.styles[i]} title={t.styles[i]} aria-pressed={s===style}
         onClick={()=>setStyle(s)}><span aria-hidden="true" data-style={s}>A</span></button>)}
-    </div>
+    </div>}
   </>
 }
 
@@ -50,6 +58,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
   const [more,setMore] = useState(false)
   const menu = useRef(null)
   const tool = defaults.withNote?'withNote':defaults.tool
+  const drawing = tools.includes(tool)
   function choose(changes) {
     setMore(false)
     setDefaults(prev=>({...prev,tool:null,withNote:false,...changes}))
@@ -78,18 +87,25 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
       {focus && empty && !enabled && <button className={css.startMark} onClick={()=>setEnabled(true)}>
         <Icon name="mark"/>{t.enable}</button>}
       {enabled && <>
-        <MarkOptions t={t} color={defaults.color} style={defaults.style}
-          setColor={color=>choose({color})} setStyle={style=>choose({style})}/>
+        <MarkOptions t={t} color={defaults.color} style={tool?null:defaults.style}
+          setColor={color=>choose({color,tool:drawing?tool:null})} setStyle={style=>choose({style})}/>
+        <div className={css.drawingTools} role="group" aria-label={t.drawing} data-color={defaults.color}>
+          {[...tools,'erase'].map(key=>
+            <button type="button" key={key} aria-label={t[key]} title={t[key]} data-draw-tool={key}
+              aria-pressed={tool===key} onClick={()=>choose({tool:tool===key?null:key})}>
+              <Icon name={key}/>
+            </button>)}
+        </div>
         <button className={css.withNote} aria-label={t.withNote} title={t.withNote} aria-pressed={defaults.withNote}
           onClick={()=>choose({withNote:!defaults.withNote})}><Icon name="note"/></button>
       </>}
       {enabled && <div className={css.extra} ref={menu}>
         <button type="button" className={css.more} aria-label={t.more} aria-expanded={more} title={t.more}
-          data-active={defaults.tool||undefined} onClick={()=>setMore(!more)}>
-          <Icon name={defaults.tool || 'more'}/>
+          data-active={(!drawing && tool!=='erase' && defaults.tool)||undefined} onClick={()=>setMore(!more)}>
+          <Icon name={!drawing && tool!=='erase' && defaults.tool || 'more'}/>
         </button>
         {more && <div className={css.toolMenu} role="group" aria-label={t.more}>
-          {['paragraph','sample','erase'].map(key=>
+          {['paragraph','sample'].map(key=>
             <button type="button" key={key} aria-pressed={tool===key} onClick={()=>choose({tool:tool===key?null:key})}>
               <Icon name={key}/>{t[key]}{tool===key && <Icon name="check"/>}
             </button>)}
@@ -105,7 +121,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
           onClick={()=>setEnabled(false)}><Icon name="close"/></button>
       </>}
     </div>
-    {enabled && tool && !more && <div className={css.toolHint} role="status">
+    {enabled && tool && !drawing && !more && <div className={css.toolHint} role="status">
       {defaults.withNote?t.pinHint:t[tool]}
       <button aria-label={t.cancel} onClick={()=>choose({})}><Icon name="close"/></button>
     </div>}

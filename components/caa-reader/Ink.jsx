@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { pointLocation, pointMark, paragraphMark, dimUnmarked, readBlocks, rectsFor, selectionMark } from './ranges'
+import Drawing, { SavedStroke } from './Drawing'
+import { tools } from '@/lib/caaDrawing.mjs'
 import NotePaper, { paperPosition } from './NotePaper'
 import css from './reader.module.css'
 
@@ -20,7 +22,7 @@ function NoteSlip({block,top,...props}) {
   return top==null ? createPortal(button,host) : button
 }
 
-export default function Ink({ enabled, tool, root, marks, edit, move, dragHint, apply, invalid, label, editing, activeNote, focus, paper, folded }) {
+export default function Ink({ enabled, tool, color, root, marks, edit, move, dragHint, apply, invalid, label, editing, activeNote, focus, paper, folded }) {
   const [lines, setLines] = useState([])
   const layer = useRef(null)
   const [wide,setWide] = useState(false)
@@ -77,6 +79,12 @@ export default function Ink({ enabled, tool, root, marks, edit, move, dragHint, 
           }
           return base
         }
+        if (first.type==='drawing') {
+          const pos = pointLocation(chapter,first)
+          if (pos) result.push({mark,drawing:true,x:pos.left-parent.left,y:pos.top-parent.top,
+            sx:pos.width/first.size[0],sy:pos.height/first.size[1]})
+          continue
+        }
         if (first.type==='point') {
           const pos = pointLocation(chapter,first)
           if (pos) note(pos)
@@ -91,7 +99,7 @@ export default function Ink({ enabled, tool, root, marks, edit, move, dragHint, 
         }))
       }
       clearFocus?.()
-      if (focus && result.some(item=>!item.point)) {
+      if (focus && result.some(item=>!item.point && !item.drawing)) {
         for (const chapter of root.querySelectorAll('[data-lesson-chapter]:not([hidden])')) {
           if (!chapters.has(chapter)) chapters.set(chapter,readBlocks(chapter))
         }
@@ -187,11 +195,19 @@ export default function Ink({ enabled, tool, root, marks, edit, move, dragHint, 
     function press(event) {
       if (event.detail>1 || !window.getSelection()?.isCollapsed) return
       const target = event.target
-      if (target.closest('[data-note-id]')) return
+      if (tools.includes(tool) || target.closest('[data-note-id]')) return
       if (target.closest('button,a,summary,input,textarea,select,[role="tab"]') &&
         !(tool==='note' && target.closest('figure,img') && !target.closest('a,figcaption,[role="tab"]'))) return
       const {lines, marks, edit, apply, invalid} = current.current
       const rect = {left:event.clientX,top:event.clientY,bottom:event.clientY,width:0}
+      const drawingId = target.dataset.drawingId
+      if (drawingId) {
+        const drawing = marks.find(m=>m.id===drawingId)
+        if (!drawing) return
+        if (tool==='erase' || tool==='sample') apply(drawing,rect)
+        else edit(drawing,rect)
+        return
+      }
       if (tool==='note') {
         const chapter = target.closest('[data-lesson-chapter]') ||
           [...root.querySelectorAll('[data-lesson-chapter]:not([hidden])')].find(el=>{
@@ -206,7 +222,7 @@ export default function Ink({ enabled, tool, root, marks, edit, move, dragHint, 
       }
       const parent = root.getBoundingClientRect()
       const x = event.clientX - parent.left, y = event.clientY - parent.top
-      const line = lines.findLast(r => !r.point && x>=r.x && x<=r.x+r.width && y>=r.y-3 && y<=r.y+r.height+4)
+      const line = lines.findLast(r => !r.point && !r.drawing && x>=r.x && x<=r.x+r.width && y>=r.y-3 && y<=r.y+r.height+4)
       if (line && marks.includes(line.mark)) {
         if (tool==='erase' || tool==='sample') apply(line.mark,rect)
         else edit(line.mark,rect)
@@ -223,9 +239,13 @@ export default function Ink({ enabled, tool, root, marks, edit, move, dragHint, 
 
   return <>
     {createPortal(<div data-ink={marks.length || undefined} ref={layer} data-tool={tool||undefined} className={css.layer} data-margin={margin||undefined} data-folded={folded||undefined} data-print-exclude="">
-      {lines.map(({mark,x,y,width,height,point},index) => !point &&
+      {lines.map(({mark,x,y,width,height,point,drawing},index) => !point && !drawing &&
         <div key={index} data-current={activeNote===mark.id||undefined} data-color={mark.color} className={css.stroke} data-style={mark.style}
           style={{left:x,top:y,width,height}}/>)}
+      <svg className={css.sketches} aria-hidden="true" data-selectable={!tool || tool==='erase' || tool==='sample' || undefined}>
+        {lines.map(line=>line.drawing && <SavedStroke key={line.mark.id} {...line}/>)}
+        <Drawing {...{root,tool,color,current,editing}}/>
+      </svg>
       {pins.map(({mark,x,y,right,above,base})=>
         <div key={mark.id} className={css.pin} data-current={activeNote===mark.id||undefined}
           data-right={right||undefined} data-above={above||undefined} style={{left:x,top:y}}>

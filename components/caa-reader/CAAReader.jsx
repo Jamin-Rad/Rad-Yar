@@ -17,6 +17,7 @@ import css from './reader.module.css'
 function Editor({ draft, t, cancel, save, chapter, beginEdit, paper, choosePaper }) {
   const { mark, rect } = draft
   const point = mark.anchors[0].type==='point'
+  const drawing = mark.anchors[0].type==='drawing'
   const [style,setStyle] = useState(mark.style)
   const [color,setColor] = useState(mark.color)
   const [note,setNote] = useState(mark.note)
@@ -92,7 +93,7 @@ function Editor({ draft, t, cancel, save, chapter, beginEdit, paper, choosePaper
   return <div ref={box} data-annotation-editor="" role="dialog" aria-label={draft.noteOnly?t.personal:t.edit} className={css.editor} data-paper={paper} data-color={color} data-print-exclude="">
     <div className={css.editorOptions}>
       <button className={css.closeEditor} title={t.cancel} aria-label={t.cancel} onClick={cancel}><Icon name="close"/></button>
-      {draft.noteOnly || point ? <strong>{t.personal}</strong> : <MarkOptions {...{color,style,t,setColor,setStyle}} />}
+      {draft.noteOnly || point ? <strong>{t.personal}</strong> : <MarkOptions {...{color,style,t,setColor,setStyle}} colorsOnly={drawing} />}
     </div>
     {writing && <label className={css.notepad}>
       <span><Icon name="note"/>{draft.noteOnly || point ? chapter : t.personal}<small dir="ltr">{note.length} / 1500</small></span>
@@ -107,7 +108,7 @@ function Editor({ draft, t, cancel, save, chapter, beginEdit, paper, choosePaper
     <div className={css.tools}>
       {mark.id && (!draft.noteOnly || point) && <button className={css.remove} aria-label={t.remove} title={t.remove}
         onClick={()=>save(mark,true)}><Icon name="bin"/></button>}
-      {writing ? <small><Icon name="lock"/>{t.private}</small> :
+      {drawing ? <small>{t[mark.anchors[0].kind]}</small> : writing ? <small><Icon name="lock"/>{t.private}</small> :
         <button className={css.addNote} onClick={startWriting}><Icon name="note"/>{t.add}</button>}
       <button className={css.apply} disabled={!canSave} onClick={submit}>
         {t.save}</button>
@@ -150,7 +151,7 @@ function Review({ lesson, marks, sections, renderIcon, lang, t, close, edit, jum
     </div>
     {status !== 'ready' ? <div className={css.empty}>{t[status]} {status==='offline' && <button onClick={reload}>{t.retry}</button>}</div>
       : !visible.length ? <div className={css.empty}><Icon name="mark"/><h3>{filter===2?t.noNotes:t.empty}</h3><p>{t.hint}</p></div> : null}
-    {filter!==2 ? <Outline {...{lesson,marks:visible,t,jump,edit,editing}} notes={filter===0}/> : sections.map(section=>{
+    {filter!==2 ? !!visible.length && <Outline {...{lesson,marks:visible,t,jump,edit,editing,lang}} notes={filter===0}/> : sections.map(section=>{
       const list = visible.filter(m=>m.chapter===section.id).sort((a,b)=>a.anchors[0].block-b.anchors[0].block || a.anchors[0].offset-b.anchors[0].offset)
       if (!list.length) return null
       const shown = new Set()
@@ -244,7 +245,7 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
     if (!enabled || draft) return
     const {color,style,withNote,tool} = defaults
     if (tool==='sample' && mark.id) {
-      setDefaults(prev=>({...prev,tool:null,color:mark.color,style:mark.style}))
+      setDefaults(prev=>({...prev,tool:mark.anchors[0].kind || null,color:mark.color,style:mark.style}))
       notice(t.copied)
       return
     }
@@ -341,7 +342,7 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
       close={()=>setReview(false)} reload={load}>{overlay}</Review> : <>
       <Toolbar {...{t,defaults,setDefaults,enabled,undo,redo,focus,disabled,folded,setFolded}}
         empty={!marks.length} hasNotes={marks.some(m=>m.note)} setEnabled={markMode} exitFocus={()=>setFocus(false)}/>
-      {slot && root && <Ink {...{enabled,marks,edit,move,apply,invalid,focus,paper,folded}} dragHint={t.dragHint} root={root} tool={enabled?(defaults.withNote?'note':defaults.tool):null}
+      {slot && root && <Ink {...{enabled,color,marks,edit,move,apply,invalid,focus,paper,folded}} dragHint={t.dragHint} root={root} tool={enabled?(defaults.withNote?'note':defaults.tool):null}
         label={t.personal} editing={disabled} activeNote={draft?.mark.id}/>}
       {overlay}
     </>}

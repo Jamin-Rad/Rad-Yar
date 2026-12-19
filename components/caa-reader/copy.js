@@ -1,5 +1,6 @@
 export const copy = {
   de: {
+    drawing:'Zeichenwerkzeuge', draw:'Zeichnen', magic:'Zaubertinte', marker:'Freihandmarker', arrow:'Pfeil', rectangle:'Rechteck', circle:'Kreis', cloud:'Wolke',
     local:'Lokal gespeichert', queued:'Synchronisierung ausstehend', memory:'Gerätespeicher nicht verfügbar. Zum Speichern online bleiben.', conflict:'Gleichzeitige Änderungen. Die neuere Version bleibt erhalten, abweichende Bearbeitungen als Kopie.',
     marks:'Markierungen', enable:'Markieren', view:'Ansicht', single:'Kapitel für Kapitel', expand:'Alle Kapitel öffnen',
     off:'Markieren ist ausgeschaltet', withNote:'Notiz platzieren', pinHint:'Im Kapitel auf Text, Bild oder eine freie Stelle tippen.', more:'Weitere Werkzeuge', erase:'Radierer', sample:'Farbe und Stil übernehmen', paragraph:'Ganzen Absatz markieren', copied:'Farbe und Stil übernommen', close:'Schließen', undo:'Rückgängig', erased:'Markierung entfernt', erasedNote:'Markierung und Notiz entfernt', add:'Notiz hinzufügen', private:'Nur für dich',
@@ -16,6 +17,7 @@ export const copy = {
     line:'Markierungsart', color:'Farbe', marked:'Markiert', undoLast:'Letzte Änderung rückgängig machen', personal:'Persönliche Notiz', dragHint:'Zum Verschieben ziehen oder Pfeiltasten verwenden. Zum Öffnen klicken.', select:'Text auswählen, um ihn zu markieren. Markierung antippen, um sie zu ändern, zu löschen oder eine Notiz hinzuzufügen.',
   },
   en: {
+    drawing:'Drawing tools', draw:'Draw', magic:'Magic ink', marker:'Freehand highlighter', arrow:'Arrow', rectangle:'Rectangle', circle:'Circle', cloud:'Cloud',
     local:'Saved locally', queued:'Waiting to sync', memory:'Local storage unavailable. Stay online to save.', conflict:'Concurrent changes. The newer version was kept and differing edits saved separately.',
     marks:'Markings', enable:'Mark text', view:'View', single:'One chapter at a time', expand:'Open all chapters',
     off:'Marking is off', withNote:'Place note', pinHint:'Tap text, a figure or empty space in the chapter.', more:'More tools', erase:'Eraser', sample:'Pick colour and style', paragraph:'Mark whole paragraph', copied:'Colour and style copied', close:'Close', undo:'Undo', erased:'Mark removed', erasedNote:'Mark and note removed', add:'Add note', private:'Only you can see this',
@@ -32,6 +34,7 @@ export const copy = {
     line:'Mark style', color:'Colour', marked:'Marked', undoLast:'Undo last change', personal:'Personal note', dragHint:'Drag or use arrow keys to move. Click to open.', select:'Select text to mark it. Tap a mark to edit it, delete it or add a note.',
   },
   fa: {
+    drawing:'ابزارهای ترسیم', draw:'طراحی آزاد', magic:'جوهر جادویی', marker:'هایلایت آزاد', arrow:'فلش', rectangle:'مستطیل', circle:'دایره', cloud:'ابر',
     local:'روی دستگاه ذخیره شد', queued:'در انتظار همگام‌سازی', memory:'حافظهٔ محلی در دسترس نیست. برای ذخیره آنلاین بمان.', conflict:'تغییر هم‌زمان رخ داد. نسخهٔ جدیدتر حفظ شد و ویرایش متفاوت جداگانه ذخیره می‌شود.',
     marks:'علامت‌گذاری', enable:'انتخاب متن', view:'نوع نمایش', single:'فصل به فصل', expand:'نمایش همهٔ فصل‌ها',
     off:'انتخاب متن غیرفعال است', withNote:'گذاشتن یادداشت', pinHint:'در فصل روی متن، تصویر یا فضای خالی بزن.', more:'ابزارهای بیشتر', erase:'پاک‌کن', sample:'برداشتن رنگ و مدل', paragraph:'علامت‌گذاری کل بند', copied:'رنگ و مدل کپی شد', close:'بستن', undo:'بازگردانی', erased:'علامت پاک شد', erasedNote:'علامت و یادداشت پاک شدند', add:'افزودن یادداشت', private:'فقط برای تو',
