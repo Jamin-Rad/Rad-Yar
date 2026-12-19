@@ -78,7 +78,7 @@ export default function AdminCopyMode() {
       // Keep the existing copy/cut policy and other site pages unchanged.
       const target = event.target instanceof Element ? event.target : event.target?.parentElement
       if (target?.closest('[data-annotation-editor] textarea')) return
-      if (event.type === 'selectstart' && target?.closest('[data-annotation-root="caa"][data-marking] [data-lesson-chapter]')) return
+      if (event.type === 'selectstart' && target?.closest('[data-annotation-root][data-marking] [data-lesson-chapter]')) return
       if (event.type === 'selectstart' && target?.closest('[data-mhba-learning] [data-highlight-root]')) return
       event.preventDefault()
       window.getSelection?.()?.removeAllRanges()

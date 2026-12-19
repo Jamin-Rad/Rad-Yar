@@ -1,6 +1,5 @@
 'use client'
 
-import { useAuth } from '@clerk/nextjs'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useReducer, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { emptyHistory, historyReducer } from '@/lib/caaHistory.mjs'
@@ -9,7 +8,6 @@ import ReaderTools, { Icon, MarkOptions, Toolbar, HistoryButtons } from './Reade
 import Ink from './Ink'
 import useMarkBook from './useMarkBook'
 import Outline from './Outline'
-import Visual from './Visual'
 import { reveal } from './ranges'
 import { copy } from './copy'
 import css from './reader.module.css'
@@ -116,7 +114,7 @@ function Editor({ draft, t, cancel, save, chapter, beginEdit, paper, choosePaper
   </div>
 }
 
-function Review({ lesson, marks, sections, renderIcon, lang, t, close, edit, jump, status, reload, paper, undo, redo, children, editing }) {
+function Review({ Visual, lesson, marks, sections, renderIcon, lang, t, close, edit, jump, status, reload, paper, undo, redo, children, editing }) {
   const [filter,setFilter] = useState(0)
   const book = useRef(null)
   const visible = useMemo(()=>filter===2 ? marks.filter(m=>m.note)
@@ -151,12 +149,12 @@ function Review({ lesson, marks, sections, renderIcon, lang, t, close, edit, jum
     </div>
     {status !== 'ready' ? <div className={css.empty}>{t[status]} {status==='offline' && <button onClick={reload}>{t.retry}</button>}</div>
       : !visible.length ? <div className={css.empty}><Icon name="mark"/><h3>{filter===2?t.noNotes:t.empty}</h3><p>{t.hint}</p></div> : null}
-    {filter!==2 ? !!visible.length && <Outline {...{lesson,marks:visible,t,jump,edit,editing,lang}} notes={filter===0}/> : sections.map(section=>{
+    {filter!==2 ? !!visible.length && <Outline {...{Visual,lesson,marks:visible,t,jump,edit,editing,lang}} notes={filter===0}/> : sections.map(section=>{
       const list = visible.filter(m=>m.chapter===section.id).sort((a,b)=>a.anchors[0].block-b.anchors[0].block || a.anchors[0].offset-b.anchors[0].offset)
       if (!list.length) return null
       const shown = new Set()
       return <section key={section.id} className={css.chapter}>
-        <h3>{renderIcon(section.icon)}{section.label}</h3>
+        <h3>{renderIcon(section.icon || section.id)}{section.label}</h3>
         {list.map(m=>{
           const visuals = [...new Set(m.anchors.flatMap(a=>a.visual.split(',')).filter(Boolean))].filter(name=>!shown.has(name))
           visuals.forEach(name=>shown.add(name))
@@ -172,7 +170,7 @@ function Review({ lesson, marks, sections, renderIcon, lang, t, close, edit, jum
                 <button disabled={editing} onClick={event=>edit(m,event.currentTarget.getBoundingClientRect())}><Icon name="pen"/>{t.edit}</button>
               </div>
             </div>
-            {!!visuals.length && <div className={css.visual}>{visuals.map(name=><Visual key={name} name={name} lang={lang}/>)}</div>}
+            {Visual && !!visuals.length && <div className={css.visual}>{visuals.map(name=><Visual key={name} name={name} lang={lang}/>)}</div>}
           </div>
         })}
       </section>
@@ -192,7 +190,7 @@ function readPreferences(userId) {
   }
 }
 
-function AccountReader({ lesson, article, slot, sections, lang, renderIcon, review, setReview, showAll, selectView, openChapter, userId }) {
+export default function AccountReader({ lessonId, Visual, lesson, article, slot, sections, lang, renderIcon, review, setReview, showAll, selectView, openChapter, userId }) {
   const t = copy[lang]
   const [draft,setDraft] = useState(null)
   const [message,setMessage] = useState('')
@@ -231,7 +229,7 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
     setDraft(null)
     window.getSelection()?.removeAllRanges()
   },[])
-  const {marks,status,load,commit,paused,pending} = useMarkBook(userId,lang,notice,t,dispatch)
+  const {marks,status,load,commit,paused,pending} = useMarkBook(userId,lessonId,lang,notice,t,dispatch)
   useEffect(()=>{
     const timer=setTimeout(()=>setMessage(''),3500)
     return ()=>clearTimeout(timer)
@@ -243,12 +241,7 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
 
   function apply(mark,rect) {
     if (!enabled || draft) return
-    const {color,style,withNote,tool} = defaults
-    if (tool==='sample' && mark.id) {
-      setDefaults(prev=>({...prev,tool:mark.anchors[0].kind || null,color:mark.color,style:mark.style}))
-      notice(t.copied)
-      return
-    }
+    const {color,style,withNote} = defaults
     if (withNote) setDefaults(prev=>({...prev,withNote:false}))
     const target = mark.id ? mark : {...mark,color,style,note:''}
     if (mark.id || withNote) edit(target,rect,false,withNote)
@@ -353,7 +346,7 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
   </>
   return <>
     {slot && createPortal(<ReaderTools {...{t,mode,enabled,changeView,disabled}} count={marks.length} setEnabled={markMode}/>,slot)}
-    {review ? <Review {...{lesson,marks,sections,renderIcon,lang,t,edit,jump,status,paper,undo,redo}} editing={disabled}
+    {review ? <Review {...{Visual,lesson,marks,sections,renderIcon,lang,t,edit,jump,status,paper,undo,redo}} editing={disabled}
       close={()=>setReview(false)} reload={load}>{overlay}</Review> : <>
       <Toolbar {...{t,defaults,setDefaults,enabled,undo,redo,focus,disabled,folded,setFolded}}
         empty={!marks.length} hasNotes={marks.some(m=>m.note)} setEnabled={markMode} exitFocus={()=>setFocus(false)}/>
@@ -362,14 +355,4 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
       {overlay}
     </>}
   </>
-}
-
-export default function CAAReader(props) {
-  const { userId, isLoaded } = useAuth()
-  const { setReview } = props
-  useEffect(() => {
-    if (isLoaded && !userId) setReview(false)
-  }, [isLoaded,userId,setReview])
-  if (!isLoaded || !userId) return null
-  return <AccountReader key={userId+':'+props.lang} userId={userId} {...props} />
 }

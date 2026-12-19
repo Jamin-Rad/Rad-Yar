@@ -27,7 +27,7 @@ export default function LessonTakeHome({ points, lang, idPrefix }) {
         <strong>{pick(point.title, lang)}</strong>
         <i aria-hidden="true">{open ? '−' : '+'}</i>
       </button>
-      <div id={detailId} hidden={!open} className={styles.takeHomeDetail}>
+      <div id={detailId} data-take-home-detail="" hidden={!open} className={styles.takeHomeDetail}>
         <p>{pick(point.detail, lang)}</p>
       </div>
     </li>

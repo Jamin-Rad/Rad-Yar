@@ -33,14 +33,15 @@ async function transact(key,update) {
   })
 }
 
-export default function useMarkBook(userId,lang,notice,t,dispatch) {
+export default function useMarkBook(userId,lessonId,lang,notice,t,dispatch) {
   const api = useRef()
   const [marks,setMarks] = useState([])
   const [status,setStatus] = useState('loading')
   const [pending,setPending] = useState(false)
   const [paused,setPaused] = useState(false)
   useEffect(()=>{
-    const key = 'caa:'+userId+':'+lang
+    const key = lessonId+':'+userId+':'+lang
+    const url = '/api/progress/caa-marks?'+new URLSearchParams({lang,lesson:lessonId})
     const channel = typeof BroadcastChannel==='function' ? new BroadcastChannel(key) : null
     let book = emptyBook(), live = true, volatile = false, chain = Promise.resolve()
     let timer, retry, writing = false, reading = false, delay = 3000, firstEdit = 0
@@ -64,7 +65,7 @@ export default function useMarkBook(userId,lang,notice,t,dispatch) {
       return chain
     }
     async function request(rows,closing=false) {
-      const response = await fetch('/api/progress/caa-marks?lang='+lang,{
+      const response = await fetch(url,{
         method:rows?'PUT':'GET',cache:'no-store',keepalive:closing,
         headers:{'X-Radyar-User-Id':userId,'Content-Type':'application/json'},
         body:rows && JSON.stringify(rows)
@@ -169,7 +170,7 @@ export default function useMarkBook(userId,lang,notice,t,dispatch) {
       document.removeEventListener('visibilitychange',visibility)
       hide()
     }
-  },[userId,lang,t,notice,dispatch])
+  },[userId,lessonId,lang,t,notice,dispatch])
   const commit = useCallback((...args)=>api.current.commit(...args),[])
   return {marks,status,paused:paused&&pending,pending,load:()=>api.current.reload(),commit}
 }

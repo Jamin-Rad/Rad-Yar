@@ -13,8 +13,6 @@ export function Icon({ name }) {
     cloud:'M5 8C1 5 8 1 10 5Q14 0 17 6Q23 5 21 10Q25 14 20 16Q21 21 15 19Q12 23 9 19Q2 21 4 16Q0 15 3 11Q1 8 5 8Z',
     more:'M5 12h.2M12 12h.2M19 12h.2',
     erase:'M3 13 14 2l8 8-11 11H9l-6-6zM8 8l8 8M9 21h12',
-    sample:'m14 6 4 4M12 8l6 6M13 9l-9 9-1 3 3-1 9-9M15 7l4-4a2 2 0 0 1 3 3l-4 4',
-    paragraph:'M19 4H5m14 5H5m14 5H5m8 5H5',
     focus:'M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
     redo:'m15 5 6 6-6 6M21 11H10a6 6 0 0 0-6 6v2',
     fold:'M3 4h18v16H3z M15 4v16 M7 12h5m-3-3 3 3-3 3',
@@ -102,6 +100,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
   }
   useEffect(()=>{
     if (!enabled) {setMore(false);return}
+    if (!focus && !hasNotes) setMore(false)
     const outside = e=>{if (!menu.current?.contains(e.target)) setMore(false)}
     const escape = e=>{
       if (e.key!=='Escape' || disabled) return
@@ -114,7 +113,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
       document.removeEventListener('keydown',escape)
       document.removeEventListener('pointerdown',outside)
     }
-  },[enabled,disabled,more,setDefaults])
+  },[enabled,disabled,more,setDefaults,focus,hasNotes])
   if (!enabled && !focus) return null
   const foldLabel = folded?t.unfold:t.fold
   return <div className={css.dock} data-reader-dock="" data-print-exclude="">
@@ -140,18 +139,12 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
         <button className={css.withNote} aria-label={t.withNote} title={t.withNote} aria-pressed={defaults.withNote}
           onClick={()=>choose({withNote:!defaults.withNote})}><Icon name="note"/><span>{t.note}</span></button>
       </>}
-      {enabled && <div className={css.extra} ref={menu} onBlur={e=>{
+      {enabled && (focus || hasNotes) && <div className={css.extra} ref={menu} onBlur={e=>{
         if (!e.currentTarget.contains(e.relatedTarget)) setMore(false)
       }}>
         <button type="button" className={css.more} aria-label={t.more} aria-expanded={more} title={t.more}
-          data-active={(!drawing && tool!=='erase' && defaults.tool)||undefined} onClick={()=>setMore(!more)}>
-          <Icon name={!drawing && tool!=='erase' && defaults.tool || 'more'}/>
-        </button>
+          onClick={()=>setMore(!more)}><Icon name="more"/></button>
         {more && <div className={css.toolMenu} role="group" aria-label={t.more}>
-          {['paragraph','sample'].map(key=>
-            <button type="button" key={key} aria-pressed={tool===key} onClick={()=>choose({tool:tool===key?null:key})}>
-              <Icon name={key}/>{t[key]}{tool===key && <Icon name="check"/>}
-            </button>)}
           {focus && <button type="button" onClick={()=>{exitFocus();setMore(false)}}>
             <Icon name="focus"/>{t.exitFocus}</button>}
           {hasNotes && <button type="button" aria-pressed={folded} onClick={()=>{setFolded(!folded);setMore(false)}}>

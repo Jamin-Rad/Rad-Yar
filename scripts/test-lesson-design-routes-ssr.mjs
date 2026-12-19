@@ -32,6 +32,9 @@ await build({absWorkingDir:root,entryPoints:[path.join(target,'entry.jsx')],outf
 }}]})
 const require=createRequire(import.meta.url)
 const pages=require(bundle)
+// Derive the server allowlist from the rendered chapters, including legacy
+// lesson IDs and dynamic routes. Run with --write-annotation-index after changes.
+const annotationIndex=new Map()
 const records=[]
 const clean=value=>value.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()
 for(const lang of ['de','en','fa']){
@@ -46,6 +49,14 @@ for(const lang of ['de','en','fa']){
       fs.writeFileSync(path.join(target,`${index}-${lang}.html`),html)
       const headings=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)]
       const sections=[...html.matchAll(/<section\b([^>]*\bid="[^"]+"[^>]*)>/g)].filter(match=>match[1].includes('data-lesson-chapter='))
+      const lessonId=html.match(/data-annotation-root="([^"]+)"/)?.[1]
+      assert.match(lessonId,/^[A-Za-z0-9_/-]+$/,route.route)
+      const chapters=sections.map(match=>match[1].match(/\bid="([^"]+)"/)[1])
+      const previous=annotationIndex.get(lessonId)
+      if(previous) {
+        assert.equal(previous.route,route.route,'shared annotation key '+lessonId)
+        assert.deepEqual(previous.chapters,chapters,'chapter IDs changed by language')
+      } else annotationIndex.set(lessonId,{route:route.route,chapters})
       const summary=sections.filter(match=>/\btakeHomeSection\b/.test(match[1]))
       const last=sections.at(-1)
       record.title=headings[0]?clean(headings[0][1]):null
@@ -90,3 +101,9 @@ fs.writeFileSync('docs/lesson-quality/lesson-design-route-verification.json',JSO
 for(const record of records.filter(record=>record.status!=='PASS'))console.log(`${record.lang} ${record.route}: ${record.failures.join('; ')}`)
 console.log(`${result.passed}/${result.renderCount} actual route/locale SSR checks passed.`)
 assert.equal(result.failed,0,`${result.failed} route/locale failures; see lesson-design-route-verification.json`)
+assert.equal(annotationIndex.size,routes.length)
+const indexFile='data/annotationChapters.json'
+const serialized='{\n'+[...annotationIndex].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([id,{chapters}])=>
+  '  '+JSON.stringify(id)+': '+JSON.stringify(chapters)).join(',\n')+'\n}\n'
+if(process.argv.includes('--write-annotation-index')) fs.writeFileSync(indexFile,serialized)
+else assert.ok(fs.readFileSync(indexFile,'utf8')===serialized,'Refresh the annotation index using --write-annotation-index')

@@ -156,3 +156,20 @@ test('Undo and redo of a drag restore automatic and manual positions using curre
   h = historyReducer(h,{type:'redo',row:{...moved,revision:4}})
   assert.deepEqual(request(h.undo.at(-1)),{...identity,revision:4,placement:null})
 })
+
+test('each lesson accepts its own chapters and rejects foreign chapter IDs',async()=>{
+  const {readFile}=await import('node:fs/promises')
+  const {parseBatch}=await import('../lib/caaMarks.mjs')
+  const index=JSON.parse(await readFile(new URL('../data/annotationChapters.json',import.meta.url)))
+  assert.ok(Object.keys(index).length>=239)
+  for(const [id,chapters] of Object.entries(index)){
+    assert.match(id,/^[a-zA-Z0-9_/-]{1,160}$/)
+    assert.ok(chapters.length)
+    for(const chapter of chapters) {
+      const row={...mark,...identity,chapter,revision:0}
+      assert.deepEqual(parseBatch([row],chapters),[row])
+    }
+  }
+  assert.equal(parseBatch([{...mark,...identity,chapter:'ct-edinburgh'}],index.meniskus),null)
+  assert.equal(parseBatch([{...mark,...identity,chapter:'risstypen'}],index.caa),null)
+})

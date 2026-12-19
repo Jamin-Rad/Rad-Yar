@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { pointLocation, pointMark, paragraphMark, dimUnmarked, readBlocks, rectsFor, selectionMark } from './ranges'
+import { pointLocation, pointMark, dimUnmarked, readBlocks, rectsFor, selectionMark } from './ranges'
 import Drawing, { SavedStroke } from './Drawing'
 import useEraser from './useEraser'
 import { tools } from '@/lib/caaDrawing.mjs'
@@ -208,14 +208,13 @@ export default function Ink({ enabled, tool, color, root, marks, edit, move, dra
       if (tool==='erase' || tools.includes(tool) || target.closest('[data-note-id]')) return
       if (target.closest('button,a,summary,input,textarea,select,[role="tab"]') &&
         !(tool==='note' && (target.closest('img') || target.closest('button,a')?.querySelector('img')) && !target.closest('figcaption,[role=tab]'))) return
-      const {lines, marks, edit, apply, invalid} = current.current
+      const {lines, marks, edit, apply} = current.current
       const rect = {left:event.clientX,top:event.clientY,bottom:event.clientY,width:0}
       const drawingId = target.dataset.drawingId
       if (drawingId) {
         const drawing = marks.find(m=>m.id===drawingId)
         if (!drawing) return
-        if (tool==='sample') apply(drawing,rect)
-        else edit(drawing,rect)
+        edit(drawing,rect)
         return
       }
       if (tool==='note') {
@@ -233,15 +232,7 @@ export default function Ink({ enabled, tool, color, root, marks, edit, move, dra
       const parent = root.getBoundingClientRect()
       const x = event.clientX - parent.left, y = event.clientY - parent.top
       const line = lines.findLast(r => !r.point && !r.drawing && x>=r.x && x<=r.x+r.width && y>=r.y-3 && y<=r.y+r.height+4)
-      if (line && marks.includes(line.mark)) {
-        if (tool==='sample') apply(line.mark,rect)
-        else edit(line.mark,rect)
-      } else if (tool==='paragraph') {
-        const mark = paragraphMark(root,target,marks)
-        if (!mark) return
-        if (mark.anchors.length>24 || mark.anchors.reduce((n,a)=>n+a.quote.length,0)>3000) invalid()
-        else apply(mark,rect)
-      }
+      if (line && marks.includes(line.mark)) edit(line.mark,rect)
     }
     root.addEventListener('click',press,true)
     return ()=>root.removeEventListener('click',press,true)
@@ -252,7 +243,7 @@ export default function Ink({ enabled, tool, color, root, marks, edit, move, dra
       {lines.map(({mark,x,y,width,height,point,drawing},index) => !point && !drawing &&
         <div key={index} data-erase-id={tool==='erase' && !mark.note?mark.id:undefined} data-current={activeNote===mark.id||undefined} data-color={mark.color} className={css.stroke} data-style={mark.style}
           style={{left:x,top:y,width,height}}/>)}
-      <svg className={css.sketches} aria-hidden="true" data-selectable={!tool || tool==='erase' || tool==='sample' || undefined}>
+      <svg className={css.sketches} aria-hidden="true" data-selectable={!tool || tool==='erase' || undefined}>
         {lines.map(line=>line.drawing && <SavedStroke key={line.mark.id} {...line} current={current}
           selectable={!editing && tool==='cloud'} selected={tool==='cloud' && cloud===line.mark.id} setCloud={setCloud} hint={t.adjust}/>)}
         <Drawing {...{root,tool,color,current,editing,setCloud}}/>

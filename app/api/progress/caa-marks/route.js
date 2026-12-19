@@ -1,3 +1,4 @@
+import chapterIndex from '@/data/annotationChapters.json'
 import { auth } from '@clerk/nextjs/server'
 import { supabaseAdmin, isSupabaseAdminConfigured } from '@/lib/supabase/server'
 import { parseMark, parseBatch } from '@/lib/caaMarks.mjs'
@@ -8,10 +9,15 @@ const reply = (value, status = 200) => Response.json(value, { status, headers: {
 async function handle(request) {
   const { userId } = await auth()
   if (!userId || request.headers.get('x-radyar-user-id') !== userId) return reply(null, 401)
-  const lang = new URL(request.url).searchParams.get('lang')
+  const params = new URL(request.url).searchParams
+  const lang = params.get('lang')
+  // Tabs opened before the site-wide rollout send only lang.
+  const lesson = params.get('lesson') ?? 'caa'
+  if (!Object.hasOwn(chapterIndex,lesson)) return reply(null,400)
+  const chapters = chapterIndex[lesson]
   if (!['de','en','fa'].includes(lang)) return reply(null, 400)
   if (!isSupabaseAdminConfigured) return reply(null, 503)
-  const scope = { user_id: userId, lesson: 'caa', lang }
+  const scope = { user_id: userId, lesson, lang }
   const table = () => supabaseAdmin.from('lesson_annotations')
   if (request.method === 'GET') {
     const marks = []
@@ -27,15 +33,15 @@ async function handle(request) {
   if (request.method==='PUT') {
     if (body.length>128000) return reply(null,413)
     let changes
-    try { changes = parseBatch(JSON.parse(body)) } catch { return reply(null,400) }
+    try { changes = parseBatch(JSON.parse(body),chapters) } catch { return reply(null,400) }
     if (!changes) return reply(null,400)
-    const {data,error} = await supabaseAdmin.rpc('sync_caa_marks',{account_id:userId,language_code:lang,changes})
+    const {data,error} = await supabaseAdmin.rpc('sync_lesson_marks',{account_id:userId,lesson_key:lesson,language_code:lang,changes})
     return error ? reply(null,503) : reply(data)
   }
   // Existing open tabs can still use the original single-mark API.
   if (body.length > 24000) return reply(null, 413)
   let mark
-  try { mark = parseMark(request.method, JSON.parse(body)) } catch { return reply(null, 400) }
+  try { mark = parseMark(request.method, JSON.parse(body),chapters) } catch { return reply(null, 400) }
   if (!mark) return reply(null, 400)
   let query
   if (request.method === 'POST') query = table().insert({ ...scope, ...mark })

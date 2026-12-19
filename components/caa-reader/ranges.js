@@ -120,14 +120,6 @@ export function pointLocation(chapter,a) {
     width:rect.width,height:rect.height,image:el && a.surface==='figure' ? rect : null}
 }
 
-export function paragraphMark(root,target,marks) {
-  const el = target.closest(blockSelector)
-  if (!el || el.closest(excluded)) return null
-  const range = document.createRange()
-  range.selectNodeContents(el)
-  return selectionMark(root,range,marks)
-}
-
 export function selectionMark(root, range, marks) {
   const chapter = range.startContainer.parentElement?.closest('[data-lesson-chapter]')
   if (!chapter || !root.contains(chapter) || !chapter.contains(range.endContainer)) return null
@@ -218,7 +210,8 @@ export async function reveal(article, mark) {
   }
   for (const button of chapter.querySelectorAll('button[aria-expanded="false"]')) {
     const id = button.getAttribute('aria-controls')
-    if (id?.startsWith('caa-take-home') && document.getElementById(id)?.textContent.includes(a.quote)) button.click()
+    const detail = id && document.getElementById(id)
+    if (detail?.hasAttribute('data-take-home-detail') && detail.textContent.includes(a.quote)) button.click()
   }
   await frame()
   const blocks = readBlocks(chapter)

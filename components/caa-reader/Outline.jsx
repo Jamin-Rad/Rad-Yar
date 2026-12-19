@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import { locate } from '@/lib/caaMarks.mjs'
 import { pointElement, readBlocks } from './ranges'
 import { DrawingPreview } from './Drawing'
-import Visual from './Visual'
 import css from './reader.module.css'
 
 const heading = 'h2,h3,h4,h5,h6,dt'
@@ -22,8 +21,8 @@ function chapterSlots(chapter,marks) {
       const hit = locate(anchor,blocks)
       const point = anchor.type && pointElement(chapter,anchor)
       // Summary details start collapsed when the lesson is mounted again.
-      const summary = chapter.id==='takehome' && anchor.quote &&
-        [...chapter.querySelectorAll('[id^="caa-take-home-detail-"]')]
+      const summary = anchor.quote &&
+        [...chapter.querySelectorAll('[data-take-home-detail]')]
           .find(el=>el.textContent.includes(anchor.quote))?.closest('li')
       const source = summary || hit?.block.el || point
       // An explorer may only mount its first tab. Resolve saved tabs from
@@ -93,7 +92,7 @@ function arrange(root,marks) {
   }}
 }
 
-export default function Outline({lesson,marks,t,jump,edit,editing,notes,lang}) {
+export default function Outline({Visual,lesson,marks,t,jump,edit,editing,notes,lang}) {
   const container = useRef(null)
   const [slots,setSlots] = useState([])
   const chapters = useMemo(()=>new Set(marks.map(mark=>mark.chapter)),[marks])
@@ -131,7 +130,7 @@ export default function Outline({lesson,marks,t,jump,edit,editing,notes,lang}) {
           onClick={e=>edit(mark,e.currentTarget.getBoundingClientRect())}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 20h4L21 7l-4-4L4 16z M14 6l4 4"/></svg>
         </button>
-        {!!visuals.length && <div className={css.visual}>{visuals.map(name=><Visual key={name} name={name} lang={lang}/>)}</div>}
+        {Visual && !!visuals.length && <div className={css.visual}>{visuals.map(name=><Visual key={name} name={name} lang={lang}/>)}</div>}
       </Wrapper>),host,i))}
   </div>
 }

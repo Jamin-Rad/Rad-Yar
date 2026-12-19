@@ -1,5 +1,6 @@
 'use client'
 
+import { useAuth } from '@clerk/nextjs'
 import LessonRevision from '@/components/LessonRevision'
 import LessonSurface from '@/components/lesson-template/LessonSurface'
 import Link from 'next/link'
@@ -8,7 +9,7 @@ import { lessonAssessmentActions } from '@/lib/lessonAssessmentLinks'
 import { getLessonTopicId } from '@/data/curriculum'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { isLessonPdfLink, isLessonPdfSource, removeLessonPdfSourceText } from '@/lib/lessonSourceText'
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress'
 import { useLessonReadStatus } from '@/hooks/useLessonReadStatus'
 import { useLehrModeActive } from '@/hooks/useLehrModeActive'
@@ -81,6 +82,9 @@ function Action({ action, className, icon }) {
 function ReadMark() {
   return <span className={styles.readMark} aria-hidden="true"><Icon name="check" /></span>
 }
+
+// Only signed-in readers need the annotation bundle or a sync request.
+const LessonReader = lazy(() => import('@/components/caa-reader/CAAReader'))
 
 function IntegratedPath({ readerSlot, context, activeIndex, progress, lessonComplete, toggleLessonComplete, advance, toggleAll }) {
   const { labels, lang, trackedSections, trackedIds, readSections, toggleSectionRead, openId, openSection, showAll, renderIcon, learningPathLinks } = context
@@ -397,10 +401,12 @@ function LessonShell({
   hashAliases,
   presentationEnabled = false,
   presentationQuestions,
-  Reader,
+  readerVisual,
 }) {
   const lessonView = useLessonView()
   const book = presentationEnabled && lessonView?.mode === 'book'
+  const { isLoaded, userId } = useAuth()
+  const canAnnotate = isLoaded && userId && integratedPath && !book
   const pathname = usePathname()
   const topicId = lessonTopicId ?? getLessonTopicId(pathname) ?? getLessonTopicId(heroLessonId)
   const { isRead, setLessonRead, authError } = useLessonReadStatus(topicId)
@@ -414,6 +420,7 @@ function LessonShell({
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [readerSlot, setReaderSlot] = useState(null)
   const [review, setReview] = useState(false)
+  useEffect(() => { setReview(false) }, [userId,lessonId,book])
   const [showAll, setShowAll] = useState(false)
   const [readSections, setReadSections] = usePersistedSectionProgress(lessonId, trackedIds, topicId ? isRead : lessonRead, migrateProgress)
   const activeIndex = trackedSections.findIndex(section => section.id === openId)
@@ -527,9 +534,10 @@ function LessonShell({
   const generated = Boolean(LESSON_DESIGN_HEROES[pathname] || generatedHero)
   const article = useRef(null)
   const credits = <LessonCredits article={article} lang={lang} generated={generated} expanded={book || lehrMode}>{sources}</LessonCredits>
-  const lessonArticle = reviewIds => <article className={styles.lesson} ref={article} data-annotation-root={Reader ? lessonId : undefined}><LessonShellContext.Provider value={reviewIds ? {...context,reviewIds,showAll:true} : context}>{children}</LessonShellContext.Provider></article>
+  const lessonArticle = reviewIds => <article className={styles.lesson} ref={article} data-annotation-root={lessonId}><LessonShellContext.Provider value={reviewIds ? {...context,reviewIds,showAll:true} : context}>{children}</LessonShellContext.Provider></article>
   const lessonContent = <>
-    {Reader && <Reader key={lang} article={article} slot={readerSlot} lang={lang} sections={sections}
+    {canAnnotate && <Suspense fallback={null}><LessonReader key={userId+':'+lessonId+':'+lang}
+      userId={userId} lessonId={lessonId} Visual={readerVisual} article={article} slot={readerSlot} lang={lang} sections={sections}
       lesson={lessonArticle} review={review} setReview={setReview} showAll={showAll} renderIcon={renderIcon}
       selectView={mode => {
         setReview(mode === 'review')
@@ -539,8 +547,8 @@ function LessonShell({
           replaceLessonHash(openId)
         }
       }}
-      openChapter={id => id === summarySection?.id ? openSummary() : openSection(id)} />}
-    {!review && lessonArticle()}
+      openChapter={id => id === summarySection?.id ? openSummary() : openSection(id)} /></Suspense>}
+    {(!canAnnotate || !review) && lessonArticle()}
     {presentationEnabled ? <div className={styles.presentationSources} data-book-slide>{credits}</div> : credits}
   </>
 
@@ -564,7 +572,7 @@ function LessonShell({
           {presentationEnabled ? <LessonViewToggle lang={lang} variant="action" /> : null}
         </div>
       </div>
-      {integratedPath ? <IntegratedPath readerSlot={Reader ? setReaderSlot : null} context={context} activeIndex={activeIndex} progress={progress}
+      {integratedPath ? <IntegratedPath readerSlot={canAnnotate ? setReaderSlot : null} context={context} activeIndex={activeIndex} progress={progress}
         lessonComplete={lessonComplete} toggleLessonComplete={toggleLessonComplete} advance={advance}
         toggleAll={() => { setReview(false); setShowAll(value => !value); setSummaryOpen(false) }} />
         : <div className={styles.progressBar}>

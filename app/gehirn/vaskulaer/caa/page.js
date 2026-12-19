@@ -1,6 +1,6 @@
 'use client'
 
-import CAAReader from '@/components/caa-reader/CAAReader'
+import CAAVisual from '@/components/caa-reader/Visual'
 import { CAATermList } from '@/components/CAAPoints'
 import CAAFoundations, { Icon, Note, Paragraphs } from './CAAFoundations'
 
@@ -177,7 +177,7 @@ export default function CAAPage() {
   const withLang = href => lang === 'de' ? href : `${href}${href.includes('?') ? '&' : '?'}lang=${lang}`;
   const c = value => pick(value, lang)
   return <ChapterLesson
-    lessonId="caa" Reader={CAAReader} lang={lang} className={styles.page}
+    lessonId="caa" readerVisual={CAAVisual} lang={lang} className={styles.page}
     title={c(COPY.title)} heroImageSrc="/educational/caa-hero-schematic.webp" heroImageAlt={c(L('Schema der CAA: oberflächliche Gefäße, lobäre Mikroblutungen und Amyloid in der Gefäßwand', 'CAA schematic: superficial vessels, lobar microbleeds and amyloid in the vessel wall', 'شماتیک CAA: عروق سطحی، میکروخونریزی‌های لوبار و رسوب آمیلوئید در دیواره رگ'))}
     subject={c(L('Kopf', 'Head', 'سر'))} subjectHref={withLang('/lernen/gehirn')}
     actions={{

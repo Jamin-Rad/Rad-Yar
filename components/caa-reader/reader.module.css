@@ -296,7 +296,7 @@ button.slip:hover,button.slip:focus-visible { transform:rotate(0); box-shadow:1p
 .bar[data-enabled] button { padding:0; height:40px; }
 .bar button svg { width:20px; height:20px; flex:none; }
 .bar button:hover { background:color-mix(in srgb,var(--ink) 8%,transparent); }
-.bar button:is([aria-pressed=true],[aria-expanded=true],[data-active]),.bar .focusButton {
+.bar button:is([aria-pressed=true],[aria-expanded=true]),.bar .focusButton {
   background:var(--ink); color:var(--paper);
 }
 .bar .focusButton svg:last-child { width:15px; }
@@ -329,6 +329,7 @@ button.slip:hover,button.slip:focus-visible { transform:rotate(0); box-shadow:1p
 .bar .choices button,.drawingTools button,.bar .history button,.bar .more,.bar .eraser,.bar .end {
   width:100%; max-width:46px; justify-self:center;
 }
+.bar[data-enabled]:not(:has(.extra)) .withNote { grid-column:span 2; }
 .bar .more { display:flex; margin:auto; }
 .bar .end,.bar .eraser { position:relative; }
 .drawingTools,.bar .history { margin-inline:9px; }
@@ -389,6 +390,8 @@ button.slip:hover,button.slip:focus-visible { transform:rotate(0); box-shadow:1p
   .drawingTools { grid-area:2 / 1 / 3 / 7; margin:0; }
   .bar .eraser { grid-area:2 / 7; }
   .bar .withNote { grid-area:2 / 8; }
+  .bar[data-enabled]:not(:has(.extra)) .withNote { grid-column:8 / 10; gap:4px; font-size:12px; }
+  .bar[data-enabled]:not(:has(.extra)) .withNote span { display:inline; }
   .bar .extra { grid-area:2 / 9; }
   .bar .history::after,.drawingTools::before { display:none; }
   .bar .history::before { inset-inline-start:0; }
@@ -407,19 +410,20 @@ button.slip:hover,button.slip:focus-visible { transform:rotate(0); box-shadow:1p
   .dock:has(~ .editor) { visibility:hidden; }
 }
 @media (max-width:365px) {
+  .bar[data-enabled]:not(:has(.extra)) .withNote span { display:none; }
   .bar .expandColors i { width:17px; height:17px; }
   .bar .expandColors svg { width:10px; }
 }
 
-:global([data-annotation-root="caa"]):has(.layer[data-margin]) { padding-inline-end:240px; align-content:start; }
-:global([data-annotation-root="caa"]):has(.layer[data-margin][data-folded]) { padding-inline-end:70px; }
+:global([data-annotation-root]):has(.layer[data-margin]) { padding-inline-end:240px; align-content:start; }
+:global([data-annotation-root]):has(.layer[data-margin][data-folded]) { padding-inline-end:70px; }
 .layer button.slip { position:absolute; inset-inline-end:6px; pointer-events:auto; margin:9px 5px 0; }
 button.slip[data-folded] { width:46px; height:32px; padding:0; margin-block:10px; }
 button.slip[data-folded]::before { width:24px; height:8px; top:-4px; left:22%; }
 button.slip[data-folded] span { display:none; }
 .stroke[data-current] { outline:2px solid var(--line-color); background:var(--marker); }
-.dock ~ :global([data-annotation-root="caa"]) ::highlight(caa-muted) { color:color-mix(in srgb,var(--body) 40%,transparent); }
-.dock ~ :global([data-annotation-root="caa"] [data-caa-muted]) { color:color-mix(in srgb,var(--body) 40%,transparent); }
+.dock ~ :global([data-annotation-root]) ::highlight(caa-muted) { color:color-mix(in srgb,var(--body) 40%,transparent); }
+.dock ~ :global([data-annotation-root] [data-caa-muted]) { color:color-mix(in srgb,var(--body) 40%,transparent); }
 .paperChoices { display:flex; align-items:center; gap:8px; color:var(--body); font-size:13px; }
 .paperChoices button { border-radius:50%; min-height:28px; width:28px; padding:0; color:#3e382a; }
 .paperChoices button[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:1px; }
@@ -474,8 +478,8 @@ dialog.review {
 }
 @media print {
   .dock,.review[open] { display:none; }
-  :global([data-annotation-root="caa"]):has(.layer[data-margin]) { padding-inline-end:0 !important; min-height:0 !important; }
-  .dock ~ :global([data-annotation-root="caa"]) ::highlight(caa-muted) { color:inherit; }
+  :global([data-annotation-root]):has(.layer[data-margin]) { padding-inline-end:0 !important; min-height:0 !important; }
+  .dock ~ :global([data-annotation-root]) ::highlight(caa-muted) { color:inherit; }
 }
 
 /* Point notes use the actual tap as their origin, including on an image. */
@@ -495,11 +499,7 @@ dialog.review {
 .layer .pin button.slip::before { display:none; }
 .layer .pin button.slip[data-folded] { width:42px; }
 .layer .pin button.slip span { font-size:14px; }
-:global([data-annotation-root]):has(.layer[data-tool=note]) [data-lesson-chapter] { cursor:crosshair; }
-:global([data-annotation-root]):has(.layer[data-tool=paragraph]) :is(p,li,dd,td):hover {
-  outline:1px dashed var(--lesson-accent); outline-offset:3px; cursor:pointer;
-}
-:global([data-annotation-root]):has(.layer:is([data-tool=erase],[data-tool=sample])) [data-lesson-chapter] { cursor:crosshair; }
+:global([data-annotation-root]):has(.layer:is([data-tool=note],[data-tool=erase])) [data-lesson-chapter] { cursor:crosshair; }
 /* Keep the original chapter, heading and callout styling in the notebook. */
 .outline { min-width:0; }
 .outline [data-lesson-chapter] { content-visibility:visible; }
