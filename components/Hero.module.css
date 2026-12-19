@@ -233,6 +233,7 @@
 }
 
 .floatCard {
+  text-decoration: none;
   position: absolute;
   width: min(100%, 394px);
   min-height: 149px;
