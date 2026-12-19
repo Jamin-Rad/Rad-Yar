@@ -397,7 +397,7 @@ export default function Hero() {
         <div className={`${styles.cardColumn} ${styles.cardColumnRight} ${mobilePanel === 'references' ? styles.cardColumnMobileOpen : ''}`} aria-label={referenceCopy.sectionLabel}>
           <span className={styles.columnLabel}>{referenceCopy.sectionLabel}</span>
           {REFERENCE_CARDS.map((card, index) => {
-            const linked = ['rechner', 'klassifikationen'].includes(card.key)
+            const linked = ['rechner', 'klassifikationen', 'messwerte'].includes(card.key)
             const Card = linked ? Link : 'button'
             return (
             <Card

@@ -157,7 +157,7 @@ export default function WichtigeReferenzen({ mode = 'section' }) {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
     if (params.get('ref') === 'anatomie') setModal('anatomie')
-    if (params.get('ref') === 'messwerte') setModal('messwerte')
+    if (params.get('ref') === 'messwerte') router.replace('/messwerte?lang=' + encodeURIComponent(params.get('lang') || 'de'))
     if (params.get('ref') === 'klassifikationen') router.replace('/klassifikationen?lang=' + encodeURIComponent(params.get('lang') || 'de'))
     if (params.get('ref') === 'rechner') {
       const calc = params.get('calc')
@@ -176,7 +176,7 @@ export default function WichtigeReferenzen({ mode = 'section' }) {
   useEffect(() => {
     const openReferenceModal = (event) => {
       const modalId = event.detail?.modal
-      if (modalId === 'rechner' || modalId === 'klassifikationen') {
+      if (modalId === 'messwerte' || modalId === 'rechner' || modalId === 'klassifikationen') {
         router.push(`/${modalId}?lang=${lang}`)
         return
       }
@@ -217,7 +217,7 @@ export default function WichtigeReferenzen({ mode = 'section' }) {
             <p className={styles.cardDesc}>{copy.btnKlassSub}</p>
             <div className={styles.chips}>{(copy.chipsKlass||[]).slice(0,4).map(ch=><span key={ch} className={`${styles.chip} ${styles.chipOrange}`}>{ch}</span>)}</div>
           </Link>
-          <button className={`${styles.card} ${styles.cardBlue}`} onClick={() => setModal('messwerte')}>
+          <button className={`${styles.card} ${styles.cardBlue}`} onClick={() => router.push('/messwerte?lang=' + lang)}>
             <HomeCardIcon type="messwerte" alt="" />
             <h3 className={`${styles.cardTitle} ${styles.colorBlue}`}>{copy.btnMesswerte}</h3>
             <p className={styles.cardDesc}>{copy.btnMesswerteSub}</p>
