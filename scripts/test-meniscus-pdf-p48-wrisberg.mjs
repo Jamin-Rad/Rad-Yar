@@ -27,7 +27,7 @@ const card = getCardsByTopic('meniskus').find(entry => entry.id === 'meniskus-37
 assert.ok(card)
 for (const locale of ['de', 'en', 'fa']) assert.ok(card.front[locale] && card.answer[locale] && card.explanation[locale])
 
-const route = fs.readFileSync('app/msk/knie/meniskus/page.js', 'utf8')
+const route = ['page.js', 'Lesson.jsx', 'MemberChapters.jsx', 'outline.js'].map(file => fs.readFileSync('app/msk/knie/meniskus/' + file, 'utf8')).join('\n')
 assert.match(route, /SSR consensus · Standardized MRI nomenclature/)
 assert.match(route, /MENISCUS_PDF_GAP_ADDENDUM\.tearTypes\.map/)
 assert.match(route, /data-pdf-source-addendum="msk-48-49-50-51"/)

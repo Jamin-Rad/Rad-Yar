@@ -1,0 +1,23 @@
+.dialog {
+  position:fixed; inset:0; margin:auto; padding:0; width:min(430px,calc(100vw - 32px));
+  max-height:calc(100dvh - 40px); border:1px solid var(--line); border-radius:20px;
+  color:var(--ink); background:var(--reading-strip); background-color:var(--paper);
+  box-shadow:0 24px 80px #06102650; overscroll-behavior:contain;
+}
+.dialog::backdrop { background:#060e1c82; backdrop-filter:blur(4px); }
+.content { position:relative; padding:30px clamp(20px,5vw,32px); text-align:start; }
+.content:has(> section) { padding:0; }
+.dialog .close,.symbol { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; color:var(--ink); }
+.dialog .close { position:absolute; inset-inline-end:10px; top:10px; cursor:pointer; background:transparent; border:none; }
+.dialog .close:hover,.symbol { background:var(--lesson-accent-soft); }
+.symbol svg { width:22px; height:22px; }
+.content > h2 { margin:16px 0 8px; font-size:clamp(21px,4vw,25px); line-height:1.35; }
+.content > p { margin:0 0 24px; color:var(--body); font-size:16px; line-height:1.65; }
+.links { display:flex; flex-wrap:wrap; gap:10px; }
+.links a {
+  display:inline-flex; min-height:44px; align-items:center; justify-content:center;
+  text-decoration:none; padding:9px 16px; font-size:15px; font-weight:650;
+  border:1px solid var(--line); border-radius:10px; color:var(--ink); background:var(--paper);
+}
+.links a:first-child { flex:1; background:var(--metal-button); color:white; }
+.links a:hover { text-decoration:underline; text-underline-offset:4px; }

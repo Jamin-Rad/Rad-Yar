@@ -16,9 +16,9 @@ import { useLanguage } from '@/providers/LanguageProvider'
 import styles from './page.module.css'
 
 const T = {
-  de: { contentStatus:'Inhaltsstatus', learningStatus:'Lernstatus', planned:'Geplant', in_progress:'Frühzugriff', emptyFiltered:'Keine Themen für diese Kombination. Passe den Inhalts- oder Lernstatus an.', back:'← Körperregionen', search:'Thema suchen…', readNow:'Artikel öffnen', noResult:'Kein Treffer für', themen:'Themen', available:'Verfügbar', complete:'Fertig', inProgress:'Frühzugriff', unread:'Noch nicht gelernt', read:'Gelernt', all:'Alle', mcq:'MCQ', flash:'Flashcards', fall:'Fallbeispiele', building:'Geplant', emptyAvailable:'Für dieses Fachgebiet sind noch keine Lektionen verfügbar.', emptyUnread:'Alle verfügbaren Lektionen in diesem Fachgebiet sind bereits gelernt.', emptyRead:'Du hast in diesem Fachgebiet noch nichts als gelesen markiert.', emptyAllFach:'Dieses Fachgebiet ist noch im Aufbau – schau bald wieder vorbei.', showAll:'Alle Themen anzeigen', lessonsTitle:'Hauptthemen', lessonsLead:'Thema wählen und Lektionen öffnen', close:'Schließen', backToModalities:'Zurück zu den Verfahren', chooseModality:'Verfahren auswählen', subtopics:'Unterthemen' },
-  en: { contentStatus:'Content status', learningStatus:'Learning status', planned:'Planned', in_progress:'Early access', emptyFiltered:'No topics match this combination. Adjust the content or learning status.', back:'← Body regions', search:'Search topic…', readNow:'Open article', noResult:'No results for', themen:'Topics', available:'Available', complete:'Complete', inProgress:'Early access', unread:'Not learned yet', read:'Learned', all:'All', mcq:'MCQ', flash:'Flashcards', fall:'Cases', building:'Planned', emptyAvailable:'No lessons are available in this specialty yet.', emptyUnread:'All available lessons in this specialty have already been learned.', emptyRead:"You haven't marked anything as read in this specialty yet.", emptyAllFach:'This specialty is still being built – check back soon.', showAll:'Show all topics', lessonsTitle:'Main topics', lessonsLead:'Choose a topic and open its lessons', close:'Close', backToModalities:'Back to modalities', chooseModality:'Choose a modality', subtopics:'Subtopics' },
-  fa: { contentStatus:'وضعیت محتوا', learningStatus:'وضعیت یادگیری', planned:'برنامه‌ریزی‌شده', in_progress:'دسترسی زودهنگام', emptyFiltered:'موضوعی با این ترکیب پیدا نشد. وضعیت محتوا یا یادگیری را تغییر بده.', back:'ناحیه‌های بدن →', search:'جستجوی موضوع…', readNow:'مطالعه کنید', noResult:'نتیجه‌ای برای', themen:'موضوع', available:'موجود', complete:'کامل', inProgress:'دسترسی زودهنگام', unread:'هنوز یاد نگرفته‌ام', read:'یاد گرفته‌ام', all:'همه', mcq:'MCQ', flash:'Flashcards', fall:'کیس', building:'برنامه‌ریزی‌شده', emptyAvailable:'هنوز هیچ درسی از این سرفصل در دسترس نیست.', emptyUnread:'همه درس‌های موجود در این تخصص مطالعه شده‌اند.', emptyRead:'هنوز چیزی را در این تخصص خوانده‌شده علامت نزده‌ای.', emptyAllFach:'این تخصص هنوز در حال آماده‌سازی است – بزودی برمی‌گردیم.', showAll:'نمایش همه موضوعات', lessonsTitle:'موضوعات اصلی', lessonsLead:'موضوع را انتخاب کنید و درس‌ها را ببینید', close:'بستن', backToModalities:'بازگشت به روش‌ها', chooseModality:'انتخاب روش تصویربرداری', subtopics:'زیرعنوان' },
+  de: { emptyComplete:'In diesem Fachgebiet ist noch keine Lektion als „Fertig“ markiert.', contentStatus:'Inhaltsstatus', learningStatus:'Lernstatus', planned:'Geplant', in_progress:'Frühzugriff', emptyFiltered:'Keine Themen für diese Kombination. Passe den Inhalts- oder Lernstatus an.', back:'← Körperregionen', search:'Thema suchen…', readNow:'Artikel öffnen', noResult:'Kein Treffer für', themen:'Themen', available:'Verfügbar', complete:'Fertig', inProgress:'Frühzugriff', unread:'Noch nicht gelernt', read:'Gelernt', all:'Alle', mcq:'MCQ', flash:'Flashcards', fall:'Fallbeispiele', building:'Geplant', emptyAvailable:'Für dieses Fachgebiet sind noch keine Lektionen verfügbar.', emptyUnread:'Alle verfügbaren Lektionen in diesem Fachgebiet sind bereits gelernt.', emptyRead:'Du hast in diesem Fachgebiet noch nichts als gelesen markiert.', emptyAllFach:'Dieses Fachgebiet ist noch im Aufbau – schau bald wieder vorbei.', showAll:'Alle Themen anzeigen', lessonsTitle:'Hauptthemen', lessonsLead:'Thema wählen und Lektionen öffnen', close:'Schließen', backToModalities:'Zurück zu den Verfahren', chooseModality:'Verfahren auswählen', subtopics:'Unterthemen' },
+  en: { emptyComplete:'No lessons in this specialty are marked as complete yet.', contentStatus:'Content status', learningStatus:'Learning status', planned:'Planned', in_progress:'Early access', emptyFiltered:'No topics match this combination. Adjust the content or learning status.', back:'← Body regions', search:'Search topic…', readNow:'Open article', noResult:'No results for', themen:'Topics', available:'Available', complete:'Complete', inProgress:'Early access', unread:'Not learned yet', read:'Learned', all:'All', mcq:'MCQ', flash:'Flashcards', fall:'Cases', building:'Planned', emptyAvailable:'No lessons are available in this specialty yet.', emptyUnread:'All available lessons in this specialty have already been learned.', emptyRead:"You haven't marked anything as read in this specialty yet.", emptyAllFach:'This specialty is still being built – check back soon.', showAll:'Show all topics', lessonsTitle:'Main topics', lessonsLead:'Choose a topic and open its lessons', close:'Close', backToModalities:'Back to modalities', chooseModality:'Choose a modality', subtopics:'Subtopics' },
+  fa: { emptyComplete:'هنوز درسی در این بخش با وضعیت «کامل» وجود ندارد.', contentStatus:'وضعیت محتوا', learningStatus:'وضعیت یادگیری', planned:'برنامه‌ریزی‌شده', in_progress:'دسترسی زودهنگام', emptyFiltered:'موضوعی با این ترکیب پیدا نشد. وضعیت محتوا یا یادگیری را تغییر بده.', back:'ناحیه‌های بدن →', search:'جستجوی موضوع…', readNow:'مطالعه کنید', noResult:'نتیجه‌ای برای', themen:'موضوع', available:'موجود', complete:'کامل', inProgress:'دسترسی زودهنگام', unread:'هنوز یاد نگرفته‌ام', read:'یاد گرفته‌ام', all:'همه', mcq:'MCQ', flash:'Flashcards', fall:'کیس', building:'برنامه‌ریزی‌شده', emptyAvailable:'هنوز هیچ درسی از این سرفصل در دسترس نیست.', emptyUnread:'همه درس‌های موجود در این تخصص مطالعه شده‌اند.', emptyRead:'هنوز چیزی را در این تخصص خوانده‌شده علامت نزده‌ای.', emptyAllFach:'این تخصص هنوز در حال آماده‌سازی است – بزودی برمی‌گردیم.', showAll:'نمایش همه موضوعات', lessonsTitle:'موضوعات اصلی', lessonsLead:'موضوع را انتخاب کنید و درس‌ها را ببینید', close:'بستن', backToModalities:'بازگشت به روش‌ها', chooseModality:'انتخاب روش تصویربرداری', subtopics:'زیرعنوان' },
 }
 
 const MSK_JOINT_CHAPTERS = ['msk-schulter', 'msk-knie', 'msk-hand', 'msk-fuss', 'msk-ellenbogen', 'msk-huefte']
@@ -196,36 +196,22 @@ function SubThemen({ sub, fachColor, lang }) {
 }
 
 export default function LernenFachPage() {
-  const params = useParams()
+  const { fach } = useParams()
+  return <FachTopics key={fach} fach={getFach(fach)} />
+}
+
+function FachTopics({ fach }) {
   const { isLoaded, userId } = useAuth()
   const { lang } = useLanguage()
   const t = T[lang] || T.de
   const isRTL = lang === 'fa'
-  const fach = getFach(params?.fach)
   const isMsk = fach?.id === 'msk'
 
   const [selectedKapitel, setSelectedKapitel] = useState(null)
   const [selectedThema, setSelectedThema] = useState(null)
   const [mounted, setMounted] = useState(false)
-  const [savedContentFilter, setSavedContentFilter] = useState(null)
-  const contentFilter = savedContentFilter ?? (isMsk ? 'all' : 'complete')
+  const [contentFilter, setContentFilter] = useState('complete')
   const [learningFilter, setLearningFilter] = useState('all')
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem('radyar.lessonContentFilter')
-      if (['all', 'complete', 'in_progress', 'planned'].includes(saved)) {
-        setSavedContentFilter(saved)
-      }
-    } catch {}
-  }, [])
-
-  function setContentFilter(value) {
-    setSavedContentFilter(value)
-    try {
-      window.localStorage.setItem('radyar.lessonContentFilter', value)
-    } catch {}
-  }
   const [readArticles, setReadArticles] = useState({})
 
   const visibleKapitel = useMemo(() => {
@@ -237,17 +223,7 @@ export default function LernenFachPage() {
 
   useEffect(() => {
     setMounted(true)
-    if (fach) {
-      setSelectedKapitel(null)
-      setSelectedThema(null)
-      const topics = fach.kapitel.flatMap(getKapitelThemen)
-      const defaultStatus = isMsk ? 'all' : ['complete', 'in_progress'].find(status => (
-        filterLessonTopics(topics, status, 'all', {}).length > 0
-      ))
-      setContentFilter(defaultStatus || 'all')
-      setLearningFilter('all')
-    }
-  }, [fach, isMsk])
+  }, [])
 
   // Lesefortschritt vom Server holen (geräteübergreifend) und mergen
   useEffect(() => {
@@ -360,7 +336,8 @@ export default function LernenFachPage() {
         {visibleKapitel.length === 0 ? (
           <div className={styles.emptyState}>
             <p>
-              {fach.kapitel.length === 0 ? t.emptyAllFach : t.emptyFiltered}
+              {fach.kapitel.length === 0 ? t.emptyAllFach
+                : contentFilter === 'complete' && learningFilter === 'all' ? t.emptyComplete : t.emptyFiltered}
             </p>
             {fach.kapitel.length > 0 && (contentFilter !== 'all' || learningFilter !== 'all') && (
               <button className={styles.emptyStateBtn} onClick={() => { setContentFilter('all'); setLearningFilter('all') }}>{t.showAll}</button>

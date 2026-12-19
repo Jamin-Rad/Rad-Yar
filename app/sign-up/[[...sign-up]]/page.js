@@ -92,7 +92,8 @@ export default function SignUpPage() {
             return
           }
         }
-        router.push('/')
+        const requested = new URLSearchParams(window.location.search).get('redirect_url')
+        router.push(requested && /^\/(?![\/\\])/.test(requested) && !/[\x00-\x20]/.test(requested) ? requested : '/')
       }
     } catch (err) { showError(err) }
     finally { setLoading(false) }

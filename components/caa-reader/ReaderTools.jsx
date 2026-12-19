@@ -163,7 +163,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
   </div>
 }
 
-export default function ReaderTools({ t, count, mode, enabled, setEnabled, changeView, disabled }) {
+export default function ReaderTools({ t, count, mode, enabled, setEnabled, changeView, disabled, locked = false }) {
   const [menu,setMenu] = useState(false)
   const id = useId()
   const root = useRef(null)
@@ -195,9 +195,9 @@ export default function ReaderTools({ t, count, mode, enabled, setEnabled, chang
   const options = [['single',t.single,'book'],['all',t.expand,'stack'],['focus',t.focus,'focus'],['review',t.title,'saved']]
   return <div ref={root} className={css.readerTools} data-reader-tools="">
     <button type="button" title={t.marks} aria-label={t.marks} className={css.key}
-      aria-pressed={enabled} disabled={disabled} data-active={enabled || undefined}
+      aria-pressed={enabled} aria-haspopup={locked ? "dialog" : undefined} disabled={disabled} data-active={enabled || undefined}
       onClick={()=>{setMenu(false);setEnabled(!enabled)}}>
-      <Icon name="mark"/><span>{t.marks}</span>
+      <Icon name="mark"/><span>{t.marks}</span>{locked && <i className={css.lock}><Icon name="lock" /></i>}
     </button>
     <button type="button" ref={view} title={t.view} aria-label={t.view} className={css.key}
       aria-expanded={menu} aria-controls={menu?id:undefined} disabled={disabled}
@@ -209,7 +209,7 @@ export default function ReaderTools({ t, count, mode, enabled, setEnabled, chang
       {options.map(([key,label,icon])=>
         <button key={key} aria-label={label} aria-pressed={mode===key}
           onClick={()=>{changeView(key);setMenu(false);view.current?.focus({preventScroll:true})}}>
-          <Icon name={icon}/>{label}{key==='review' && <b>{count}</b>}
+          <Icon name={icon}/>{label}{locked && key !== 'single' ? <Icon name="lock" /> : key==='review' && <b>{count}</b>}
           {mode===key && <i><Icon name="check"/></i>}
         </button>)}
     </div>}

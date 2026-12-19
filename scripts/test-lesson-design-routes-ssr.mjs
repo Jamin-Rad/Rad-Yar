@@ -21,6 +21,8 @@ fs.mkdirSync(target,{recursive:true})
 fs.writeFileSync(path.join(target,'entry.jsx'),routes.map((route,index)=>`export {default as Page${index}} from '../../${route.entry}'`).join('\n'))
 const bundle=path.join(target,'pages.cjs')
 await build({absWorkingDir:root,entryPoints:[path.join(target,'entry.jsx')],outfile:bundle,bundle:true,jsx:'automatic',loader:{'.js':'jsx'},platform:'node',format:'cjs',external:['react','react-dom','next/*'],plugins:[{name:'lesson-design-context-fixtures',setup(builder){
+  builder.onResolve({filter:/^@\/lib\/lessonRestriction$/},()=>({path:'permission',namespace:'access-fixture'}))
+  builder.onLoad({filter:/.*/,namespace:'access-fixture'},()=>({contents:'export const lessonRestriction=async()=>globalThis.__lessonRestriction||null'}))
   builder.onResolve({filter:/^@\/providers\/LanguageProvider$/},()=>({path:'language',namespace:'fixture'}))
   builder.onResolve({filter:/^@\/hooks\/useLessonReadStatus$/},()=>({path:'read',namespace:'fixture'}))
   builder.onResolve({filter:/^next\/navigation$/},()=>({path:'navigation',namespace:'fixture'}))
@@ -32,6 +34,7 @@ await build({absWorkingDir:root,entryPoints:[path.join(target,'entry.jsx')],outf
 }}]})
 const require=createRequire(import.meta.url)
 const pages=require(bundle)
+await require('next/dist/shared/lib/loadable.shared-runtime').default.preloadAll()
 // Derive the server allowlist from the rendered chapters, including legacy
 // lesson IDs and dynamic routes. Run with --write-annotation-index after changes.
 const annotationIndex=new Map()
@@ -107,3 +110,36 @@ const serialized='{\n'+[...annotationIndex].sort(([a],[b])=>a<b?-1:a>b?1:0).map(
   '  '+JSON.stringify(id)+': '+JSON.stringify(chapters)).join(',\n')+'\n}\n'
 if(process.argv.includes('--write-annotation-index')) fs.writeFileSync(indexFile,serialized)
 else assert.ok(fs.readFileSync(indexFile,'utf8')===serialized,'Refresh the annotation index using --write-annotation-index')
+
+// Exercise the same entry points with access denied. Only the opening and
+// summary may reach guest HTML, with the full navigation still in place.
+const { hasChapterPermissions } = require('tsx/cjs/api').require('../lib/lessonAccessPaths.js', import.meta.url)
+const { parse } = require('next/dist/compiled/node-html-parser')
+let restrictedCount = 0
+for (const [index, { route }] of routes.entries()) {
+  if (!hasChapterPermissions(route)) continue
+  for (const lang of ['de', 'en', 'fa']) {
+    globalThis.__testRoute = route
+    globalThis.__testLang = lang
+    const full = parse(fs.readFileSync(path.join(target, `${index}-${lang}.html`), 'utf8'))
+    const chapters = full.querySelectorAll('[data-lesson-chapter]')
+    for (const kind of ['sign_in', 'pro']) {
+      globalThis.__lessonRestriction = { kind }
+      const limited = parse(renderToString(await pages[`Page${index}`]({})))
+      const visible = limited.querySelectorAll('[data-lesson-chapter]')
+      assert.deepEqual(visible.map(el => el.id), [chapters[0].id, chapters.at(-1).id], route)
+      assert.equal(visible[0].querySelector('.sectionBody').text, chapters[0].querySelector('.sectionBody').text, route)
+      assert.equal(visible[1].querySelector('ol').text, chapters.at(-1).querySelector('ol').text, route)
+      for (const selector of ['h1', '.breadcrumb', '.actions', '.chapterLink', '.sources']) {
+        const labels = doc => doc.querySelectorAll(selector).map(el => el.text)
+        assert.deepEqual(labels(limited), labels(full), route + ' ' + selector)
+      }
+      assert.equal(limited.querySelectorAll('.chapterLink[aria-haspopup=dialog]').length, chapters.length - 2)
+      assert.ok(limited.querySelector('[data-reader-tools] button[aria-haspopup=dialog]'))
+      assert.ok(!limited.querySelector('#guest-access-title, #learning-access-title'))
+      restrictedCount++
+    }
+  }
+}
+delete globalThis.__lessonRestriction
+console.log(restrictedCount + ' restricted lesson checks passed.')

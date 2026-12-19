@@ -44,7 +44,7 @@ assert.match(addendum.rootTear.text.fa, /فقط توجیه بیومکانیکی/
 assert.match(addendum.rootTear.text.fa, /خطر آرتروز یا سیر بالینی آن را اثبات نمی‌کند/)
 assert.equal(addendum.rootTear.evidence, 'https://pubmed.ncbi.nlm.nih.gov/18762653/')
 
-const route = fs.readFileSync('app/msk/knie/meniskus/page.js', 'utf8')
+const route = ['page.js', 'Lesson.jsx', 'MemberChapters.jsx', 'outline.js'].map(file => fs.readFileSync('app/msk/knie/meniskus/' + file, 'utf8')).join('\n')
 assert.match(route, /MENISCUS_PDF_GAP_ADDENDUM/)
 assert.match(route, /data-pdf-source-addendum="msk-52-54-55"/)
 assert.match(route, /data-pdf-source-addendum="msk-48-49-50-51"/)

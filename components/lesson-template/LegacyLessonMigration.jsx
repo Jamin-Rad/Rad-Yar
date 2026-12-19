@@ -230,7 +230,7 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
     })}
     {sources.map(source => <div key={source.id}>{source.body}</div>)}
   </> : null
-  return <StandardLessonShell sources={credits} lessonRead={serverRead} lessonId={lessonId||lessonRoute} heroLessonId={lessonRoute} lang={lang} title={title} author="Dr. Zia" heroImageAlt={text(title)} syncHashNavigation
+  return <StandardLessonShell restriction={original.restriction} sources={credits} lessonRead={serverRead} lessonId={lessonId||lessonRoute} heroLessonId={lessonRoute} lang={lang} title={title} author="Dr. Zia" heroImageAlt={text(title)} syncHashNavigation
     breadcrumbs={[{label:'RadYar',href:locale('/')},{label:regionLabel,href:locale(`/lernen/${regionCourse}`)},{label:text(title)}]}
     sections={sections} labels={c} renderIcon={name=><Icon name={name}/>} actions={{mcq:quiz?{href:quiz.props.href,label:text(quiz.props.children)||c.quiz}:null,flashcards:cards?{href:cards.props.href,label:text(cards.props.children)||c.cards}:null}}
     theme={{backgroundImage:'/andarun-galaxy-v3.png',accent:'#417e89',accentStrong:'#24515b',accentSoft:'#e4f1f1',secondary:'#bb8a5b',secondaryStrong:'#785032',heroBase:'#122630'}}>

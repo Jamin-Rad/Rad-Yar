@@ -34,7 +34,7 @@ for (const locale of ['de', 'en', 'fa']) {
   assert.ok(card.front[locale] && card.answer[locale] && card.explanation[locale], `${locale}: flashcard copy`)
 }
 
-const route = fs.readFileSync('app/msk/knie/meniskus/page.js', 'utf8')
+const route = ['page.js', 'Lesson.jsx', 'MemberChapters.jsx', 'outline.js'].map(file => fs.readFileSync('app/msk/knie/meniskus/' + file, 'utf8')).join('\n')
 assert.match(route, /data-pdf-source-addendum="msk-48-49-50-51"/)
 assert.match(route, /MENISCUS_PDF_GAP_ADDENDUM\.tearTypes\.map/)
 assert.match(route, /Helms et al\. · Bucket-handle tear MRI signs/)

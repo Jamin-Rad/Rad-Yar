@@ -1,7 +1,8 @@
+import { CT_TITLE } from './caaOutline.js'
 const L = (de, en, fa) => ({ de, en, fa })
 
 export const CT = {
-  title: L('CT und Edinburgh-Kriterien', 'CT and Edinburgh criteria', 'سی‌تی و معیارهای ادینبورگ'),
+  title: CT_TITLE,
   intro: L('Bei spontaner lobärer intrazerebraler Blutung (ICH) lässt sich schon im Nativ-CT abschätzen, wie wahrscheinlich eine zugrunde liegende CAA ist. Das ist besonders hilfreich, wenn noch keine MRT vorliegt.', 'In spontaneous lobar intracerebral haemorrhage (ICH), non-contrast CT can help estimate the likelihood of underlying CAA, particularly before MRI is available.', 'در خونریزی خودبه‌خودی داخل مغزی لوبار (ICH)، با CT بدون کنتراست می‌توان احتمال CAA زمینه‌ای را تخمین زد. این ارزیابی به‌ویژه پیش از دسترسی به MRI مفید است.'),
   assessment: L('Nativ-CT systematisch lesen', 'Reading the non-contrast CT', 'بررسی گام‌به‌گام CT بدون کنتراست'),
   survey: L('Zuerst Blutungszentrum, Ausdehnung, Ventrikeleinbruch, Hydrozephalus und Masseneffekt beurteilen. Bei lobärem Zentrum die Hämatomkontur und die angrenzenden Sulci in dünnen Schichten prüfen.', 'First assess the epicentre, extent, intraventricular extension, hydrocephalus and mass effect. For a lobar epicentre, inspect the haematoma margins and adjacent sulci on thin slices.', 'ابتدا مرکز و وسعت خونریزی، ورود خون به بطن‌ها، هیدروسفالی و اثر فشاری را ارزیابی کنید. اگر مرکز خونریزی لوبار است، حاشیهٔ هماتوم و شیارهای مجاور را روی برش‌های نازک بررسی کنید.'),

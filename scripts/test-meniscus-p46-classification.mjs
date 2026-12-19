@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const route = fs.readFileSync('app/msk/knie/meniskus/page.js', 'utf8')
+const route = ['page.js', 'Lesson.jsx', 'MemberChapters.jsx', 'outline.js'].map(file => fs.readFileSync('app/msk/knie/meniskus/' + file, 'utf8')).join('\n')
 const component = fs.readFileSync('app/msk/knie/meniskus/LotyschClassification.jsx', 'utf8')
 const ledger = fs.readFileSync('docs/lesson-quality/source-ledgers/meniscus-stoller-lotysch-p46.md', 'utf8')
 

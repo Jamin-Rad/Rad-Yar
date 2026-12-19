@@ -43,7 +43,7 @@ for (const lang of languages) {
 }
 for (const suffix of ['08', '17', '25', '26']) assert.equal(getCardById(`meniskus-${suffix}`), undefined)
 
-const lesson = readFileSync('app/msk/knie/meniskus/page.js', 'utf8')
+const lesson = ['page.js', 'Lesson.jsx', 'MemberChapters.jsx', 'outline.js'].map(file => readFileSync('app/msk/knie/meniskus/' + file, 'utf8')).join('\n')
 const mcqLesson = readFileSync('app/msk/knie/meniskus/mcq/page.js', 'utf8')
 const anatomy = readFileSync('app/msk/knie/meniskus/MeniscusAnatomy.jsx', 'utf8')
 const boundedCopy = [lesson, anatomy, mcqLesson].join("\n")

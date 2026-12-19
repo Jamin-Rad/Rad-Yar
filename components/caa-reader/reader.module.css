@@ -573,3 +573,11 @@ button.slip[data-note-id]:focus-visible { outline:2px solid var(--lesson-accent-
 :global([data-annotation-root]):has(.layer[data-tool=note]) :is(img,figure button) { cursor:crosshair; }
 /* Touch scrolling is resolved at the overlay, above the SVG handles. */
 .layer:is([data-tool=cloud],[data-tool=erase]) { touch-action:none; }
+
+.readerTools .key:has(.lock) { position:relative; }
+.readerTools .lock { display:grid; place-items:center; }
+.readerTools .lock svg { width:14px; height:14px; }
+.modes button > svg:last-child { margin-inline-start:auto; width:15px; height:15px; }
+@media (max-width:940px) {
+  .readerTools .lock { position:absolute; inset-inline-end:2px; bottom:4px; background:var(--paper); border-radius:4px; }
+}

@@ -413,7 +413,7 @@
   border-radius: 8px;
 }
 .chapterLink { flex: 1; min-width: 0; gap: 12px; padding: 9px 14px; text-align: start; }
-.chapterLink span:last-child { flex: 1; overflow-wrap: anywhere; }
+.chapterLink span:nth-child(2) { flex: 1; overflow-wrap: anywhere; }
 .chapterIcon {
   display: inline-flex;
   flex: none;
@@ -824,3 +824,19 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 .lesson[data-annotation-root] ::selection { background:rgba(78,157,221,.34); color:inherit; }
 .lesson:has([data-ink]) [data-lesson-chapter] { content-visibility:visible; }
 .layout:has([data-annotation-editor]) { z-index:50; }
+
+.accessLock { display:inline-grid; place-items:center; color:var(--muted); flex:none; }
+.accessLock svg { width:17px; height:17px; }
+.page.atlas .actions button[aria-haspopup="dialog"] > svg { display:block; width:14px; height:14px; }
+.page.atlas .chapterActions .nextChapter[aria-haspopup="dialog"] svg { display:block; }
+
+.chapterLink .accessLock { flex:none; margin-inline-end:6px; }
+.pathContinue:has(.nextLock) { position:relative; }
+.nextLock { display:grid; place-items:center; }
+.page.atlas .integratedPath .pathContinue .nextLock svg { width:14px; height:14px; transform:none; }
+@media(max-width:940px) {
+  .nextLock { position:absolute; bottom:1px; inset-inline-end:2px; }
+  .page.atlas .integratedPath .pathContinue .nextLock svg { width:12px; height:12px; }
+}
+
+.returnLink { display:inline-flex; align-items:center; min-height:44px; margin-block-start:1rem; color:var(--ink); text-underline-offset:4px; }

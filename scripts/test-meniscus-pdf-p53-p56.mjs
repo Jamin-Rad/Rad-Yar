@@ -22,7 +22,7 @@ assert.match(addendum.items[1].text.en, /proves neither a tear nor a root tear/)
 assert.match(addendum.items[1].text.en, /2\.5–4 mm/)
 assert.match(addendum.items[1].text.en, /mid-tibial plateau level/)
 
-const route = fs.readFileSync('app/msk/knie/meniskus/page.js', 'utf8')
+const route = ['page.js', 'Lesson.jsx', 'MemberChapters.jsx', 'outline.js'].map(file => fs.readFileSync('app/msk/knie/meniskus/' + file, 'utf8')).join('\n')
 assert.match(route, /MENISCUS_PDF_P53_P56/)
 assert.match(route, /data-pdf-source-addendum="msk-53-56"/)
 assert.match(route, /flounce-pdf-p53-rid39464\.jpg/)
