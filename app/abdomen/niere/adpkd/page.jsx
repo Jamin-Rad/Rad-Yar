@@ -22,7 +22,7 @@ const labels = {
   takeHome: L('Drei Regeln', 'Three rules', 'سه قاعده'),
   sources: L('Quellen und Umfang', 'Sources and scope', 'منابع و دامنه'),
   practice: L('Fragen üben', 'Practise questions', 'تمرین سؤال‌ها'),
-  cards: L('Karteikarten', 'Flashcards', 'فلش‌کارت‌ها'),
+  cards: L('Flashcards', 'Flashcards', 'Flashcards'),
 }
 
 const titles = {

@@ -8,7 +8,7 @@ import styles from './SearchBar.module.css'
 const T = {
   de: { placeholder: 'Thema suchen…', noResult: 'Kein Ergebnis für', sections: 'Fachgebiete', lesson: 'Lektion', mcq: 'Quiz', flash: 'Flashcards' },
   en: { placeholder: 'Search topic…', noResult: 'No result for', sections: 'Specialties', lesson: 'Lesson', mcq: 'Quiz', flash: 'Flashcards' },
-  fa: { placeholder: 'جستجوی موضوع…', noResult: 'نتیجه‌ای برای', sections: 'تخصص‌ها', lesson: 'درس', mcq: 'کوییز', flash: 'فلش‌کارت' },
+  fa: { placeholder: 'جستجوی موضوع…', noResult: 'نتیجه‌ای برای', sections: 'تخصص‌ها', lesson: 'درس', mcq: 'کوییز', flash: 'Flashcards' },
 }
 
 function buildIndex(lang) {

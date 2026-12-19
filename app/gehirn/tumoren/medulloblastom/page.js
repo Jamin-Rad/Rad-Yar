@@ -38,7 +38,7 @@ export default function MedulloblastomaPage() {
     subject={c({ de: 'Gehirn', en: 'Brain', fa: 'مغز' })} subjectHref={withLang('/lernen/gehirn')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=gehirn&n=2&themen=medulloblastom&from=${encodeURIComponent(withLang(PATH))}`) },
-      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/medulloblastom?from=${encodeURIComponent(withLang(PATH))}`) }
+      flashcards: { label: 'Flashcards', href: withLang(`/flashcards/medulloblastom?from=${encodeURIComponent(withLang(PATH))}`) }
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}

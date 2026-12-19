@@ -42,7 +42,7 @@ export const ICB_LESSON = {
   "actionFlash": {
     "de": "Flashcards",
     "en": "Flashcards",
-    "fa": "فلش‌کارت"
+    "fa": "Flashcards"
   },
   "keyLabel": {
     "de": "Merke",

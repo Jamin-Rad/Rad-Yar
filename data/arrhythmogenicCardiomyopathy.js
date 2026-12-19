@@ -18,7 +18,7 @@ export const UI = {
   path: L('Lernpfad', 'Learning path', 'مسیر یادگیری'), read: L('gelesen', 'read', 'خوانده‌شده'),
   mark: L('Abschnitt als gelesen markieren', 'Mark section as read', 'علامت‌گذاری بخش به‌عنوان خوانده‌شده'), marked: L('Als gelesen markiert', 'Marked as read', 'خوانده شد'),
   all: L('Alles als gelesen', 'Mark all read', 'ثبت خواندن کل درس'), allDone: L('Alles gelesen', 'All read', 'کل درس خوانده شد'),
-  next: L('Lektion fortsetzen', 'Continue lesson', 'ادامه درس'), quiz: L('MCQ starten', 'Start MCQs', 'شروع MCQ'), cards: L('Flashcards', 'Flashcards', 'فلش‌کارت‌ها'),
+  next: L('Lektion fortsetzen', 'Continue lesson', 'ادامه درس'), quiz: L('MCQ starten', 'Start MCQs', 'شروع MCQ'), cards: L('Flashcards', 'Flashcards', 'Flashcards'),
   key: L('Merke', 'Key point', 'نکته کلیدی'), cave: L('CAVE', 'Caution', 'احتیاط'), schematic: L('Lehrschema · keine Patientenaufnahme', 'Teaching schematic · not a patient scan', 'شماتیک آموزشی · تصویر بیمار نیست'),
   sources: L('Quellen & Vertiefung', 'Sources & further reading', 'منابع و مطالعه بیشتر'), reveal: L('Besprechung aufdecken', 'Reveal discussion', 'نمایش تحلیل کیس'),
   hide: L('Besprechung ausblenden', 'Hide discussion', 'پنهان کردن تحلیل'), reset: L('Zurücksetzen', 'Reset', 'شروع دوباره'),

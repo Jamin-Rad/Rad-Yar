@@ -14,7 +14,7 @@ export const EDH_LESSON = {
   ),
   sourceLabel: 'Dr. Zia',
   actionMcq: 'MCQ',
-  actionFlash: L('Flashcards', 'Flashcards', 'فلش‌کارت'),
+  actionFlash: L('Flashcards', 'Flashcards', 'Flashcards'),
   keyLabel: L('Merke', 'Key point', 'نکته مهم'),
   caveLabel: L('CAVE', 'Caution', 'احتیاط'),
   openCase: L('Fall in Radiopaedia öffnen', 'Open case in Radiopaedia', 'باز کردن کیس در Radiopaedia'),

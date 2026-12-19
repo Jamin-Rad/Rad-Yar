@@ -39,7 +39,7 @@ export default function FacetArthropathyPage() {
     subject={c({ de: 'Wirbelsäule', en: 'Spine', fa: 'ستون فقرات' })} subjectHref={withLang('/lernen/wirbelsaeule')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=wirbelsaeule&n=2&themen=spondylarthrose&from=${encodeURIComponent(withLang(PATH))}`) },
-      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/spondylarthrose?from=${encodeURIComponent(withLang(PATH))}`) }
+      flashcards: { label: 'Flashcards', href: withLang(`/flashcards/spondylarthrose?from=${encodeURIComponent(withLang(PATH))}`) }
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}

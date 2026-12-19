@@ -688,7 +688,7 @@ const CONTENT = {
     "title": "سارکوئیدوز",
     "heroCaption": "شماتیک آموزشی: ندول‌های پری‌لنفاتیک و لنف‌نودهای بی‌هیلار؛ تصویر بیمار نیست.",
     "actionMcq": "MCQ",
-    "actionFlash": "فلش‌کارت",
+    "actionFlash": "Flashcards",
     "keyLabel": "نکته مهم",
     "caveLabel": "احتیاط",
     "sections": [

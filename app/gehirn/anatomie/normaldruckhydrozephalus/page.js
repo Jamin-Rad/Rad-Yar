@@ -43,7 +43,7 @@ const UI = {
     openCase: 'باز کردن کیس در Radiopaedia',
     mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'به‌عنوان خوانده‌شده علامت خورد',
     signIn: 'ورود', auth: 'برای ذخیره پیشرفت لطفاً وارد شوید.',
-    actionMcq: 'MCQ', actionFlash: 'فلش‌کارت',
+    actionMcq: 'MCQ', actionFlash: 'Flashcards',
   },
 }
 

@@ -575,7 +575,7 @@ const CONTENT = {
     "subtitle": "تصویربرداری تیپیک و آتیپیک در سونوگرافی، CT و MRI",
     "sourceLabel": "Dr. Zia",
     "actionMcq": "MCQ",
-    "actionFlash": "فلش‌کارت",
+    "actionFlash": "Flashcards",
     "keyLabel": "نکته مهم",
     "caveLabel": "احتیاط",
     "sections": [

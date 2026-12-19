@@ -48,7 +48,7 @@ export default function EpiploicaPage() {
     sections={sections} labels={labels} renderIcon={id => <Icon id={id}/>}
     actions={{
       mcq: { label: pick(L('Prüfungsfrage', 'Practice question', 'سؤال تمرینی'), lang), href: langHref(`/ueben/quiz?fach=abdomen&n=1&themen=appendicitis-epiploica&from=${encodeURIComponent(lessonReturn)}`) },
-      flashcards: { label: pick(L('Lernkarten', 'Flashcards', 'فلش‌کارت‌ها'), lang), href: langHref(`/flashcards/appendicitis-epiploica?from=${encodeURIComponent(lessonReturn)}`) },
+      flashcards: { label: 'Flashcards', href: langHref(`/flashcards/appendicitis-epiploica?from=${encodeURIComponent(lessonReturn)}`) },
     }}
     theme={{ backgroundImage: '/andarun-galaxy-v3.png', heroImage: '/abdomen/epiploica/hero.svg', heroImageOpacity: .9, accent: '#d7aa62', accentStrong: '#795321', accentSoft: '#f7eddb', secondary: '#69aeb1', secondaryStrong: '#286c70', heroBase: '#152c35' }}
     className={styles.page}

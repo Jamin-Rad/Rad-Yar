@@ -18,7 +18,7 @@ const labels = {
   open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Schließen', 'Close', 'بستن'),
   takeHome: L('Drei Regeln mitnehmen', 'Three rules to remember', 'سه نکته برای یادآوری'),
   quiz: L('Wissen testen', 'Test your knowledge', 'آزمودن آموخته‌ها'),
-  flashcards: L('Karteikarten', 'Flashcards', 'فلش‌کارت‌ها'),
+  flashcards: L('Flashcards', 'Flashcards', 'Flashcards'),
 }
 
 function Icon({ id }) {

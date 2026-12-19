@@ -42,7 +42,7 @@ export default function DiffuseGliomaLesson() {
   return <StandardLessonShell lessonId={DIFFUSE_GLIOMA_ID} lang={lang} title={v(C.title, lang)} author="Dr. Zia"
     breadcrumbs={[{ label: 'RadYar', href: langPath('/') }, { label: v(C.chapter, lang), href: langPath('/lernen/gehirn') }, { label: v(C.title, lang) }]}
     sections={[...(sections),{id:'takehome',label:lang==='fa'?'پیام نهایی':'Take Home Message',icon:'summary',emphasis:true}]} labels={Object.fromEntries(Object.entries(DIFFUSE_GLIOMA_LABELS).map(([key, val]) => [key, v(val, lang)]))}
-    renderIcon={iconFor} actions={{ mcq: { label: t('practice'), href: quiz() }, flashcards: { label: lang === 'de' ? 'Karteikarten wählen' : lang === 'en' ? 'Choose flashcards' : 'انتخاب فلش‌کارت', href: `${returnPath}#muster-einordnen` } }}
+    renderIcon={iconFor} actions={{ mcq: { label: t('practice'), href: quiz() }, flashcards: { label: 'Flashcards', href: `${returnPath}#muster-einordnen` } }}
     theme={{ backgroundImage: '/andarun-galaxy-v3.png', heroImage: '/educational/diffuse-glioma/hero.png', heroImageOpacity: .55, accent: '#608a9d', accentStrong: '#315b72', accentSoft: '#e8f1f5', secondary: '#b78b68', secondaryStrong: '#785437', heroBase: '#13232d' }}
     heroImageAlt={v({ de: 'KI-generierte Konzeptillustration eines diffus infiltrierenden Hirntumors; keine diagnostische Aufnahme.', en: 'AI-generated conceptual illustration of a diffusely infiltrating brain tumour; not a diagnostic image.', fa: 'تصویر مفهومی تولیدشده با هوش مصنوعی از تومور نفوذی منتشر مغز؛ تصویر تشخیصی نیست.' }, lang)} className={styles.page} syncHashNavigation
     sources={<LessonSources title={t('sources')} items={sources} note={v(C.scope, lang)} />}>

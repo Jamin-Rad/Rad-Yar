@@ -70,7 +70,7 @@ export default function UipIpfPage() {
       <div className={styles.body}><p className={styles.intro}>{t(lesson.intro)}</p><p className={styles.scope}>{t(lesson.scope)}</p>
         <nav className={styles.actions} aria-label={t(L('Übungen', 'Practice', 'تمرین‌ها'))}>
           <Link href={path('/ueben/quiz?fach=thorax&n=1&themen=uip-ipf')}>{t(L('MCQ üben', 'Practise the MCQ', 'تمرین پرسش چندگزینه‌ای'))}</Link>
-          <Link href={path('/flashcards/uip-ipf')}>{t(L('Lernkarte öffnen', 'Open flashcard', 'بازکردن فلش‌کارت'))}</Link>
+          <Link href={path('/flashcards/uip-ipf')}>{t(L('Flashcard öffnen', 'Open flashcard', 'بازکردن فلش‌کارت'))}</Link>
         </nav>
       </div>
     </LessonSection>

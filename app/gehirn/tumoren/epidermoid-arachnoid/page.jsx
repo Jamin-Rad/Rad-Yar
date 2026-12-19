@@ -22,7 +22,7 @@ const labels = {
   takeHome: { de: 'Kernaussagen', en: 'Key points', fa: 'نکات کلیدی' },
   sources: { de: 'Quellen und Umfang', en: 'Sources and scope', fa: 'منابع و دامنه' },
   practice: { de: 'Selbstcheck', en: 'Self-check', fa: 'خودآزمایی' },
-  cards: { de: 'Karteikarten', en: 'Flashcards', fa: 'فلش‌کارت‌ها' },
+  cards: { de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' },
 }
 const sectionTitles = [
   { de: 'Warum helfen T1 und T2 allein wenig?', en: 'Why do T1 and T2 alone help little?', fa: 'چرا T1 و T2 به‌تنهایی کافی نیستند؟' },

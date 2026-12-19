@@ -18,7 +18,7 @@ const LABELS = {
   open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Schließen', 'Close', 'بستن'),
   takeHome: L('Drei Regeln merken', 'Three rules to remember', 'سه قاعده را به خاطر بسپارید'),
   quiz: L('Fragen zur Vancouver-Klassifikation', 'Vancouver classification questions', 'پرسش‌های طبقه‌بندی ونکوور'),
-  cards: L('Lernkarten zur Vancouver-Klassifikation', 'Vancouver classification flashcards', 'فلش‌کارت‌های طبقه‌بندی ونکوور'),
+  cards: L('Flashcards zur Vancouver-Klassifikation', 'Vancouver classification flashcards', 'فلش‌کارت‌های طبقه‌بندی ونکوور'),
 }
 function Icon({ id }) {
   const d = { lokalisation: 'M12 3v18M3 12h18', 'b-typen': 'M4 5h16M4 12h16M4 19h16', selbstpruefung: 'M4 12h16m-7-7 7 7-7 7', summary: 'M5 5h14M5 12h14M5 19h14' }[id] || 'M4 12h16'

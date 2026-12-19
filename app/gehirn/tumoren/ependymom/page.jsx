@@ -22,7 +22,7 @@ const labels = {
   takeHome: L('Kernaussagen', 'Key points', 'نکات کلیدی'),
   sources: L('Quellen und Umfang', 'Sources and scope', 'منابع و دامنه'),
   practice: L('Selbstcheck', 'Self-check', 'خودآزمایی'),
-  cards: L('Karteikarten', 'Flashcards', 'فلش‌کارت‌ها'),
+  cards: L('Flashcards', 'Flashcards', 'Flashcards'),
 }
 const icons = {
   scan: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4m8 0h4v4M20 16v4h-4M8 20H4v-4M7 12h10M12 7v10" /></svg>,

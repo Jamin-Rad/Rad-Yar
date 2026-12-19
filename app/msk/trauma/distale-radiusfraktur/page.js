@@ -15,7 +15,7 @@ const L = (value, lang) => value?.[lang] || value?.de || value
 const UI = {
   de: { zoom: 'Bild vergrößern', close: 'Bildansicht schließen', mark: 'Als gelesen markieren', read: 'Als gelesen markiert', signIn: 'Anmelden', auth: 'Bitte melde dich an, um deinen Lernfortschritt zu speichern.', mcq: 'MCQ', flash: 'Flashcards', report: 'Beispielbefund', radiopaedia: 'Auf Radiopaedia öffnen' },
   en: { zoom: 'Enlarge image', close: 'Close image preview', mark: 'Mark as read', read: 'Marked as read', signIn: 'Sign in', auth: 'Please sign in to save your learning progress.', mcq: 'MCQ', flash: 'Flashcards', report: 'Sample report', radiopaedia: 'Open on Radiopaedia' },
-  fa: { zoom: 'بزرگ‌نمایی', close: 'بستن تصویر', mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'علامت خورد', signIn: 'ورود', auth: 'برای ذخیره پیشرفت وارد شوید.', mcq: 'MCQ', flash: 'فلش‌کارت', report: 'نمونه گزارش', radiopaedia: 'باز کردن در رادیوپدیا' },
+  fa: { zoom: 'بزرگ‌نمایی', close: 'بستن تصویر', mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'علامت خورد', signIn: 'ورود', auth: 'برای ذخیره پیشرفت وارد شوید.', mcq: 'MCQ', flash: 'Flashcards', report: 'نمونه گزارش', radiopaedia: 'باز کردن در رادیوپدیا' },
 }
 
 function Section({ id, title, lead, children }) {

@@ -16,7 +16,7 @@ const L = (value, lang) => value?.[lang] || value?.de || value
 const UI = {
   de: { zoom: 'Bild vergrößern', close: 'Bildansicht schließen', openCase: 'Fall in Radiopaedia öffnen', mark: 'Als gelesen markieren', read: 'Als gelesen markiert', signIn: 'Anmelden', auth: 'Bitte melde dich an, um deinen Lernfortschritt zu speichern.', mcq: 'MCQ', flash: 'Flashcards' },
   en: { zoom: 'Enlarge image', close: 'Close image preview', openCase: 'Open case in Radiopaedia', mark: 'Mark as read', read: 'Marked as read', signIn: 'Sign in', auth: 'Please sign in to save your learning progress.', mcq: 'MCQ', flash: 'Flashcards' },
-  fa: { zoom: 'بزرگ‌نمایی تصویر', close: 'بستن تصویر', openCase: 'باز کردن کیس در Radiopaedia', mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'به‌عنوان خوانده‌شده علامت خورد', signIn: 'ورود', auth: 'برای ذخیره پیشرفت لطفاً وارد شوید.', mcq: 'MCQ', flash: 'فلش‌کارت' },
+  fa: { zoom: 'بزرگ‌نمایی تصویر', close: 'بستن تصویر', openCase: 'باز کردن کیس در Radiopaedia', mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'به‌عنوان خوانده‌شده علامت خورد', signIn: 'ورود', auth: 'برای ذخیره پیشرفت لطفاً وارد شوید.', mcq: 'MCQ', flash: 'Flashcards' },
 }
 
 function Section({ id, title, lead, children }) {

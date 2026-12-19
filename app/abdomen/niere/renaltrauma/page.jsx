@@ -27,7 +27,7 @@ const labels = {
   diagramCaption: L('Die Phasen beantworten verschiedene Fragen. Ein unauffälliger verzögerter Scan in Hypovolämie schließt eine Leckage nicht zuverlässig aus.', 'The phases answer different questions. A negative delayed scan in hypovolaemia does not reliably exclude a leak.', 'فازها به پرسش‌های متفاوت پاسخ می‌دهند. CT تأخیری منفی در هیپوولمی، نشت را با اطمینان رد نمی‌کند.'),
   imageTitle: L('PDF-Beispiel: Urinkontrast außerhalb des Sammelsystems', 'PDF example: urinary contrast outside the collecting system', 'نمونهٔ PDF: ماده حاجب ادراری خارج از سیستم جمع‌کننده'),
   quizAction: L('Wissensfrage', 'Knowledge check', 'پرسش دانشی'),
-  flashcardAction: L('Lernkarten', 'Flashcards', 'فلش‌کارت‌ها'),
+  flashcardAction: L('Flashcards', 'Flashcards', 'Flashcards'),
 }
 
 function Icon({ id }) {

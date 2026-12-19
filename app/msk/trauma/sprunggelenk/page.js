@@ -587,7 +587,7 @@ export default function SprunggelenkTraumaPage() {
 
       <nav className={`${styles.actions} ${styles.readBar}`} aria-label={lang === 'fa' ? 'تمرین و مرور' : lang === 'en' ? 'Practice and review' : 'Üben und Wiederholen'}>
         <Link className={styles.actionBtn} href={withLang('/ueben/quiz?fach=msk&n=8&themen=osg-fraktur')}>{lang === 'fa' ? 'تمرین چندگزینه‌ای' : lang === 'en' ? 'Multiple-choice practice' : 'Multiple-Choice-Fragen'}</Link>
-        <Link className={styles.actionBtn} href={withLang('/flashcards/osg-fraktur')}>{lang === 'fa' ? 'فلش‌کارت‌ها' : lang === 'en' ? 'Flashcards' : 'Flashkarten'}</Link>
+        <Link className={styles.actionBtn} href={withLang('/flashcards/osg-fraktur')}>Flashcards</Link>
       </nav>
 
       <div className={styles.readBar}><ReadButton isRead={isRead} onClick={toggleRead} authError={authError}  migrationReadControl/></div>

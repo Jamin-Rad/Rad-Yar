@@ -44,7 +44,7 @@ export default function WordPractice({ language, starter = [], activity = null }
   const normalize = value => expandGermanLetters(value).trim().toLocaleLowerCase()
   const correct = card && normalize(answer) === normalize(card[1])
   return <section className={styles.panel} aria-label="Freies Training">
-    <h2>{activity === 'cards' ? 'Karteikarten' : 'Freies Training'}</h2>
+    <h2>{activity === 'cards' ? 'Flashcards' : 'Freies Training'}</h2>
     <details><summary>Eigene Karte hinzufügen</summary><form className={styles.controls} onSubmit={event => {
       event.preventDefault()
       const fields = new FormData(event.currentTarget)
@@ -66,7 +66,7 @@ export default function WordPractice({ language, starter = [], activity = null }
       <label>Übungsniveau<select value={level} onChange={event => { setLevel(event.target.value); setMode('') }}>
         <option value="auto">Automatisch</option><option value="1">Grundlagen</option><option value="2">Aufbau</option>
       </select></label>
-      {activity !== 'test' && <button disabled={!available.length} onClick={() => begin('cards')}>Karteikarten lernen</button>}
+      {activity !== 'test' && <button disabled={!available.length} onClick={() => begin('cards')}>Flashcards lernen</button>}
       {activity !== 'cards' && <button disabled={!available.length} onClick={() => begin('test')}>Übungsrunde starten</button>}
     </div>
     {!available.length && <p>Füge Karten für dieses Niveau hinzu.</p>}

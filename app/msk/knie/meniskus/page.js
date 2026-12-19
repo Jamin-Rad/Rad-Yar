@@ -910,7 +910,7 @@ const CONTENT = {
     "actionMcq": "MCQ",
     "actionFall": "موارد بالینی",
     "actionFallStatus": "۲ کیس",
-    "actionFlash": "فلش‌کارت",
+    "actionFlash": "Flashcards",
     "openCase": "باز کردن مستقیم تصویر در Radiopaedia",
     "zoomImage": "بزرگ‌نمایی تصویر",
     "aiImageNotice": "ساخته‌شده با هوش مصنوعی",

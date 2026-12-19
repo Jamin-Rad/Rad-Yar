@@ -119,7 +119,7 @@ export default function RenalCystsPage() {
     breadcrumbs={[{ label: 'RadYar', href: local('/') }, { label: t(L('Abdomen', 'Abdomen', 'شکم'), lang), href: local('/lernen/abdomen') }, { label: t(L('Niere', 'Kidney', 'کلیه'), lang) }, { label: c.title }]}
     sections={sections} labels={labels} renderIcon={id => <Icon id={id} />} actions={{
       mcq: { label: t(L('Bosniak-Morphologie üben', 'Practise Bosniak morphology', 'تمرین مورفولوژی Bosniak'), lang), href: local(`/ueben/quiz?fach=abdomen&n=1&themen=nierenzysten&from=${encodeURIComponent(lessonReturn)}`) },
-      flashcards: { label: t(L('Bosniak-Lernkarte', 'Bosniak flashcard', 'فلش‌کارت Bosniak'), lang), href: local(`/flashcards/nierenzysten?from=${encodeURIComponent(lessonReturn)}`) },
+      flashcards: { label: t(L('Bosniak-Flashcard', 'Bosniak flashcard', 'فلش‌کارت Bosniak'), lang), href: local(`/flashcards/nierenzysten?from=${encodeURIComponent(lessonReturn)}`) },
     }} syncHashNavigation heroImageAlt={t(L('Code-native Schema einer zystischen Nierenmasse; keine Patientenaufnahme.', 'Code-native schematic of a cystic renal mass; not a patient image.', 'شماتیک کدنویسی‌شده از توده کیستیک کلیه؛ تصویر بیمار نیست.'), lang)}
     theme={{ backgroundImage: '/andarun-galaxy-v3.png', heroImage: '/educational/nierenzysten/hero.svg', heroImageOpacity: .95, accent: '#4caeb9', accentStrong: '#145f69', accentSoft: '#dff3f2', secondary: '#d69c5b', secondaryStrong: '#784316', heroBase: '#101b2d' }} className={styles.page}
     sources={<LessonSources title={labels.sources} items={sources} note={c.source} />}><Content lang={lang} /></StandardLessonShell>

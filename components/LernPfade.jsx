@@ -70,7 +70,7 @@ const LATEST_COPY = {
     open: 'باز کردن ←',
     learn: 'آموزش',
     mcq: 'MCQ',
-    flashcards: 'فلش‌کارت',
+    flashcards: 'Flashcards',
     cases: 'آزمون بالینی',
     noCases: 'هنوز لینک آزمون بالینی وجود ندارد.',
   },

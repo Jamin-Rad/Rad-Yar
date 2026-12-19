@@ -15,7 +15,7 @@ const L = (value, lang) => value?.[lang] || value?.de || value
 const UI = {
   de: { zoom: 'Bild vergrößern', close: 'Bildansicht schließen', mark: 'Als gelesen markieren', read: 'Als gelesen markiert', signIn: 'Anmelden', auth: 'Bitte melde dich an, um deinen Lernfortschritt zu speichern.', mcq: 'MCQ', flash: 'Flashcards', prev: 'Vorheriges Bild', next: 'Nächstes Bild', radiopaedia: 'Auf Radiopaedia öffnen', report: 'Beispielbefund' },
   en: { zoom: 'Enlarge image', close: 'Close image preview', mark: 'Mark as read', read: 'Marked as read', signIn: 'Sign in', auth: 'Please sign in to save your learning progress.', mcq: 'MCQ', flash: 'Flashcards', prev: 'Previous image', next: 'Next image', radiopaedia: 'Open on Radiopaedia', report: 'Sample report' },
-  fa: { zoom: 'بزرگ‌نمایی', close: 'بستن تصویر', mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'علامت خورد', signIn: 'ورود', auth: 'برای ذخیره پیشرفت وارد شوید.', mcq: 'MCQ', flash: 'فلش‌کارت', prev: 'تصویر قبلی', next: 'تصویر بعدی', radiopaedia: 'باز کردن در رادیوپدیا', report: 'نمونه گزارش' },
+  fa: { zoom: 'بزرگ‌نمایی', close: 'بستن تصویر', mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'علامت خورد', signIn: 'ورود', auth: 'برای ذخیره پیشرفت وارد شوید.', mcq: 'MCQ', flash: 'Flashcards', prev: 'تصویر قبلی', next: 'تصویر بعدی', radiopaedia: 'باز کردن در رادیوپدیا', report: 'نمونه گزارش' },
 }
 
 function Section({ id, title, lead, children }) {

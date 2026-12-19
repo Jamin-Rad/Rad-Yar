@@ -15,7 +15,7 @@ const labels = {
   completed: L('Als gelesen markiert', 'Marked as read', 'خوانده‌شده'), open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Schließen', 'Close', 'بستن'),
   takeHome: L('Drei Regeln mitnehmen', 'Three rules to remember', 'سه قاعده برای یادآوری'), sources: L('Quellen und Umfang', 'Sources and scope', 'منابع و دامنه'),
   feature: L('Merkmal', 'Feature', 'ویژگی'), interpretation: L('Einordnung', 'Interpretation', 'تفسیر'), choose: L('Eine Antwort auswählen', 'Choose one answer', 'یک پاسخ را انتخاب کنید'),
-  quiz: L('Fragen zur proximalen Femurfraktur', 'Proximal femur questions', 'پرسش‌های شکستگی پروگزیمال فمور'), cards: L('Lernkarten zur proximalen Femurfraktur', 'Proximal femur flashcards', 'فلش‌کارت‌های شکستگی پروگزیمال فمور'),
+  quiz: L('Fragen zur proximalen Femurfraktur', 'Proximal femur questions', 'پرسش‌های شکستگی پروگزیمال فمور'), cards: L('Flashcards zur proximalen Femurfraktur', 'Proximal femur flashcards', 'فلش‌کارت‌های شکستگی پروگزیمال فمور'),
 }
 const icons = { clinical: 'M12 3v18M5 8h14M7 16h10', imaging: 'M4 5h16v14H4zM7 15l3-4 2 2 3-5 3 7', differential: 'M12 3v5m0 4v9M5 8h14M5 16h14', check: 'M4 4h16v16H4zM8 9h8m-8 4h5', summary: 'M5 5h14M5 12h14M5 19h14' }
 function Icon({ id }) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[id] || icons.clinical} /></svg> }

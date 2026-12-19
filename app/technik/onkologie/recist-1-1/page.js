@@ -38,7 +38,7 @@ export default function RecistPage() {
     subject={c({ de: 'Technik', en: 'Technique', fa: 'تکنیک' })} subjectHref={withLang('/lernen/technik')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=technik&n=3&themen=recist-1-1&from=${encodeURIComponent(withLang(PATH))}`) },
-      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/recist-1-1?from=${encodeURIComponent(withLang(PATH))}`) }
+      flashcards: { label: 'Flashcards', href: withLang(`/flashcards/recist-1-1?from=${encodeURIComponent(withLang(PATH))}`) }
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <Chapter id={chapter.id} lang={lang} />}

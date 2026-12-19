@@ -44,7 +44,7 @@ const UI = {
     signIn: 'ورود',
     auth: 'برای ذخیره پیشرفت لطفاً وارد شوید.',
     actionMcq: 'MCQ',
-    actionFlash: 'فلش‌کارت',
+    actionFlash: 'Flashcards',
   },
 }
 

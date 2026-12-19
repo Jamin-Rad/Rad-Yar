@@ -47,9 +47,9 @@ assert.ok(flashcard, 'topic flashcard is in the shared bank')
 assert.ok(FLASHCARD_TOPICS.some(topic => topic.id === 'herzgroesse-roentgen'), 'flashcard topic is registered')
 
 const expected = {
-  de: ['Bei a.p. liegt das Herz weiter entfernt', 'Wissen testen', 'Karteikarten öffnen'],
+  de: ['Bei a.p. liegt das Herz weiter entfernt', 'Wissen testen', 'Flashcards'],
   en: ['On an AP view, the heart is farther away', 'Open quiz', 'Flashcards'],
-  fa: ['در نمای AP، قلب از دتکتور دورتر قرار می‌گیرد', 'بازکردن آزمون', 'فلش‌کارت‌ها'],
+  fa: ['در نمای AP، قلب از دتکتور دورتر قرار می‌گیرد', 'بازکردن آزمون', 'Flashcards'],
 }
 for (const lang of ['de', 'en', 'fa']) {
   activeLanguage = lang

@@ -17,7 +17,7 @@ const LABELS = {
   complete: L('Abschnitt als gelesen markieren', 'Mark section as read', 'این بخش را خواندم'), completed: L('Als gelesen markiert', 'Marked as read', 'خوانده‌شده'),
   open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Schließen', 'Close', 'بستن'),
   takeHome: L('Drei Muster merken', 'Remember three patterns', 'سه الگو را به خاطر بسپارید'),
-  quiz: L('Fragen zur distalen Femurfraktur', 'Distal femur questions', 'پرسش‌های شکستگی دیستال فمور'), cards: L('Lernkarten zur distalen Femurfraktur', 'Distal femur flashcards', 'فلش‌کارت‌های شکستگی دیستال فمور'),
+  quiz: L('Fragen zur distalen Femurfraktur', 'Distal femur questions', 'پرسش‌های شکستگی دیستال فمور'), cards: L('Flashcards zur distalen Femurfraktur', 'Distal femur flashcards', 'فلش‌کارت‌های شکستگی دیستال فمور'),
 }
 function Icon({ id }) {
   const d = { pattern: 'M5 18 12 5l7 13M8 13h8', summary: 'M5 5h14M5 12h14M5 19h14' }[id] || 'M4 12h16'

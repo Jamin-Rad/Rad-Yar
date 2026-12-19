@@ -251,7 +251,7 @@ const T = {
     flashReport: 'گزارش فلش‌کارت', flashSeen: 'شروع‌شده', flashWrong: 'بلد نبود',
     flashDue: 'مقرر امروز', toFlashcards: 'رفتن به فلش‌کارت‌ها',
     flashThirtyDays: 'رسیدن به ۳۰ روز', flashThirtyDaysHint: 'کارت‌های مرحله ۳۰ روز یا بالاتر',
-    lessonsActivity: 'صفحات آموزشی', practiceActivity: 'MCQ', flashActivity: 'فلش‌کارت',
+    lessonsActivity: 'صفحات آموزشی', practiceActivity: 'MCQ', flashActivity: 'Flashcards',
     totalActivity: 'زمان یادگیری', activityTrackingHint: 'فقط زمان فعال در صفحات آموزشی، MCQ/آزمون و فلش‌کارت‌ها محاسبه می‌شود.',
     readAvailable: 'موضوع موجود مطالعه‌شده', flashProgress: 'فلش‌کارت در مرحله ۳۰ روز',
     mcqCorrect: 'پاسخ صحیح MCQ', noMcqYet: 'هنوز MCQ ندارد', nextStep: 'گام بعدی',

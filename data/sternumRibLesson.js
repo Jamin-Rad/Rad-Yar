@@ -4,7 +4,7 @@ export const STERNUM_RIB_PATH = '/msk/trauma/sternum-rippen'
 export const STERNUM_RIB_LABELS = {
   contents:L('Lektionsinhalt','Lesson contents','محتوای درس'), path:L('Lernpfad','Learning path','مسیر یادگیری'), progress:L('gelesen','read','خوانده‌شده'), continue:L('Lektion fortsetzen','Continue lesson','ادامهٔ درس'),
   completeLesson:L('Ganze Lektion als gelesen markieren','Mark whole lesson as read','علامت‌گذاری کل درس به‌عنوان خوانده‌شده'), lessonCompleted:L('Ganze Lektion gelesen','Whole lesson read','کل درس خوانده شد'), complete:L('Abschnitt als gelesen markieren','Mark section as read','علامت‌گذاری بخش به‌عنوان خوانده‌شده'), completed:L('Als gelesen markiert','Marked as read','خوانده‌شده'), open:L('Abschnitt öffnen','Open section','بازکردن بخش'), close:L('Schließen','Close','بستن'),
-  sources:L('Quellen','Sources','منابع'), practice:L('Wissen prüfen','Check your knowledge','دانش خود را بسنجید'), cards:L('Karteikarten','Flashcards','فلش‌کارت‌ها'), view:L('Bild in voller Größe öffnen','Open full-size image','بازکردن تصویر در اندازهٔ کامل'),
+  sources:L('Quellen','Sources','منابع'), practice:L('Wissen prüfen','Check your knowledge','دانش خود را بسنجید'), cards:L('Flashcards','Flashcards','Flashcards'), view:L('Bild in voller Größe öffnen','Open full-size image','بازکردن تصویر در اندازهٔ کامل'),
   attribution:L('Şimşek et al., 2022 · CC Attribution · Originalabbildung','Şimşek et al., 2022 · CC Attribution · original figure','Şimşek و همکاران، ۲۰۲۲ · CC Attribution · تصویر اصلی'),
   area:L('Suchbereich','Search area','ناحیهٔ بررسی'), task:L('Befundaufgabe','Reporting task','وظیفهٔ گزارش'),
 }

@@ -246,7 +246,7 @@ const CONTENT = {
     "heroCaption": "نمای شماتیک چهار تاندون پیرامون سر استخوان بازو؛ تصویر تشخیصی نیست.",
     "sourceLabel": "Dr. Zia",
     "actionMcq": "MCQ",
-    "actionFlash": "فلش‌کارت",
+    "actionFlash": "Flashcards",
     "impingementLink": "مرور متمرکز الگوهای ایمپینجمنت",
     "keyLabel": "نکته مهم",
     "caveLabel": "احتیاط",

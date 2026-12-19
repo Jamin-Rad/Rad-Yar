@@ -27,7 +27,7 @@ const labels = {
   close:L('Schließen','Close','بستن'), takeHome:L('Drei Regeln mitnehmen','Three rules to remember','سه قاعده برای یادآوری'),
   choose:L('Eine Antwort auswählen','Choose one answer','یک پاسخ انتخاب کنید'),
   check:L('Selbstcheck','Self-check','خودآزمایی'), sources:L('Quellen und Aussagebereich','Sources and scope','منابع و محدودهٔ گزاره‌ها'),
-  mcq:L('Prüfungsfragen','Practice questions','سؤال‌های تمرینی'), flashcards:L('Flashcards','Flashcards','فلش‌کارت‌ها'),
+  mcq:L('Prüfungsfragen','Practice questions','سؤال‌های تمرینی'), flashcards:L('Flashcards','Flashcards','Flashcards'),
 }
 const references = [
   {href:'https://www.aapm.org/pubs/CTProtocols/documents/CTTerminologyLexicon.pdf',label:L('AAPM CT Lexicon v2.0','AAPM CT Lexicon v2.0','واژه‌نامه CT انجمن AAPM نسخهٔ ۲'),citation:L('2022; Standardbegriffe zu Akquisition und Pitch.','2022; standard terminology for acquisition and pitch.','۲۰۲۲؛ اصطلاحات استاندارد تصویربرداری و pitch.'),scope:L('Terminologie, keine gerätespezifische Protokoll- oder Dosisvorgabe.','Terminology only; not a scanner-specific protocol or dose prescription.','فقط اصطلاح‌شناسی؛ نه دستور پروتکل یا دوز وابسته به دستگاه.')},

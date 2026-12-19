@@ -9,9 +9,9 @@ import LessonKeyPoints from '@/components/LessonKeyPoints'
 import { isLessonPdfLink } from '@/lib/lessonSourceText'
 
 const COPY = {
-  de: { contents:'Inhalte', path:'Lernpfad', progress:'gelesen', continue:'Weiterlernen', close:'Schließen', complete:'Abschnitt als gelesen markieren', completed:'Als gelesen markiert', completeLesson:'Ganze Lektion als gelesen markieren', lessonCompleted:'Ganze Lektion gelesen', takeHome:'Take Home Message', quiz:'Wissen prüfen', cards:'Karteikarten', source:'Quellen' },
+  de: { contents:'Inhalte', path:'Lernpfad', progress:'gelesen', continue:'Weiterlernen', close:'Schließen', complete:'Abschnitt als gelesen markieren', completed:'Als gelesen markiert', completeLesson:'Ganze Lektion als gelesen markieren', lessonCompleted:'Ganze Lektion gelesen', takeHome:'Take Home Message', quiz:'Wissen prüfen', cards:'Flashcards', source:'Quellen' },
   en: { contents:'Contents', path:'Learning path', progress:'read', continue:'Continue', close:'Close', complete:'Mark section as read', completed:'Marked as read', completeLesson:'Mark lesson as read', lessonCompleted:'Lesson marked as read', takeHome:'Take Home Message', quiz:'Test your knowledge', cards:'Flashcards', source:'Sources' },
-  fa: { contents:'محتوا', path:'مسیر یادگیری', progress:'خوانده‌شده', continue:'ادامهٔ درس', close:'بستن', complete:'علامت‌گذاری بخش به‌عنوان خوانده‌شده', completed:'خوانده شد', completeLesson:'علامت‌گذاری کل درس به‌عنوان خوانده‌شده', lessonCompleted:'کل درس خوانده شد', takeHome:'نکات کلیدی', quiz:'دانش خود را بسنجید', cards:'فلش‌کارت‌ها', source:'منابع' },
+  fa: { contents:'محتوا', path:'مسیر یادگیری', progress:'خوانده‌شده', continue:'ادامهٔ درس', close:'بستن', complete:'علامت‌گذاری بخش به‌عنوان خوانده‌شده', completed:'خوانده شد', completeLesson:'علامت‌گذاری کل درس به‌عنوان خوانده‌شده', lessonCompleted:'کل درس خوانده شد', takeHome:'نکات کلیدی', quiz:'دانش خود را بسنجید', cards:'Flashcards', source:'منابع' },
 }
 const REGIONS = {
   abdomen: { de:'Abdomen', en:'Abdomen', fa:'شکم' },

@@ -285,7 +285,7 @@ CONTENT.fa = {
   "subtitle": "تشخیص CT، طبقه‌بندی CDD و شناسایی بیماری پیچیده",
   "sourceLabel": "Dr. Zia",
   "actionMcq": "MCQ",
-  "actionFlash": "فلش‌کارت",
+  "actionFlash": "Flashcards",
   "keyLabel": "نکته مهم",
   "caveLabel": "احتیاط",
   "openCase": "باز کردن کیس در Radiopaedia",

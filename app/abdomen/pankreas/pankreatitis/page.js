@@ -597,7 +597,7 @@ const CONTENT = {
     "subtitle": "پانکراتیت حاد و مزمن: طبقه‌بندی آتلانتا، CTSI، عوارض و تشخیص‌های افتراقی مهم",
     "sourceLabel": "یادداشت آموزشی",
     "actionMcq": "MCQ",
-    "actionFlash": "فلش‌کارت",
+    "actionFlash": "Flashcards",
     "keyLabel": "نکته مهم",
     "caveLabel": "احتیاط",
     "sections": [

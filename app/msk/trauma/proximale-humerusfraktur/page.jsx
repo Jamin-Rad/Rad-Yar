@@ -11,7 +11,7 @@ const L = (value, lang) => value?.[lang] || value?.de || value
 const UI = {
   de: { report: 'Befundmuster', quiz: 'MCQ', cards: 'Flashcards', complete: 'Abschnitt als gelesen markieren', completeLesson: 'Ganze Lektion als gelesen markieren', continue: 'Weiter', choose: 'Eine Antwort wählen', path: 'Lernpfad', progress: 'gelesen', sources: 'Quellen und Geltungsbereich', takeHome: 'Drei Regeln merken' },
   en: { report: 'Fracture description', quiz: 'MCQ', cards: 'Flashcards', complete: 'Mark section as read', completeLesson: 'Mark full lesson as read', continue: 'Continue', choose: 'Choose one answer', path: 'Learning path', progress: 'read', sources: 'Sources and scope', takeHome: 'Three rules to remember' },
-  fa: { report: 'الگوی شکستگی', quiz: 'MCQ', cards: 'فلش‌کارت', complete: 'علامت‌گذاری بخش به‌عنوان خوانده‌شده', completeLesson: 'علامت‌گذاری کل درس به‌عنوان خوانده‌شده', continue: 'ادامه', choose: 'یک پاسخ انتخاب کنید', path: 'مسیر یادگیری', progress: 'خوانده‌شده', sources: 'منابع و محدوده', takeHome: 'سه قاعده برای یادآوری' },
+  fa: { report: 'الگوی شکستگی', quiz: 'MCQ', cards: 'Flashcards', complete: 'علامت‌گذاری بخش به‌عنوان خوانده‌شده', completeLesson: 'علامت‌گذاری کل درس به‌عنوان خوانده‌شده', continue: 'ادامه', choose: 'یک پاسخ انتخاب کنید', path: 'مسیر یادگیری', progress: 'خوانده‌شده', sources: 'منابع و محدوده', takeHome: 'سه قاعده برای یادآوری' },
 }
 function Icon({ id }) {
   const paths = { anatomy: 'M12 3c-4 0-7 3-7 7 0 3 2 5 4 6v5h6v-5c2-1 4-3 4-6 0-4-3-7-7-7Z', pattern: 'M4 5h16v14H4zM4 12h16', summary: 'M5 5h14M5 12h14M5 19h14' }

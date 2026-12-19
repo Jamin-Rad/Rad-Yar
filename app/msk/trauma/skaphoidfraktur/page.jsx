@@ -18,7 +18,7 @@ const LABELS = {
   open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Schließen', 'Close', 'بستن'),
   takeHome: L('Drei Regeln merken', 'Three rules to remember', 'سه قاعده را به خاطر بسپارید'),
   quiz: L('Fragen zur Skaphoidfraktur', 'Scaphoid fracture questions', 'پرسش‌های شکستگی اسکافوئید'),
-  flashcards: L('Skaphoidfraktur – Lernkarten', 'Scaphoid fracture flashcards', 'فلش‌کارت‌های شکستگی اسکافوئید'),
+  flashcards: L('Skaphoidfraktur – Flashcards', 'Scaphoid fracture flashcards', 'فلش‌کارت‌های شکستگی اسکافوئید'),
 }
 function Icon({ id }) {
   const d = { klassifikation: 'M5 5h14v14H5zM8 9h8M8 13h8', 'pseudarthrose-snac': 'M4 12h5l2-6 3 12 2-6h4', abgrenzung: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10', summary: 'M5 5h14M5 12h14M5 19h14' }[id] || 'M4 12h16'

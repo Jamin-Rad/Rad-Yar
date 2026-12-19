@@ -22,7 +22,7 @@ const labels = {
   chapter: L('Abdomen', 'Abdomen', 'شکم'),
   sources: L('Quellen', 'Sources', 'منابع'),
   practice: L('Wissen prüfen', 'Check your knowledge', 'دانش خود را بسنجید'),
-  cards: L('Karteikarten', 'Flashcards', 'فلش‌کارت‌ها'),
+  cards: L('Flashcards', 'Flashcards', 'Flashcards'),
   check: L('Kurz prüfen', 'Quick check', 'خودآزمایی کوتاه'),
   pattern: L('Komplikation', 'Complication', 'عارضه'),
   meaning: L('Worauf achten?', 'What to assess', 'چه چیزی را بررسی کنیم؟'),

@@ -456,7 +456,7 @@ export const HEMANGIOMA_COPY = {
     "flashcards": {
       "de": "Flashcards",
       "en": "Flashcards",
-      "fa": "فلش‌کارت‌ها"
+      "fa": "Flashcards"
     },
     "key": {
       "de": "Merke",

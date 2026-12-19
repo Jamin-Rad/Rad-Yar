@@ -3,7 +3,7 @@ import styles from './page.module.css'
 
 export function getPracticeActions(topic, path, lang, anchor = '') {
   const back = `${path}?lang=${lang}${anchor ? `#${anchor}` : ''}`
-  const labels = { de: ['Wissen prüfen', 'Karteikarten'], en: ['Check your knowledge', 'Flashcards'], fa: ['دانش خود را بسنجید', 'فلش‌کارت‌ها'] }[lang]
+  const labels = { de: ['Wissen prüfen', 'Flashcards'], en: ['Check your knowledge', 'Flashcards'], fa: ['دانش خود را بسنجید', 'Flashcards'] }[lang]
   return {
     mcq: { label: labels[0], href: `/ueben/quiz?fach=abdomen&n=2&themen=${topic}&lang=${lang}&from=${encodeURIComponent(back)}` },
     flashcards: { label: labels[1], href: `/flashcards/${topic}?lang=${lang}&from=${encodeURIComponent(back)}` }

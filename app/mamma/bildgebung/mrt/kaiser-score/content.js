@@ -12,7 +12,7 @@ export const COPY = {
   imaging: { de: 'Bildgebung', en: 'Imaging', fa: 'تصویربرداری' },
   breastMri: { de: 'Mamma-MRT', en: 'Breast MRI', fa: 'MRI پستان' },
   calculator: { de: 'Klinischen Rechner öffnen', en: 'Open clinical calculator', fa: 'باز کردن محاسبه‌گر بالینی' },
-  flashcards: { de: 'Flashcards', en: 'Flashcards', fa: 'فلش‌کارت‌ها' },
+  flashcards: { de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' },
   sourceNote: { de: 'Evidenzbasierte Entscheidungshilfe', en: 'Evidence-based decision aid', fa: 'ابزار تصمیم‌یار مبتنی بر شواهد' },
   synthetic: { de: 'Synthetische Lehrdarstellung – keine Patientendaten', en: 'Synthetic teaching image — no patient data', fa: 'تصویر آموزشی مصنوعی — بدون اطلاعات بیمار' },
   zoom: { de: 'Vergrößern', en: 'Enlarge', fa: 'بزرگ‌نمایی' },

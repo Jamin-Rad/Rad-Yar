@@ -130,7 +130,7 @@ export default function GefaessdissektionPage() {
         <div className={styles.breadcrumb}><Link href={withLang('/')}>RadYar</Link><span>›</span><Link href={withLang('/lernen/gehirn')}>{c({ de: 'Kopf', en: 'Head', fa: 'سر' })}</Link><span>›</span><span>{c(DISSECTION_LESSON.breadcrumb)}</span></div>
         <div className={styles.hero}>
           <div className={styles.heroText}><span className={styles.sourceBadge}>Dr. Zia</span><h1>{c(DISSECTION_LESSON.title)}</h1><p>{c(DISSECTION_LESSON.subtitle)}</p>
-            <div className={styles.actions}><Link className={styles.actionBtn} href={withLang(`/ueben/quiz?fach=gehirn&n=12&themen=gefaessdissektion-hirn&from=${encodeURIComponent(withLang(path))}`)}>🎯 MCQ</Link><Link className={styles.actionBtn} href={withLang(`/flashcards/gefaessdissektion-hirn?from=${encodeURIComponent(withLang(path))}`)}>🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'فلش‌کارت' })}</Link></div>
+            <div className={styles.actions}><Link className={styles.actionBtn} href={withLang(`/ueben/quiz?fach=gehirn&n=12&themen=gefaessdissektion-hirn&from=${encodeURIComponent(withLang(path))}`)}>🎯 MCQ</Link><Link className={styles.actionBtn} href={withLang(`/flashcards/gefaessdissektion-hirn?from=${encodeURIComponent(withLang(path))}`)}>🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' })}</Link></div>
           </div>
           <div className={styles.heroStats}>{DISSECTION_LESSON.heroCards.map(card => <div className={styles.heroStat} key={card.value}><strong>{card.value}</strong><span>{c(card.label)}</span><small>{c(card.text)}</small></div>)}</div>
         </div>

@@ -12,7 +12,7 @@ const labels = {
   contents: L('Lektionsinhalt', 'Lesson contents', 'محتوای درس'), path: L('Lernpfad', 'Learning path', 'مسیر یادگیری'), progress: L('gelesen', 'read', 'خوانده‌شده'),
   continue: L('Weiter', 'Continue', 'ادامه'), completeLesson: L('Ganze Lektion als gelesen markieren', 'Mark the full lesson as read', 'علامت‌گذاری کل درس به‌عنوان خوانده‌شده'), lessonCompleted: L('Ganze Lektion gelesen', 'Full lesson read', 'کل درس خوانده شد'),
   complete: L('Abschnitt als gelesen markieren', 'Mark section as read', 'علامت‌گذاری بخش به‌عنوان خوانده‌شده'), completed: L('Gelesen', 'Read', 'خوانده‌شده'), open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Lernpfad schließen', 'Close learning path', 'بستن مسیر یادگیری'),
-  takeHome: L('Drei Regeln merken', 'Three rules to remember', 'سه نکته برای یادآوری'), mcq: L('Wissen prüfen', 'Check your knowledge', 'دانش خود را بسنجید'), cards: L('Lernkarten öffnen', 'Open flashcards', 'بازکردن فلش‌کارت‌ها'),
+  takeHome: L('Drei Regeln merken', 'Three rules to remember', 'سه نکته برای یادآوری'), mcq: L('Wissen prüfen', 'Check your knowledge', 'دانش خود را بسنجید'), cards: L('Flashcards öffnen', 'Open flashcards', 'بازکردن فلش‌کارت‌ها'),
 }
 const iconPaths = { start: 'M12 3v18M3 12h18', lesion: 'M4 5h16v14H4zM7 15l3-4 3 2 4-6', extent: 'M4 12h6m4 0h6M10 8l4 4-4 4M4 5h16M4 19h16', report: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5', check: 'm4 12 5 5L20 6', summary: 'M5 5h14M5 12h14M5 19h14' }
 function Icon({ id = 'lesion' }) { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={iconPaths[id] || iconPaths.lesion}/></svg> }

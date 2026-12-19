@@ -21,7 +21,7 @@ const labels = {
   takeHome: { de: 'Kernaussagen', en: 'Key points', fa: 'نکات کلیدی' },
   sources: { de: 'Quellen und Umfang', en: 'Sources and scope', fa: 'منابع و دامنه' },
   practice: { de: 'Selbstcheck', en: 'Self-check', fa: 'خودآزمایی' },
-  cards: { de: 'Karteikarten', en: 'Flashcards', fa: 'فلش‌کارت‌ها' },
+  cards: { de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' },
 }
 const chapterTitles = [
   { de: 'Welches Kompartiment ist betroffen?', en: 'Which compartment is involved?', fa: 'کدام بخش درگیر است؟' },

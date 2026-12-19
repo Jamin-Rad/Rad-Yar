@@ -166,7 +166,7 @@ export default function HypertensiveMikroangiopathiePage() {
         />
         <div className={styles.actions}>
           <Link className={styles.actionBtn} href={withLang(`/ueben/quiz?fach=gehirn&n=12&themen=hypertensive-mikroangiopathie&from=${encodeURIComponent(withLang(path))}`)}>🎯 MCQ</Link>
-          <Link className={styles.actionBtn} href={withLang(`/flashcards/hypertensive-mikroangiopathie?from=${encodeURIComponent(withLang(path))}`)}>🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'فلش‌کارت' })}</Link>
+          <Link className={styles.actionBtn} href={withLang(`/flashcards/hypertensive-mikroangiopathie?from=${encodeURIComponent(withLang(path))}`)}>🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' })}</Link>
         </div>
       </header>
 

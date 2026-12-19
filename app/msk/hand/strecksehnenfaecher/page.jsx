@@ -72,7 +72,7 @@ export default function WristExtensorCompartmentsPage() {
     renderIcon={id => <Icon id={id} />}
     actions={lessonAssessmentActions('/msk/hand/strecksehnenfaecher', lang, {
       mcq: { href: '/ueben/quiz?fach=msk&n=3&themen=sehnenpathologien-hand', label: pick(L('Prüfungsfragen', 'Quiz questions', 'پرسش‌های آزمون'), lang) },
-      flashcards: { href: '/flashcards/sehnenpathologien-hand', label: pick(L('Lernkarten', 'Flashcards', 'فلش‌کارت‌ها'), lang) },
+      flashcards: { href: '/flashcards/sehnenpathologien-hand', label: 'Flashcards' },
     })}
     theme={{ backgroundImage: '/andarun-galaxy-v3.png', heroImage: lesson.hero, heroImageOpacity: 1, accent: '#65c9be', accentStrong: '#176c68', accentSoft: '#d8f2ed', secondary: '#9fb4c0', secondaryStrong: '#476273', heroBase: '#182d3a' }}
     heroImageAlt={pick(lesson.heroAlt, lang)} className={styles.page}

@@ -97,7 +97,7 @@ function TeachingContent({ lang }) {
         {t(L('MCQ üben', 'Practise the MCQs', 'تمرین پرسش‌های چندگزینه‌ای'), lang)}
       </Link>
       <Link href={langHref('/flashcards/pulmonale-hypertonie?from=%2Fthorax%2Fpulmonale-hypertonie')}>
-        {t(L('Lernkarten öffnen', 'Open flashcards', 'بازکردن فلش‌کارت‌ها'), lang)}
+        {t(L('Flashcards öffnen', 'Open flashcards', 'بازکردن فلش‌کارت‌ها'), lang)}
       </Link>
     </nav>
     <Section id="take-home" title={t(SECTIONS[4].label, lang)}>

@@ -838,7 +838,7 @@ const UI = {
     sourceLabel: 'Dr. Zia',
     actionBack: 'ستون فقرات',
     actionQuiz: 'MCQ',
-    actionFlashcards: 'فلش کارت',
+    actionFlashcards: 'Flashcards',
     keyLabel: 'نکته مهم',
     caveLabel: 'احتیاط',
     mark: 'علامت گذاری به عنوان خوانده شده',

@@ -213,7 +213,7 @@ const CONTENT = {
     "title": "مالفورماسیون شریانی-وریدی (AVM) کبد",
     "subtitle": "",
     "actionMcq": "MCQ",
-    "actionFlash": "فلش‌کارت",
+    "actionFlash": "Flashcards",
     "keyLabel": "نکته مهم",
     "caveLabel": "احتیاط",
     "sections": [

@@ -9,7 +9,7 @@ export const COPY = {
   title: L('Läsionscharakterisierung', 'Lesion characterisation', 'ارزیابی و توصیف ضایعه'),
   subtitle: L('Morphologie, Enhancement, T2-Signal, Diffusion und Kinetik systematisch kombinieren.', 'Systematically combine morphology, enhancement, T2 signal, diffusion and kinetics.', 'ترکیب سیستماتیک مورفولوژی، افزایش سیگنال پس از تزریق، سیگنال T2، دیفیوژن و کینتیک.'),
   contents: L('Inhaltsverzeichnis', 'Contents', 'فهرست مطالب'),
-  flashcards: L('Flashcards', 'Flashcards', 'فلش‌کارت‌ها'),
+  flashcards: L('Flashcards', 'Flashcards', 'Flashcards'),
   zoom: L('Bild in voller Größe öffnen', 'Open full-size image', 'نمایش تصویر در اندازه کامل'),
   figureCaption: L('Systematische Läsionscharakterisierung in der Mamma-MRT', 'Systematic lesion characterisation in breast MRI', 'ارزیابی سیستماتیک ضایعات در MRI پستان'),
 }

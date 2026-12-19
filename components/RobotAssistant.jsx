@@ -10,7 +10,7 @@ import styles from './RobotAssistant.module.css'
 const T = {
   de: {
     morning: 'Guten Morgen', afternoon: 'Guten Tag', evening: 'Guten Abend',
-    due: n => `${n} Karteikarte${n === 1 ? '' : 'n'} heute fällig`,
+    due: n => `${n} Flashcard${n === 1 ? '' : 's'} heute fällig`,
     dueCta: 'Wiederholen →',
     mcqTodo: 'Heute noch keine MCQs geübt',
     mcqCta: 'Quiz starten →',

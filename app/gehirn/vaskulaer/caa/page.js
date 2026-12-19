@@ -182,7 +182,7 @@ export default function CAAPage() {
     subject={c(L('Kopf', 'Head', 'سر'))} subjectHref={withLang('/lernen/gehirn')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=gehirn&n=23&themen=caa&from=${encodeURIComponent(withLang(PATH))}`) },
-      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/caa?mode=practice&from=${encodeURIComponent(withLang(PATH))}`) }
+      flashcards: { label: 'Flashcards', href: withLang(`/flashcards/caa?mode=practice&from=${encodeURIComponent(withLang(PATH))}`) }
     }}
     hashAliases={ALIASES} migrateProgress={migrateCAAProgress}
     learningPathLinks={[

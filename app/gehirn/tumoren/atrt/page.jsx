@@ -20,7 +20,7 @@ const labels = {
   takeHome: { de: 'Vier Regeln', en: 'Four rules', fa: 'چهار قاعده' },
   sources: { de: 'Quellen und Umfang', en: 'Sources and scope', fa: 'منابع و دامنه' },
   practice: { de: 'Wissen prüfen', en: 'Check your knowledge', fa: 'دانش خود را بسنجید' },
-  cards: { de: 'Karteikarten', en: 'Flashcards', fa: 'فلش‌کارت‌ها' },
+  cards: { de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' },
 }
 const icons = {
   scan: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4m8 0h4v4M20 16v4h-4M8 20H4v-4M7 12h10M12 7v10" /></svg>,

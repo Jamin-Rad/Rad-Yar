@@ -13,7 +13,7 @@ export const COPY = {
   mamma: L('Mamma', 'Breast', 'پستان'),
   imaging: L('Bildgebung', 'Imaging', 'تصویربرداری'),
   breastMri: L('Mamma-MRT', 'Breast MRI', 'MRI پستان'),
-  flashcards: L('Flashcards', 'Flashcards', 'فلش‌کارت‌ها'),
+  flashcards: L('Flashcards', 'Flashcards', 'Flashcards'),
 }
 
 export const SECTIONS = [

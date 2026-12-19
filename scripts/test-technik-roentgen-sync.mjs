@@ -90,6 +90,6 @@ for (const content of ['Kathode und Elektronenfokus', 'Tatsächlicher, thermisch
 for (const asset of ['xray-tube.svg', 'heel-effect.svg', 'xray-interactions.svg', 'mammography-k-edge.svg', 'detector-chain.svg']) assert.ok(lesson.includes(asset), `Teaching diagram missing: ${asset}`)
 assert.ok(page.includes('RetrievalCheck kind="roehre"') && page.includes('RetrievalCheck kind="wechselwirkung"') && page.includes('RetrievalCheck kind="detektor"'), 'Each updated chapter must include an inline knowledge check')
 assert.ok(curriculum.includes("mcqLink: '/ueben/quiz?fach=technik&n=2&themen=roentgenanlage-roehre'") && curriculum.includes("flashcardLink: '/flashcards/roentgenanlage-roehre'"), 'Curriculum links should target both registered tube questions and the card deck')
-assert.match(page, /roentgen-wechselwirkung-materie[\s\S]*?Acht Lernkarten öffnen/)
+assert.match(page, /roentgen-wechselwirkung-materie[\s\S]*?Acht Flashcards öffnen/)
 
 console.log('Technik Röntgen sync passed: four source-linked topic IDs, DE/EN/FA checks, 8 cards and chapter visuals.')

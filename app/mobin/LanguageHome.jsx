@@ -31,7 +31,7 @@ export default function LanguageHome({ language, school = false, featured }) {
     {featured}
     <div className={styles.subjectActions} aria-label="Übungsarten">
       <button className={styles.subjectAction} aria-pressed={panel === 'practice'} onClick={() => setPanel('practice')}>Aufgaben üben<span aria-hidden="true">›</span></button>
-      <button className={styles.subjectAction} aria-pressed={panel === 'cards'} onClick={() => setPanel('cards')}>Karteikarten<span aria-hidden="true">›</span></button>
+      <button className={styles.subjectAction} aria-pressed={panel === 'cards'} onClick={() => setPanel('cards')}>Flashcards<span aria-hidden="true">›</span></button>
       {school && <button className={styles.subjectAction} aria-pressed={panel === 'tests'} onClick={() => setPanel('tests')}>Tests<span aria-hidden="true">›</span></button>}
     </div>
     {school && <div hidden={panel !== 'tests'}>

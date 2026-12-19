@@ -17,7 +17,7 @@ const L = (v,l)=>v?.[l]||v?.de||v
 const UI={
  de:{zoom:'Bild vergrößern',close:'Bildansicht schließen',mark:'Als gelesen markieren',read:'Als gelesen markiert',signIn:'Anmelden',auth:'Bitte melde dich an, um deinen Lernfortschritt zu speichern.',mcq:'MCQ',flash:'Flashcards'},
  en:{zoom:'Enlarge image',close:'Close image preview',mark:'Mark as read',read:'Marked as read',signIn:'Sign in',auth:'Please sign in to save your learning progress.',mcq:'MCQ',flash:'Flashcards'},
- fa:{zoom:'بزرگ‌نمایی تصویر',close:'بستن تصویر',mark:'علامت‌گذاری به‌عنوان خوانده‌شده',read:'به‌عنوان خوانده‌شده علامت خورد',signIn:'ورود',auth:'برای ذخیره پیشرفت لطفاً وارد شوید.',mcq:'MCQ',flash:'فلش‌کارت'}
+ fa:{zoom:'بزرگ‌نمایی تصویر',close:'بستن تصویر',mark:'علامت‌گذاری به‌عنوان خوانده‌شده',read:'به‌عنوان خوانده‌شده علامت خورد',signIn:'ورود',auth:'برای ذخیره پیشرفت لطفاً وارد شوید.',mcq:'MCQ',flash:'Flashcards'}
 }
 function Section({id,title,lead,children,open,onToggle}){useMobileLearningLayout();return <section id={id} className={styles.section}><button type="button" className={styles.sectionHeader} onClick={()=>onToggle(id)} aria-expanded={open}><h2>{title}</h2><span>{open?'−':'+'}</span></button><div className={styles.sectionBody} hidden={!open}>{lead&&<p className={styles.lead}>{lead}</p>}{children}</div></section>}
 function Table({headers,rows}){return <div className={styles.tableWrap}><table className={styles.table}><thead><tr>{headers.map((h,i)=><th key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div>}

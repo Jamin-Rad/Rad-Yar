@@ -17,7 +17,7 @@ const LABELS = {
   complete: L('Abschnitt als gelesen markieren', 'Mark section as read', 'این بخش را خواندم'), completed: L('Als gelesen markiert', 'Marked as read', 'خوانده‌شده'),
   open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Schließen', 'Close', 'بستن'),
   takeHome: L('Drei Regeln merken', 'Three rules to remember', 'سه قاعده را به خاطر بسپارید'),
-  quiz: L('Fragen zur Tibiakopffraktur', 'Tibial plateau questions', 'پرسش‌های شکستگی پلاتوی تیبیا'), cards: L('Lernkarten zur Tibiakopffraktur', 'Tibial plateau flashcards', 'فلش‌کارت‌های شکستگی پلاتوی تیبیا'),
+  quiz: L('Fragen zur Tibiakopffraktur', 'Tibial plateau questions', 'پرسش‌های شکستگی پلاتوی تیبیا'), cards: L('Flashcards zur Tibiakopffraktur', 'Tibial plateau flashcards', 'فلش‌کارت‌های شکستگی پلاتوی تیبیا'),
 }
 function Icon({ id }) {
   const d = { pattern: 'M4 5h16v14H4zM4 12h16', search: 'M4 12h16m-7-7 7 7-7 7', summary: 'M5 5h14M5 12h14M5 19h14' }[id] || 'M4 12h16'

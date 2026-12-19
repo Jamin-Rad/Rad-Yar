@@ -47,7 +47,7 @@ export default function FemoralShaftFracturePage() {
   return <StandardLessonShell lessonId={lesson.id} lang={lang} title={pick(lesson.title, lang)} author="RadYar"
     breadcrumbs={[{ label: 'RadYar', href: langHref('/') }, { label: 'MSK', href: langHref('/lernen/msk') }, { label: pick(lesson.title, lang) }]}
     sections={sections} labels={Object.fromEntries(Object.entries(LABELS).map(([key, value]) => [key, pick(value, lang)]))} renderIcon={id => <Icon id={id}/>}
-    actions={{ mcq: { label: pick(L('Fragen zur AO-32-Morphologie', 'AO 32 morphology questions', 'پرسش‌های مورفولوژی AO 32'), lang), href: langHref('/ueben/quiz?fach=msk&n=2&themen=femurschaftfraktur') }, flashcards: { label: pick(L('Lernkarten zur Femurschaftfraktur', 'Femoral shaft flashcards', 'فلش‌کارت‌های شکستگی تنهٔ فمور'), lang), href: langHref('/flashcards/femurschaftfraktur') } }}
+    actions={{ mcq: { label: pick(L('Fragen zur AO-32-Morphologie', 'AO 32 morphology questions', 'پرسش‌های مورفولوژی AO 32'), lang), href: langHref('/ueben/quiz?fach=msk&n=2&themen=femurschaftfraktur') }, flashcards: { label: pick(L('Flashcards zur Femurschaftfraktur', 'Femoral shaft flashcards', 'فلش‌کارت‌های شکستگی تنهٔ فمور'), lang), href: langHref('/flashcards/femurschaftfraktur') } }}
     theme={{ backgroundImage: '/andarun-galaxy-v3.png', heroImage: lesson.hero, heroImageOpacity: .78, accent: '#b98258', accentStrong: '#74462d', accentSoft: '#f4e8dd', secondary: '#8eb6bd', secondaryStrong: '#365f68', heroBase: '#27333a' }}
     heroImageAlt={pick(lesson.heroAlt, lang)} className={styles.page}
     sources={<LessonSources title={pick(L('Quellen', 'Sources', 'منابع'), lang)} items={sourceItems} note={pick(lesson.scope, lang)}/>}

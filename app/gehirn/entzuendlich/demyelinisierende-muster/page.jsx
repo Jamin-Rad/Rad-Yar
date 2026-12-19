@@ -23,7 +23,7 @@ const labels = {
   takeHome: { de: 'Kernaussagen', en: 'Key points', fa: 'نکات کلیدی' },
   sources: { de: 'Quellen und Umfang', en: 'Sources and scope', fa: 'منابع و دامنه' },
   practice: { de: 'Selbstcheck', en: 'Self-check', fa: 'خودآزمایی' },
-  cards: { de: 'Karteikarten', en: 'Flashcards', fa: 'فلش‌کارت‌ها' },
+  cards: { de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' },
 }
 const titles = [
   { de: 'Wie lesen Sie die Verteilung?', en: 'How do you read the distribution?', fa: 'توزیع را چگونه ارزیابی می‌کنید؟' },

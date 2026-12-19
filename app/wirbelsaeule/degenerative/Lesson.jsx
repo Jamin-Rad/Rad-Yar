@@ -71,9 +71,9 @@ export default function SpineSourceLesson({ lessonData = lesson, sectionName = n
       const returnTo = withLang('/wirbelsaeule/degenerative#modic')
       const from = encodeURIComponent(returnTo)
       const labels = {
-        de: { name: 'Modic-Veränderungen üben', quiz: 'MC-Frage', cards: 'Lernkarte' },
-        en: { name: 'Practise Modic changes', quiz: 'MCQ', cards: 'Flashcard' },
-        fa: { name: 'تمرین تغییرات مودیک', quiz: 'سؤال چندگزینه‌ای', cards: 'فلش‌کارت' },
+        de: { name: 'Modic-Veränderungen üben', quiz: 'MC-Frage', cards: 'Flashcards' },
+        en: { name: 'Practise Modic changes', quiz: 'MCQ', cards: 'Flashcards' },
+        fa: { name: 'تمرین تغییرات مودیک', quiz: 'سؤال چندگزینه‌ای', cards: 'Flashcards' },
       }[lang]
       return <nav className={styles.practiceActions} aria-label={labels.name}>
         <Link className={styles.practicePrimary} href={withLang(`/ueben/quiz?fach=wirbelsaeule&n=1&themen=osteochondrosis-intervertebralis&from=${from}`)}>{labels.quiz}</Link>
@@ -84,9 +84,9 @@ export default function SpineSourceLesson({ lessonData = lesson, sectionName = n
       const returnTo = withLang('/wirbelsaeule/entzuendlich#scheuermann')
       const from = encodeURIComponent(returnTo)
       const labels = {
-        de: { name: 'Scheuermann üben', quiz: 'MC-Frage', cards: 'Lernkarte' },
-        en: { name: "Practise Scheuermann's disease", quiz: 'MCQ', cards: 'Flashcard' },
-        fa: { name: 'تمرین بیماری شویرمان', quiz: 'سؤال چندگزینه‌ای', cards: 'فلش‌کارت' },
+        de: { name: 'Scheuermann üben', quiz: 'MC-Frage', cards: 'Flashcards' },
+        en: { name: "Practise Scheuermann's disease", quiz: 'MCQ', cards: 'Flashcards' },
+        fa: { name: 'تمرین بیماری شویرمان', quiz: 'سؤال چندگزینه‌ای', cards: 'Flashcards' },
       }[lang]
       return <nav className={styles.practiceActions} aria-label={labels.name}>
         <Link className={styles.practicePrimary} href={withLang(`/ueben/quiz?fach=msk&n=1&themen=morbus-scheuermann&from=${from}`)}>{labels.quiz}</Link>

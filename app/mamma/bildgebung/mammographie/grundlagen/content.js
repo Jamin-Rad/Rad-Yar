@@ -5,7 +5,7 @@ export const COPY = {
   title: L('Mammographie – Grundlagen der Befundung', 'Mammography – Reporting Fundamentals', 'ماموگرافی – مبانی گزارش‌نویسی'),
   subtitle: L('Erst beschreiben, dann bewerten.', 'Describe first, assess second.', 'ابتدا توصیف کنید، سپس ارزیابی کنید.'),
   contents: L('Lektionsinhalt', 'Lesson contents', 'محتوای درس'),
-  flashcards: L('Flashcards', 'Flashcards', 'فلش‌کارت‌ها'),
+  flashcards: L('Flashcards', 'Flashcards', 'Flashcards'),
   mamma: L('Mamma', 'Breast', 'پستان'),
   imaging: L('Bildgebung & BI-RADS', 'Imaging & BI-RADS', 'تصویربرداری و BI-RADS'),
   mammography: L('Mammographie', 'Mammography', 'ماموگرافی'),

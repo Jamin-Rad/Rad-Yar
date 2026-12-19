@@ -18,7 +18,7 @@ const LABELS = {
   open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Schließen', 'Close', 'بستن'),
   takeHome: L('Drei Regeln merken', 'Three rules to remember', 'سه قاعده را به خاطر بسپارید'),
   quiz: L('Fragen zur Beckenringfraktur', 'Pelvic ring questions', 'پرسش‌های شکستگی حلقهٔ لگنی'),
-  cards: L('Lernkarten zur Beckenringfraktur', 'Pelvic ring flashcards', 'فلش‌کارت‌های شکستگی حلقهٔ لگنی'),
+  cards: L('Flashcards zur Beckenringfraktur', 'Pelvic ring flashcards', 'فلش‌کارت‌های شکستگی حلقهٔ لگنی'),
 }
 function Icon({ id }) {
   const d = { ring: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12', pattern: 'M4 5h16v14H4zM4 12h16', search: 'M4 12h16m-7-7 7 7-7 7', summary: 'M5 5h14M5 12h14M5 19h14' }[id] || 'M4 12h16'

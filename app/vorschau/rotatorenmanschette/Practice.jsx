@@ -37,7 +37,7 @@ function Deck() {
   const known=cards.length-queue.length
   const next = (repeat) => {setQueue(repeat ? [...queue.slice(1),queue[0]] : queue.slice(1));setOpen(false)}
   return <section className={s.practice}>
-    <span className={s.kicker}>Karteikarten · {known} / {cards.length} beherrscht</span>
+    <span className={s.kicker}>Flashcards · {known} / {cards.length} beherrscht</span>
     {current ? <><h2>{current.front}</h2>{open ? <div className={s.feedback}><strong>Antwort</strong><p>{current.back}</p><div className={s.actions}><button className={s.outline} onClick={()=>next(true)}>Noch einmal</button><button className={s.primary} onClick={()=>next(false)}>Gewusst ✓</button></div></div> :
       <button className={s.primary} onClick={()=>setOpen(true)}>Antwort aufdecken</button>}</> :
       <><h2>Alle Karten wiederholt.</h2><button className={s.primary} onClick={()=>{setQueue(cards.map((_,i)=>i));setOpen(false)}}>Stapel neu starten</button></>}

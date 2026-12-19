@@ -38,7 +38,7 @@ const COPY = {
   local: L('Lesefortschritt auf diesem Gerät gespeichert', 'Reading progress saved on this device', 'پیشرفت مطالعه روی این دستگاه ذخیره می‌شود'),
   key: L('Merke', 'Remember', 'نکته کلیدی'), warning: L('Klinische Priorität', 'Clinical priority', 'اولویت بالینی'),
   sources: L('Quellen', 'Sources', 'منابع'), related: L('Vertiefen', 'Explore further', 'مطالعه بیشتر'),
-  mcq: L('MCQ starten', 'Start MCQs', 'شروع MCQ'), cards: L('Flashcards', 'Flashcards', 'فلش‌کارت‌ها'),
+  mcq: L('MCQ starten', 'Start MCQs', 'شروع MCQ'), cards: L('Flashcards', 'Flashcards', 'Flashcards'),
   goalsTitle: L('Nach dieser Lektion kannst du …', 'After this lesson you can …', 'پس از این درس می‌توانید …'),
   goals: [L('Bildgebung gezielt indizieren.', 'Choose when imaging is indicated.', 'اندیکاسیون تصویربرداری را هدفمند تعیین کنید.'), L('Aura, Infarkt und unspezifische WMH einordnen.', 'Interpret aura, infarction, and nonspecific WMHs.', 'اورا، انفارکت و WMH غیراختصاصی را تفسیر کنید.'), L('Einen klaren, klinisch hilfreichen Befund formulieren.', 'Write a clear, clinically useful report.', 'گزارشی روشن و مفید برای بالین بنویسید.')],
 }
@@ -169,7 +169,7 @@ export default function MigraineLesson() {
     subject={c(COPY.head)} subjectHref={withLang('/lernen/gehirn')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=gehirn&n=8&themen=migraene&from=${encodeURIComponent(withLang(MIGRAINE_PATH))}`) },
-      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/migraene?mode=practice&from=${encodeURIComponent(withLang(MIGRAINE_PATH))}`) }
+      flashcards: { label: 'Flashcards', href: withLang(`/flashcards/migraene?mode=practice&from=${encodeURIComponent(withLang(MIGRAINE_PATH))}`) }
     }}
     hashAliases={aliases} migrateProgress={migrateStoredProgress}
     chapters={MIGRAINE_CHAPTERS} renderIcon={name => <Icon name={name} />}

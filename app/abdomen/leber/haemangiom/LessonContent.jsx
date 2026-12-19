@@ -88,7 +88,7 @@ export default function HaemangiomaLesson({ lang = 'de' }) {
     subject={c(L('Abdomen','Abdomen','شکم'))} subjectHref={withLang('/lernen/abdomen')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=abdomen&n=8&themen=haemangiom&from=${encodeURIComponent(withLang(PATH))}`) },
-      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/haemangiom?from=${encodeURIComponent(withLang(PATH))}`) }
+      flashcards: { label: 'Flashcards', href: withLang(`/flashcards/haemangiom?from=${encodeURIComponent(withLang(PATH))}`) }
     }}
     hashAliases={ALIASES}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}

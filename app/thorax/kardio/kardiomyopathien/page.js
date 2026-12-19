@@ -99,7 +99,7 @@ const takeHomes = [
 const extraCopy = {
   de: { thorax: 'Thorax', cardiac: 'Kardiale Bildgebung', reporting: 'Strukturierte Befundung', reportExample: 'Beispielbefund · HCM', takehome: 'Take Home', flashcards: 'Flashcards', zoom: 'Bild vergrößern', close: 'Bild schließen', contents: 'Inhaltsverzeichnis' },
   en: { thorax: 'Thorax', cardiac: 'Cardiac imaging', reporting: 'Structured reporting', reportExample: 'Example report · HCM', takehome: 'Take home', flashcards: 'Flashcards', zoom: 'Enlarge image', close: 'Close image', contents: 'Contents' },
-  fa: { thorax: 'قفسه سینه', cardiac: 'تصویربرداری قلبی', reporting: 'گزارش ساختاریافته', reportExample: 'نمونه گزارش · HCM', takehome: 'نکات کلیدی', flashcards: 'فلش‌کارت‌ها', zoom: 'بزرگ‌نمایی تصویر', close: 'بستن تصویر', contents: 'فهرست مطالب' },
+  fa: { thorax: 'قفسه سینه', cardiac: 'تصویربرداری قلبی', reporting: 'گزارش ساختاریافته', reportExample: 'نمونه گزارش · HCM', takehome: 'نکات کلیدی', flashcards: 'Flashcards', zoom: 'بزرگ‌نمایی تصویر', close: 'بستن تصویر', contents: 'فهرست مطالب' },
 }
 
 function SectionIcon({ id }) {

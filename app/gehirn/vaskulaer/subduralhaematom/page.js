@@ -154,7 +154,7 @@ export default function SubduralhaematomPage() {
             <h1>{c(SDH_LESSON.title)}</h1><p>{c(SDH_LESSON.subtitle)}</p>
             <div className={styles.actions}>
               <Link className={styles.actionBtn} href={withLang(`/ueben/quiz?fach=gehirn&n=12&themen=subdurale-blutung&from=${encodeURIComponent(withLang(path))}`)}>🎯 MCQ</Link>
-              <Link className={styles.actionBtn} href={withLang(`/flashcards/subdurale-blutung?from=${encodeURIComponent(withLang(path))}`)}>🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'فلش‌کارت' })}</Link>
+              <Link className={styles.actionBtn} href={withLang(`/flashcards/subdurale-blutung?from=${encodeURIComponent(withLang(path))}`)}>🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' })}</Link>
             </div>
           </div>
           <div className={styles.heroStats}>{SDH_LESSON.heroCards.map(card => <div className={styles.heroStat} key={card.value}><strong>{card.value}</strong><span>{c(card.label)}</span><small>{c(card.text)}</small></div>)}</div>

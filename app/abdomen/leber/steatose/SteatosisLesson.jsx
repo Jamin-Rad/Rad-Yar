@@ -84,7 +84,7 @@ export default function SteatosisLesson({ lang = 'de' }) {
     subject={c({ de: 'Abdomen', en: 'Abdomen', fa: 'شکم' })} subjectHref={withLang('/lernen/abdomen')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=abdomen&n=1&themen=hepatische-steatose&from=${encodeURIComponent(withLang('/abdomen/leber/steatose'))}`) },
-      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/hepatische-steatose?from=${encodeURIComponent(withLang('/abdomen/leber/steatose'))}`) }
+      flashcards: { label: 'Flashcards', href: withLang(`/flashcards/hepatische-steatose?from=${encodeURIComponent(withLang('/abdomen/leber/steatose'))}`) }
     }}
     chapters={CHAPTERS} renderIcon={name => <Icon name={name} />}
     renderChapter={chapter => <>

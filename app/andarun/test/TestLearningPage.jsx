@@ -36,7 +36,7 @@ function replaceLessonHash(id) {
 const COPY = {
   title: L('Akuter ischämischer Schlaganfall', 'Acute ischaemic stroke', 'سکته ایسکمیک حاد'),
   mcq: L('MCQ starten', 'Start MCQs', 'شروع MCQ'),
-  flashcards: L('Flashcards', 'Flashcards', 'فلش‌کارت‌ها'),
+  flashcards: L('Flashcards', 'Flashcards', 'Flashcards'),
   path: L('Lernpfad', 'Learning path', 'مسیر یادگیری'),
   jumpToSummary: L('Take Home Message', 'Take Home Message', 'Take Home Message'),
   close: L('Schließen', 'Close', 'بستن'),

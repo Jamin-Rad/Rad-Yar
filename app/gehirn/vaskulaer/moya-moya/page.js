@@ -214,7 +214,7 @@ export default function MoyaMoyaPage() {
                 🎯 MCQ
               </Link>
               <Link className={styles.actionBtn} href={withLang(`/flashcards/moya-moya?from=${encodeURIComponent(withLang(path))}`)}>
-                🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'فلش‌کارت' })}
+                🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' })}
               </Link>
             </div>
           </div>

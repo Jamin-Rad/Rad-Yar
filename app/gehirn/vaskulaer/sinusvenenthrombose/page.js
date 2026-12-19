@@ -64,7 +64,7 @@ export default function SinusvenenthrombosePage() {
     subject={c({de:'Kopf',en:'Head',fa:'سر'})} subjectHref={withLang('/lernen/gehirn')}
     actions={{
       mcq: { label: 'MCQ', href: withLang(`/ueben/quiz?fach=gehirn&n=12&themen=sinusvenenthrombose&from=${encodeURIComponent(withLang(route))}`) },
-      flashcards: { label: lang === 'fa' ? 'فلش‌کارت' : lang === 'en' ? 'Flashcards' : 'Karteikarten', href: withLang(`/flashcards/sinusvenenthrombose?from=${encodeURIComponent(withLang(route))}`) }
+      flashcards: { label: 'Flashcards', href: withLang(`/flashcards/sinusvenenthrombose?from=${encodeURIComponent(withLang(route))}`) }
     }}
     chapters={SVT_LESSON.sections.map(section => ({ ...section, title: SVT_LESSON[section.id].title || section.label }))}
     renderChapter={chapter => <>{SVT_LESSON[chapter.id].lead && <p className={reference.lead}>{c(SVT_LESSON[chapter.id].lead)}</p>}{body[chapter.id]}</>}

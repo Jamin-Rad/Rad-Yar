@@ -17,7 +17,7 @@ const labels = {
   complete: L('Abschnitt als gelesen markieren', 'Mark section as read', 'علامت‌گذاری بخش به‌عنوان خوانده‌شده'),
   completed: L('Gelesen', 'Read', 'خوانده‌شده'), open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'), close: L('Lernpfad schließen', 'Close learning path', 'بستن مسیر یادگیری'),
   takeHome: L('Drei Regeln merken', 'Three rules to remember', 'سه نکته برای یادآوری'),
-  mcq: L('Wissen prüfen', 'Check your knowledge', 'دانش خود را بسنجید'), cards: L('Lernkarten öffnen', 'Open flashcards', 'بازکردن فلش‌کارت‌ها'),
+  mcq: L('Wissen prüfen', 'Check your knowledge', 'دانش خود را بسنجید'), cards: L('Flashcards öffnen', 'Open flashcards', 'بازکردن فلش‌کارت‌ها'),
 }
 const iconPaths = {
   start: 'M12 3v18M3 12h18', pattern: 'M4 5h16v14H4zM5 15l4-4 3 2 6-6',

@@ -127,7 +127,7 @@ export default function PulmonaryCavitiesPage() {
     breadcrumbs={[{ label: 'RadYar', href: route('/') }, { label: pick(titleThorax, lang), href: route('/lernen/thorax') }]}
     sections={sectionList} labels={Object.fromEntries(Object.keys(labels).map(key => [key, label(key)]))} actions={{
       mcq: { label: pick(L('Abszess und Empyem üben', 'Practise abscess vs empyema', 'تمرین افتراق آبسه و آمپیم'), lang), href: route(`/ueben/quiz?fach=thorax&n=1&themen=lungenabszess&from=${encodeURIComponent(lessonReturn)}`) },
-      flashcards: { label: pick(L('Lernkarte zu Abszess und Empyem', 'Abscess and empyema flashcard', 'فلش‌کارت آبسه و آمپیم'), lang), href: route(`/flashcards/lungenabszess?from=${encodeURIComponent(lessonReturn)}`) },
+      flashcards: { label: pick(L('Flashcard zu Abszess und Empyem', 'Abscess and empyema flashcard', 'فلش‌کارت آبسه و آمپیم'), lang), href: route(`/flashcards/lungenabszess?from=${encodeURIComponent(lessonReturn)}`) },
     }} renderIcon={id => <Icon id={id}/>}
     theme={{ backgroundImage: '/andarun-galaxy-v3.png', heroImage: lesson.heroImage, heroImageOpacity: .75, accent: '#70bdc8', accentStrong: '#216a78', accentSoft: '#e1f3f5', secondary: '#9678c5', secondaryStrong: '#63428e', heroBase: '#172c3b' }}
     heroImageAlt={pick(lesson.alt, lang)} className={styles.page} syncHashNavigation

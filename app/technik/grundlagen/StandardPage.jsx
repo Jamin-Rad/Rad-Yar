@@ -128,12 +128,12 @@ function RetrievalCheck({ kind, lang }) {
 
 function RoentgenActions({ lang, topic }) {
   const labels = {
-    de: { quiz: 'MC-Frage üben', cards: 'Acht Lernkarten öffnen' },
+    de: { quiz: 'MC-Frage üben', cards: 'Acht Flashcards öffnen' },
     en: { quiz: 'Practise the MCQ', cards: 'Open eight flashcards' },
     fa: { quiz: 'تمرین سؤال چندگزینه‌ای', cards: 'بازکردن هشت فلش‌کارت' },
-  }[lang] || { quiz: 'MC-Frage üben', cards: 'Vier Lernkarten öffnen' }
+  }[lang] || { quiz: 'MC-Frage üben', cards: 'Vier Flashcards öffnen' }
   if (topic === 'roentgen-wechselwirkung-materie') {
-    labels.cards = { de: 'Acht Lernkarten öffnen', en: 'Open eight flashcards', fa: 'بازکردن هشت فلش‌کارت' }[lang]
+    labels.cards = { de: 'Acht Flashcards öffnen', en: 'Open eight flashcards', fa: 'بازکردن هشت فلش‌کارت' }[lang]
   }
   const suffix = lang === 'de' ? '' : `&lang=${lang}`
   return <nav aria-label={lang === 'fa' ? 'تمرین و مرور' : lang === 'en' ? 'Practice and review' : 'Üben und wiederholen'} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 16 }}>
@@ -297,7 +297,7 @@ function CtReconstructionActions({ lang }) {
   const returnTo = lang === 'de' ? '/technik/grundlagen#ct' : `/technik/grundlagen?lang=${lang}#ct`
   const from = encodeURIComponent(returnTo)
   const labels = {
-    de: { title: 'CT-Rekonstruktion üben', quiz: 'MC-Frage: Fensterung & Kernel', cards: 'Sechs Lernkarten' },
+    de: { title: 'CT-Rekonstruktion üben', quiz: 'MC-Frage: Fensterung & Kernel', cards: 'Sechs Flashcards' },
     en: { title: 'Practise CT reconstruction', quiz: 'MCQ: windowing & kernel', cards: 'Six flashcards' },
     fa: { title: 'تمرین بازسازی CT', quiz: 'سؤال: windowing و کرنل', cards: 'شش فلش‌کارت' },
   }[lang]
@@ -312,7 +312,7 @@ function HrctActions({ lang }) {
   const returnTo = lang === 'de' ? '/technik/grundlagen#ct' : `/technik/grundlagen?lang=${lang}#ct`
   const from = encodeURIComponent(returnTo)
   const labels = {
-    de: { title: 'HRCT-Technik üben', quiz: 'MC-Frage zu Exspiration', cards: 'Fünf Lernkarten' },
+    de: { title: 'HRCT-Technik üben', quiz: 'MC-Frage zu Exspiration', cards: 'Fünf Flashcards' },
     en: { title: 'Practise HRCT technique', quiz: 'Expiratory CT MCQ', cards: 'Five flashcards' },
     fa: { title: 'تمرین تکنیک HRCT', quiz: 'سؤال CT بازدمی', cards: 'پنج فلش‌کارت' },
   }[lang]
@@ -327,7 +327,7 @@ function CtProtocolActions({ lang }) {
   const returnTo = lang === 'de' ? '/technik/grundlagen#protokoll' : `/technik/grundlagen?lang=${lang}#protokoll`
   const from = encodeURIComponent(returnTo)
   const labels = {
-    de: { title: 'CT-Phasen üben', quiz: 'MC-Frage zur Pankreasphase', cards: 'Fünf Lernkarten' },
+    de: { title: 'CT-Phasen üben', quiz: 'MC-Frage zur Pankreasphase', cards: 'Fünf Flashcards' },
     en: { title: 'Practise CT phases', quiz: 'Pancreatic-phase MCQ', cards: 'Five flashcards' },
     fa: { title: 'تمرین فازهای CT', quiz: 'سؤال فاز پانکراس', cards: 'پنج فلش‌کارت' },
   }[lang]
@@ -356,10 +356,10 @@ function MraActions({ lang }) {
   const returnTo = lang === 'de' ? '/technik/grundlagen#mrt-spezial' : `/technik/grundlagen?lang=${lang}#mrt-spezial`
   const from = encodeURIComponent(returnTo)
   const labels = {
-    de: { title: 'MR-Angiographie üben', quiz: 'MC-Frage zu VENC', cards: 'Vier Lernkarten' },
+    de: { title: 'MR-Angiographie üben', quiz: 'MC-Frage zu VENC', cards: 'Vier Flashcards' },
     en: { title: 'Practise MR angiography', quiz: 'VENC MCQ', cards: 'Four flashcards' },
     fa: { title: 'تمرین آنژیوگرافی MR', quiz: 'سؤال چندگزینه‌ای VENC', cards: 'چهار فلش‌کارت' },
-  }[lang] || { title: 'MR-Angiographie üben', quiz: 'MC-Frage zu VENC', cards: 'Vier Lernkarten' }
+  }[lang] || { title: 'MR-Angiographie üben', quiz: 'MC-Frage zu VENC', cards: 'Vier Flashcards' }
   return <nav aria-label={labels.title} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, margin: '18px 0', padding: 14, border: '1px solid var(--border)', borderRadius: 14, background: 'var(--surface-soft)' }}>
     <strong style={{ alignSelf: 'center' }}>{labels.title}</strong>
     <a href={`/ueben/quiz?fach=technik&n=1&themen=mrt-gefaessdarstellung&from=${from}`}>{labels.quiz}</a>
@@ -371,10 +371,10 @@ function CineActions({ lang }) {
   const returnTo = lang === 'de' ? '/technik/grundlagen#mrt-spezial' : `/technik/grundlagen?lang=${lang}#mrt-spezial`
   const from = encodeURIComponent(returnTo)
   const labels = {
-    de: { title: 'CINE-MRT üben', quiz: 'MC-Frage zu CINE', cards: 'Zwei Lernkarten' },
+    de: { title: 'CINE-MRT üben', quiz: 'MC-Frage zu CINE', cards: 'Zwei Flashcards' },
     en: { title: 'Practise cine MRI', quiz: 'Cine MRI MCQ', cards: 'Two flashcards' },
     fa: { title: 'تمرین MRI سینمایی', quiz: 'سؤال CINE', cards: 'دو فلش‌کارت' },
-  }[lang] || { title: 'CINE-MRT üben', quiz: 'MC-Frage zu CINE', cards: 'Zwei Lernkarten' }
+  }[lang] || { title: 'CINE-MRT üben', quiz: 'MC-Frage zu CINE', cards: 'Zwei Flashcards' }
   return <nav aria-label={labels.title} style={{ display:'flex', flexWrap:'wrap', gap:12, margin:'18px 0', padding:14, border:'1px solid var(--border)', borderRadius:14, background:'var(--surface-soft)' }}>
     <strong style={{ alignSelf:'center' }}>{labels.title}</strong>
     <a href={`/ueben/quiz?fach=technik&n=1&themen=mrt-cine&from=${from}`}>{labels.quiz}</a>
@@ -384,7 +384,7 @@ function CineActions({ lang }) {
 
 function BoldActions({ lang }) {
   const from = encodeURIComponent(lang === 'de' ? '/technik/grundlagen#fmri-bold' : `/technik/grundlagen?lang=${lang}#fmri-bold`)
-  const labels = { de: { title: 'fMRT/BOLD üben', quiz: 'MC-Frage', cards: 'Drei Lernkarten' }, en: { title: 'Practise fMRI/BOLD', quiz: 'MCQ', cards: 'Three flashcards' }, fa: { title: 'تمرین fMRI/BOLD', quiz: 'سؤال چندگزینه‌ای', cards: 'سه فلش‌کارت' } }[lang]
+  const labels = { de: { title: 'fMRT/BOLD üben', quiz: 'MC-Frage', cards: 'Drei Flashcards' }, en: { title: 'Practise fMRI/BOLD', quiz: 'MCQ', cards: 'Three flashcards' }, fa: { title: 'تمرین fMRI/BOLD', quiz: 'سؤال چندگزینه‌ای', cards: 'سه فلش‌کارت' } }[lang]
   return <nav aria-label={labels.title} style={{ display:'flex', flexWrap:'wrap', gap:12, margin:'18px 0', padding:14, border:'1px solid var(--border)', borderRadius:14, background:'var(--surface-soft)' }}>
     <strong style={{ alignSelf:'center' }}>{labels.title}</strong>
     <a href={`/ueben/quiz?fach=technik&n=1&themen=fmri-bold&from=${from}`}>{labels.quiz}</a>
@@ -414,10 +414,10 @@ function FatSuppressionActions({ lang }) {
   const returnTo = lang === 'de' ? '/technik/grundlagen#mrt' : `/technik/grundlagen?lang=${lang}#mrt`
   const from = encodeURIComponent(returnTo)
   const labels = {
-    de: { title: 'Fettsuppression vertiefen', quiz: 'Zwei MC-Fragen', cards: 'Vier Lernkarten' },
+    de: { title: 'Fettsuppression vertiefen', quiz: 'Zwei MC-Fragen', cards: 'Vier Flashcards' },
     en: { title: 'Review fat suppression', quiz: 'Two MCQs', cards: 'Four flashcards' },
     fa: { title: 'مرور سرکوب چربی', quiz: 'دو سؤال چندگزینه‌ای', cards: 'چهار فلش‌کارت' },
-  }[lang] || { title: 'Fettsuppression vertiefen', quiz: 'Zwei MC-Fragen', cards: 'Vier Lernkarten' }
+  }[lang] || { title: 'Fettsuppression vertiefen', quiz: 'Zwei MC-Fragen', cards: 'Vier Flashcards' }
   return <nav aria-label={labels.title} style={{ display:'flex', flexWrap:'wrap', gap:12, margin:'18px 0', padding:14, border:'1px solid var(--border)', borderRadius:14, background:'var(--surface-soft)' }}>
     <strong style={{ alignSelf:'center' }}>{labels.title}</strong>
     <a href={`/ueben/quiz?fach=technik&n=2&themen=mrt-fettsuppression&from=${from}`}>{labels.quiz}</a>
@@ -446,7 +446,7 @@ function MriFundamentalsActions({ lang }) {
 function MriSafetyActions({ lang }) {
   const returnTo = lang === 'de' ? '/technik/grundlagen#mrt-sicherheit' : `/technik/grundlagen?lang=${lang}#mrt-sicherheit`
   const from = encodeURIComponent(returnTo)
-  const labels = { de: { title: 'MRT-Sicherheit üben', quiz: 'SAR und Hotspots prüfen', cards: 'Lernkarten zu SAR und Gradienten' }, en: { title: 'Practise MRI safety', quiz: 'Check SAR and hot spots', cards: 'SAR and gradient flashcards' }, fa: { title: 'تمرین ایمنی MRI', quiz: 'سنجش SAR و نقاط داغ', cards: 'فلش‌کارت‌های SAR و گرادیان' } }[lang] || { title: 'MRT-Sicherheit üben', quiz: 'SAR und Hotspots prüfen', cards: 'Lernkarten zu SAR und Gradienten' }
+  const labels = { de: { title: 'MRT-Sicherheit üben', quiz: 'SAR und Hotspots prüfen', cards: 'Flashcards zu SAR und Gradienten' }, en: { title: 'Practise MRI safety', quiz: 'Check SAR and hot spots', cards: 'SAR and gradient flashcards' }, fa: { title: 'تمرین ایمنی MRI', quiz: 'سنجش SAR و نقاط داغ', cards: 'فلش‌کارت‌های SAR و گرادیان' } }[lang] || { title: 'MRT-Sicherheit üben', quiz: 'SAR und Hotspots prüfen', cards: 'Flashcards zu SAR und Gradienten' }
   return <nav aria-label={labels.title} style={{ display: 'flex', flexWrap: 'wrap', gap: 12, margin: '18px 0', padding: 14, border: '1px solid var(--border)', borderRadius: 14, background: 'var(--surface-soft)' }}>
     <a href={`/ueben/quiz?fach=technik&n=1&themen=mrt-sicherheit-risiken&from=${from}`}>{labels.quiz}</a>
     <a href={`/flashcards/mrt-sicherheit-risiken?from=${from}`}>{labels.cards}</a>

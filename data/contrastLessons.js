@@ -18,7 +18,7 @@ export const CONTRAST_UI = {
     openImage: 'Enlarge image', closeImage: 'Close image view', otherLessons: 'Other contrast lessons', sources: 'Guidelines & sources', sourceNote: 'For clinical decisions, follow current product information and local standards.',
   },
   fa: {
-    toc: 'فهرست مطالب', breadcrumb: 'تکنیک · مواد حاجب', mcq: 'MCQ', flashcards: 'فلش‌کارت',
+    toc: 'فهرست مطالب', breadcrumb: 'تکنیک · مواد حاجب', mcq: 'MCQ', flashcards: 'Flashcards',
     mark: 'علامت‌گذاری به‌عنوان خوانده‌شده', read: 'به‌عنوان خوانده‌شده علامت‌گذاری شد', signIn: 'ورود',
     auth: 'برای ذخیرهٔ پیشرفت یادگیری لطفاً وارد شوید.', key: 'نکتهٔ کلیدی', cave: 'هشدار',
     openImage: 'بزرگ‌نمایی تصویر', closeImage: 'بستن نمای تصویر', otherLessons: 'درس‌های دیگر مواد حاجب', sources: 'راهنماها و منابع', sourceNote: 'برای تصمیم‌گیری بالینی، اطلاعات به‌روز دارو و استانداردهای محلی رعایت شوند.',

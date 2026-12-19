@@ -25,7 +25,7 @@ export const CAA_COPY = {
   auth: L('Anmelden, um den Abschluss im Profil zu speichern.', 'Sign in to save lesson completion to your profile.', 'برای ذخیرهٔ وضعیت تکمیل درس در پروفایل خود وارد شوید.'),
   login: L('Anmelden', 'Sign in', 'ورود'),
   mcq: L('MCQ starten', 'Start MCQs', 'شروع MCQ'),
-  flashcards: L('Flashcards', 'Flashcards', 'فلش‌کارت‌ها'),
+  flashcards: L('Flashcards', 'Flashcards', 'Flashcards'),
   ...CAA_FOUNDATIONS,
   sources: L('Quellen & Vertiefung', 'Sources & further reading', 'منابع و مطالعه بیشتر'),
   deepWarning: L('Eine tiefe ICH oder Mikroblutung verhindert die MRT-Einstufung als probable oder possible CAA nach Boston v2.0. Sie schließt eine gleichzeitig bestehende CAA jedoch nicht aus.', 'A deep ICH or microbleed prevents an MRI-based classification as probable or possible CAA under Boston v2.0. It does not exclude coexisting CAA.', 'وجود ICH یا میکروخونریزی عمقی مانع طبقه‌بندی MRI به‌عنوان Probable CAA یا Possible CAA طبق Boston v2.0 می‌شود؛ اما هم‌زمانی CAA را رد نمی‌کند.'),

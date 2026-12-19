@@ -26,7 +26,7 @@ export default async function Connect({searchParams}) {
   redirect('com.radyar.kartino://radyar?code='+id+'&state='+encodeURIComponent(data.state))
  }
  return <main style={{maxWidth:560,margin:'60px auto',padding:28,borderRadius:24,background:'var(--surface, #f4f6f8)',color:'#17252a'}}>
-  <h1>RadYar ↔ Kartino</h1><h2>Connect your flashcards · Lernkarten verbinden · اتصال فلش‌کارت‌ها</h2>
+  <h1>RadYar ↔ Kartino</h1><h2>Connect your flashcards · Flashcards verbinden · اتصال فلش‌کارت‌ها</h2>
   <p>Download the cards available to your RadYar account for offline study in Kartino. Only RadYar review progress is synced. Personal Kartino cards and photos stay on your device.</p>
   <p>Die verfügbaren RadYar-Karten offline lernen und den Lernfortschritt abgleichen. Eigene Kartino-Karten und Fotos bleiben auf deinem Gerät.</p>
   <p dir="rtl">کارت‌های در دسترس حسابت در رادیار را آفلاین مرور کن و پیشرفت را همگام کن. کارت‌های شخصی و عکس‌های کارتینو منتقل نمی‌شوند. هر زمان از تنظیمات کارتینو می‌توانی اتصال را قطع کنی.</p>

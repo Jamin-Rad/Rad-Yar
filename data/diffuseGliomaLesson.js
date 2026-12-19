@@ -12,7 +12,7 @@ export const DIFFUSE_GLIOMA_LABELS = {
   completed: L('Als gelesen markiert', 'Marked as read', 'خوانده‌شده'), open: L('Abschnitt öffnen', 'Open section', 'بازکردن بخش'),
   close: L('Schließen', 'Close', 'بستن'), takeHome: L('Drei Merksätze', 'Three takeaways', 'سه نکتهٔ کلیدی'),
   sources: L('Quellen', 'Sources', 'منابع'), practice: L('Wissen prüfen', 'Check your knowledge', 'دانش خود را بسنجید'),
-  cards: L('Karteikarten', 'Flashcards', 'فلش‌کارت‌ها'), finding: L('Bildmerkmal', 'Imaging clue', 'نشانهٔ تصویری'),
+  cards: L('Flashcards', 'Flashcards', 'Flashcards'), finding: L('Bildmerkmal', 'Imaging clue', 'نشانهٔ تصویری'),
   limit: L('Einordnung', 'Interpretation', 'تفسیر'), view: L('Bild in voller Größe öffnen', 'Open full-size image', 'بازکردن تصویر در اندازهٔ کامل'),
   origin: L('Fernandes et al., 2023 · CC Attribution · unveränderte Originalabbildung', 'Fernandes et al., 2023 · CC Attribution · unchanged original figure', 'Fernandes و همکاران، ۲۰۲۳ · CC Attribution · تصویر اصلی بدون تغییر'),
 }

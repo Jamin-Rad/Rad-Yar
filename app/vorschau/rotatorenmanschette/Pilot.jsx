@@ -8,7 +8,7 @@ import CaseReader from './CaseReader'
 import Practice from './Practice'
 import s from './pilot.module.css'
 
-const modes = [['station', 'Bildbefundung'], ['quiz', 'MCQ'], ['deck', 'Karteikarten']]
+const modes = [['station', 'Bildbefundung'], ['quiz', 'MCQ'], ['deck', 'Flashcards']]
 const stationNames = ['Orientierung', 'Geführter Fall', 'Bildvergleich', 'Eigener Bericht']
 
 export default function Pilot() {

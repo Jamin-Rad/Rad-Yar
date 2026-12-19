@@ -528,7 +528,7 @@ const CONTENT = {
     "subtitle": "زمینه خطر، تصویربرداری دینامیک، ویژگی‌های LI-RADS و الگوی رشد انفیلتراتیو",
     "sourceLabel": "Dr. Zia",
     "actionMcq": "MCQ",
-    "actionFlash": "فلش‌کارت",
+    "actionFlash": "Flashcards",
     "keyLabel": "نکته مهم",
     "caveLabel": "احتیاط",
     "sections": [

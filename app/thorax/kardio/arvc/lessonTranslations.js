@@ -1342,7 +1342,7 @@ const COPY = {
   },
   "Flashcards": {
     "en": "Flashcards",
-    "fa": "فلش‌کارت‌ها"
+    "fa": "Flashcards"
   },
   "Originalserie": {
     "en": "Original series",

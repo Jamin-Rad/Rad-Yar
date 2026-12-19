@@ -9,7 +9,7 @@ export const copy = {
     nav: 'Kapitelwechsel', schema: 'Lehrschema',
     heroAlt: 'Anatomische Lehrillustration der Schulter mit eingeblendeten Schnittebenen',
     impingementHeroAlt: 'Lehrillustration einer subakromialen Einengung durch einen Akromionsporn mit vergrößertem Ausschnitt',
-    mcq: 'MCQ starten', flashcards: 'Karteikarten',
+    mcq: 'MCQ starten', flashcards: 'Flashcards',
   },
   en: {
     basics: 'Learning objective and essentials', caseLabel: 'Imaging case', takeHome: 'Take Home Message',
@@ -33,7 +33,7 @@ export const copy = {
     nav: 'جابه‌جایی بین درس‌ها', schema: 'شماتیک آموزشی',
     heroAlt: 'تصویر آموزشی آناتومی شانه با نمایش صفحات تصویربرداری',
     impingementHeroAlt: 'تصویر آموزشی تنگی فضای زیر آکرومیون به‌علت خار استخوانی، با نمای بزرگ‌نمایی‌شده',
-    mcq: 'شروع آزمون چندگزینه‌ای', flashcards: 'فلش‌کارت‌ها',
+    mcq: 'شروع آزمون چندگزینه‌ای', flashcards: 'Flashcards',
   },
 }
 

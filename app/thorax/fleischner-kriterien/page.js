@@ -84,7 +84,7 @@ export default function FleischnerPage() {
       <header className={styles.hero}>
         <div className={styles.heroText}><span className={styles.badge}>Dr. Zia</span><h1>{c(copy.title)}</h1><div className={styles.learningActions}>
           <Link href={withLang(`/ueben/quiz?fach=thorax&n=10&themen=fleischner-kriterien&from=${from}`)}>🎯 MCQ</Link>
-          <Link href={withLang(`/flashcards/fleischner-kriterien?from=${from}`)}>🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'فلش‌کارت' })}</Link>
+          <Link href={withLang(`/flashcards/fleischner-kriterien?from=${from}`)}>🧠 {c({ de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' })}</Link>
           <Link className={styles.calculatorLink} href={withLang('/fleischner')}>⌘ {c({ de: 'Fleischner-Rechner', en: 'Fleischner calculator', fa: 'محاسبه‌گر Fleischner' })}</Link>
         </div></div>
         <aside className={styles.pitfalls} aria-label="Pitfalls">{[
