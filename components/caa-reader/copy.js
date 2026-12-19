@@ -1,5 +1,6 @@
 export const copy = {
   de: {
+    local:'Lokal gespeichert', queued:'Synchronisierung ausstehend', memory:'Gerätespeicher nicht verfügbar. Zum Speichern online bleiben.', conflict:'Gleichzeitige Änderungen. Die neuere Version bleibt erhalten, abweichende Bearbeitungen als Kopie.',
     marks:'Markierungen', enable:'Markieren', view:'Ansicht', single:'Kapitel für Kapitel', expand:'Alle Kapitel öffnen',
     off:'Markieren ist ausgeschaltet', withNote:'Notiz platzieren', pinHint:'Im Kapitel auf Text, Bild oder eine freie Stelle tippen.', more:'Weitere Werkzeuge', erase:'Radierer', sample:'Farbe und Stil übernehmen', paragraph:'Ganzen Absatz markieren', copied:'Farbe und Stil übernommen', close:'Schließen', undo:'Rückgängig', erased:'Markierung entfernt', erasedNote:'Markierung und Notiz entfernt', add:'Notiz hinzufügen', private:'Nur für dich',
     focus:'Fokusmodus', exitFocus:'Fokus beenden', redo:'Wiederholen', filters:['Alle','Markierungen','Notizen'],
@@ -12,9 +13,10 @@ export const copy = {
     login:'Melde dich an, um Markierungen zu speichern.', stale:'Inzwischen geändert. Aktuelle Version neu laden.',
     long:'Bitte eine kürzere Stelle im selben Kapitel wählen.', moved:'Text geändert. Das Zitat bleibt in deinen Markierungen.',
     colors:['Bernstein','Minze','Blau','Rosé','Violett'], styles:['Textmarker','Einfach','Doppelt','Gepunktet','Wellenlinie'],
-    line:'Markierungsart', color:'Farbe', marked:'Markiert', undoLast:'Letzte Änderung rückgängig machen', personal:'Persönliche Notiz', select:'Text auswählen, um ihn zu markieren. Markierung antippen, um sie zu ändern, zu löschen oder eine Notiz hinzuzufügen.',
+    line:'Markierungsart', color:'Farbe', marked:'Markiert', undoLast:'Letzte Änderung rückgängig machen', personal:'Persönliche Notiz', dragHint:'Zum Verschieben ziehen oder Pfeiltasten verwenden. Zum Öffnen klicken.', select:'Text auswählen, um ihn zu markieren. Markierung antippen, um sie zu ändern, zu löschen oder eine Notiz hinzuzufügen.',
   },
   en: {
+    local:'Saved locally', queued:'Waiting to sync', memory:'Local storage unavailable. Stay online to save.', conflict:'Concurrent changes. The newer version was kept and differing edits saved separately.',
     marks:'Markings', enable:'Mark text', view:'View', single:'One chapter at a time', expand:'Open all chapters',
     off:'Marking is off', withNote:'Place note', pinHint:'Tap text, a figure or empty space in the chapter.', more:'More tools', erase:'Eraser', sample:'Pick colour and style', paragraph:'Mark whole paragraph', copied:'Colour and style copied', close:'Close', undo:'Undo', erased:'Mark removed', erasedNote:'Mark and note removed', add:'Add note', private:'Only you can see this',
     focus:'Focus mode', exitFocus:'Exit focus', redo:'Redo', filters:['All','Markings','Notes'],
@@ -27,9 +29,10 @@ export const copy = {
     login:'Sign in to save your markings.', stale:'Changed on another device. Reload the latest version.',
     long:'Select a shorter passage within one chapter.', moved:'The text has changed. Your excerpt is still saved.',
     colors:['Amber','Mint','Blue','Rose','Violet'], styles:['Highlight','Single','Double','Dotted','Wavy'],
-    line:'Mark style', color:'Colour', marked:'Marked', undoLast:'Undo last change', personal:'Personal note', select:'Select text to mark it. Tap a mark to edit it, delete it or add a note.',
+    line:'Mark style', color:'Colour', marked:'Marked', undoLast:'Undo last change', personal:'Personal note', dragHint:'Drag or use arrow keys to move. Click to open.', select:'Select text to mark it. Tap a mark to edit it, delete it or add a note.',
   },
   fa: {
+    local:'روی دستگاه ذخیره شد', queued:'در انتظار همگام‌سازی', memory:'حافظهٔ محلی در دسترس نیست. برای ذخیره آنلاین بمان.', conflict:'تغییر هم‌زمان رخ داد. نسخهٔ جدیدتر حفظ شد و ویرایش متفاوت جداگانه ذخیره می‌شود.',
     marks:'علامت‌گذاری', enable:'انتخاب متن', view:'نوع نمایش', single:'فصل به فصل', expand:'نمایش همهٔ فصل‌ها',
     off:'انتخاب متن غیرفعال است', withNote:'گذاشتن یادداشت', pinHint:'در فصل روی متن، تصویر یا فضای خالی بزن.', more:'ابزارهای بیشتر', erase:'پاک‌کن', sample:'برداشتن رنگ و مدل', paragraph:'علامت‌گذاری کل بند', copied:'رنگ و مدل کپی شد', close:'بستن', undo:'بازگردانی', erased:'علامت پاک شد', erasedNote:'علامت و یادداشت پاک شدند', add:'افزودن یادداشت', private:'فقط برای تو',
     focus:'حالت تمرکز', exitFocus:'خروج از تمرکز', redo:'انجام دوباره', filters:['همه','علامت‌ها','یادداشت‌ها'],
@@ -42,6 +45,6 @@ export const copy = {
     login:'برای ذخیرهٔ علامت‌ها وارد حسابت شو.', stale:'علامت تغییر کرده است. نسخهٔ جدید را بارگذاری کن.',
     long:'بخش کوتاه‌تری از همین سرفصل را انتخاب کن.', moved:'متن تغییر کرده است. گزیده همچنان در علامت‌هایت موجود است.',
     colors:['کهربایی','نعنایی','آبی','رز','بنفش'], styles:['هایلایت','ساده','دوتایی','نقطه‌چین','موج‌دار'],
-    line:'نوع علامت', color:'رنگ', marked:'علامت خورد', undoLast:'بازگردانی آخرین تغییر', personal:'یادداشت شخصی', select:'متن را انتخاب کن تا علامت بخورد. برای ویرایش، حذف یا افزودن یادداشت روی علامت بزن.',
+    line:'نوع علامت', color:'رنگ', marked:'علامت خورد', undoLast:'بازگردانی آخرین تغییر', personal:'یادداشت شخصی', dragHint:'برای جابه‌جایی بکش یا از کلیدهای جهت استفاده کن. برای باز کردن کلیک کن.', select:'متن را انتخاب کن تا علامت بخورد. برای ویرایش، حذف یا افزودن یادداشت روی علامت بزن.',
   },
 }

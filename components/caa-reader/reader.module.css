@@ -440,3 +440,13 @@ dialog.review {
 .fragment .editQuote { position:absolute; inset-inline-end:0; top:0; padding:5px 6px; color:var(--body); }
 .otherTabs { display:grid; gap:8px; padding:14px 20px; border-top:1px solid var(--line); }
 .otherTabs strong { margin-inline-end:10px; font-size:14px; }
+
+button.slip[data-note-id] {
+  touch-action:none; -webkit-touch-callout:none; cursor:grab; pointer-events:auto;
+}
+button.slip[data-note-id]:active { cursor:grabbing; }
+.pin[data-dragging],button.slip[data-dragging] { z-index:6; }
+.pin[data-dragging] button.slip,button.slip[data-dragging] {
+  transition:none; transform:none; box-shadow:1px 9px 18px #24170c52; opacity:.87;
+}
+button.slip[data-note-id]:focus-visible { outline:2px solid var(--lesson-accent-strong); outline-offset:3px; }

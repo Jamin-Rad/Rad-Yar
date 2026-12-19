@@ -111,7 +111,8 @@ export function pointLocation(chapter,a) {
   if (a.visual.startsWith('case:') && el && visualFor(el)!==a.visual) return null
   const rect = a.surface==='margin'?marginBox(chapter):(el || chapter).getBoundingClientRect()
   if (!rect.width || !rect.height) return null
-  return {left:rect.left+(el?a.x:a.chapterX)*rect.width, top:rect.top+(el?a.y:a.chapterY)*rect.height}
+  return {left:rect.left+(el?a.x:a.chapterX)*rect.width, top:rect.top+(el?a.y:a.chapterY)*rect.height,
+    image:el && a.surface==='figure' ? rect : null}
 }
 
 export function paragraphMark(root,target,marks) {
@@ -202,7 +203,9 @@ export async function reveal(article, mark) {
       pos = pointLocation(chapter,a)
     }
     if (!pos) return false
-    window.scrollBy({top:pos.top-innerHeight/2,behavior:'instant'})
+    const offset = (a.placement?.dy || 0)*(pos.image?.height || 1)
+    const bounds = chapter.getBoundingClientRect()
+    window.scrollBy({top:Math.max(bounds.top,Math.min(bounds.bottom,pos.top+offset))-innerHeight/2,behavior:'instant'})
     return true
   }
   for (const details of chapter.querySelectorAll('details')) {
@@ -213,9 +216,14 @@ export async function reveal(article, mark) {
     if (id?.startsWith('caa-take-home') && document.getElementById(id)?.textContent.includes(a.quote)) button.click()
   }
   await frame()
-  const hit = locate(a, readBlocks(chapter))
+  const blocks = readBlocks(chapter)
+  const hit = locate(a, blocks)
   const target = hit?.block.el || chapter
-  target.scrollIntoView({block:'center', behavior:'instant'})
+  if (hit && a.placement) {
+    const bounds = chapter.getBoundingClientRect()
+    const y = rectsFor(a,blocks)[0]?.top ?? target.getBoundingClientRect().top
+    window.scrollBy({top:Math.max(bounds.top,Math.min(bounds.bottom,y+a.placement.dy))-innerHeight/2,behavior:'instant'})
+  } else target.scrollIntoView({block:'center', behavior:'instant'})
   if (hit && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     target.animate([{backgroundColor:'var(--lesson-accent-soft)'},{backgroundColor:'transparent'}],{duration:1200})
   return !!hit

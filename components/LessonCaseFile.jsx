@@ -40,7 +40,40 @@ export function CaseSequence({ lang, caseData, onFrameChange }) {
   const loadAttemptRef = useRef(0)
   const [loadAttempt, setLoadAttempt] = useState(0)
   const [seriesReady, setSeriesReady] = useState(false)
-  const [loadFailed, setLoadFailed] = useState(false)
+  const [failed, setFailed] = useState([])
+  const progressive = caseData.progressive && frames.length>1
+  const [near, setNear] = useState(false)
+  const [decoded, setDecoded] = useState([])
+  const [warm, setWarm] = useState([])
+  const loadFailed = progressive ? failed.includes(frameIndex) : failed.length>0
+  const ready = progressive ? decoded.includes(frameIndex) : seriesReady
+
+  useEffect(()=>{
+    if (!progressive) return
+    if (!window.IntersectionObserver) { setNear(true);return }
+    const observer = new IntersectionObserver(([entry])=>setNear(entry.isIntersecting),{rootMargin:'350px'})
+    observer.observe(viewerRef.current)
+    return ()=>observer.disconnect()
+  },[progressive])
+
+  // After displaying the requested slice, keep its immediate neighbours
+  // ready. Extend one slice at a time only while the series is in view.
+  useEffect(()=>{
+    if (!progressive || !near || !ready || navigator.connection?.saveData) return
+    const next = Array.from({length:frames.length},(_,i)=>i)
+      .filter(i=>!failed.includes(i) && !decoded.includes(i))
+      .sort((a,b)=>Math.abs(a-frameIndex)-Math.abs(b-frameIndex))
+    const closest = next.filter(i=>Math.abs(i-frameIndex)===1)
+    if (!next.length || next.some(i=>warm.includes(i))) return
+    if (closest.length) { setWarm(closest);return }
+    if (navigator.connection?.effectiveType?.includes('2g')) return
+    const timer = setTimeout(()=>setWarm([next[0]]),1100)
+    return ()=>clearTimeout(timer)
+  },[near,progressive,ready,frameIndex,frames.length,decoded,failed,warm])
+
+  function failFrame(index,attempt) {
+    if (loadAttemptRef.current===attempt) setFailed(prev=>[...prev,index])
+  }
 
   const selectFrame = useCallback(index => {
     const next = Math.min(frames.length - 1, Math.max(0, index))
@@ -82,21 +115,24 @@ export function CaseSequence({ lang, caseData, onFrameChange }) {
   }, [frames.length, seriesReady, moveFrame])
 
   const handleFrameLoad = async (image, index, attempt) => {
-    if (caseData.autoAspectRatio && index === initialFrame && image.naturalWidth && image.naturalHeight) setAspectRatio(image.naturalWidth / image.naturalHeight)
+    if (caseData.autoAspectRatio && (index === initialFrame || (progressive && !decodedFramesRef.current.size)) && image.naturalWidth && image.naturalHeight) setAspectRatio(image.naturalWidth / image.naturalHeight)
     try {
       await image.decode()
       if (loadAttemptRef.current !== attempt) return
       decodedFramesRef.current.add(index)
-      if (decodedFramesRef.current.size === frames.length) setSeriesReady(true)
+      if (progressive) setDecoded([...decodedFramesRef.current])
+      if (progressive || decodedFramesRef.current.size === frames.length) setSeriesReady(true)
     } catch {
-      if (loadAttemptRef.current === attempt) setLoadFailed(true)
+      failFrame(index,attempt)
     }
   }
 
   const retrySeries = () => {
     decodedFramesRef.current.clear()
     setSeriesReady(false)
-    setLoadFailed(false)
+    setFailed([])
+    setDecoded([])
+    setWarm([])
     loadAttemptRef.current += 1
     setLoadAttempt(loadAttemptRef.current)
   }
@@ -142,10 +178,10 @@ export function CaseSequence({ lang, caseData, onFrameChange }) {
   }
 
   return <div className={styles.caseViewer} data-compact-scroll={caseData.compactScroll || undefined}>
-    <div ref={viewerRef} className={styles.caseViewport} style={caseData.aspectRatio || caseData.autoAspectRatio ? { aspectRatio } : undefined} data-no-zoom data-lesson-print-case-viewport role="group" aria-busy={!seriesReady && !loadFailed} tabIndex={0} onKeyDown={handleKeyDown} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerCancel={handlePointerEnd} onLostPointerCapture={() => { pointerStartRef.current = null }} aria-label={pick(alt, lang)}>
-      {frames.map((src, index) => <Image key={`${loadAttempt}-${index}-${src}`} src={src} alt={index === frameIndex ? `${pick(alt, lang)} · ${index + 1}/${frames.length}` : ''} aria-hidden={index !== frameIndex} style={{...caseData.frameStyles?.[index], visibility: index === frameIndex ? 'visible' : 'hidden' }} width={320} height={320} unoptimized loading="eager" draggable={false} onLoad={event => handleFrameLoad(event.currentTarget, index, loadAttempt)} onError={() => { if (loadAttemptRef.current === loadAttempt) setLoadFailed(true) }} />)}
+    <div ref={viewerRef} className={styles.caseViewport} style={caseData.aspectRatio || caseData.autoAspectRatio ? { aspectRatio } : undefined} data-no-zoom data-lesson-print-case-viewport role="group" aria-busy={!ready && !loadFailed} tabIndex={0} onKeyDown={handleKeyDown} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerCancel={handlePointerEnd} onLostPointerCapture={() => { pointerStartRef.current = null }} aria-label={pick(alt, lang)}>
+      {frames.map((src, index) => (!progressive || decoded.includes(index) || (near && (index===frameIndex || warm.includes(index)))) && <Image key={`${loadAttempt}-${index}-${src}`} src={src} alt={index === frameIndex ? `${pick(alt, lang)} · ${index + 1}/${frames.length}` : ''} aria-hidden={index !== frameIndex} style={{...caseData.frameStyles?.[index], visibility: index === frameIndex ? 'visible' : 'hidden' }} width={320} height={320} unoptimized loading="eager" draggable={false} onLoad={event => handleFrameLoad(event.currentTarget, index, loadAttempt)} fetchPriority={progressive ? (index===frameIndex ? 'high' : 'low') : undefined} onError={() => failFrame(index,loadAttempt)} />)}
       <div className={styles.caseImageMeta}><strong dir={caseData.frameLabels ? undefined : 'ltr'} aria-live="polite">{caseData.frameLabels ? pick(caseData.frameLabels[frameIndex],lang) : <>{String(frameIndex + 1).padStart(2, '0')} <i>/ {frames.length}</i></>}</strong></div>
-      {!seriesReady || loadFailed ? <small className={styles.caseViewportHint} dir={lang === 'fa' ? 'rtl' : 'ltr'} role="status">{loadFailed ? <>{labels.error} <button type="button" onClick={retrySeries}>{labels.retry}</button></> : labels.loading}</small> : null}
+      {!ready || loadFailed ? <small className={styles.caseViewportHint} dir={lang === 'fa' ? 'rtl' : 'ltr'} role="status">{loadFailed ? <>{labels.error} <button type="button" onClick={retrySeries}>{labels.retry}</button></> : labels.loading}</small> : null}
       {frames.length > 1 && <div className={styles.caseControls} dir="ltr" onPointerDown={event => event.stopPropagation()} onPointerMove={event => event.stopPropagation()}>
         <button type="button" onClick={() => moveFrame(-1)} disabled={!seriesReady || frameIndex === 0} aria-label={labels.previous} title={labels.previous}><Icon name="previous" /></button>
         <div className={styles.caseRange}><input type="range" disabled={!seriesReady} min="0" max={frames.length - 1} step="1" value={frameIndex} onChange={event => selectFrame(Number(event.target.value))} aria-label={labels.slider} aria-valuetext={`${frameIndex + 1} / ${frames.length}`} /></div>

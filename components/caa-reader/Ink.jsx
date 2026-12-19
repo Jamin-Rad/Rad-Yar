@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { pointLocation, pointMark, paragraphMark, dimUnmarked, readBlocks, rectsFor, selectionMark } from './ranges'
+import NotePaper, { paperPosition } from './NotePaper'
 import css from './reader.module.css'
 
-function NoteSlip({block, mark, edit, editing, label, top, paper, folded}) {
+function NoteSlip({block,top,...props}) {
   // Interactive figures can replace the paragraph's entire textContent on tab
   // change. Keep React's portal target independent of those reconciliations.
   const [host] = useState(()=>document.createElement('span'))
@@ -15,18 +16,11 @@ function NoteSlip({block, mark, edit, editing, label, top, paper, folded}) {
   useLayoutEffect(()=>{
     if (top==null && host.parentNode!==block) block.append(host)
   })
-  const button = <button data-paper={paper} data-folded={folded||undefined} style={{top}} type="button" className={css.slip} aria-label={label+' · '+mark.note.slice(0,90)}
-      aria-haspopup="dialog" disabled={editing} onClick={event=>{
-        event.stopPropagation()
-        edit(mark,event.currentTarget.getBoundingClientRect(),true)
-      }}>
-      {/* Generated text keeps the lesson's headings and quote anchors unchanged. */}
-      <span dir="auto" data-preview={mark.note.slice(0,140)}/>
-    </button>
+  const button = <NotePaper {...props} top={top}/>
   return top==null ? createPortal(button,host) : button
 }
 
-export default function Ink({ enabled, tool, root, marks, edit, apply, invalid, label, editing, activeNote, focus, paper, folded }) {
+export default function Ink({ enabled, tool, root, marks, edit, move, dragHint, apply, invalid, label, editing, activeNote, focus, paper, folded }) {
   const [lines, setLines] = useState([])
   const layer = useRef(null)
   const [wide,setWide] = useState(false)
@@ -37,14 +31,16 @@ export default function Ink({ enabled, tool, root, marks, edit, apply, invalid, 
     media.addEventListener('change',update)
     return ()=>media.removeEventListener('change',update)
   },[])
+  const shared = {edit,move,dragHint,editing,label,paper,folded}
   const pins = lines.filter(line=>line.point)
   const slips = lines.filter(line=>line.noteBlock).sort((a,b)=>a.y-b.y)
   const margin = wide && slips.length>0
   let bottom = 0
-  const notes = slips.map(({mark,noteBlock,y})=>{
+  const notes = slips.map(({mark,noteBlock,y,base})=>{
+    if (mark.anchors[0].placement) return null
     const top = Math.max(bottom,y-8)
     bottom = top+(folded?50:96)
-    return <NoteSlip key={mark.id} block={noteBlock} top={margin?top:undefined} {...{mark,edit,editing,label,paper,folded}}/>
+    return <NoteSlip key={mark.id} block={noteBlock} top={margin?top:undefined} {...shared} mark={mark} base={base}/>
   })
   useLayoutEffect(()=>{
     if (!margin) return
@@ -64,16 +60,33 @@ export default function Ink({ enabled, tool, root, marks, edit, apply, invalid, 
         const chapter = document.getElementById(mark.chapter)
         if (!chapter || chapter.hidden || !root.contains(chapter)) continue
         const first = mark.anchors[0]
+        function note(pos) {
+          const bounds = chapter.getBoundingClientRect()
+          // Scale offsets with the scan. For prose keep vertical spacing
+          // relative to the source line even when the chapter reflows.
+          const base = {x:pos.left-parent.left,y:pos.top-parent.top,width:parent.width,
+            top:bounds.top-parent.top,bottom:bounds.bottom-parent.top,
+            scaleX:pos.image?.width || parent.width,scaleY:pos.image?.height || 1}
+          const offset = first.placement
+          if (offset) {
+            const pin = paperPosition(base,base.x+offset.dx*base.scaleX,base.y+offset.dy*base.scaleY,folded)
+            result.push({mark,point:true,base,...pin})
+          } else if (first.type==='point') {
+            result.push({mark,point:true,base,x:base.x,y:base.y,
+              right:parent.right-pos.left<200,above:parent.bottom-pos.top<85})
+          }
+          return base
+        }
         if (first.type==='point') {
           const pos = pointLocation(chapter,first)
-          if (pos) result.push({mark,point:true,x:pos.left-parent.left,y:pos.top-parent.top,
-            right:parent.right-pos.left<200,above:parent.bottom-pos.top<85})
+          if (pos) note(pos)
           continue
         }
         if (!chapters.has(chapter)) chapters.set(chapter, readBlocks(chapter))
         const rects = mark.anchors.flatMap(a => rectsFor(a, chapters.get(chapter),coverage))
+        const base = mark.note && rects.length ? note(rects[0]) : null
         rects.forEach((rect,i) => result.push({
-          mark, noteBlock: !i && mark.note && rect.block,
+          mark, base, noteBlock: !i && mark.note && rect.block,
           x: rect.left-parent.left, y: rect.top-parent.top, width: rect.width, height: rect.height,
         }))
       }
@@ -174,6 +187,7 @@ export default function Ink({ enabled, tool, root, marks, edit, apply, invalid, 
     function press(event) {
       if (event.detail>1 || !window.getSelection()?.isCollapsed) return
       const target = event.target
+      if (target.closest('[data-note-id]')) return
       if (target.closest('button,a,summary,input,textarea,select,[role="tab"]') &&
         !(tool==='note' && target.closest('figure,img') && !target.closest('a,figcaption,[role="tab"]'))) return
       const {lines, marks, edit, apply, invalid} = current.current
@@ -212,14 +226,10 @@ export default function Ink({ enabled, tool, root, marks, edit, apply, invalid, 
       {lines.map(({mark,x,y,width,height,point},index) => !point &&
         <div key={index} data-current={activeNote===mark.id||undefined} data-color={mark.color} className={css.stroke} data-style={mark.style}
           style={{left:x,top:y,width,height}}/>)}
-      {pins.map(({mark,x,y,right,above})=>
+      {pins.map(({mark,x,y,right,above,base})=>
         <div key={mark.id} className={css.pin} data-current={activeNote===mark.id||undefined}
           data-right={right||undefined} data-above={above||undefined} style={{left:x,top:y}}>
-          <button type="button" className={css.slip} data-paper={paper} data-folded={folded||undefined}
-            disabled={editing} aria-haspopup="dialog" aria-label={label+' · '+mark.note.slice(0,90)}
-            onClick={e=>edit(mark,e.currentTarget.getBoundingClientRect(),true)}>
-            <span dir="auto" data-preview={mark.note.slice(0,140)}/>
-          </button>
+          <NotePaper {...shared} mark={mark} base={base} pinned/>
         </div>)}
       {margin && notes}
     </div>,root)}

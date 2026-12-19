@@ -1,7 +1,7 @@
 import test from 'node:test'
 import { historyReducer, emptyHistory } from '../lib/caaHistory.mjs'
 import assert from 'node:assert/strict'
-import { colors, styles, parseMark, locate, matchingMark, undoRequest } from '../lib/caaMarks.mjs'
+import { colors, styles, placeNote, parseMark, locate, matchingMark, undoRequest } from '../lib/caaMarks.mjs'
 
 const anchor = {
   quote: 'CAA', block: 1, offset: 4, before: 'Die ', after: ' betrifft',
@@ -119,4 +119,40 @@ test('Point notes round-trip through the same account API without becoming text 
   for (const change of [{x:-0.001},{y:1.02},{x:NaN},{chapterX:'1'},{surface:'script'},{block:-1},{tabs:[NaN]}]) {
     assert.equal(parseMark('POST',{...saved,anchors:[{...point,...change}]}),null)
   }
+})
+
+test('Moving a paper only updates its placement, preserving the original slice or quote', () => {
+  const placement = {dx:1.2,dy:-0.6}
+  const move = {...identity,placement}
+  assert.deepEqual(parseMark('PATCH',{...move,anchors:[],note:'replace',placement:{...placement,tool:'other'}}),move)
+  const point = {type:'point', surface:'figure',block:2, x:0.23,y:0.76,chapterX:0.35,chapterY:0.09,
+    tabs:[0],heading:'Bild',visual:'case:46082:7',tool:'cases'}
+  for (const anchors of [[point],[anchor,{...anchor,block:2}]]) {
+    const positioned = placeNote(anchors,placement)
+    assert.deepEqual(positioned,[{...anchors[0],placement},...anchors.slice(1)])
+    const row = {...mark,anchors:positioned}
+    assert.deepEqual(parseMark('POST',undoRequest('delete',row).body),row)
+    assert.deepEqual(placeNote(positioned,null),anchors)
+  }
+  for (const value of [{},'x',{dx:NaN,dy:1},{dx:1,dy:Infinity},{dx:20000,dy:0}]) {
+    assert.equal(parseMark('PATCH',{...identity,placement:value}),null)
+    assert.equal(parseMark('POST',{...mark,anchors:[{...anchor,placement:value}]}),null)
+  }
+})
+
+test('Undo and redo of a drag restore automatic and manual positions using current revisions', () => {
+  const original = {...identity,...mark}
+  const placement = {dx:-0.75,dy:124}
+  const moved = {...original,anchors:placeNote(original.anchors,placement),revision:2}
+  let h = historyReducer(emptyHistory,{type:'record',step:{kind:'move',mark:moved,before:original}})
+  const request = ({kind,mark,before})=>{
+    const {method,body} = undoRequest(kind,mark,before)
+    assert.equal(method,'PATCH')
+    return parseMark(method,body)
+  }
+  assert.deepEqual(request(h.undo.at(-1)),{...identity,revision:2,placement:null})
+  h = historyReducer(h,{type:'undo',row:{...original,revision:3}})
+  assert.deepEqual(request(h.redo.at(-1)),{...identity,revision:3,placement})
+  h = historyReducer(h,{type:'redo',row:{...moved,revision:4}})
+  assert.deepEqual(request(h.undo.at(-1)),{...identity,revision:4,placement:null})
 })
