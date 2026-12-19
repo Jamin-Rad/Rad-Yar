@@ -2179,6 +2179,15 @@ export const KLASSIFIKATIONEN = [
     items: [
       {
         id: 'anderson-dalonzo',
+        imagePosition: 'beforeTables',
+        image: {
+          src: '/referenzen/klassifikationen/anderson-dalonzo.webp',
+          alt: {
+            de: 'C2 von vorn mit rot markierten Frakturlinien. Typ I an der Densspitze, Typ II an der Densbasis, Typ III durch den Wirbelkörper.',
+            en: 'Anterior view of C2 with fracture lines in red. Type I at the tip of the dens, type II at its base, type III through the vertebral body.',
+            fa: 'نمای قدامی مهرهٔ C2 با خطوط شکستگی به رنگ قرمز. نوع I در نوک دنس، نوع II در قاعدهٔ دنس و نوع III در جسم مهره.',
+          },
+        },
         name: {
           de: 'Anderson und D’Alonzo – Densfrakturen',
           en: 'Anderson and D’Alonzo – Odontoid fractures',
