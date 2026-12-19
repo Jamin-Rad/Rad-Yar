@@ -95,6 +95,7 @@ const CLASSIFICATION_SEARCH_ALIASES = {
   'boston-v2': ['boston', 'burson', 'CAA', 'amyloidangiopathie', 'cerebral amyloid angiopathy', 'بوستون'],
   fazekas: ['fazekes', 'marklager', 'white matter'],
   'mta-score': ['mta', 'mediale temporalatrophie', 'hippocampus', 'alzheimer', 'demenz'],
+  'anderson-dalonzo': ['anderson und dalonzo', 'anderson dalonzo', 'anderson and dalonzo', 'densfraktur', 'odontoid', 'C2', 'اندرسون و دالونزو', 'شکستگی دنس'],
   modic: ['endplatte', 'abschlussplatte', 'wirbelkoerperabschlussplatte', 'wirbelkörperabschlussplatte', 'bone marrow', 'endplate', 'spine'],
   vancouver: ['vancover', 'periprothetisch', 'periprothetische fraktur', 'hueft tep', 'hüft tep', 'prothesenschaft', 'femurfraktur'],
   aspects: ['schlaganfall', 'stroke', 'mca'],

@@ -2178,6 +2178,49 @@ export const KLASSIFIKATIONEN = [
     name: { de: 'Wirbelsäule', en: 'Spine', fa: 'ستون فقرات' },
     items: [
       {
+        id: 'anderson-dalonzo',
+        name: {
+          de: 'Anderson und D’Alonzo – Densfrakturen',
+          en: 'Anderson and D’Alonzo – Odontoid fractures',
+          fa: 'شکستگی دنس (Anderson و D’Alonzo)',
+        },
+        kompakt: {
+          de: 'Die Lage der Frakturlinie am Dens axis (C2) unterscheidet drei Typen. Typ II hat das höchste Pseudarthroserisiko.',
+          en: 'The fracture line’s location in the odontoid process of C2 defines three types. Type II carries the highest risk of nonunion.',
+          fa: 'شکستگی دنس مهرهٔ دوم گردنی (C2) بر اساس محل خط شکستگی به سه نوع تقسیم می‌شود. خطر جوش‌نخوردن در نوع II بیشترین است.',
+        },
+        ref: 'Anderson LD, D’Alonzo RT. Fractures of the odontoid process of the axis. J Bone Joint Surg Am. 1974;56(8):1663–1674.',
+        cols: [
+          { de: 'Typ', en: 'Type', fa: 'نوع' },
+          { de: 'Frakturverlauf', en: 'Fracture pattern', fa: 'مسیر خط شکستگی' },
+          { de: 'Besonderheit', en: 'Key point', fa: 'نکتهٔ مهم' },
+        ],
+        rows: [
+          ['I',
+            { de: 'Schrägfraktur der Densspitze.', en: 'Oblique fracture of the odontoid tip.', fa: 'شکستگی مایل نوک دنس.' },
+            { de: 'Seltener knöcherner Ausriss am Ansatz eines Lig. alare.', en: 'Rare avulsion at the attachment of an alar ligament.', fa: 'شکستگی کندگی نادر در محل اتصال رباط آلار.' },
+          ],
+          ['II',
+            { de: 'Fraktur an der Densbasis am Übergang zum C2-Wirbelkörper.', en: 'Fracture at the base of the dens where it meets the C2 body.', fa: 'شکستگی قاعدهٔ دنس در محل اتصال به جسم مهرهٔ C2.' },
+            { de: 'Hohes Pseudarthroserisiko, besonders bei Dislokation.', en: 'High risk of nonunion, especially with displacement.', fa: 'خطر بالای جوش‌نخوردن، به‌ویژه در صورت جابه‌جایی قطعات.' },
+          ],
+          ['III',
+            { de: 'Die Frakturlinie zieht in den C2-Wirbelkörper hinein.', en: 'The fracture line extends into the body of C2.', fa: 'خط شکستگی به داخل جسم مهرهٔ C2 امتداد دارد.' },
+            { de: 'Meist bessere knöcherne Heilung als bei Typ II.', en: 'Generally better healing than in type II.', fa: 'احتمال جوش‌خوردن معمولاً بیشتر از نوع II است.' },
+          ],
+        ],
+        radiologie: [
+          {
+            stage: { de: 'CT-Befund', en: 'CT report', fa: 'گزارش سی‌تی‌اسکن' },
+            text: {
+              de: 'Frakturverlauf in sagittalen und koronaren Rekonstruktionen prüfen. Richtung und Ausmaß der Dislokation, Angulation und eine mögliche Spinalkanaleinengung angeben.',
+              en: 'Trace the fracture on sagittal and coronal reformats. Report the direction and degree of displacement, angulation and any spinal canal narrowing.',
+              fa: 'مسیر خط شکستگی را در بازسازی‌های ساژیتال و کرونال بررسی کنید. جهت و میزان جابه‌جایی، زاویه‌داری و هرگونه تنگی کانال نخاعی را گزارش کنید.',
+            },
+          },
+        ],
+      },
+      {
         id: 'modic',
         name: { de: 'Modic-Klassifikation', en: 'Modic classification', fa: 'مودیک' },
         kompakt: {
