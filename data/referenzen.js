@@ -2183,9 +2183,9 @@ export const KLASSIFIKATIONEN = [
         image: {
           src: '/referenzen/klassifikationen/anderson-dalonzo.webp',
           alt: {
-            de: 'C2 von vorn mit rot markierten Frakturlinien. Typ I an der Densspitze, Typ II an der Densbasis, Typ III durch den Wirbelkörper.',
-            en: 'Anterior view of C2 with fracture lines in red. Type I at the tip of the dens, type II at its base, type III through the vertebral body.',
-            fa: 'نمای قدامی مهرهٔ C2 با خطوط شکستگی به رنگ قرمز. نوع I در نوک دنس، نوع II در قاعدهٔ دنس و نوع III در جسم مهره.',
+            de: 'Densfrakturen im koronaren (oben) und sagittalen Schnitt (unten). Rot markiert sind die Frakturlinien an der Spitze (I), an der Basis (II) und mit Ausdehnung in den oberen C2-Wirbelkörper (III).',
+            en: 'Coronal (top) and sagittal (bottom) sections. Red lines show fractures at the dens tip (I), at its base (II) and extending into the upper C2 body (III).',
+            fa: 'برش کرونال (بالا) و ساژیتال (پایین). خطوط قرمز شکستگی نوک دنس (I)، قاعدهٔ دنس (II) و شکستگی با امتداد به بخش فوقانی جسم مهرهٔ C2 (III) را نشان می‌دهند.',
           },
         },
         name: {
