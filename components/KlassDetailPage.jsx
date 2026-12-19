@@ -1,9 +1,10 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { REF_COPY, REF_DATA, tx } from '@/data/referenzen'
+import { buildClassificationTopics, logos } from '@/lib/classificationAtlas'
 import styles from './KlassDetailPage.module.css'
 
 function referenceHref(href, lang) {
@@ -20,13 +21,7 @@ const TOPIC_LOGOS = {
   'anatomie-thorax-herz': '/fach/thorax.png',
   'anatomie-abdomen': '/fach/abdomen.png',
   'anatomie-urogenital': '/fach/becken-m.png',
-  neuro: '/fach/gehirn.png',
-  thorax: '/fach/thorax.png',
-  abdomen: '/fach/abdomen.png',
-  'mamma-uro': '/fach/mamma.png',
-  wirbelsaeule: '/fach/wirbelsaeule.png',
-  msk: '/fach/msk.png',
-  onko: '/fach/technik.png',
+  ...logos,
 }
 
 const ANATOMY_TOPIC_ORDER = [
@@ -155,7 +150,7 @@ function DetailList({ detail, lang, color }) {
   return (
     <div className={styles.detailList}>
       {detail.map((d, di) => (
-        <div key={di} className={styles.detailBlock} style={{ borderColor: color + '33' }}>
+        <div key={di} className={styles.detailBlock} style={{ borderColor: `color-mix(in srgb, ${color} 20%, transparent)` }}>
           <h3 className={styles.detailStage} style={{ color }}>
             <span className={styles.detailDot} style={{ background: color }} />
             {tx(d.stage, lang)}
@@ -256,27 +251,35 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
   const anatomyTopic = isAnatomie
     ? (anatomyTopics.find(entry => entry.items.some(sib => sib.id === item.id)) || anatomyTopics[0])
     : null
-  const activeTopic = anatomyTopic || topic
-  const color = isAnatomie ? activeTopic.color : topic.color
-  const siblings = isAnatomie ? activeTopic.items : sortByLocalizedName(topic.items, lang)
+  const topics = buildClassificationTopics(REF_DATA.klassifikationen)
+  const activeTopic = anatomyTopic || topics.find(t => t.items.some(i => i.id === item.id)) || topic
+  const color = isAnatomie ? activeTopic.color : 'var(--atlas-accent)'
+  const siblings = isAnatomie ? activeTopic.items : sortByLocalizedName(activeTopic.items, lang)
   const otherTopics = isAnatomie
     ? anatomyTopics.filter(entry => entry.id !== activeTopic.id)
-    : REF_DATA.klassifikationen
-      .filter(t => t.id !== topic.id)
+    : topics
+      .filter(t => t.id !== activeTopic.id)
       .map(t => ({ ...t, items: sortByLocalizedName(t.items, lang) }))
   const refParam = isAnatomie ? 'anatomie' : 'klassifikationen'
-  const backHref = lang !== 'de' ? `/?lang=${lang}&ref=${refParam}#referenzen` : `/?ref=${refParam}#referenzen`
+  const directory = '/klassifikationen' + (lang === 'de' ? '' : '?lang=' + lang)
+  const backHref = !isAnatomie ? directory : lang !== 'de' ? `/?lang=${lang}&ref=${refParam}#referenzen` : `/?ref=${refParam}#referenzen`
   const [zoomSrc, setZoomSrc] = useState(null)
+  useEffect(() => {
+    if (!zoomSrc) return
+    const close = event => { if (event.key === 'Escape') setZoomSrc(null) }
+    document.addEventListener('keydown', close)
+    return () => document.removeEventListener('keydown', close)
+  }, [zoomSrc])
   const infoLabel = lang === 'de' ? 'Einordnung & Radiologie-Check' : lang === 'fa' ? 'توضیح و چک رادیولوژی' : 'Context & radiology check'
   const images = normalizeDetailImages(item, lang)
   const imageBeforeTables = item.imagePosition === 'beforeTables'
   const sourceLinks = SourceLinks({ item, lang })
 
   return (
-    <main className={styles.page}>
+    <main className={isAnatomie ? styles.page : `${styles.page} ${styles.atlas}`}>
       {/* Breadcrumb */}
       <div className={styles.breadcrumb}>
-        <Link href={backHref} className={styles.backLink}>← {isAnatomie ? copy.btnAnatomie : copy.btnKlass}</Link>
+        <Link href={backHref} className={styles.backLink}>{lang === 'fa' ? '→' : '←'} {isAnatomie ? copy.btnAnatomie : copy.btnKlass}</Link>
         <span className={styles.breadSep}>/</span>
         <span style={{ color }}>{tx(activeTopic.name, lang)}</span>
         <span className={styles.breadSep}>/</span>
@@ -323,7 +326,7 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
               {otherTopics.map(t => (
                 <Link
                   key={t.id}
-                  href={`/referenzen/${isAnatomie ? 'anatomie' : t.id}/${t.items[0].id}${lang !== 'de' ? `?lang=${lang}` : ''}`}
+                  href={isAnatomie ? `/referenzen/anatomie/${t.items[0].id}?lang=${lang}` : `/klassifikationen?lang=${lang}&group=${t.id}`}
                   className={styles.otherTopicLink}
                   style={{ '--ref-color': t.color }}
                 >
@@ -338,6 +341,10 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
 
         {/* Hauptinhalt */}
         <article className={styles.content} style={{ '--ref-color': color }}>
+          {!isAnatomie && <div className={styles.atlasTopic}>
+            <ClassificationTopicLogo topicId={activeTopic.id} size={42}/>
+            {tx(activeTopic.name, lang)}
+          </div>}
           <h1 className={styles.heading}>{tx(item.name, lang)}</h1>
 
           {item.sectionTitles && item.kompakt && <p className={styles.referenceIntro}>{tx(item.kompakt, lang)}</p>}

@@ -29,19 +29,6 @@ const HOME_CARD_VISUALS = {
   },
 }
 
-const CLASSIFICATION_TOPIC_LOGOS = {
-  neuro: '/fach/gehirn.png',
-  thorax: '/fach/thorax.png',
-  schilddruese: '/fach/hals.png',
-  abdomen: '/fach/abdomen.png',
-  mamma: '/fach/mamma.png',
-  urogenital: '/fach/becken-m.png',
-  'mamma-uro': '/fach/mamma.png',
-  wirbelsaeule: '/fach/wirbelsaeule.png',
-  msk: '/fach/msk.png',
-  onko: '/fach/technik.png',
-}
-
 const ANATOMY_TOPIC_LOGOS = {
   neuro: '/fach/gehirn.png',
   'thorax-herz': '/fach/thorax.png',
@@ -76,62 +63,6 @@ const ANATOMY_TOPIC_ORDER = [
   },
 ]
 
-const CLASSIFICATION_SEARCH_ALIASES = {
-  'ti-rads': ['tirads', 'schilddrüse', 'schilddruesenknoten', 'thyroid'],
-  'bi-rads': ['birads', 'mammografie', 'mammography', 'brust', 'breast'],
-  'mamma-mrt-dichte': ['bpe', 'fgT', 'mamma mrt', 'brust mrt', 'breast mri'],
-  'pi-rads': ['pirads', 'prostata', 'prostate'],
-  'harnstau-grad': ['harnstau', 'harnstauung', 'hydronephrose', 'hydronephrosis', 'nierenstau', 'ureterstau'],
-  'li-rads': ['lirads', 'leber', 'hcc', 'liver'],
-  bosniak: ['bosnak', 'nierenzyste', 'nierencyste', 'kidney cyst', 'renal cyst'],
-  balthazar: ['ctsi', 'pankreatitis', 'pancreatitis'],
-  cdd: ['divertikulitis', 'divertikelkrankheit', 'diverticular'],
-  'aast-ois': ['aast', 'ois', 'organ injury scale', 'lebertrauma', 'milztrauma', 'nierentrauma', 'liver trauma', 'spleen trauma', 'kidney trauma'],
-  'nierenverletzung': ['nierenverletzung', 'nierentrauma', 'kidney injury', 'kidney trauma', 'renal injury', 'renal trauma', 'niere trauma', 'nierenlazeration', 'kidney laceration', 'kidney grading', 'آسیب کلیه', 'ترومای کلیه'],
-  'lung-rads': ['lungrads', 'lungenscreening', 'lung screening'],
-  fleischner: ['lungenrundherd', 'lungenrundherde', 'pulmonary nodule', 'milchglas', 'ggo', 'ground glass', 'part solid', 'subsolid', 'nodulus', 'rundherd'],
-  'stanford-debakey': ['stanford', 'debakey', 'aortendissektion', 'aortic dissection', 'dissektion'],
-  'salter-harris': ['salter harris', 'salterharis', 'salter-haris', 'wachstumsfuge', 'epiphysenfuge', 'physis', 'kindesfraktur', 'child fracture', 'physeal fracture'],
-  'boston-v2': ['boston', 'burson', 'CAA', 'amyloidangiopathie', 'cerebral amyloid angiopathy', 'بوستون'],
-  fazekas: ['fazekes', 'marklager', 'white matter'],
-  'mta-score': ['mta', 'mediale temporalatrophie', 'hippocampus', 'alzheimer', 'demenz'],
-  'anderson-dalonzo': ['anderson und dalonzo', 'anderson dalonzo', 'anderson and dalonzo', 'densfraktur', 'odontoid', 'C2', 'اندرسون و دالونزو', 'شکستگی دنس'],
-  modic: ['endplatte', 'abschlussplatte', 'wirbelkoerperabschlussplatte', 'wirbelkörperabschlussplatte', 'bone marrow', 'endplate', 'spine'],
-  vancouver: ['vancover', 'periprothetisch', 'periprothetische fraktur', 'hueft tep', 'hüft tep', 'prothesenschaft', 'femurfraktur'],
-  aspects: ['schlaganfall', 'stroke', 'mca'],
-  'pc-aspects': ['posterior circulation', 'hintere zirkulation', 'basilaris'],
-  recist: ['tumoransprechen', 'response'],
-  deauville: ['lymphom', 'lymphoma', 'pet'],
-  lugano: ['lymphom', 'lymphoma', 'ann arbor', 'pet ct', 'lymphom staging'],
-}
-
-const CLASSIFICATION_SEARCH_COPY = {
-  de: {
-    placeholder: 'Klassifikation oder Organ suchen …',
-    hint: 'Tippfehler werden erkannt, z. B. „Bosnak“ oder „PIRAD“.',
-    results: 'Treffer',
-    suggestion: 'Meintest du',
-    empty: 'Keine passende Klassifikation gefunden.',
-    clear: 'Suche löschen',
-  },
-  en: {
-    placeholder: 'Search classification or organ …',
-    hint: 'Typos are recognised, e.g. “Bosnak” or “PIRAD”.',
-    results: 'Results',
-    suggestion: 'Did you mean',
-    empty: 'No matching classification found.',
-    clear: 'Clear search',
-  },
-  fa: {
-    placeholder: 'جستجوی طبقه‌بندی، اندام یا مخفف …',
-    hint: 'خطاهای تایپی نیز شناسایی می‌شوند؛ مانند Bosnak یا PIRAD.',
-    results: 'نتایج',
-    suggestion: 'منظورتان این بود',
-    empty: 'طبقه‌بندی مرتبطی پیدا نشد.',
-    clear: 'پاک کردن جستجو',
-  },
-}
-
 const ANATOMY_SEARCH_COPY = {
   de: {
     placeholder: 'Anatomie oder Region suchen …',
@@ -157,101 +88,6 @@ const ANATOMY_SEARCH_COPY = {
 }
 
 const REFERENCE_MODAL_FIXED_BODY = { minHeight: 'min(620px, calc(88vh - 128px))' }
-
-function normaliseSearch(value) {
-  return String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/ß/g, 'ss')
-    .replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ')
-    .trim()
-}
-
-function editDistance(a, b) {
-  if (!a) return b.length
-  if (!b) return a.length
-  const previous = Array.from({ length: b.length + 1 }, (_, index) => index)
-  for (let i = 1; i <= a.length; i += 1) {
-    let diagonal = previous[0]
-    previous[0] = i
-    for (let j = 1; j <= b.length; j += 1) {
-      const above = previous[j]
-      previous[j] = Math.min(
-        previous[j] + 1,
-        previous[j - 1] + 1,
-        diagonal + (a[i - 1] === b[j - 1] ? 0 : 1),
-      )
-      diagonal = above
-    }
-  }
-  return previous[b.length]
-}
-
-function classificationSearchScore(query, candidate) {
-  const q = normaliseSearch(query)
-  const c = normaliseSearch(candidate)
-  if (!q || !c) return null
-  if (c === q) return 0
-  if (c.startsWith(q)) return 0.04
-  if (c.includes(q)) return 0.08
-
-  const words = c.split(' ')
-  let best = editDistance(q, c) / Math.max(q.length, c.length)
-  for (const word of words) {
-    best = Math.min(best, editDistance(q, word) / Math.max(q.length, word.length))
-  }
-  return best <= 0.38 ? 0.2 + best : null
-}
-
-function buildClassificationTopics(sourceTopics) {
-  const byId = Object.fromEntries(sourceTopics.map(topic => [topic.id, topic]))
-  const thorax = byId.thorax
-  const mammaUro = byId['mamma-uro']
-  const makeTopic = (id, source, name, items, color = source.color) => ({
-    ...source,
-    id,
-    sourceTopicId: source.id,
-    name,
-    color,
-    items,
-  })
-
-  return [
-    byId.neuro,
-    makeTopic(
-      'thorax',
-      thorax,
-      { de: 'Thorax', en: 'Thorax', fa: 'توراکس' },
-      thorax.items.filter(item => item.id !== 'ti-rads'),
-    ),
-    makeTopic(
-      'schilddruese',
-      thorax,
-      { de: 'Schilddrüse', en: 'Thyroid', fa: 'تیروئید' },
-      thorax.items.filter(item => item.id === 'ti-rads'),
-      '#db2777',
-    ),
-    byId.abdomen,
-    makeTopic(
-      'mamma',
-      mammaUro,
-      { de: 'Mamma', en: 'Breast', fa: 'پستان' },
-      mammaUro.items.filter(item => !['pi-rads', 'harnstau-grad'].includes(item.id)),
-      '#ec4899',
-    ),
-    makeTopic(
-      'urogenital',
-      mammaUro,
-      { de: 'Urogenital', en: 'Urogenital', fa: 'اوروژنیتال' },
-      mammaUro.items.filter(item => ['pi-rads', 'harnstau-grad'].includes(item.id)),
-      '#0ea5e9',
-    ),
-    byId.wirbelsaeule,
-    byId.msk,
-    byId.onko,
-  ].filter(Boolean)
-}
 
 function buildAnatomyTopics(sourceItems, lang) {
   const byId = Object.fromEntries(sourceItems.map(item => [item.id, item]))
@@ -322,7 +158,7 @@ export default function WichtigeReferenzen({ mode = 'section' }) {
     const params = new URLSearchParams(window.location.search)
     if (params.get('ref') === 'anatomie') setModal('anatomie')
     if (params.get('ref') === 'messwerte') setModal('messwerte')
-    if (params.get('ref') === 'klassifikationen') setModal('klassifikationen')
+    if (params.get('ref') === 'klassifikationen') router.replace('/klassifikationen?lang=' + encodeURIComponent(params.get('lang') || 'de'))
     if (params.get('ref') === 'rechner') {
       const calc = params.get('calc')
       const language = params.get('lang')
@@ -340,11 +176,11 @@ export default function WichtigeReferenzen({ mode = 'section' }) {
   useEffect(() => {
     const openReferenceModal = (event) => {
       const modalId = event.detail?.modal
-      if (modalId === 'rechner') {
-        router.push(`/rechner?lang=${lang}`)
+      if (modalId === 'rechner' || modalId === 'klassifikationen') {
+        router.push(`/${modalId}?lang=${lang}`)
         return
       }
-      if (['anatomie', 'messwerte', 'klassifikationen'].includes(modalId)) {
+      if (['anatomie', 'messwerte'].includes(modalId)) {
         setModal(modalId)
       }
     }
@@ -357,7 +193,6 @@ export default function WichtigeReferenzen({ mode = 'section' }) {
       <>
         {modal==='anatomie'        && <AnatomieModal        copy={copy} lang={lang} onClose={()=>setModal(null)} />}
         {modal==='messwerte'       && <MesswerteModal       copy={copy} lang={lang} onClose={()=>setModal(null)} />}
-        {modal==='klassifikationen'&& <KlassifikationenModal copy={copy} lang={lang} onClose={()=>setModal(null)} />}
       </>
     )
   }
@@ -376,12 +211,12 @@ export default function WichtigeReferenzen({ mode = 'section' }) {
             <HomeCardIcon type="anatomie" alt="" />
             <h3 className={`${styles.cardTitle} ${styles.colorPurple}`}>{copy.btnAnatomie}</h3>
           </button>
-          <button className={`${styles.card} ${styles.cardOrange}`} onClick={() => setModal('klassifikationen')}>
+          <Link className={`${styles.card} ${styles.cardOrange}`} href={`/klassifikationen?lang=${lang}`}>
             <HomeCardIcon type="klassifikationen" alt="" />
             <h3 className={`${styles.cardTitle} ${styles.colorOrange}`}>{copy.btnKlass}</h3>
             <p className={styles.cardDesc}>{copy.btnKlassSub}</p>
             <div className={styles.chips}>{(copy.chipsKlass||[]).slice(0,4).map(ch=><span key={ch} className={`${styles.chip} ${styles.chipOrange}`}>{ch}</span>)}</div>
-          </button>
+          </Link>
           <button className={`${styles.card} ${styles.cardBlue}`} onClick={() => setModal('messwerte')}>
             <HomeCardIcon type="messwerte" alt="" />
             <h3 className={`${styles.cardTitle} ${styles.colorBlue}`}>{copy.btnMesswerte}</h3>
@@ -399,7 +234,6 @@ export default function WichtigeReferenzen({ mode = 'section' }) {
 
       {modal==='anatomie'        && <AnatomieModal        copy={copy} lang={lang} onClose={()=>setModal(null)} />}
       {modal==='messwerte'       && <MesswerteModal       copy={copy} lang={lang} onClose={()=>setModal(null)} />}
-      {modal==='klassifikationen'&& <KlassifikationenModal copy={copy} lang={lang} onClose={()=>setModal(null)} />}
     </section>
   )
 }
@@ -764,155 +598,6 @@ function MesswerteModal({ copy, lang, onClose }) {
             />
           </div>
         </div>
-      )}
-    </Modal>
-  )
-}
-
-/* ── Klassifikationen-Modal (Split wie Messwerte) ─ */
-function KlassifikationenModal({ copy, lang, onClose }) {
-  const router = useRouter()
-  const topics = buildClassificationTopics(REF_DATA.klassifikationen)
-    .map(topic => ({ ...topic, items: sortByLocalizedName(topic.items, lang) }))
-  const [topicId, setTopicId] = useState(topics[0].id)
-  const [showDetail, setShowDetail] = useState(false)
-  const [query, setQuery] = useState('')
-  const topic = topics.find(t => t.id === topicId) || topics[0]
-  const searchCopy = CLASSIFICATION_SEARCH_COPY[lang] || CLASSIFICATION_SEARCH_COPY.de
-  const searchResults = query.trim()
-    ? topics.flatMap(searchTopic => searchTopic.items.map(item => {
-        const candidates = [
-          tx(item.name, lang),
-          tx(item.name, 'de'),
-          tx(item.name, 'en'),
-          tx(searchTopic.name, lang),
-          tx(item.kompakt, lang),
-          ...(CLASSIFICATION_SEARCH_ALIASES[item.id] || []),
-        ]
-        const scores = candidates
-          .map(candidate => classificationSearchScore(query, candidate))
-          .filter(score => score !== null)
-        if (!scores.length) return null
-        return {
-          item,
-          topic: searchTopic,
-          score: Math.min(...scores),
-        }
-      })).filter(Boolean)
-      .sort((a, b) => a.score - b.score || tx(a.item.name, lang).localeCompare(tx(b.item.name, lang)))
-      .slice(0, 8)
-    : []
-  const topResultNameScore = searchResults[0]
-    ? classificationSearchScore(query, tx(searchResults[0].item.name, lang))
-    : null
-  const suggestedResult = query.trim().length >= 3
-    && searchResults[0]
-    && topResultNameScore !== null
-    && normaliseSearch(query) !== normaliseSearch(tx(searchResults[0].item.name, lang))
-    ? searchResults[0]
-    : null
-  const go = (tId, itemId) => {
-    onClose()
-    router.push(`/referenzen/${tId}/${itemId}${lang!=='de'?`?lang=${lang}`:''}`)
-  }
-  return (
-    <Modal title={copy.btnKlass} subtitle={showDetail?tx(topic.name,lang):null} accent={topic.color}
-      copy={copy} onClose={onClose} accentClass={styles.headOrange} wide showDisclaimer={false}>
-      <div className={styles.klassSearchWrap}>
-        <div className={styles.klassSearchField}>
-          <span className={styles.klassSearchIcon} aria-hidden="true">⌕</span>
-          <input
-            type="search"
-            value={query}
-            onChange={event => setQuery(event.target.value)}
-            className={styles.klassSearchInput}
-            placeholder={searchCopy.placeholder}
-            aria-label={searchCopy.placeholder}
-          />
-          {query && (
-            <button type="button" className={styles.klassSearchClear} onClick={() => setQuery('')} aria-label={searchCopy.clear}>×</button>
-          )}
-        </div>
-        {suggestedResult && (
-          <p className={styles.klassSearchSuggestion}>
-            {searchCopy.suggestion}:{' '}
-            <button type="button" onClick={() => setQuery(tx(suggestedResult.item.name, lang))}>
-              {tx(suggestedResult.item.name, lang)}
-            </button>
-            ?
-          </p>
-        )}
-      </div>
-
-      {query.trim() ? (
-        <div className={styles.klassSearchResults}>
-          <div className={styles.klassSearchResultsHead}>
-            <strong>{searchCopy.results}</strong>
-            <span>{searchResults.length}</span>
-          </div>
-          {searchResults.length ? (
-            <div className={styles.klassSearchGrid}>
-              {searchResults.map(({ item, topic: resultTopic }) => (
-                <button
-                  key={`${resultTopic.id}-${item.id}`}
-                  type="button"
-                  className={styles.klassSearchResult}
-                  style={{ '--ref-color': resultTopic.color }}
-                  onClick={() => go(resultTopic.sourceTopicId || resultTopic.id, item.id)}
-                >
-                  <span className={`${styles.navIconWrap} ${styles.klassNavLogoWrap}`}>
-                    <Image src={CLASSIFICATION_TOPIC_LOGOS[resultTopic.id] || '/fach/technik.png'} alt="" width={30} height={30} className={styles.klassNavLogo} />
-                  </span>
-                  <span className={styles.klassSearchResultText}>
-                    <strong>{tx(item.name, lang)}</strong>
-                    <small>{tx(resultTopic.name, lang)}</small>
-                  </span>
-                  <span className={styles.klassSearchResultArrow}>→</span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <p className={styles.klassSearchEmpty}>{searchCopy.empty}</p>
-          )}
-        </div>
-      ) : (
-      <div className={`${styles.split} ${showDetail?styles.showDetail:''}`}>
-        <nav className={styles.sidebar}>
-          {topics.map(t => (
-            <button key={t.id}
-              className={`${styles.navBtn} ${styles.klassNavBtn} ${t.id===topicId?styles.navActiveOrange:''}`}
-              style={{'--ref-color':t.color}} onClick={()=>{setTopicId(t.id);setShowDetail(true)}}>
-              <span className={`${styles.navIconWrap} ${styles.klassNavLogoWrap}`}>
-                <Image src={CLASSIFICATION_TOPIC_LOGOS[t.id] || '/fach/technik.png'} alt="" width={30} height={30} className={styles.klassNavLogo} />
-              </span>
-              <span className={styles.klassNavText}>
-                <span className={styles.navLabel}>{tx(t.name,lang)}</span>
-              </span>
-              <span className={styles.klassNavArrow}>›</span>
-            </button>
-          ))}
-        </nav>
-        <div className={styles.content} style={{'--ref-color':topic.color}}>
-          <button className={styles.mobileBack} onClick={()=>setShowDetail(false)}>← {copy.back}</button>
-          <div className={styles.klassTopicHead}>
-            <span className={`${styles.regionHeadingIcon} ${styles.klassTopicLogoWrap}`}>
-              <Image src={CLASSIFICATION_TOPIC_LOGOS[topic.id] || '/fach/technik.png'} alt="" width={38} height={38} className={styles.klassTopicLogo} />
-            </span>
-            <div>
-              <span className={styles.klassTopicEyebrow}>{copy.btnKlass}</span>
-              <h2 style={{color:topic.color}}>{tx(topic.name,lang)}</h2>
-            </div>
-          </div>
-          <div className={styles.klassCardGrid}>
-            {topic.items.map(item=>(
-              <button key={item.id} className={styles.klassCard} style={{'--ref-color':topic.color}} onClick={()=>go(topic.sourceTopicId || topic.id,item.id)}>
-                <span className={styles.klassCardName} style={{color:topic.color}}>{tx(item.name,lang)}</span>
-                <span className={styles.klassCardText}>{tx(item.kompakt,lang)}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
       )}
     </Modal>
   )

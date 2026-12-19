@@ -397,15 +397,16 @@ export default function Hero() {
         <div className={`${styles.cardColumn} ${styles.cardColumnRight} ${mobilePanel === 'references' ? styles.cardColumnMobileOpen : ''}`} aria-label={referenceCopy.sectionLabel}>
           <span className={styles.columnLabel}>{referenceCopy.sectionLabel}</span>
           {REFERENCE_CARDS.map((card, index) => {
-            const Card = card.key === 'rechner' ? Link : 'button'
+            const linked = ['rechner', 'klassifikationen'].includes(card.key)
+            const Card = linked ? Link : 'button'
             return (
             <Card
               key={card.key}
-              type={card.key === 'rechner' ? undefined : 'button'}
-              href={card.key === 'rechner' ? `/rechner?lang=${lang}` : undefined}
+              type={linked ? undefined : 'button'}
+              href={linked ? `/${card.key}?lang=${lang}` : undefined}
               className={`${styles.floatCard} ${styles[`floatRight${index}`] || ''}`}
               style={{ '--card-color': card.color }}
-              onClick={card.key === 'rechner' ? captureHomeArrival : () => openReferenceCard(card.key)}
+              onClick={card.key === 'rechner' ? captureHomeArrival : linked ? undefined : () => openReferenceCard(card.key)}
             >
               <span className={styles.floatIcon}>
                 <Image src={card.image} alt="" width={62} height={62} />

@@ -1,13 +1,16 @@
+import { subjects } from '@/data/classificationSubjects'
 import { LanguageProvider } from '@/providers/LanguageProvider'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import ReferenceIndex from '@/components/ReferenceIndex'
+import ClassificationAtlas from '@/components/ClassificationAtlas'
+import { buildClassificationTopics } from '@/lib/classificationAtlas'
 import { REF_DATA } from '@/data/referenzen'
-import { directories, referenceMetadata, pageLang } from '@/lib/referenceSeo'
+import { referenceMetadata, pageLang } from '@/lib/referenceSeo'
 
-const groups = REF_DATA.klassifikationen.map(({ id, name, items }) => ({
+const groups = buildClassificationTopics(REF_DATA.klassifikationen).map(({ id, name, items, sourceTopicId }) => ({
   id, name, items: items.map(item => ({
-    name: item.name, description: item.kompakt, path: '/referenzen/' + id + '/' + item.id,
+    id: item.id, name: item.name, description: item.kompakt, subject: subjects[item.id] || item.kompakt,
+    path: '/referenzen/' + (sourceTopicId || id) + '/' + item.id,
   })),
 }))
 
@@ -16,12 +19,11 @@ export async function generateMetadata({ searchParams }) {
 }
 
 export default async function Page({ searchParams }) {
-  const lang = pageLang(await searchParams)
+  const query = await searchParams
+  const lang = pageLang(query)
   return <LanguageProvider key={lang} initialLang={lang}>
     <Navbar/>
-    <main style={{ paddingTop: 64 }}>
-      <ReferenceIndex searchable groups={groups} copy={directories['/klassifikationen']}/>
-    </main>
+    <ClassificationAtlas groups={groups} initialGroup={query.group}/>
     <Footer/>
   </LanguageProvider>
 }
