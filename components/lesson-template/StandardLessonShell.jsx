@@ -173,7 +173,7 @@ function IntegratedPath({ readerSlot, context, activeIndex, progress, lessonComp
     <div className={styles.pathTitle}><strong>{labels.path}</strong></div>
     <button type="button" ref={trigger} className={styles.pathToggle} aria-expanded={expanded}
       aria-haspopup={mobile ? 'dialog' : undefined} aria-controls="integrated-chapters" onClick={toggle}>
-      <span className={styles.pathCaption}><small>{labels.path}</small><strong>{active?.label || labels.path}</strong></span><i className={styles.pathChevron} aria-hidden="true" />
+      <span className={styles.pathCaption}><small>{labels.path}</small><strong>{context.summaryOpen && !showAll ? 'Take Home Message' : active?.label || labels.path}</strong></span><i className={styles.pathChevron} aria-hidden="true" />
     </button>
     {guest ? <div className={styles.readerSlot}>{guest.tools}</div> : readerSlot && <div ref={readerSlot} className={styles.readerSlot} />}
     <button type="button" className={styles.allChapters} title={allLabel} aria-label={allLabel} aria-pressed={showAll} onClick={() => { setExpanded(false); toggleAll() }}>
@@ -503,6 +503,7 @@ function LessonShell({
     setReview(false)
     if (!summarySection) return
     if (book) { lessonView.navigate(summarySection.id); return }
+    setShowAll(false)
     setSummaryOpen(true)
     replaceLessonHash(summarySection.id)
     scrollToLessonSection(summarySection.id)

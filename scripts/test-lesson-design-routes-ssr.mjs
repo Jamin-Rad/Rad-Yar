@@ -79,6 +79,8 @@ for(const lang of ['de','en','fa']){
       record.renderedLang=html.match(/<main[^>]*\blang="([^"]+)"/)?.[1]||lang
       record.summaryTitle=/Take Home Message/i.test(summaryHtml)
       const failures=[]
+      if(record.renderedLang!==lang) failures.push('incorrect locale')
+      if(!html.includes('class="chapterActions"')) failures.push('missing chapter reading controls')
       if(!html.includes('class="signature"') || !html.includes('class="integratedPath"')) failures.push('missing shared header or learning path')
       if((html.match(/class="chapterLink"/g)||[]).length!==sections.length-1) failures.push('chapter menu does not match lesson')
       if(sections.filter(match=>!/\bhidden=/.test(match[1])).length!==1) failures.push('expected one visible chapter on entry')
@@ -109,7 +111,7 @@ const indexFile='data/annotationChapters.json'
 const serialized='{\n'+[...annotationIndex].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([id,{chapters}])=>
   '  '+JSON.stringify(id)+': '+JSON.stringify(chapters)).join(',\n')+'\n}\n'
 if(process.argv.includes('--write-annotation-index')) fs.writeFileSync(indexFile,serialized)
-else assert.ok(fs.readFileSync(indexFile,'utf8')===serialized,'Refresh the annotation index using --write-annotation-index')
+else assert.ok(fs.readFileSync(indexFile,'utf8').replaceAll('\r\n','\n')===serialized,'Refresh the annotation index using --write-annotation-index')
 
 // Exercise the same entry points with access denied. Only the opening and
 // summary may reach guest HTML, with the full navigation still in place.
