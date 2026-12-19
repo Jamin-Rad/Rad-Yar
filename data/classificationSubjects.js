@@ -2,6 +2,7 @@ const subject = (de, en, fa) => ({ de, en, fa })
 
 // Short navigation labels. Full criteria and clinical context live in referenzen.
 export const subjects = {
+  'cad-rads': subject('Koronarstenose und Plaquelast in der CT-Angiografie', 'Coronary stenosis and plaque burden on CT angiography', 'تنگی عروق کرونر و بار پلاک در سی‌تی آنژیوگرافی'),
   'aast-ois': subject('CT-Schweregrade bei Verletzungen von Leber, Milz und Niere', 'CT grading of liver, spleen and kidney injuries', 'درجه‌بندی آسیب کبد، طحال و کلیه در سی‌تی'),
   'anderson-dalonzo': subject('Densfrakturen nach Verlauf der Frakturlinie im CT', 'Odontoid fractures by fracture line location on CT', 'انواع شکستگی دنس بر اساس مسیر خط شکستگی در سی‌تی'),
   aspects: subject('Frühe Ischämiezeichen im MCA-Territorium', 'Early ischaemic changes in the MCA territory', 'نشانه‌های زودرس ایسکمی در قلمرو شریان مغزی میانی'),

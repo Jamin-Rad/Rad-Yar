@@ -6,6 +6,7 @@
 // Tabellenzellen dürfen String (sprachneutral, z. B. "TR1") ODER {de,en,fa} sein.
 // ──────────────────────────────────────────────────────────────
 
+import { CAD_RADS_REFERENCE } from './cadRadsReference'
 import { BOSTON_REFERENCE, BOSTON_CALCULATOR_ENTRY } from './bostonReference'
 
 export function tx(field, lang) {
@@ -1086,6 +1087,11 @@ export const MESSWERTE = [
 // ── Klassifikationen ─────────────────────────────────────────
 // Jede item: { id, name, kompakt, ref, cols:[…], rows:[[…]] }
 export const KLASSIFIKATIONEN = [
+  {
+    id: 'herz', color: '#be185d', iconId: 'herz',
+    name: { de: 'Herz', en: 'Cardiac', fa: 'قلب' },
+    items: [CAD_RADS_REFERENCE],
+  },
   {
     id: 'neuro', color: '#7c3aed', iconId: 'neuro',
     name: { de: 'Neuro', en: 'Neuro', fa: 'نورو' },
