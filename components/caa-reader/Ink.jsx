@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { pointLocation, pointMark, paragraphMark, dimUnmarked, readBlocks, rectsFor, selectionMark } from './ranges'
 import Drawing, { SavedStroke } from './Drawing'
+import useEraser from './useEraser'
 import { tools } from '@/lib/caaDrawing.mjs'
 import NotePaper, { paperPosition } from './NotePaper'
 import css from './reader.module.css'
@@ -22,7 +23,7 @@ function NoteSlip({block,top,...props}) {
   return top==null ? createPortal(button,host) : button
 }
 
-export default function Ink({ enabled, tool, color, root, marks, edit, move, dragHint, apply, invalid, label, editing, activeNote, focus, paper, folded }) {
+export default function Ink({ enabled, tool, color, root, marks, edit, move, dragHint, apply, invalid, erase, adjust, t, label, editing, activeNote, focus, paper, folded }) {
   const [lines, setLines] = useState([])
   const layer = useRef(null)
   const [wide,setWide] = useState(false)
@@ -138,8 +139,17 @@ export default function Ink({ enabled, tool, color, root, marks, edit, move, dra
 
   // Keep the gesture intact while an earlier mark finishes saving or reflows.
   const current = useRef(null)
+  const [cloud,setCloud] = useState(null)
+  useEraser(root,tool==='erase' && !editing,current)
+  useLayoutEffect(()=>{
+    if (tool!=='cloud') setCloud(null)
+    if (!tool || root.hasAttribute('data-no-zoom')) return
+    if (!['note','erase',...tools].includes(tool)) return
+    root.setAttribute('data-no-zoom','')
+    return ()=>root.removeAttribute('data-no-zoom')
+  },[root,tool])
   useLayoutEffect(() => {
-    current.current = {marks, lines, apply, edit, invalid}
+    current.current = {marks, lines, apply, edit, invalid, erase, adjust}
   })
 
   useEffect(() => {
@@ -195,16 +205,16 @@ export default function Ink({ enabled, tool, color, root, marks, edit, move, dra
     function press(event) {
       if (event.detail>1 || !window.getSelection()?.isCollapsed) return
       const target = event.target
-      if (tools.includes(tool) || target.closest('[data-note-id]')) return
+      if (tool==='erase' || tools.includes(tool) || target.closest('[data-note-id]')) return
       if (target.closest('button,a,summary,input,textarea,select,[role="tab"]') &&
-        !(tool==='note' && target.closest('figure,img') && !target.closest('a,figcaption,[role="tab"]'))) return
+        !(tool==='note' && (target.closest('img') || target.closest('button,a')?.querySelector('img')) && !target.closest('figcaption,[role=tab]'))) return
       const {lines, marks, edit, apply, invalid} = current.current
       const rect = {left:event.clientX,top:event.clientY,bottom:event.clientY,width:0}
       const drawingId = target.dataset.drawingId
       if (drawingId) {
         const drawing = marks.find(m=>m.id===drawingId)
         if (!drawing) return
-        if (tool==='erase' || tool==='sample') apply(drawing,rect)
+        if (tool==='sample') apply(drawing,rect)
         else edit(drawing,rect)
         return
       }
@@ -224,7 +234,7 @@ export default function Ink({ enabled, tool, color, root, marks, edit, move, dra
       const x = event.clientX - parent.left, y = event.clientY - parent.top
       const line = lines.findLast(r => !r.point && !r.drawing && x>=r.x && x<=r.x+r.width && y>=r.y-3 && y<=r.y+r.height+4)
       if (line && marks.includes(line.mark)) {
-        if (tool==='erase' || tool==='sample') apply(line.mark,rect)
+        if (tool==='sample') apply(line.mark,rect)
         else edit(line.mark,rect)
       } else if (tool==='paragraph') {
         const mark = paragraphMark(root,target,marks)
@@ -240,11 +250,12 @@ export default function Ink({ enabled, tool, color, root, marks, edit, move, dra
   return <>
     {createPortal(<div data-ink={marks.length || undefined} ref={layer} data-tool={tool||undefined} className={css.layer} data-margin={margin||undefined} data-folded={folded||undefined} data-print-exclude="">
       {lines.map(({mark,x,y,width,height,point,drawing},index) => !point && !drawing &&
-        <div key={index} data-current={activeNote===mark.id||undefined} data-color={mark.color} className={css.stroke} data-style={mark.style}
+        <div key={index} data-erase-id={tool==='erase' && !mark.note?mark.id:undefined} data-current={activeNote===mark.id||undefined} data-color={mark.color} className={css.stroke} data-style={mark.style}
           style={{left:x,top:y,width,height}}/>)}
       <svg className={css.sketches} aria-hidden="true" data-selectable={!tool || tool==='erase' || tool==='sample' || undefined}>
-        {lines.map(line=>line.drawing && <SavedStroke key={line.mark.id} {...line}/>)}
-        <Drawing {...{root,tool,color,current,editing}}/>
+        {lines.map(line=>line.drawing && <SavedStroke key={line.mark.id} {...line} current={current}
+          selectable={!editing && tool==='cloud'} selected={tool==='cloud' && cloud===line.mark.id} setCloud={setCloud} hint={t.adjust}/>)}
+        <Drawing {...{root,tool,color,current,editing,setCloud}}/>
       </svg>
       {pins.map(({mark,x,y,right,above,base})=>
         <div key={mark.id} className={css.pin} data-current={activeNote===mark.id||undefined}

@@ -132,7 +132,9 @@ export default function useMarkBook(userId,lang,notice,t,dispatch) {
       timer = setTimeout(()=>flush(),ms)
     }
     function commit(mark,remove) {
-      transaction(b=>stageMark(b,mark,remove)).then(()=>{
+      transaction(b=>{
+        for (const item of Array.isArray(mark)?mark:[mark]) stageMark(b,item,remove)
+      }).then(()=>{
         if (!live || document.hidden) return flush(true)
         if (!hasWork()) { setPaused(false);clearTimeout(timer);return }
         if (!navigator.onLine) {setPaused(true);return}

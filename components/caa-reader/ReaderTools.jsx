@@ -6,7 +6,6 @@ import css from './reader.module.css'
 export function Icon({ name }) {
   const paths = {
     draw:'M3 17q2-9 5-9t-1 8q-2 4 2 3l6-3q3-1 5 2M12 12l1-4 6-6 3 3-6 6-4 1z',
-    magic:'m4 20 12-12 2 2L6 22zM6 3v6M3 6h6M18 1v4M16 3h4M19 14v7M15.5 17.5h7',
     marker:'M3 21h11M4 17l3-4 4 4-4 2H4zM7 13l9-10 5 5-10 9M13 6l5 5',
     arrow:'M4 20 20 4M8 4h12v12',
     rectangle:'M3 5h18v14H3z',
@@ -34,12 +33,46 @@ export function Icon({ name }) {
     strokeWidth={name==='more'?3.5:1.8} strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
 }
 
-export function MarkOptions({ t, color, style, setColor, setStyle, colorsOnly }) {
+function Palette({t,color,setColor,compact}) {
+  const [open,setOpen]=useState(false)
+  const ref=useRef(null)
+  useEffect(()=>{
+    if (!open) return
+    const outside=e=>{if (!ref.current?.contains(e.target)) setOpen(false)}
+    const close=e=>{
+      if (e.key!=='Escape') return
+      e.stopPropagation()
+      setOpen(false)
+      ref.current?.querySelector('[aria-expanded]')?.focus()
+    }
+    document.addEventListener('pointerdown',outside,true)
+    document.addEventListener('keydown',close,true)
+    return ()=>{
+      document.removeEventListener('pointerdown',outside,true)
+      document.removeEventListener('keydown',close,true)
+    }
+  },[open])
+  function swatch(c) {
+    const name=t.colors[colors.indexOf(c)]
+    return <button type="button" key={c} title={name} aria-label={name} aria-pressed={c===color}
+      data-color={c} onClick={()=>{setColor(c);setOpen(false)}}><i>{color===c && <Icon name="check"/>}</i></button>
+  }
+  const extended=colors.indexOf(color)>=5
+  return <div ref={ref} className={css.palette} role="group" aria-label={t.color}>
+    {(compact?colors.slice(0,5):colors).map(swatch)}
+    {compact && <button type="button" className={css.expandColors} aria-expanded={open} aria-label={t.moreColors}
+      data-color={extended?color:undefined} title={t.moreColors} onClick={()=>setOpen(!open)}>
+      <i>{extended?<Icon name="check"/>:'+'}</i>
+    </button>}
+    {open && <div className={css.colorPanel}>
+      {colors.slice(5).map(swatch)}
+    </div>}
+  </div>
+}
+
+export function MarkOptions({ t, color, style, setColor, setStyle, colorsOnly, compact }) {
   return <>
-    <div className={css.palette} role="group" aria-label={t.color}>
-      {colors.map((c,i)=><button key={c} title={t.colors[i]} aria-label={t.colors[i]} aria-pressed={c===color}
-        data-color={c} onClick={()=>setColor(c)}><i>{color===c && <Icon name="check"/>}</i></button>)}
-    </div>
+    <Palette {...{t,color,setColor,compact}}/>
     {!colorsOnly && <div className={css.choices} data-color={color} role="group" aria-label={t.line}>
       {styles.map((s,i)=><button key={s} aria-label={t.styles[i]} title={t.styles[i]} aria-pressed={s===style}
         onClick={()=>setStyle(s)}><span aria-hidden="true" data-style={s}>A</span></button>)}
@@ -87,7 +120,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
       {focus && empty && !enabled && <button className={css.startMark} onClick={()=>setEnabled(true)}>
         <Icon name="mark"/>{t.enable}</button>}
       {enabled && <>
-        <MarkOptions t={t} color={defaults.color} style={tool?null:defaults.style}
+        <MarkOptions compact t={t} color={defaults.color} style={tool?null:defaults.style}
           setColor={color=>choose({color,tool:drawing?tool:null})} setStyle={style=>choose({style})}/>
         <div className={css.drawingTools} role="group" aria-label={t.drawing} data-color={defaults.color}>
           {[...tools,'erase'].map(key=>
@@ -122,7 +155,7 @@ export function Toolbar({t,defaults,setDefaults,undo,redo,enabled,setEnabled,foc
       </>}
     </div>
     {enabled && tool && !drawing && !more && <div className={css.toolHint} role="status">
-      {defaults.withNote?t.pinHint:t[tool]}
+      {defaults.withNote?t.pinHint:tool==='erase'?t.eraseHint:t[tool]}
       <button aria-label={t.cancel} onClick={()=>choose({})}><Icon name="close"/></button>
     </div>}
   </div>

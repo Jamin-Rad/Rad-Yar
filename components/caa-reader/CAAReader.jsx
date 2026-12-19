@@ -84,7 +84,7 @@ function Editor({ draft, t, cancel, save, chapter, beginEdit, paper, choosePaper
     </div>
     <div className={css.paperNote} dir="auto">{mark.note}</div>
     <div className={css.tools}>
-      <small><Icon name="lock"/>{t.private}</small>
+      <button className={css.remove} onClick={()=>save(point?mark:{...mark,note:''},point,true)}><Icon name="bin"/>{t.remove}</button>
       <button className={css.apply} onClick={beginEdit}><Icon name="pen"/>{t.edit}</button>
     </div>
   </div>
@@ -249,14 +249,10 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
       notice(t.copied)
       return
     }
-    if (tool==='erase' && mark.id && !mark.note) {
-      save(mark,true)
-      return
-    }
     if (withNote) setDefaults(prev=>({...prev,withNote:false}))
     const target = mark.id ? mark : {...mark,color,style,note:''}
     if (mark.id || withNote) edit(target,rect,false,withNote)
-    else save(target)
+    else return save(target)
   }
 
   function move(mark,placement) {
@@ -267,13 +263,27 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
     if (!enabled) setUndoHint({text:t.saved})
   }
 
-  function save(mark,remove=false) {
+  function erase(items) {
+    if (!items.length || draft) return
+    commit(items,true)
+    dispatch({type:'record',step:{kind:'erase',items}})
+  }
+
+  function adjust(mark,placement) {
+    if (draft) return
+    const item = {...mark,anchors:[{...mark.anchors[0],placement}]}
+    commit(item)
+    dispatch({type:'record',step:{kind:'edit',mark:item,before:mark}})
+  }
+
+  function save(mark,remove=false,noteOnly=false) {
     const item = mark.id ? mark : {...mark,id:crypto.randomUUID(),revision:0}
     commit(item,remove)
     dispatch({type:'record',step:{kind:remove?'delete':mark.id?'edit':'add',mark:item,before:draft?.mark || mark}})
     if (!remove && item.note) setFolded(false)
-    if (!enabled && !review) setUndoHint({text:remove?(item.note?t.erasedNote:t.erased):t.saved})
+    if (!review && (noteOnly || !enabled)) setUndoHint({text:noteOnly?t.deletedNote:remove?(item.note?t.erasedNote:t.erased):t.saved})
     cancel()
+    return item.id
   }
 
   const travel = useCallback(direction=>{
@@ -281,6 +291,11 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
     if (!action || draft) return
     const {kind,mark,before} = action
     setUndoHint(null)
+    if (action.items) {
+      commit(action.items,kind==='restore')
+      dispatch({type:direction})
+      return
+    }
     const row = kind==='edit' || kind==='move' ? {...before,id:mark.id} : mark
     commit(row,kind==='add')
     dispatch({type:direction,row})
@@ -342,7 +357,7 @@ function AccountReader({ lesson, article, slot, sections, lang, renderIcon, revi
       close={()=>setReview(false)} reload={load}>{overlay}</Review> : <>
       <Toolbar {...{t,defaults,setDefaults,enabled,undo,redo,focus,disabled,folded,setFolded}}
         empty={!marks.length} hasNotes={marks.some(m=>m.note)} setEnabled={markMode} exitFocus={()=>setFocus(false)}/>
-      {slot && root && <Ink {...{enabled,color,marks,edit,move,apply,invalid,focus,paper,folded}} dragHint={t.dragHint} root={root} tool={enabled?(defaults.withNote?'note':defaults.tool):null}
+      {slot && root && <Ink {...{enabled,color,marks,edit,move,apply,invalid,erase,adjust,t,focus,paper,folded}} dragHint={t.dragHint} root={root} tool={enabled?(defaults.withNote?'note':defaults.tool):null}
         label={t.personal} editing={disabled} activeNote={draft?.mark.id}/>}
       {overlay}
     </>}
