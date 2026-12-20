@@ -82,3 +82,19 @@
   .strip button { min-width:135px; }
   .strip img { width:72px; }
 }
+
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+  gap: clamp(16px,3vw,44px);
+  align-items: start;
+  margin-bottom: 24px;
+}
+.organResults { min-width: 0; scroll-margin-top: 85px; }
+.organResults h2 { margin: 0 0 8px; }
+.organResults p { color: var(--sub); margin-bottom: 12px; }
+.organResults .list { margin-top: 12px; max-height: 430px; overflow: auto; }
+.desk .workspace { scroll-margin-top: 85px; }
+@media (max-width: 850px) {
+  .overview { grid-template-columns: minmax(0,1fr); gap: 18px; }
+}

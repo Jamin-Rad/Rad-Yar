@@ -5,7 +5,15 @@ import { useAuth } from '@clerk/nextjs'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
+import { anatomyOrgans, measurementOrgan } from '@/lib/referenceAnatomy'
+import ReferenceAnatomyPicker from './ReferenceAnatomyPicker'
 import s from './MeasurementDesk.module.css'
+
+const guide = {
+  de: ['Organ oder Struktur auswählen', 'Wähle ein Organ auf der Körperkarte oder suche oben nach einem Messwert.', 'Für diese Struktur sind noch keine Messwerte hinterlegt.', 'Alle Messwerte'],
+  en: ['Choose an organ or structure', 'Choose an organ on the body map or search for a measurement above.', 'No measurements have been added for this structure yet.', 'All measurements'],
+  fa: ['اندام یا ساختار را انتخاب کنید', 'از نقشهٔ بدن یک اندام انتخاب کنید یا در بالا مقدار موردنظر را جست‌وجو کنید.', 'برای این ساختار هنوز مقداری اضافه نشده است.', 'همهٔ اندازه‌ها'],
+}
 
 const assets = '/referenzen/messwerte/'
 const endpoint = '/api/account/measurement-favourites'
@@ -76,18 +84,25 @@ export default function MeasurementDesk({ items, initial }) {
   const { userId } = useAuth()
   const [account,setAccount] = useState(null)
   const [reload,retry] = useState(0)
-  const [selected, setSelected] = useState(initial)
+  const firstItem = items.find(x => x.id === initial)
+  const [selected, setSelected] = useState(firstItem?.id)
+  const [organId, setOrgan] = useState(firstItem ? measurementOrgan(firstItem) : '')
+  const resultsRef = useRef(null)
+  const detailRef = useRef(null)
   const [mode,setMode] = useState('')
   const [query,setQuery] = useState('')
   const popup = useRef(null)
   const input = useRef(null)
   const current = account?.userId === userId ? account : null
   const saved = current?.ids || []
-  const item = items.find(x=>x.id===selected) || items.find(x=>x.id===shortcuts[0][0]) || items[0]
-  const demo = item.id === shortcuts[0][0]
-  const group = items.filter(x=>x.region===item.region && x.group.name.de===item.group.name.de)
-  const note = tr(item.h)
-  const value = tr(item.v)
+  const item = items.find(x => x.id === selected)
+  const organ = anatomyOrgans.find(o => o.id === organId)
+  const byOrgan = (id) => items.filter(x => measurementOrgan(x) === id)
+  const counts = Object.fromEntries(anatomyOrgans.map(o => [o.id, byOrgan(o.id).length]))
+  const organItems = organ ? byOrgan(organ.id) : []
+  const demo = item?.id === shortcuts[0][0]
+  const note = tr(item?.h)
+  const value = tr(item?.v)
   useEffect(()=>{
     let active = true
     setAccount(null)
@@ -110,13 +125,27 @@ export default function MeasurementDesk({ items, initial }) {
     popup.current.showModal()
     requestAnimationFrame(()=>input.current?.focus())
   }
-  function choose(id) {
+  function selectItem(id) {
     setSelected(id)
-    popup.current.close()
     const url = new URL(location.href)
-    url.searchParams.set('item',id)
+    if (id) url.searchParams.set('item',id)
+    else url.searchParams.delete('item')
     history.replaceState(null,'',url)
-    window.scrollTo(0,0)
+  }
+  function choose(id, scroll = true) {
+    const next = items.find(x => x.id === id)
+    if (!next) return
+    setOrgan(measurementOrgan(next))
+    selectItem(id)
+    if (popup.current.open) popup.current.close()
+    if (scroll) requestAnimationFrame(() => detailRef.current?.scrollIntoView({ block: 'start' }))
+  }
+  function chooseOrgan(id) {
+    setOrgan(id)
+    selectItem(null)
+    if (window.matchMedia('(max-width: 850px)').matches) {
+      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }))
+    }
   }
   async function toggle() {
     if(!userId) return open('guest')
@@ -131,25 +160,35 @@ export default function MeasurementDesk({ items, initial }) {
   const normalize = str=>str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک')
   const hits = items.filter(x=>{
     if(mode==='saved' && !saved.includes(x.id))return false
-    if(mode==='area' && x.region!==item.region)return false
-    const haystack=normalize([x.area,x.group.name,x.s,x.v].flatMap(f=>typeof f==='string'?[f]:Object.values(f)).join(' '))
+    const haystack=normalize([x.area,x.group.name,x.s,x.v,anatomyOrgans.find(o => o.id === measurementOrgan(x))?.name ?? ''].flatMap(f=>typeof f==='string'?[f]:Object.values(f)).join(' '))
     return normalize(query).trim().split(/\s+/).every(word=>haystack.includes(word))
   })
   const prompt = mode==='guest'||(mode==='saved'&&!userId)
   return <main className={s.desk} dir={lang==='fa'?'rtl':'ltr'}>
     <header><h1>{t[0]}</h1><button className={s.search} onClick={()=>open('search')}><Icon name="search"/>{t[1]}<kbd>/</kbd></button></header>
     <nav>
-      <button onClick={()=>open('regions')}><Icon name="grid"/>{t[2]}</button>
-      <button onClick={()=>open('area')}>{tr(item.area)} ⌄</button>
-      <button onClick={()=>open('area')}>{tr(item.group.name)} ⌄</button>
+      <button onClick={()=>open('all')}><Icon name="grid"/>{guide[lang][3]}</button>
       <button onClick={()=>open('saved')}><Icon name="star"/>{t[3]}</button>
     </nav>
     {current?.error && <button role="alert" onClick={()=>retry(reload+1)}>{t[20]} ↻</button>}
-    <div className={s.workspace}>
+    <div className={s.overview}>
+      <ReferenceAnatomyPicker lang={lang} value={organId} counts={counts} onSelect={chooseOrgan}/>
+      <section ref={resultsRef} className={s.organResults}>
+        <h2 aria-live="polite">{organ?.name[lang] || guide[lang][0]}</h2>
+        {!organItems.length && <p>{guide[lang][organ ? 2 : 1]}</p>}
+        <div className={s.list}>
+          {organItems.map(x => <button key={x.id} aria-pressed={x.id === selected} onClick={() => choose(x.id)}>
+            <span><small>{tr(x.group.name)}</small>{tr(x.s)}</span><b dir="auto">{tr(x.v)}</b>
+          </button>)}
+        </div>
+      </section>
+    </div>
+    {item && <>
+    <div ref={detailRef} className={s.workspace}>
       {demo || item.group.image ? <Viewer key={item.id} item={item} demo={demo} t={t} tr={tr}/> :
         <section className={s.table}>
           <h2>{tr(item.group.name)}</h2>
-          {items.filter(x=>x.region===item.region).map(x=><button key={x.id} aria-pressed={x.id===item.id} onClick={()=>choose(x.id)}>
+          {organItems.map(x=><button key={x.id} aria-pressed={x.id===item.id} onClick={()=>choose(x.id)}>
             <span><small>{tr(x.group.name)}</small>{tr(x.s)}</span><b dir="auto">{tr(x.v)}</b>
           </button>)}
         </section>}
@@ -167,20 +206,23 @@ export default function MeasurementDesk({ items, initial }) {
       </section>
     </div>
     <div className={s.strip} data-no-zoom>
-      {item.region==='abdomen' ? shortcuts.map(row=><button key={row[0]} aria-pressed={item.id===row[0]} onClick={()=>choose(row[0])}>
-        <Image src={assets+row[1]+'.webp'} width={100} height={100} alt="" unoptimized/>{short(row)}
-      </button>) : group.map(x=><button key={x.id} aria-pressed={item.id===x.id} onClick={()=>choose(x.id)}>{tr(x.s)}</button>)}
+      {organItems.map(x=>{
+        const row = shortcuts.find(r=>r[0]===x.id)
+        return <button key={x.id} aria-pressed={item.id===x.id} onClick={()=>choose(x.id, false)}>
+          {row && <Image src={assets+row[1]+'.webp'} width={100} height={100} alt="" unoptimized/>}
+          {row ? short(row) : tr(x.s)}
+        </button>
+      })}
     </div>
+    </>}
     <dialog className={s.picker} ref={popup} onClick={e=>{if(e.target===popup.current)popup.current.close()}}>
       <div>
         <button className={s.close} aria-label={t[17]} onClick={()=>popup.current.close()}>✕</button>
-        <h2>{prompt||mode==='saved'?t[3]:mode==='area'?tr(item.area):t[2]}</h2>
-        {prompt ? <><p>{t[14]}</p><Link href={'/sign-in?redirect_url='+encodeURIComponent('/messwerte?lang='+lang+'&item='+item.id)}>{t[15]}</Link><Link href="/sign-up">{t[16]}</Link></> :
+        <h2>{prompt||mode==='saved'?t[3]:guide[lang][3]}</h2>
+        {prompt ? <><p>{t[14]}</p><Link href={'/sign-in?redirect_url='+encodeURIComponent('/messwerte?lang='+lang+(item ? '&item='+item.id : ''))}>{t[15]}</Link><Link href="/sign-up">{t[16]}</Link></> :
           <><input ref={input} type="search" aria-label={t[1]} placeholder={t[1]} value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&hits.length)choose(hits[0].id)}}/>
           <div className={s.list}>
-          {mode==='regions'&&!query ? items.filter((x,i)=>items.findIndex(y=>y.region===x.region)===i).map(x=>
-            <button key={x.id} onClick={()=>choose(x.id)}>{tr(x.area)} <b>{items.filter(y=>y.region===x.region).length}</b></button>) :
-            hits.map(x=><button key={x.id} onClick={()=>choose(x.id)}>
+          {hits.map(x=><button key={x.id} onClick={()=>choose(x.id)}>
               <span><small>{tr(x.area)} / {tr(x.group.name)}</small>{tr(x.s)}</span><b dir="auto">{tr(x.v)}</b>
             </button>)}
           {!hits.length && <p>{t[13]}</p>}

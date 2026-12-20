@@ -1,0 +1,86 @@
+.picker {
+  --an-surface: #101e2e;
+  --an-line: #344c63;
+  --an-text: #f3f7fc;
+  --an-sub: #c1d0df;
+  --an-accent: #8af1dc;
+  --an-active: #164b48;
+  --an-figure: #0a1626;
+  display: grid;
+  grid-template-columns: minmax(110px, .7fr) minmax(0, 1fr);
+  align-items: start;
+  border: 1px solid var(--an-line);
+  border-radius: 20px;
+  overflow: hidden;
+  color: var(--an-text);
+  background: var(--an-surface);
+}
+:global(html[data-theme='light']) .picker {
+  --an-surface: #f9fcff;
+  --an-line: #bdcdd9;
+  --an-text: #10243b;
+  --an-sub: #405973;
+  --an-accent: #006761;
+  --an-active: #d3f3ec;
+  --an-figure: #e0edf5;
+}
+.figure {
+  display: grid;
+  align-self: stretch;
+  place-items: start center;
+  background: radial-gradient(ellipse at 50% 40%, #46678d55, transparent 70%), var(--an-figure);
+  border-inline-end: 1px solid var(--an-line);
+  padding: clamp(8px,2vw,20px) 2px;
+}
+.figureFrame {
+  position: relative;
+  width: min(100%, 220px);
+  aspect-ratio: 842 / 1672;
+  direction: ltr;
+}
+.figureFrame img { width: 100%; height: auto; display: block; }
+.picker button { cursor: pointer; color: inherit; font: inherit; }
+.picker button:focus-visible { outline: 3px solid var(--an-accent); outline-offset: -2px; }
+.figureFrame .point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.point span { width: 13px; height: 13px; border: 2px solid #fff; background: #0b7269; box-shadow: 0 0 0 2px #122a3a; border-radius: 50%; pointer-events: none; }
+.point:is(:hover,[aria-pressed=true]) span { width: 18px; height: 18px; background: #fca749; }
+.navigation { min-width: 0; padding: clamp(10px,1.8vw,22px); }
+.navigation h2 { font-size: clamp(16px,1.5vw,25px); line-height: 1.15; margin: 0; }
+.navigation p { color: var(--an-sub); font-size: .88rem; line-height: 1.4; margin: 6px 0 10px; }
+.zones { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 10px; }
+.picker :is(.zones,.organs) button {
+  min-height: 36px;
+  padding: 5px 8px;
+  background: transparent;
+  border: 1px solid var(--an-line);
+  border-radius: 9px;
+  font-size: .86rem;
+  text-align: start;
+  line-height: 1.2;
+}
+.picker :is(.zones,.organs) button[aria-pressed=true] {
+  background: var(--an-active); border-color: var(--an-accent); color: var(--an-text);
+}
+.organs { display: grid; align-content: start; gap: 5px; max-height: 320px; overflow-y: auto; scrollbar-color: var(--an-line) transparent; }
+.picker .organs button { display: flex; justify-content: space-between; align-items: center; gap: 5px; min-height: 44px; }
+.organs b { color: var(--an-accent); min-width: 18px; text-align: center; }
+@media (max-width: 580px) {
+  .picker { grid-template-columns: minmax(92px,.62fr) minmax(0,1fr); border-radius: 14px; }
+  .navigation { padding: 10px 8px; }
+  .figureFrame .point { width: 30px; height: 30px; }
+  .point span { width: 10px; height: 10px; }
+  .point:is(:hover,[aria-pressed=true]) span { width: 13px; height: 13px; }
+  .organs { max-height: 230px; }
+}
