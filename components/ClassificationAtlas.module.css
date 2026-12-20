@@ -94,15 +94,15 @@
 
 /* Anatomy navigation and results are peers; the existing detail links and cards stay intact. */
 .layout {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   column-gap: clamp(16px, 3vw, 44px);
   row-gap: 18px;
   padding-bottom: 36px;
 }
 .hero { grid-column: 1 / -1; }
 .hero .search { max-width: 750px; }
-.mapSlot { min-width: 0; align-self: start; }
-.results { min-width: 0; scroll-margin-top: 85px; }
+.mapSlot { width: min(100%, 940px); min-width: 0; justify-self: center; align-self: center; }
+.results { width: min(100%, 940px); min-width: 0; justify-self: center; align-self: center; scroll-margin-top: 85px; }
 .controls > button { display: inline-flex; gap: 8px; align-items: center; }
 .controls > button[aria-pressed=true] { color: var(--mint); }
 @media (max-width: 850px) {

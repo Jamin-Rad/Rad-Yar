@@ -53,6 +53,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const input = useRef(null)
   const [query, setQuery] = useState('')
   const validGroup = anatomyOrgans.some(organ => organ.id === initialGroup) || ['all', 'saved'].includes(initialGroup) || groups.some(group => group.id === initialGroup)
+  const [pickerVersion, setPickerVersion] = useState(0)
   const [filter, setFilter] = useState(validGroup ? initialGroup : '')
   const resultsRef = useRef(null)
   const [sort, setSort] = useState('az')
@@ -92,6 +93,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
 
   function selectGroup(id) {
     if (id === 'saved' && !userId) return dialog.current.showModal()
+    if (id === 'all' || id === 'saved') setPickerVersion(version => version + 1)
     setFilter(id)
     setQuery('')
     const url = new URL(window.location.href)
@@ -166,8 +168,11 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         </div>
       </header>
       <div className={s.mapSlot}>
-        <ReferenceAnatomyPicker key={organ ? 'organ' : filter} lang={lang} value={organ?.id}
-          counts={counts} onSelect={chooseOrgan}/>
+        <ReferenceAnatomyPicker key={pickerVersion} lang={lang} value={organ?.id}
+          counts={counts} onSelect={chooseOrgan} zoomable
+          onRegionChange={zone => {
+            if (filter && organ?.zone !== zone) selectGroup('')
+          }}/>
       </div>
       <section ref={resultsRef} className={s.results}>
         <div className={s.toolbar}>
