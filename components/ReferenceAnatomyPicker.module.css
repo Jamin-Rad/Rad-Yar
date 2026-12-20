@@ -93,19 +93,20 @@
 .zoomPicker .figure {
   position: relative; display: block; overflow: hidden; isolation: isolate;
   border-inline-end: 0; border-block: 1px solid var(--an-line);
-  padding: 0; height: clamp(335px,50svh,450px);
+  padding: 0; height: clamp(490px,72svh,740px);
 }
 .zoomPicker .figureFrame {
-  position: absolute; top: 50%; left: 50%; width: auto; height: calc(100% - 24px);
-  transform: translate(calc(-1 * var(--map-x)), calc(-1 * var(--map-y))) scale(var(--map-scale));
-  transform-origin: var(--map-x) var(--map-y);
-  transition: transform 230ms ease;
+  position: absolute; top: 50%; left: 50%;
+  width: min(calc(100% - 14px), clamp(235px,34svh,355px)); height: auto;
+  transform-origin: 0 0;
+  transform: translate(calc(-1 * var(--map-x) * var(--map-scale)), calc(-1 * var(--map-y) * var(--map-scale))) scale(var(--map-scale));
+  transition: transform var(--zoom-duration) cubic-bezier(.22,.75,.22,1);
 }
 .zoomPicker .figureFrame img {
-  height: 100%; width: 100%; object-fit: contain; pointer-events: none;
+  height: auto; width: 100%; object-fit: contain; pointer-events: none;
   transform-origin: var(--preview-x) var(--preview-y);
   transform: scale(var(--preview-scale));
-  transition: transform 170ms ease;
+  transition: transform 240ms cubic-bezier(.22,.75,.22,1);
 }
 .zoomPicker .figureFrame[data-zoomed=true] .point { transform: translate(-50%, -50%) scale(calc(1 / var(--map-scale))); }
 .zoomPicker .point:focus-visible { z-index: 1; background: var(--an-figure); }
@@ -114,17 +115,25 @@
   display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
   pointer-events: none;
 }
-.zoomOverlay strong, .zoomOverlay button {
+.zoomOverlay strong, .zoomPicker .zoomOverlay button {
   background: var(--an-surface); border: 1px solid var(--an-line); border-radius: 999px;
   padding: 6px 12px; font-size: .84rem; line-height: 1.3;
 }
-.zoomOverlay button { min-height: 38px; pointer-events: auto; color: var(--an-accent); }
+.zoomPicker .zoomOverlay button { min-height: 38px; pointer-events: auto; color: var(--an-accent); }
 .zoomPicker .navigation { padding: 10px clamp(8px,2vw,18px) 14px; }
+.zoomPicker .navigation[data-focused-region] { padding-block: 14px 18px; }
+.zoomPicker .regionHeading { margin-block: 0 9px; font-size: 1.05rem; }
+.zoomPicker .navigation[data-focused-region] .organs {
+  max-height: none; overflow: visible;
+  animation: revealOrgans 240ms 260ms ease-out both;
+}
+@keyframes revealOrgans { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 .zoomPicker .zones { justify-content: center; margin-block: 0 10px; }
 .zoomPicker .organs { grid-template-columns: repeat(auto-fit,minmax(min(100%,160px),1fr)); max-height: 156px; }
 @media (max-width: 580px) {
-  .zoomPicker .figureFrame .point { width: 36px; height: 36px; }
+  .zoomPicker .figureFrame .point { width: 42px; height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .zoomPicker .figureFrame, .zoomPicker .figureFrame img { transition: none; }
+  .zoomPicker .navigation[data-focused-region] .organs { animation: none; }
 }

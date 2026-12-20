@@ -1,10 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { anatomyOrgans, anatomyZones } from '@/lib/referenceAnatomy'
 import { HOME_ANATOMY_SRC } from './rechner/homeArrival'
 import s from './ReferenceAnatomyPicker.module.css'
+
+const ZOOM_DURATION = 500
 
 const copy = {
   de: ['Organ oder Struktur wählen', 'Auf die Körperkarte tippen oder in der Liste wählen.', 'Körperkarte', 'Alle', 'Anatomische Bereiche'],
@@ -17,6 +19,21 @@ export default function ReferenceAnatomyPicker({ lang, value, onSelect, counts, 
   const [zoneOverride, setZoneOverride] = useState(null)
   const [zoom, setZoom] = useState(null)
   const [preview, setPreview] = useState(null)
+  const details = useRef(null)
+  useEffect(() => {
+    if (!zoomable || !zoom) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timer = window.setTimeout(() => {
+      const panel = details.current
+      if (!panel) return
+      const top = panel.getBoundingClientRect().top
+      const height = window.innerHeight
+      if (top > height * 0.62) {
+        window.scrollBy({ top: top - height * 0.5, behavior: reduced ? 'instant' : 'smooth' })
+      }
+    }, reduced ? 0 : ZOOM_DURATION)
+    return () => window.clearTimeout(timer)
+  }, [zoomable, zoom])
   const zoomCopy = {
     de: ['Ganze Körperkarte', 'Wähle einen Bereich auf der Karte. Danach kannst du ein Organ auswählen.'],
     en: ['View whole body', 'Choose an area on the map, then select an organ.'],
@@ -47,6 +64,8 @@ export default function ReferenceAnatomyPicker({ lang, value, onSelect, counts, 
       setPreview(null)
       setZoom(anatomyZones.find(p => p.id === id && p.x != null) ?? null)
       onRegionChange?.(id)
+      const children = anatomyOrgans.filter(o => o.zone === id)
+      if (children.length === 1) onSelect(children[0].id, { scroll: false })
       return
     }
     const children = anatomyOrgans.filter(o => o.zone === id)
@@ -63,9 +82,10 @@ export default function ReferenceAnatomyPicker({ lang, value, onSelect, counts, 
       <div className={s.figureFrame} data-zoomed={zoomable ? Boolean(zoom) : undefined}
         style={zoomable ? {
           '--map-x': (zoom?.x ?? 50) + '%', '--map-y': (zoom?.y ?? 50) + '%',
-          '--map-scale': zoom ? (zoom.id === 'spine' ? 1.65 : 2.25) : 1,
+          '--map-scale': zoom ? (zoom.id === 'spine' ? 1.65 : 2.4) : 1,
+          '--zoom-duration': ZOOM_DURATION + 'ms',
           '--preview-x': (preview?.x ?? 50) + '%', '--preview-y': (preview?.y ?? 50) + '%',
-          '--preview-scale': preview && !zoom ? 1.16 : 1,
+          '--preview-scale': preview && !zoom ? 1.10 : 1,
         } : undefined}>
         <Image src={HOME_ANATOMY_SRC} alt="" width={842} height={1672} unoptimized/>
         {anatomyZones.filter(p => p.x != null && (!zoomable || !zoom || p.id === zoom.id)).map(p => <button
@@ -83,12 +103,14 @@ export default function ReferenceAnatomyPicker({ lang, value, onSelect, counts, 
         <button type="button" onClick={resetZoom}>{zoomCopy[0]}</button>
       </div>}
     </div>
-    <div className={s.navigation}>
+    <div ref={zoomable ? details : undefined} className={s.navigation}
+      data-focused-region={zoomable && zoom ? zoom.id : undefined}>
       {!zoomable && <><h2>{ui[0]}</h2><p>{ui[1]}</p></>}
-      <div className={s.zones} role="group" aria-label={ui[4]}>
+      {zoom && <h3 className={s.regionHeading}>{zoom.name[lang]}</h3>}
+      {!zoom && <div className={s.zones} role="group" aria-label={ui[4]}>
         <button type="button" aria-pressed={!zone} onClick={zoomable ? resetZoom : () => setZoneOverride('')}>{ui[3]}</button>
         {anatomyZones.map(r => <button type="button" key={r.id} aria-pressed={zone === r.id} onClick={() => selectZone(r.id)}>{r.name[lang]}</button>)}
-      </div>
+      </div>}
       <div className={s.organs} role="group" aria-label={ui[0]}>
         {organs.map(o => <button type="button" key={o.id} aria-pressed={value === o.id}
           onClick={() => { setZoneOverride(o.zone); onSelect(o.id) }}>

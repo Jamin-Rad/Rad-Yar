@@ -133,9 +133,9 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   })
   const heading = organ?.name[lang] || (filter === 'saved' ? ui.saved : groups.find(g => g.id === filter)?.name[lang]) || (filter === 'all' ? ui.heading : guide[lang][0])
   const returnTo = '/klassifikationen?lang=' + lang + (filter ? '&group=' + filter : '')
-  function chooseOrgan(id) {
+  function chooseOrgan(id, { scroll = true } = {}) {
     selectGroup(id)
-    if (window.matchMedia('(max-width: 850px)').matches) {
+    if (scroll && window.matchMedia('(max-width: 850px)').matches) {
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }))
     }
   }
