@@ -75,3 +75,6 @@
   .rail { padding: 10px; }
   .modeBar button { font-size:.86rem; padding-inline: 8px; }
 }
+.loading { padding: clamp(38px,9vw,100px) 12px; text-align:center; color:var(--la-muted); }
+.frame .scan { touch-action:none; cursor:ns-resize; }
+.frame .pa { display:block; width:100%; max-width:580px; margin:auto; }
