@@ -21,11 +21,6 @@ const LUNG_ANATOMY_TOPIC = {
       id: 'lungensegmente-atlas',
       interactiveAtlas: true,
       title: { de: 'Lungensegmente', en: 'Lung segments', fa: 'سگمنت‌های ریه' },
-      lead: {
-        de: 'Bronchopulmonale Segmente in einem drehbaren 3D-Modell, in drei CT-Ebenen und im Röntgen.',
-        en: 'Bronchopulmonary segments in a rotatable 3D model, three CT planes and a chest radiograph.',
-        fa: 'سگمنت‌های برونکوپولمونال در مدل سه‌بعدی چرخان، سه صفحهٔ سی‌تی و گرافی ساده.',
-      },
     }],
   }
 
@@ -385,7 +380,7 @@ function AnatomieModal({ copy, lang, onClose }) {
                 {tx(topic.name, lang)}{itemGroup ? ` · ${tx(itemGroup.name, lang)}` : ''}
               </span>
               <h2>{tx(item.title, lang)}</h2>
-              <p>{tx(item.lead, lang)}</p>
+              {!item.interactiveAtlas && <p>{tx(item.lead, lang)}</p>}
             </div>
           </div>
 

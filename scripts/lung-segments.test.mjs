@@ -24,3 +24,29 @@ test('right/left segment groupings and color overlay do not modify the underlyin
   const ids=new Set(surface().map(face=>face.id))
   for(const x of segments)assert.ok(ids.has(x.id),x.id)
 })
+
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { axisIndex, offset, pointAt } from '../lib/realLungAtlas.js'
+
+for (const version of [2,3]) {
+  test('Every segment opens on its own mask in all three planes, atlas v'+version, () => {
+    const read = name => readFileSync(new URL('../public/educational/lung-atlas-v'+version+'/'+name, import.meta.url))
+    const data = JSON.parse(read('manifest.json'))
+    const mask = gunzipSync(read('labels.gz'))
+    assert.equal(mask.length, data.nx*data.ny*data.nz)
+    segments.forEach((segment,i) => {
+      const id = i+2
+      const center = data.centers[id]
+      const [x,y,z] = center
+      assert.equal(x < data.nx/2, segment.side === 'R')
+      for (const plane of planes) {
+        const u = plane === 'sagittal' ? y : x
+        const v = plane === 'axial' ? y : data.nz-1-z
+        const xyz = pointAt(plane,u,v,center[axisIndex[plane]],data)
+        assert.deepEqual(xyz,center)
+        assert.equal(mask[offset(data,xyz)],id,segment.id+' / '+plane)
+      }
+    })
+  })
+}
