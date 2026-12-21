@@ -1,0 +1,26 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { ctPixels, focusPoints, labelAt, positionFor, segments, surface, xrayPixels } from '../lib/lungSegments.js'
+const planes = ['axial','coronal','sagittal']
+test('18 labeled teaching territories with distinct sides and shared CT coordinates', () => {
+  assert.equal(segments.filter(s=>s.side==='R').length,10)
+  assert.equal(segments.filter(s=>s.side==='L').length,8)
+  for(const segment of segments) {
+    const {id}=segment, point=focusPoints[id]
+    assert.equal(labelAt(...point),id)
+    assert.ok(segment.side==='R'?point[0]<0:point[0]>0)
+    for(const plane of planes) {
+      const slice=positionFor(plane,point)
+      assert.ok(ctPixels(plane,slice,80,id,true).present.has(id),id+' / '+plane)
+    }
+  }
+})
+test('right/left segment groupings and color overlay do not modify the underlying image', () => {
+  assert.equal(segments.find(x=>x.id==='L4').lobe,'lingula')
+  assert.equal(segments.find(x=>x.id==='R4').lobe,'middle')
+  assert.ok(segments.find(x=>x.id==='L1+2')&&segments.find(x=>x.id==='L7+8'))
+  assert.deepEqual(xrayPixels(60,'R5',false),xrayPixels(60,'L7+8',false))
+  assert.notDeepEqual(xrayPixels(60,'R5',true),xrayPixels(60,'R5',false))
+  const ids=new Set(surface().map(face=>face.id))
+  for(const x of segments)assert.ok(ids.has(x.id),x.id)
+})

@@ -1,0 +1,5 @@
+.page { padding: 95px 16px 48px; min-height:100svh; background:#080f1c; color:#f0f7ff; }
+:global(html[data-theme='light']) .page { background:#edf3fa; color:#162c45; }
+.wrap { max-width:1120px; margin:auto; }
+.wrap > a { color:inherit; font-size:.91rem; display:inline-block; text-decoration:underline; text-underline-offset:3px; }
+.wrap h1 { margin:14px 0 18px; font-size:clamp(29px,4vw,59px); line-height:1.13; }

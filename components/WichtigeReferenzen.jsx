@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -8,6 +9,26 @@ import { useLanguage } from '@/providers/LanguageProvider'
 import { REF_COPY, REF_DATA, tx } from '@/data/referenzen'
 import { captureHomeArrival } from './rechner/homeArrival'
 import styles from './WichtigeReferenzen.module.css'
+
+const LungSegmentAtlas = dynamic(() => import('./LungSegmentAtlas'))
+
+const LUNG_ANATOMY_TOPIC = {
+    id: 'thorax',
+    color: '#0ea5e9',
+    icon: '/fach/thorax.png',
+    name: { de: 'Lunge', en: 'Lung', fa: 'ریه' },
+    items: [{
+      id: 'lungensegmente-atlas',
+      interactiveAtlas: true,
+      title: { de: 'Lungensegmente', en: 'Lung segments', fa: 'سگمنت‌های ریه' },
+      lead: {
+        de: 'Bronchopulmonale Segmente in einem drehbaren 3D-Modell, in drei CT-Ebenen und im Röntgen.',
+        en: 'Bronchopulmonary segments in a rotatable 3D model, three CT planes and a chest radiograph.',
+        fa: 'سگمنت‌های برونکوپولمونال در مدل سه‌بعدی چرخان، سه صفحهٔ سی‌تی و گرافی ساده.',
+      },
+    }],
+  }
+
 
 
 const HOME_CARD_VISUALS = {
@@ -275,7 +296,8 @@ function centerAnatomyZoom(node) {
 }
 
 function AnatomieModal({ copy, lang, onClose }) {
-  const topics = REF_DATA.anatomie
+  const [first, ...otherTopics] = REF_DATA.anatomie
+  const topics = [first, LUNG_ANATOMY_TOPIC, ...otherTopics]
   const [topicId, setTopicId] = useState(topics[0].id)
   const [itemId, setItemId] = useState(getAnatomyTopicItems(topics[0])[0].id)
   const [showDetail, setShowDetail] = useState(false)
@@ -367,6 +389,7 @@ function AnatomieModal({ copy, lang, onClose }) {
             </div>
           </div>
 
+          {item.interactiveAtlas ? <LungSegmentAtlas lang={lang}/> : (
           <div className={`${styles.anatomyDetailGrid} ${item.imageLayout === 'wide' ? styles.anatomyDetailGridWide : ''}`}>
             <figure className={styles.anatomyFigure}>
               <button
@@ -436,6 +459,7 @@ function AnatomieModal({ copy, lang, onClose }) {
               )}
             </div>
           </div>
+          )}
         </article>
       </div>
 
