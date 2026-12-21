@@ -50,3 +50,23 @@ for (const version of [2,3]) {
     })
   })
 }
+
+test('Estimated CT regions cover all 18 segment centres without colouring central airways', () => {
+  const read = name => readFileSync(new URL('../public/educational/lung-atlas-v2/'+name, import.meta.url))
+  const data = JSON.parse(read('manifest.json'))
+  const mask = gunzipSync(read('territories.gz'))
+  const branches = gunzipSync(read('labels.gz'))
+  assert.equal(mask.length, data.nx*data.ny*data.nz)
+  const counts = new Uint32Array(20)
+  for (let n=0; n<mask.length; n++) {
+    const id = mask[n]
+    if (!id) continue
+    if (id<2 || id>19 || branches[n]===1) assert.fail('Unexpected region at '+n)
+    counts[id]++
+  }
+  segments.forEach((segment,i) => {
+    const id = i+2
+    assert.equal(mask[offset(data,data.centers[id])],id,segment.id)
+    assert.ok(counts[id]>5000,segment.id)
+  })
+})

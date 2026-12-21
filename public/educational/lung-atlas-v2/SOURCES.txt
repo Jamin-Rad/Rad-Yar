@@ -8,3 +8,10 @@ https://huggingface.co/datasets/haifan-gong/BronAtlas
 https://doi.org/10.1109/TMI.2024.3448468
 Alterations: lung-window resampling, WebP packing, color display of original airway labels, reconstruction and simplification of mesh geometry, and a digitally reconstructed PA projection.
 Colors identify airway branches, not verified parenchymal territories. The PA image is a derived projection, not an acquired radiograph. Educational use only.
+
+territories.gz: estimated teaching regions generated on the same LIDC03 volume.
+Lobar masks: lungmask 0.2.22, LTRCLobes (https://github.com/JoHof/lungmask).
+Within each predicted lobe, voxels are assigned to the nearest corresponding
+BronAtlas segmental airway in physical 3D space. These are approximate regions,
+not manual annotations, validated patient-specific boundaries or surgical planes.
+The underlying CT and original bronchial annotations are unchanged.

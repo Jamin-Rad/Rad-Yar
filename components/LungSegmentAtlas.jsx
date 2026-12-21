@@ -34,6 +34,11 @@ const labels={
  en:['Teaching CT','Segment model','Bronchi','Segments','Show all','Centre','Trace a bronchus on CT, then locate its segment in the model.','De-identified CT · Colours mark the bronchi.','Schematic segment boundaries · synthetic model','PA derived from CT · simulated projection','Airway tree reconstructed from teaching CT','For teaching only. Specialist review pending.','Outside the labelled slices','Axial','Coronal','Sagittal'],
  fa:['سی‌تی واقعی','مدل سگمان‌ها','برونش‌ها','سگمان‌ها','نمایش همه','بازگشت به مرکز','برونش را در سی‌تی دنبال کنید و سگمان متناظر را روی مدل ببینید.','سی‌تی بی‌نام بیمار · رنگ‌ها مسیر برونش‌ها را نشان می‌دهند.','مدل مصنوعی · مرز سگمان‌ها تقریبی است.','نمای PA محاسبه‌شده از سی‌تی','درخت برونشی بازسازی‌شده از سی‌تی بیمار','فقط برای آموزش. در انتظار بررسی تخصصی.','خارج از برش‌های علامت‌گذاری‌شده','محوری','کرونال','ساژیتال'],
 }
+const regionText={
+ de:['Lehr-CT · Segmentgrenzen aus Lappen und Bronchialverlauf geschätzt.','Deckkraft','Segment im CT anklicken oder aus der Liste wählen.'],
+ en:['Teaching CT · Segment boundaries estimated from lobes and airways.','Opacity','Select a segment on the CT or from the list.'],
+ fa:['سی‌تی واقعی · مرز سگمان‌ها بر اساس لوب‌ها و مسیر برونش‌ها تخمین زده شده است.','شدت رنگ','روی سگمان در سی‌تی بزنید یا آن را از فهرست انتخاب کنید.'],
+}
 const tips={
  upper:['Links sind S1 und S2 hier als S1+2 zusammengefasst.','On the left, S1 and S2 are grouped here as S1+2.','در سمت چپ، S1 و S2 در این اطلس با هم به‌صورت S1+2 نمایش داده می‌شوند.'],
  middle:['S4 liegt lateral, S5 medial am rechten Herzrand.','S4 is lateral. S5 lies medially along the right heart border.','S4 در خارج و S5 در داخل، کنار حاشیهٔ راست قلب قرار دارد.'],
@@ -50,9 +55,14 @@ export default function LungSegmentAtlas({lang='de'}) {
  const [real,setReal]=useState(true)
  const [scan,model,bronchi,territories,all,center,guide,realInfo,simInfo,paInfo,tree,warning,outside,...planes]=labels[lang]
  const modes=[...planes,'3D','PA']
- const markers=real?airways:palette
+ const [regions,setRegions]=useState(true)
+ const [branches,setBranches]=useState(false)
+ const [numbers,setNumbers]=useState(true)
+ const [opacity,setOpacity]=useState(44)
+ const [regionNote,opacityTitle,regionGuide]=regionText[lang]
+ const markers=real&&!regions?airways:palette
  const [data,setData]=useState(null), [error,setError]=useState(false),[revision,retry]=useState(0)
- const [mode,setMode]=useState('axial'),[selected,setSelected]=useState(7),[filter,setFilter]=useState('R')
+ const [mode,setMode]=useState('axial'),[selected,setSelected]=useState(0),[filter,setFilter]=useState('R')
  const [point,setPoint]=useState(null),[angle,setAngle]=useState(0),[tilt,setTilt]=useState(5)
  const [overlay,setOverlay]=useState(true),[shell,setShell]=useState(true)
  const canvas=useRef(null), drag=useRef(null), wheel=useRef(0)
@@ -70,12 +80,12 @@ export default function LungSegmentAtlas({lang='de'}) {
   if(!data||!point||!canvas.current)return
   const job=requestAnimationFrame(()=>{
     if(!canvas.current)return
-    if(ct)paintSlice(canvas.current,data,mode,point,selected,overlay,markers,false)
+    if(ct)paintSlice(canvas.current,data,mode,point,selected,real?regions||branches:overlay,markers,false,real&&regions,opacity/100,branches,numbers)
     else if(mode==='3d')paintModel(canvas.current,data,angle,tilt,selected,palette,shell)
     else paintPA(canvas.current,data,selected,overlay&&!real,palette)
   })
   return ()=>cancelAnimationFrame(job)
- },[data,point,mode,selected,overlay,angle,tilt,shell,ct])
+ },[data,point,mode,selected,overlay,angle,tilt,shell,ct,real,regions,branches,opacity,numbers])
  useEffect(()=>{
   const el=canvas.current
   if(!el||!data||!ct)return
@@ -129,7 +139,8 @@ export default function LungSegmentAtlas({lang='de'}) {
   const u=clamp(Math.round((e.clientX-b.left)/b.width*(geom[0]-1)),geom[0])
   const v=clamp(Math.round((e.clientY-b.top)/b.height*(geom[1]-1)),geom[1])
   const xyz=pointAt(mode,u,v,point[idx],data)
-  const id=data.labels[offset(data,xyz)]
+  const n=offset(data,xyz)
+  const id=real&&regions&&!(branches&&data.labels[n]>1)?data.territories[n]:data.labels[n]
   if(id>1){setSelected(id);setFilter(palette[id].side);setOverlay(true);setPoint(xyz)}
  }
  const axis=mode==='axial'?t.axes.slice(2):t.axes.slice(0,2)
@@ -139,7 +150,7 @@ export default function LungSegmentAtlas({lang='de'}) {
    {[scan,model].map((label,i)=><button type="button" key={label} aria-pressed={real===(i===0)} onClick={()=>{
      if(real===(i===0))return
      setError(false);setData(null);setReal(i===0);setOverlay(true)
-   }}>{label}<small>{i===0?bronchi:territories}</small></button>)}
+   }}>{label}<small>{i===0?territories+' + '+bronchi:territories}</small></button>)}
   </div>
   <div className={s.modeBar} role="group" aria-label={t.title}>
    {ordered.map((m,i)=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{modes[i]}</button>)}
@@ -148,7 +159,7 @@ export default function LungSegmentAtlas({lang='de'}) {
   {data&&point&&<div className={s.layout}>
    <div className={s.view}>
     <figure className={s.figure}>
-     <figcaption className={s.caption}>{real?(ct?realInfo:mode==='3d'?tree:paInfo):ct?simInfo:mode==='3d'?t.mesh:t.pa}</figcaption>
+     <figcaption className={s.caption}>{real?(ct?(regions?regionNote:branches?realInfo:scan):mode==='3d'?tree:paInfo):ct?simInfo:mode==='3d'?t.mesh:t.pa}</figcaption>
      <div className={s.frame} dir="ltr">
       {
        <canvas ref={canvas} data-mode={mode} role="img" aria-label={modes[ordered.indexOf(mode)]}
@@ -162,7 +173,13 @@ export default function LungSegmentAtlas({lang='de'}) {
      </div>
     </figure>
     {ct&&<><div className={s.controls}><label>{t.slice}<input type="range" dir="ltr" min="0" max={sizes[idx]-1} step="1" value={idx===2?data.nz-1-point[idx]:point[idx]} onChange={e=>setPoint(p=>p.map((v,i)=>i===idx?(idx===2?data.nz-1-e.target.valueAsNumber:e.target.valueAsNumber):v))}/><output dir="ltr">{idx===2?data.nz-point[idx]:point[idx]+1}/{sizes[idx]}</output></label></div></>}
-    {(ct||(!real&&mode==='xray'))&&<label className={s.check}><input type="checkbox" checked={overlay} onChange={e=>setOverlay(e.target.checked)}/>{real?bronchi:territories}</label>}
+    {real&&ct&&<div className={s.layers}>
+      <label className={s.check}><input type="checkbox" checked={regions} onChange={e=>setRegions(e.target.checked)}/>{territories}</label>
+      <label className={s.check}><input type="checkbox" checked={branches} onChange={e=>setBranches(e.target.checked)}/>{bronchi}</label>
+      {regions&&<label className={s.check}><input type="checkbox" checked={numbers} onChange={e=>setNumbers(e.target.checked)}/>{{de:'Nummern',en:'Numbers',fa:'شماره‌ها'}[lang]}</label>}
+      {regions&&<label className={s.opacity}>{opacityTitle}<input type="range" dir="ltr" min="10" max="85" step="1" value={opacity} onChange={e=>setOpacity(e.target.valueAsNumber)}/><output dir="ltr">{opacity}%</output></label>}
+    </div>}
+    {!real&&(ct||mode==='xray')&&<label className={s.check}><input type="checkbox" checked={overlay} onChange={e=>setOverlay(e.target.checked)}/>{territories}</label>}
     {mode==='3d'&&<><div className={s.controls}>
       <div className={s.presets} role="group" aria-label={t.rotate}>{presetAngles.map((a,i)=><button type="button" key={a} aria-pressed={a===angle} onClick={()=>{setAngle(a);setTilt(5)}}>{t.views[i]}</button>)}</div>
       <label>{t.rotate}<input type="range" dir="ltr" min="-180" max="180" step="1" value={Math.round(angle)} onChange={e=>setAngle(+e.target.value)}/></label>
@@ -174,8 +191,8 @@ export default function LungSegmentAtlas({lang='de'}) {
       {current?<><small>{t.side[current.side]} · {lobes[current.lobe][lang]}</small>
        <strong><b dir="ltr" style={{'--seg-color':current.color}}>{current.code} · {airways[selected].code}</b>{current.name[lang]}</strong>
        <p>{tips[current.code==='S6'?'superior':current.lobe][['de','en','fa'].indexOf(lang)]}</p>
-       {ct&&!data.visible[idx][point[idx]].has(selected)&&<small>{outside}</small>}
-      </>:<p>{guide}</p>}
+       {ct&&!(real&&regions?data.regionSlices:data.visible)[idx][point[idx]].has(selected)&&<small>{outside}</small>}
+      </>:<p>{real&&ct&&regions?regionGuide:guide}</p>}
       <div className={s.actions}>
        {current&&ct&&<button type="button" onClick={()=>pick(selected)}>◎ {center}</button>}
        {current&&<button type="button" onClick={()=>pick(0)}>{all}</button>}

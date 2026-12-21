@@ -121,3 +121,7 @@
   .sources button {padding:6px 2px}
   .modeBar {gap:2px}
 }
+.layers {display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.opacity {display:flex;align-items:center;flex:1 1 190px;gap:8px;font-size:.86rem}
+.opacity input {flex:1;min-width:60px;width:80px;accent-color:var(--la-accent)}
+.opacity output {min-width:3em;font-variant-numeric:tabular-nums}
