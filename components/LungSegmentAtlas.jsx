@@ -2,38 +2,38 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { segments, lobes } from '@/lib/lungSegments'
-import { axisIndex, geometry, loadAtlas, offset, paintModel, paintSlice, pointAt } from '@/lib/realLungAtlas'
+import { axisIndex, geometry, loadAtlas, offset, paintModel, paintPA, paintSlice, pointAt } from '@/lib/realLungAtlas'
 import s from './LungSegmentAtlas.module.css'
 
 const copy={
  de:{
-  title:'Lungensegmente',lead:'Echtes Thorax-CT. Verfolge die Segmentbronchien in drei Ebenen und in der 3D-Rekonstruktion desselben Falls.',
+  title:'Lungensegmente',lead:'Eigenes synthetisches Thoraxmodell. Scrolle in drei CT-Ebenen, drehe die Lunge oder wechsle zur PA-Ansicht.',
   modes:['CT axial','CT koronar','CT sagittal','3D-Rekonstruktion','PA-Projektion'],
-  loading:'CT und 3D-Daten werden geladen …',error:'Der Datensatz konnte nicht geladen werden.',retry:'Erneut versuchen', slice:'Schicht', overlay:'Bronchien farbig markieren', shell:'Lungenoberfläche zeigen',rotate:'Drehen · ziehen oder Regler nutzen',views:['Vorne','Hinten','Rechts','Links'], selected:'Segmentbronchus wählen', side:{R:'Rechte Lunge',L:'Linke Lunge'}, all:'Alle', axes:['Kranial','Kaudal','Ventral','Dorsal'],pan:'Über dem Bild scrollen oder senkrecht wischen. Auch mit Regler oder Pfeiltasten.',
-  source:'Anonymisiertes Lehr-CT: TCIA LIDC-IDRI · BronAtlas LIDC03. Farbige Bronchien: BronAtlas-Annotationen; keine eingezeichneten Parenchymgrenzen. Fachliche Prüfung in RadYar ausstehend.',
-  mesh:'Lungenoberfläche und Bronchien aus dem gleichen CT rekonstruiert; die Oberfläche ist für den Blick auf die Bronchien transparent.',
-  pa:'Aus dem CT errechnete PA-Projektion, kein aufgenommenes Röntgenbild. Segmentgrenzen sind hier nicht direkt sichtbar.', refs:'Datenquellen und Lizenzen',
+  loading:'CT und 3D-Daten werden geladen …',error:'Der Datensatz konnte nicht geladen werden.',retry:'Erneut versuchen', slice:'Schicht', overlay:'Segmentfarben anzeigen', shell:'Lungenoberfläche zeigen',rotate:'Drehen · ziehen oder Regler nutzen',views:['Vorne','Hinten','Rechts','Links'], selected:'Segment wählen', side:{R:'Rechte Lunge',L:'Linke Lunge'}, all:'Alle', axes:['Kranial','Kaudal','Ventral','Dorsal'],pan:'Über dem Bild scrollen oder senkrecht wischen. Auch mit Regler oder Pfeiltasten.',
+  source:'Mit KI-Unterstützung erstellt. Kein Patientenscan. Die farbigen Segmentgrenzen sind schematisch. Fachliche Prüfung ausstehend. Nicht zur Diagnostik.',
+  mesh:'Lungenoberfläche und Segmentbronchien aus dem gleichen synthetischen Modell.',
+  pa:'Synthetische PA-Projektion. Die Farben zeigen die überlagerten Segmentpositionen, keine im Röntgen erkennbaren Grenzen.', refs:'Datenquellen und Lizenzen',
  },
  en:{
-  title:'Lung segments',lead:'Real chest CT. Follow the segmental bronchi through three planes and a 3D reconstruction of the same case.',
+  title:'Lung segments',lead:'Original synthetic chest model. Scroll through three CT planes, rotate the lungs, or open the PA projection.',
   modes:['Axial CT','Coronal CT','Sagittal CT','3D reconstruction','PA projection'],
-  loading:'Loading CT and 3D data…',error:'The dataset could not be loaded.',retry:'Try again',slice:'Slice',overlay:'Colour the bronchi',shell:'Show lung surface',rotate:'Rotate · drag or use the slider',views:['Front','Back','Right','Left'],selected:'Choose a segmental bronchus',side:{R:'Right lung',L:'Left lung'},all:'All',axes:['Superior','Inferior','Anterior','Posterior'],pan:'Scroll or swipe vertically over the image. You can also use the slider or arrow keys.',
-  source:'De-identified teaching CT: TCIA LIDC-IDRI · BronAtlas LIDC03. Coloured bronchi use BronAtlas annotations, not parenchymal segment boundaries. RadYar specialist review is pending.',
-  mesh:'Lung surfaces and airways reconstructed from the same CT. Surfaces are translucent so the bronchi remain visible.',
-  pa:'PA projection calculated from the CT, not an acquired radiograph. Segment boundaries are not directly visible.',refs:'Data sources and licences',
+  loading:'Loading CT and 3D data…',error:'The dataset could not be loaded.',retry:'Try again',slice:'Slice',overlay:'Show segment colours',shell:'Show lung surface',rotate:'Rotate · drag or use the slider',views:['Front','Back','Right','Left'],selected:'Choose a lung segment',side:{R:'Right lung',L:'Left lung'},all:'All',axes:['Superior','Inferior','Anterior','Posterior'],pan:'Scroll or swipe vertically over the image. You can also use the slider or arrow keys.',
+  source:'Created with AI assistance, not a patient scan. Coloured segment boundaries are schematic. Specialist review pending. Not for diagnosis.',
+  mesh:'Lung surfaces and segmental airways from the same synthetic model.',
+  pa:'Synthetic PA projection. Colours indicate projected segment positions; these boundaries are not directly visible on radiographs.',refs:'Data sources and licences',
  },
  fa:{
-  title:'سگمنت‌های ریه',lead:'سی‌تی واقعی قفسهٔ سینه. برونش‌های سگمنتال را در سه صفحه و در بازسازی سه‌بعدی همان کیس دنبال کنید.',
+  title:'سگمنت‌های ریه',lead:'مدل مصنوعی قفسهٔ سینه، ساخته‌شده از صفر. سی‌تی را در سه نما ورق بزنید، ریه را سه‌بعدی بچرخانید یا نمای PA را ببینید.',
   modes:['CT محوری','CT کرونال','CT ساژیتال','بازسازی سه‌بعدی','نمای PA'],
-  loading:'در حال بارگیری سی‌تی و مدل سه‌بعدی…',error:'داده‌ها بارگیری نشدند.',retry:'تلاش دوباره',slice:'برش',overlay:'برونش‌ها را رنگی نشان بده',shell:'نمایش سطح ریه',rotate:'چرخش با کشیدن یا نوار تنظیم',views:['قدام','خلف','راست','چپ'],selected:'برونش سگمنتال را انتخاب کنید',side:{R:'ریهٔ راست',L:'ریهٔ چپ'},all:'همه',axes:['بالا','پایین','قدام','خلف'],pan:'روی تصویر با موس اسکرول کنید یا با انگشت بالا و پایین بکشید. نوار تنظیم و کلیدهای جهت هم کار می‌کنند.',
-  source:'سی‌تی آموزشیِ بی‌نام: TCIA LIDC-IDRI · کیس LIDC03 از BronAtlas. رنگ‌ها برچسب برونش‌ها هستند، نه مرز بافت سگمنت‌ها. در انتظار بررسی تخصصی در رادیار.',
-  mesh:'سطح ریه و برونش‌ها از همان سی‌تی بازسازی شده‌اند. سطح نیمه‌شفاف است تا برونش‌ها دیده شوند.',
-  pa:'نمای PA از دادهٔ سی‌تی محاسبه شده و گرافی واقعی نیست. مرز سگمنت‌ها در آن مستقیم دیده نمی‌شود.',refs:'منابع داده و مجوزها',
+  loading:'در حال بارگیری سی‌تی و مدل سه‌بعدی…',error:'داده‌ها بارگیری نشدند.',retry:'تلاش دوباره',slice:'برش',overlay:'نمایش رنگ سگمنت‌ها',shell:'نمایش سطح ریه',rotate:'چرخش با کشیدن یا نوار تنظیم',views:['قدام','خلف','راست','چپ'],selected:'سگمنت ریه را انتخاب کنید',side:{R:'ریهٔ راست',L:'ریهٔ چپ'},all:'همه',axes:['بالا','پایین','قدام','خلف'],pan:'روی تصویر با موس اسکرول کنید یا با انگشت بالا و پایین بکشید. نوار تنظیم و کلیدهای جهت هم کار می‌کنند.',
+  source:'ساخته‌شده با کمک هوش مصنوعی؛ تصویر بیمار نیست. محدوده‌های رنگی تقریبی‌اند. در انتظار بررسی تخصصی؛ برای تشخیص استفاده نشود.',
+  mesh:'سطح ریه و برونش‌های سگمنتال از همان مدل مصنوعی بازسازی شده‌اند.',
+  pa:'نمای PA مصنوعی است. رنگ‌ها محل تقریبی سگمنت‌های روی‌هم‌افتاده را نشان می‌دهند، نه مرز قابل‌مشاهده در گرافی واقعی.',refs:'منابع داده و مجوزها',
  },
 }
 const ordered=['axial','coronal','sagittal','3d','xray']
 const palette=Object.fromEntries(segments.map((v,i)=>[i+2,{
- ...v,code:v.code.replace(/^S/,'B'),rgb:v.color.slice(1).match(/.{2}/g).map(c=>parseInt(c,16))
+ ...v,code:v.code,rgb:v.color.slice(1).match(/.{2}/g).map(c=>parseInt(c,16))
 }]))
 const presetAngles=[0,180,-90,90]
 const clamp=(v,n)=>Math.max(0,Math.min(n-1,v))
@@ -51,7 +51,7 @@ export default function LungSegmentAtlas({lang='de'}) {
  const current=palette[selected]
  useEffect(()=>{
   let active=true
-  loadAtlas().then(d=>{if(active){setData(d);setPoint([Math.round(d.nx*.50),Math.round(d.ny*.55),Math.round(d.nz*.66)])}})
+  loadAtlas().then(d=>{if(active){setData(d);setPoint([Math.round(d.nx*.30),Math.round(d.ny*.55),Math.round(d.nz*.57)])}})
    .catch(()=>{if(active)setError(true)})
   return ()=>{active=false}
  },[revision])
@@ -61,6 +61,7 @@ export default function LungSegmentAtlas({lang='de'}) {
     if(!canvas.current)return
     if(ct)paintSlice(canvas.current,data,mode,point,selected,overlay,palette,false)
     else if(mode==='3d')paintModel(canvas.current,data,angle,tilt,selected,palette,shell)
+    else paintPA(canvas.current,data,selected,overlay,palette)
   })
   return ()=>cancelAnimationFrame(job)
  },[data,point,mode,selected,overlay,angle,tilt,shell,ct])
@@ -130,10 +131,10 @@ export default function LungSegmentAtlas({lang='de'}) {
    <div className={s.view}>
     <figure className={s.figure}>
      <div className={s.frame} dir="ltr">
-      {mode==='xray'?<img src={data.pa.src} className={s.pa} alt={t.modes[4]}/>:
+      {
        <canvas ref={canvas} role="img" aria-label={t.modes[ordered.indexOf(mode)]}
         tabIndex={0} className={s.scan}
-        style={geom?{aspectRatio:geom[0]*geom[2]+'/'+(geom[1]*geom[3])}:undefined}
+        style={geom?{aspectRatio:geom[0]*geom[2]+'/'+(geom[1]*geom[3])}:mode==='xray'?{aspectRatio:data.pa.naturalWidth+'/'+data.pa.naturalHeight,touchAction:'pan-y'}:undefined}
         onPointerDown={dragStart} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={()=>{drag.current=null}}
         onKeyDown={e=>{if(ct&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveSlice(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)}}}/>}
       {ct&&<><span className={s.top}>{axis[0]}</span><span className={s.bottom}>{axis[1]}</span></>}
@@ -142,8 +143,8 @@ export default function LungSegmentAtlas({lang='de'}) {
      </div>
      <figcaption className={s.caption}>{ct?t.source:mode==='3d'?t.mesh:t.pa}</figcaption>
     </figure>
-    {ct&&<><div className={s.controls}><label>{t.slice}<input type="range" dir="ltr" min="0" max={sizes[idx]-1} step="1" value={point[idx]} onChange={e=>setPoint(p=>p.map((v,i)=>i===idx?+e.target.value:v))}/><output dir="ltr">{point[idx]+1}/{sizes[idx]}</output></label></div>
-    <label className={s.check}><input type="checkbox" checked={overlay} onChange={e=>setOverlay(e.target.checked)}/>{t.overlay}</label><p className={s.hint}>{t.pan}</p></>}
+    {ct&&<><div className={s.controls}><label>{t.slice}<input type="range" dir="ltr" min="0" max={sizes[idx]-1} step="1" value={point[idx]} onChange={e=>setPoint(p=>p.map((v,i)=>i===idx?+e.target.value:v))}/><output dir="ltr">{point[idx]+1}/{sizes[idx]}</output></label></div><p className={s.hint}>{t.pan}</p></>}
+    {(ct||mode==='xray')&&<label className={s.check}><input type="checkbox" checked={overlay} onChange={e=>setOverlay(e.target.checked)}/>{t.overlay}</label>}
     {mode==='3d'&&<><div className={s.controls}>
       <div className={s.presets} role="group" aria-label={t.rotate}>{presetAngles.map((a,i)=><button type="button" key={a} aria-pressed={a===angle} onClick={()=>{setAngle(a);setTilt(5)}}>{t.views[i]}</button>)}</div>
       <label>{t.rotate}<input type="range" dir="ltr" min="-180" max="180" step="1" value={Math.round(angle)} onChange={e=>setAngle(+e.target.value)}/></label>
@@ -169,9 +170,8 @@ export default function LungSegmentAtlas({lang='de'}) {
   <footer className={s.notes}>
    <p>{t.source}</p>
    <details><summary>{t.refs}</summary><ul>
-    <li><a href="https://www.cancerimagingarchive.net/collection/lidc-idri/" target="_blank" rel="noreferrer">Armato et al. · TCIA LIDC-IDRI (CC BY 3.0)</a></li>
-    <li><a href="https://huggingface.co/datasets/haifan-gong/BronAtlas" target="_blank" rel="noreferrer">Huang et al. · BronAtlas (LIDC03; dataset card: MIT)</a></li>
-    <li><a href="https://pubmed.ncbi.nlm.nih.gov/39178085/" target="_blank" rel="noreferrer">Huang et al. · BCNet, IEEE TMI, 2025</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10902601/" target="_blank" rel="noreferrer">Fleischner Society · Glossary of Terms for Thoracic Imaging</a></li>
+    <li><a href="https://academic.oup.com/imaging/article/22/1/20120007/7641659" target="_blank" rel="noreferrer">Godley &amp; Ellis · Thoracic anatomy</a></li>
    </ul></details>
   </footer>
  </section>
