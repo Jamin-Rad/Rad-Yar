@@ -6,8 +6,8 @@ The NCI and the Foundation for the National Institutes of Health played a critic
 Study and segmental airway annotations: Huang et al., BronAtlas LIDC03; dataset card lists MIT.
 https://huggingface.co/datasets/haifan-gong/BronAtlas
 https://doi.org/10.1109/TMI.2024.3448468
-Alterations: lung-window resampling, WebP packing, color display of original airway labels, reconstruction and simplification of mesh geometry, and a digitally reconstructed PA projection.
-Colors identify airway branches, not verified parenchymal territories. The PA image is a derived projection, not an acquired radiograph. Educational use only.
+Alterations: 512 × 512 lung-window CT, WebP encoding, reconstruction and simplification of mesh geometry, and a digitally reconstructed PA projection.
+The PA image is a derived projection, not an acquired radiograph. Educational use only.
 
 territories.gz: estimated teaching regions generated on the same LIDC03 volume.
 Lobar masks: lungmask 0.2.22, LTRCLobes (https://github.com/JoHof/lungmask).
@@ -15,3 +15,10 @@ Within each predicted lobe, voxels are assigned to the nearest corresponding
 BronAtlas segmental airway in physical 3D space. These are approximate regions,
 not manual annotations, validated patient-specific boundaries or surgical planes.
 The underlying CT and original bronchial annotations are unchanged.
+
+full-*.webp: 157 axial slices at original matrix size, 0.625 × 0.625 × 1.8 mm.
+vessels.gz: approximate intrapulmonary vessels from density, multiscale ridge
+detection and connected components excluding annotated airways. Small vessels
+may be missing and other soft tissue may be highlighted. No artery/vein labels.
+segments3d.gz: smoothed 3D surfaces of estimated regions and vessel candidates
+from the same scan. See scripts/build-lung-display.py.

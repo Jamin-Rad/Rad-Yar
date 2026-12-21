@@ -2130,3 +2130,9 @@
     margin-left: 0;
   }
 }
+.modal:has([data-lung-atlas]) {max-width:1600px;max-height:94dvh}
+.anatomyContent:has([data-lung-atlas]) {padding:14px}
+.anatomyContent:has([data-lung-atlas]) .anatomyTopicHead {margin-bottom:10px;padding-bottom:8px}
+@media(min-width:861px){
+ .split:has([data-lung-atlas]) {grid-template-columns:clamp(172px,16vw,236px) minmax(0,1fr)}
+}

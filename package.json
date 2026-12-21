@@ -33,6 +33,7 @@
     "qrcode.react": "^4.2.0",
     "react": "^18",
     "react-dom": "^18",
+    "three": "^0.188.0",
     "web-push": "^3.6.7",
     "zod": "^4.6.6"
   },
