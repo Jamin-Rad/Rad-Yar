@@ -33,36 +33,6 @@ if 'ct' in sys.argv:
             sheet.paste(Image.fromarray(gray),(512*(i%4),512*(i//4)))
         sheet.save(root/f'full-{start//16}.webp',quality=95,method=5)
 
-# Restrict candidate soft tissue to the lung interior, outside labelled airways.
-if 'vessels' in sys.argv:
-    interior=ndi.binary_erosion(ndi.binary_fill_holes(regions>0),iterations=2)
-    avoid=ndi.binary_dilation(mask('labels.gz')>0)
-    inside=ndi.zoom((interior&~avoid).astype('uint8'),native,order=0)>0
-    soft=ndi.gaussian_filter(ct,(.32,.8,.8))
-    # Retain connected contrast ridges at two physical scales.
-    candidates=inside&(soft>-525)
-    idx=np.where(candidates)
-    ridge=np.zeros(len(idx[0]),bool)
-    for sigma in (1.1,2.6):
-        smooth=ndi.gaussian_filter(ct, sigma/np.array([1.8,.625,.625]))
-        matrix=np.empty((len(ridge),3,3),np.float32)
-        for i,h in enumerate([1.8,.625,.625]):
-            deriv=np.gradient(smooth,h,axis=i)
-            for j,k in enumerate([1.8,.625,.625][:i+1]):
-                matrix[:,i,j]=matrix[:,j,i]=np.gradient(deriv,k,axis=j)[idx]*sigma**2
-        eig=np.linalg.eigvalsh(matrix)
-        ridge|=(eig[:,1]<-14)&(eig[:,1]<.14*eig[:,0])
-    candidates[idx]=ridge
-    vessels=candidates | (ndi.binary_dilation(candidates)&inside&(soft>-335))
-    labels,_=ndi.label(vessels,np.ones((3,3,3)))
-    counts=np.bincount(labels.ravel())
-    valid=(counts>32)
-    valid[0]=False
-    vessels=valid[labels]
-    print('Vessel voxels',vessels.sum(),flush=True)
-    (root/'vessels.gz').write_bytes(gzip.compress(np.packbits(vessels).tobytes(),mtime=0))
-    del labels,inside,soft,smooth,deriv
-
 def surface(binary,step,sigma,level,budget):
     coords=np.where(binary)
     low=np.maximum([v.min()-6 for v in coords],0)
@@ -90,11 +60,11 @@ def surface(binary,step,sigma,level,budget):
 
 if 'mesh' in sys.argv:
     bulk=ndi.gaussian_filter((regions>0).astype('float32'),(5,8,8))
-    with gzip.GzipFile(root/'segments3d.gz','wb',mtime=0) as out:
+    with gzip.GzipFile(root/'segments3d-av.gz','wb',mtime=0) as out:
         for i in range(2,20):
             part=ndi.binary_fill_holes(regions==i)
-            shade,geo=surface(part,spacing,(1.05,1.65,1.65),.495,14500)
+            shade,geo=surface(part,spacing,(.75,1.25,1.25),.495,14500)
             out.write(geo+shade)
-        vessels=np.unpackbits(np.frombuffer(gzip.decompress((root/'vessels.gz').read_bytes()),np.uint8)).reshape(157,512,512)
-        shade,geo=surface(vessels,[1.8,.625,.625],(.38,.75,.75),.43,84000)
+        arteries=np.unpackbits(np.frombuffer(gzip.decompress((root/'arteries.gz').read_bytes()),np.uint8)).reshape(157,512,512)
+        shade,geo=surface(arteries,[1.8,.625,.625],(.6,1.1,1.1),.45,56000)
         out.write(geo+shade)

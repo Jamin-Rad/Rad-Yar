@@ -112,3 +112,4 @@
  .presets button {padding:5px;flex:1}
  .presets label {margin:0}
 }
+.hover {position:absolute;inset-block-start:12px;inset-inline-start:12px;pointer-events:none;background:#071225ed;border:1px solid;color:#fff;padding:6px 12px;border-radius:8px;font-size:14px}

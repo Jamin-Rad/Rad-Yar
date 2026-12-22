@@ -35,9 +35,9 @@ const tips={
 const planes=['axial','coronal','sagittal']
 const hues={axial:'#65dced',coronal:'#ffbb66',sagittal:'#e595fa'}
 const text={
- de:['Axial','Koronar','Sagittal','Segmente','Gefäße','Nummern','Schnittlinien','Deckkraft','Alle zeigen','Zentrieren','Abstand','Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen','Scrollen zum Blättern · Klicken setzt den Schnittpunkt und wählt ein Segment.','Lehr-CT · Segmentgrenzen und Gefäße sind Schätzungen. Arterien und Venen sind nicht getrennt. Nur zur Lehre.','PA aus CT berechnet','Vergrößern','Drei Ebenen','WebGL 2 erforderlich','Gefäßverlauf geschätzt'],
- en:['Axial','Coronal','Sagittal','Segments','Vessels','Numbers','Crosshairs','Opacity','Show all','Centre','Spacing','Drag to rotate · Wheel or pinch to zoom','Scroll through slices. Click to move the crosshairs and select a segment.','Teaching CT · Estimated segment boundaries and vessels. Arteries and veins are not distinguished. For education only.','CT-derived PA projection','Enlarge','Three planes','WebGL 2 required','Estimated vessels'],
- fa:['محوری','کرونال','ساژیتال','سگمان‌ها','عروق','شماره‌ها','خطوط تقاطع','شدت رنگ','نمایش همه','مرکز سگمان','فاصله','برای چرخش بکشید و برای بزرگ‌نمایی از اسکرول یا دو انگشت استفاده کنید.','با اسکرول بین برش‌ها حرکت کنید. با کلیک، نقطهٔ تقاطع و سگمان را انتخاب کنید.','سی‌تی آموزشی · مرز سگمان‌ها و مسیر عروق تخمینی‌اند. شریان و ورید از هم تفکیک نشده‌اند. فقط برای آموزش.','نمای PA محاسبه‌شده از سی‌تی','بزرگ‌نمایی','سه نما','نیاز به WebGL 2','مسیر تخمینی عروق'],
+ de:['Axial','Koronar','Sagittal','Segmente','Pulmonalarterien','Nummern','Schnittlinien','Deckkraft','Alle zeigen','Zentrieren','Abstand','Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen','Scrollen zum Blättern · Klicken setzt den Schnittpunkt und wählt ein Segment.','Lehr-CT · Geschätzte Segmentgrenzen und Arterienverläufe. Nicht zur Diagnostik.','PA aus CT berechnet','Vergrößern','Drei Ebenen','WebGL 2 erforderlich','Bis zu den Segmentarterien'],
+ en:['Axial','Coronal','Sagittal','Segments','Pulmonary arteries','Numbers','Crosshairs','Opacity','Show all','Centre','Spacing','Drag to rotate · Wheel or pinch to zoom','Scroll through slices. Click to move the crosshairs and select a segment.','Teaching CT · Estimated segment boundaries and arterial paths. For education only.','CT-derived PA projection','Enlarge','Three planes','WebGL 2 required','Through segmental arteries'],
+ fa:['محوری','کرونال','ساژیتال','سگمان‌ها','شریان‌های ریوی','شماره‌ها','خطوط تقاطع','شدت رنگ','نمایش همه','مرکز سگمان','فاصله','برای چرخش بکشید و برای بزرگ‌نمایی از اسکرول یا دو انگشت استفاده کنید.','با اسکرول بین برش‌ها حرکت کنید. با کلیک، نقطهٔ تقاطع و سگمان را انتخاب کنید.','سی‌تی آموزشی · مرز سگمان‌ها و مسیر شریان‌ها تخمینی‌اند. برای تشخیص استفاده نشود.','نمای PA محاسبه‌شده از سی‌تی','بزرگ‌نمایی','سه نما','نیاز به WebGL 2','تا سطح شریان‌های سگمانی'],
 }
 const clamp=(v,n)=>Math.max(0,Math.min(n-1,v))
 function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,numbers,lines,mip,labels,expand,expanded}){
@@ -114,8 +114,9 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,n
  </figure>
 }
 
-function Model({selected,regions,vessels,pick,t,labels}){
+function Model({selected,regions,vessels,pick,t,labels,opacity,lang}){
  const canvas=useRef(null),scene=useRef(null), callback=useRef(pick)
+ const [hover,setHover]=useState(null)
  const [status,setStatus]=useState('loading'),[spread,setSpread]=useState(0)
  callback.current=pick
  useEffect(()=>{
@@ -124,15 +125,16 @@ function Model({selected,regions,vessels,pick,t,labels}){
      const bytes=await mod.sceneData()
      if(!active)return
      if(!canvas.current.getContext('webgl2',{alpha:true,antialias:true})){setStatus('webgl');return}
-     scene.current=mod.createScene(canvas.current,bytes,palette,id=>callback.current(id))
+     scene.current=mod.createScene(canvas.current,bytes,palette,id=>callback.current(id),setHover)
      setStatus('ready')
    }).catch(()=>{if(active)setStatus('error')})
    return ()=>{active=false;scene.current?.dispose();scene.current=null}
  },[])
- useEffect(()=>scene.current?.update(selected,regions,vessels,spread),[status,selected,regions,vessels,spread])
+ useEffect(()=>scene.current?.update(selected,regions,vessels,spread,opacity/100),[status,selected,regions,vessels,spread,opacity])
  return <>
   <div className={s.stage}>
    <canvas ref={canvas} role="img" aria-label={labels[11]}/>
+   {hover&&<span className={s.hover} style={{borderColor:palette[hover].color}}><b dir="ltr">{palette[hover].side} · {palette[hover].code}</b> {palette[hover].name[lang]}</span>}
    {status!=='ready'&&<p role="status">{status==='webgl'?labels[17]:status==='loading'?t.loading:t.error}</p>}
   </div>
   <div className={s.presets}>{t.views.map((v,i)=><button type="button" key={v} onClick={()=>scene.current?.preset(i)}>{v}</button>)}
@@ -150,7 +152,9 @@ export default function LungSegmentAtlas({lang='de'}){
  const [point,setPoint]=useState(null),[selected,setSelected]=useState(0),[filter,setFilter]=useState('R')
  const [regions,setRegions]=useState(true),[vessels,setVessels]=useState(false),[numbers,setNumbers]=useState(true)
  const [mip,setMip]=useState(false)
- const [lines,setLines]=useState(true),[opacity,setOpacity]=useState(36)
+ const [lines,setLines]=useState(true),[opacity,setOpacity]=useState(24)
+ const [surface,setSurface]=useState(66),[shell,setShell]=useState(14)
+ const volumeOpacity=vessels?shell:surface
  const current=palette[selected], viewer=useRef(null)
  useEffect(()=>{
    let active=true
@@ -180,6 +184,7 @@ export default function LungSegmentAtlas({lang='de'}){
    {mode!=='pa'&&<div className={s.layers}>
     {toggles.map(([label,enabled,set])=><label key={label}><input type="checkbox" checked={enabled} onChange={e=>set(e.target.checked)}/>{label}</label>)}
     {mode==='mpr'&&regions&&<label>{opacityLabel}<input type="range" dir="ltr" min="10" max="85" value={opacity} onChange={e=>setOpacity(e.target.valueAsNumber)}/><output dir="ltr">{opacity}%</output></label>}
+    {mode==='3d'&&<label>{opacityLabel}<input type="range" dir="ltr" min="5" max="100" value={volumeOpacity} onChange={e=>(vessels?setShell:setSurface)(e.target.valueAsNumber)}/><output dir="ltr">{volumeOpacity}%</output></label>}
    </div>}
    {mode==='mpr'&&<>
     <div className={s.mobile}>{planes.map((p,i)=><button type="button" key={p} aria-pressed={mobile===p} onClick={()=>{setMobile(p);setExpanded(null)}}>{labels[i]}</button>)}</div>
@@ -188,7 +193,7 @@ export default function LungSegmentAtlas({lang='de'}){
        expand={()=>{setMobile(plane);setExpanded(expanded?null:plane)}}/>)}
     </div>
    </>}
-   {mode==='3d'&&<Model {...{selected,regions,vessels,pick,t,labels}}/>}
+   {mode==='3d'&&<Model {...{selected,regions,vessels,pick,t,labels,lang,opacity:volumeOpacity}}/>}
    {mode==='pa'&&<figure className={s.pa}><img src={root+'/pa.webp'} alt={labels[14]}/><figcaption>{labels[14]}</figcaption></figure>}
    {vessels&&mode!=='pa'&&<p className={s.vesselNote}>{labels[18]} · {labels[13]}</p>}
    <aside className={s.rail}>

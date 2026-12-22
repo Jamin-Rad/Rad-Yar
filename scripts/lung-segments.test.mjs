@@ -66,7 +66,7 @@ test('All native CT crosshairs resolve to the selected segment in each plane',()
   }
 })
 test('3D surfaces have valid indices and complete vertex shading',()=>{
-  const buf=gunzipSync(file('segments3d.gz'))
+  const buf=gunzipSync(file('segments3d-av.gz'))
   let p=0
   for(let id=2;id<=20;id++){
     const vertices=buf.readUInt32LE(p),faces=buf.readUInt32LE(p+4)
@@ -76,7 +76,7 @@ test('3D surfaces have valid indices and complete vertex shading',()=>{
     p+=2*vertices
   }
   assert.equal(p,buf.length)
-  assert.equal(gunzipSync(file('vessels.gz')).length,157*512*512/8)
+  assert.equal(gunzipSync(file('arteries.gz')).length,157*512*512/8)
 })
 
 test('MIP and vessel overlay respect slab position and leave source voxels intact',()=>{
@@ -102,4 +102,38 @@ test('MIP and vessel overlay respect slab position and leave source voxels intac
   assert.ok(rgb[0]>rgb[1])
   render(false,false)
   assert.deepEqual(rgb,[40,40,40])
+})
+
+test('Each 3D segment matches its CT volume, side and position',()=>{
+  const ct=gunzipSync(file('territories.gz'))
+  const buf=gunzipSync(file('segments3d-av.gz'))
+  const {nx,ny,spacing:[sx,sy,sz]}=JSON.parse(file('manifest.json'))
+  const stats=Array.from({length:20},()=>[0,0,0,0])
+  for(let n=0;n<ct.length;n++){
+    if(!ct[n])continue
+    const row=stats[ct[n]]
+    row[0]++
+    row[1]+=(n%nx)*sx-160
+    row[2]+=Math.floor(n/(nx*ny))*sz-140
+    row[3]+=158-(Math.floor(n/nx)%ny)*sy
+  }
+  let p=0
+  for(let id=2;id<20;id++){
+    const nv=buf.readUInt32LE(p),nf=buf.readUInt32LE(p+4)
+    p+=8
+    const vertex=i=>[0,2,4].map(k=>buf.readInt16LE(p+i*6+k)/32)
+    let volume=0
+    const moment=[0,0,0]
+    for(let j=0;j<nf;j++){
+      const index=p+nv*6+j*6
+      const [a,b,c]=[0,2,4].map(k=>vertex(buf.readUInt16LE(index+k)))
+      const v=(a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6
+      volume+=v
+      for(let k=0;k<3;k++)moment[k]+=v*(a[k]+b[k]+c[k])/4
+    }
+    const [count,...sum]=stats[id]
+    assert.ok(Math.abs(volume/(count*sx*sy*sz)-1)<.05,segments[id-2].id)
+    assert.ok(Math.hypot(...moment.map((m,k)=>m/volume-sum[k]/count))<2,segments[id-2].id)
+    p+=nv*8+nf*6
+  }
 })

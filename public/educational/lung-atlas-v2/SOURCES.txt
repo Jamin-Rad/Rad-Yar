@@ -10,15 +10,20 @@ Alterations: 512 × 512 lung-window CT, WebP encoding, reconstruction and simpli
 The PA image is a derived projection, not an acquired radiograph. Educational use only.
 
 territories.gz: estimated teaching regions generated on the same LIDC03 volume.
-Lobar masks: lungmask 0.2.22, LTRCLobes (https://github.com/JoHof/lungmask).
-Within each predicted lobe, voxels are assigned to the nearest corresponding
-BronAtlas segmental airway in physical 3D space. These are approximate regions,
-not manual annotations, validated patient-specific boundaries or surgical planes.
-The underlying CT and original bronchial annotations are unchanged.
+Offline processing with TotalSegmentator weights, custom resampling and crops.
+Wasserthal et al. https://doi.org/10.1148/ryai.230024
+https://github.com/wasserth/TotalSegmentator
+Lobes: v2.0.0-weights/Dataset291_TotalSegmentator_part1_organs_1559subj.zip
+Within the predicted lobes, regions follow the nearest labelled BronAtlas
+airway in physical space. Interfaces are smoothed and disconnected islands
+reassigned. These are estimates, not reviewed surgical boundaries.
 
 full-*.webp: 157 axial slices at original matrix size, 0.625 × 0.625 × 1.8 mm.
-vessels.gz: approximate intrapulmonary vessels from density, multiscale ridge
-detection and connected components excluding annotated airways. Small vessels
-may be missing and other soft tissue may be highlighted. No artery/vein labels.
-segments3d.gz: smoothed 3D surfaces of estimated regions and vessel candidates
-from the same scan. See scripts/build-lung-display.py.
+arteries.gz: arterial class from TotalSegmentator
+v2.5.0-weights/Dataset117_lung_airways_arteries_veins_282subj.zip
+restricted to paths from the central pulmonary artery to estimated segmental
+cutoffs in this scan. Variants, incomplete branches and classification errors
+are possible. No explicit venous class or distal vascular tree is displayed.
+segments3d-av.gz: smoothed surfaces derived from these same CT masks.
+Reproduction: scripts/lung-ct-inference.py, scripts/build-lung-territories.py
+and scripts/build-lung-display.py. Educational use only.
