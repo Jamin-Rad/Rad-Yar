@@ -169,3 +169,36 @@ test('CT label pointers stay in their own segment and visible labels do not coll
   }
   assert.equal(seen.size,3*18)
 })
+
+test('Atlas surfaces map to all CT regions and close at the apex and base', async () => {
+  const { buildAtlasLung } = await import('../lib/lungDiagram.js')
+  const palette = Object.fromEntries(segments.map((v,i)=>[i+2,v]))
+  const ids = new Set()
+  for (const side of [-1,1]) {
+    const lung = buildAtlasLung(side,palette)
+    const edges = new Map()
+    assert.equal(lung.children.length,side<0 ? 10 : 9)
+    for (const mesh of lung.children) {
+      const {id,seg} = mesh.userData
+      ids.add(id)
+      assert.equal(palette[id].side,side<0 ? 'R' : 'L')
+      assert.equal(palette[id].code.split('+').map(x=>Number(x.replace('S',''))).includes(seg),true)
+      const {position} = mesh.geometry.attributes
+      const indices = mesh.geometry.index.array
+      const vertices = Array.from({length:position.count},(_,i)=>
+        [position.getX(i),position.getY(i),position.getZ(i)].map(x=>Math.round(x*1000)).join(','))
+      for(let i=0;i<indices.length;i+=3){
+        const [a,b,c]=[vertices[indices[i]],vertices[indices[i+1]],vertices[indices[i+2]]]
+        if(a===b||b===c||a===c)continue
+        for(const [p,q] of [[a,b],[b,c],[c,a]]){
+          const key=p<q?p+'_'+q:q+'_'+p
+          edges.set(key,(edges.get(key)??0)+(p<q?1:-1))
+        }
+      }
+      mesh.geometry.dispose()
+      mesh.material.dispose()
+    }
+    assert.equal([...edges.values()].filter(n=>n!==0).length,0)
+  }
+  assert.equal(ids.size,18)
+})
