@@ -6,8 +6,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { classificationIcon, searchClassifications, searchCopy } from '@/lib/classificationAtlas'
-import { anatomyOrgans, classificationMatchesOrgan } from '@/lib/referenceAnatomy'
-import ReferenceAnatomyPicker from './ReferenceAnatomyPicker'
+import { anatomyZones, anatomyOrgans, classificationMatchesOrgan } from '@/lib/referenceAnatomy'
+import ClassificationMap from './ClassificationMap'
 import s from './ClassificationAtlas.module.css'
 
 const labels = {
@@ -53,8 +53,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const input = useRef(null)
   const [query, setQuery] = useState('')
   const validGroup = anatomyOrgans.some(organ => organ.id === initialGroup) || ['all', 'saved'].includes(initialGroup) || groups.some(group => group.id === initialGroup)
-  const [pickerVersion, setPickerVersion] = useState(0)
-  const [filter, setFilter] = useState(validGroup ? initialGroup : '')
+  const [filter, setFilter] = useState(validGroup ? initialGroup : 'lung')
   const resultsRef = useRef(null)
   const [sort, setSort] = useState('az')
   const { userId } = useAuth()
@@ -93,7 +92,6 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
 
   function selectGroup(id) {
     if (id === 'saved' && !userId) return dialog.current.showModal()
-    if (id === 'all' || id === 'saved') setPickerVersion(version => version + 1)
     setFilter(id)
     setQuery('')
     const url = new URL(window.location.href)
@@ -117,7 +115,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
 
   const items = groups.flatMap(group => group.items.map(item => ({ ...item, group })))
   const organ = anatomyOrgans.find(o => o.id === filter)
-  const counts = Object.fromEntries(anatomyOrgans.map(o => [o.id, items.filter(i => classificationMatchesOrgan(i,o.id)).length]))
+  const zone = anatomyZones.find(z => z.id === organ?.zone)
   const filtered = items.filter(item => {
     if (query.trim() || filter === 'all') return true
     if (filter === 'saved') return saved.includes(item.id)
@@ -160,21 +158,16 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
             value={query} onChange={event => setQuery(event.target.value)} maxLength={100}/>
           {query && <button aria-label={search.clear} onClick={() => { setQuery(''); input.current.focus() }}><Icon type="close"/></button>}
         </div>
-        <div className={s.controls}>
-          <button onClick={() => selectGroup('all')} aria-pressed={filter === 'all'}><Icon type="all"/>{ui.heading}</button>
-          <button className={s.favourites} onClick={() => selectGroup('saved')} aria-pressed={filter === 'saved'}>
+      </header>
+      <ClassificationMap lang={lang} value={query.trim() ? null : organ?.id} onSelect={chooseOrgan}/>
+      <section ref={resultsRef} className={s.results}>
+        {!query.trim() && zone && <div className={s.crumb}>{zone.name[lang]} <span>/</span> <strong>{heading}</strong></div>}
+        <div className={s.controls} data-first={visible.length > 4 || undefined}>
+          <button onClick={() => chooseOrgan('all')} aria-pressed={filter === 'all'}><Icon type="all"/>{ui.heading}</button>
+          <button className={s.favourites} onClick={() => chooseOrgan('saved')} aria-pressed={filter === 'saved'}>
             <Icon type="saved" filled={filter === 'saved'}/>{ui.saved}
           </button>
         </div>
-      </header>
-      <div className={s.mapSlot}>
-        <ReferenceAnatomyPicker key={pickerVersion} lang={lang} value={organ?.id}
-          counts={counts} onSelect={chooseOrgan} zoomable
-          onRegionChange={zone => {
-            if (filter && organ?.zone !== zone) selectGroup('')
-          }}/>
-      </div>
-      <section ref={resultsRef} className={s.results}>
         <div className={s.toolbar}>
           <h2 aria-live="polite">{query.trim() ? search.results : heading}</h2>
           {visible.length > 1 && <select aria-label={ui.sort} value={sort} onChange={event => setSort(event.target.value)}>
@@ -195,13 +188,13 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
           {visible.map(({ id, name, path, group, subject }) =>
             <article key={id} className={s.card}>
               <Link prefetch={false} href={path + (lang === 'de' ? '' : '?lang=' + lang)}>
-                <Image className={s.art} alt="" src={classificationIcon(id)} width={96} height={96} unoptimized/>
+                <Image className={s.art} data-no-zoom="" alt="" src={classificationIcon(id)} width={96} height={96} unoptimized/>
                 <div>
                   {(filter === 'all' || query.trim()) && <span>{group.name[lang]}</span>}
                   <h3 dir="auto">{name[lang]}</h3>
                   <p>{subject[lang]}</p>
                 </div>
-
+                <b aria-hidden="true">›</b>
               </Link>
               <button disabled={busy || Boolean(current?.error && !current.ids)} aria-label={ui.save + ' · ' + name[lang]} aria-pressed={saved.includes(id)} onClick={() => toggle(id)}>
                 <Icon type="saved" filled={saved.includes(id)}/>
