@@ -1,3 +1,9 @@
+export const INTRO = {
+  de: 'Wie unterscheidet man normales Drüsengewebe von einer auffälligen Kontrastmittelaufnahme? Zwei histologisch gesicherte Fälle zeigen, wie Morphologie, Diffusion und Kontrastmitteldynamik in der Mamma-MRT zusammenpassen.',
+  en: 'How can you distinguish normal background enhancement from a breast lesion? Two cases with histological confirmation show how morphology, diffusion and enhancement kinetics contribute to breast MRI interpretation.',
+  fa: 'چگونه جذب طبیعی مادهٔ حاجب در بافت پستان را از یک ضایعه تشخیص دهیم؟ در دو مورد بالینی با تشخیص قطعی پاتولوژی، مورفولوژی ضایعه، انتشار و روند جذب مادهٔ حاجب را در MRI پستان کنار هم بررسی می‌کنیم.',
+}
+
 export function lessonContent(lang) {
   const t = (de, en, fa) => lang === 'fa' ? fa : lang === 'en' ? en : de
   const sections = [
