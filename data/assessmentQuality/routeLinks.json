@@ -572,7 +572,7 @@
       "topicIds": [
         "mamma-mrt-basics"
       ],
-      "questionCount": 8,
+      "questionCount": 20,
       "cardTopic": "mamma-mrt-basics",
       "subject": "mamma"
     },
@@ -705,9 +705,9 @@
     "hrct-retikulaer-nodulaer": 12,
     "hrct-architekturmuster": 12,
     "hrct-dichteminderung": 12,
-    "mamma-mrt-basics": 8,
-    "mamma": 67,
-    "mrt": 40,
+    "mamma-mrt-basics": 20,
+    "mamma": 79,
+    "mrt": 52,
     "mamma-mrt-laesionscharakterisierung": 8,
     "mamma-mrt-kaiser-score": 15,
     "kaiser-score": 15,

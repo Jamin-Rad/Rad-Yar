@@ -8,7 +8,6 @@ export function lessonContent(lang) {
   const t = (de, en, fa) => lang === 'fa' ? fa : lang === 'en' ? en : de
   const sections = [
     ['indikationen', 'target', t('Indikationen', 'Indications', 'اندیکاسیون‌ها')],
-    ['technik', 'technique', t('Untersuchungstechnik', 'Examination technique', 'تکنیک انجام MRI')],
     ['sequenzen', 'layers', t('Sequenzen und Bildverarbeitung', 'Sequences and post-processing', 'سکانس‌ها و پردازش تصاویر')],
     ['fgt-bpe', 'compare', t('Drüsengewebe und BPE', 'FGT and BPE', 'بافت فیبروگلاندولار و BPE')],
     ['kinetik', 'curve', t('Kontrastmitteldynamik', 'Enhancement kinetics', 'دینامیک جذب مادهٔ حاجب')],
@@ -44,24 +43,6 @@ export function lessonContent(lang) {
         'اگر هدف فقط ارزیابی پارگی ایمپلنت است، سکانس‌های اختصاصی سیلیکون بدون تزریق وریدی کافی‌اند. در صورت شک به بدخیمی، پروتکل متفاوتی لازم است.')],
   ].map(([label, title, text], key) => ({ key, label, title, text }))
 
-  const technique = [
-    [t('Lagerung', 'Positioning', 'وضعیت بیمار'),
-      t('In Bauchlage hängen beide Brüste frei in den Öffnungen der Brustspule. Eingeklemmtes Gewebe und Hautfalten vor Beginn korrigieren.',
-        'Position the patient prone with both breasts hanging freely in the dedicated coil. Correct skin folds or trapped tissue before scanning.',
-        'بیمار به شکم می‌خوابد و هر پستان آزادانه در یکی از دهانه‌های کویل اختصاصی قرار می‌گیرد. پیش از تصویربرداری، چین پوستی و گیر افتادن بافت را برطرف کنید.')],
-    [t('Abdeckung', 'Coverage', 'پوشش آناتومیک'),
-      t('Auf den Planungsbildern beide Seiten bis zur Thoraxwand und die axillären Ausläufer prüfen.',
-        'Check both breasts on the localisers, including the posterior tissue up to the chest wall and the axillary tails.',
-        'در تصاویر لوکالایزر، پوشش کامل هر دو پستان تا دیوارهٔ قفسهٔ سینه و امتداد آگزیلاری بافت پستان را بررسی کنید.')],
-    [t('Dynamik', 'Dynamic series', 'تصاویر دینامیک'),
-      t('Nach der Sicherheitsprüfung eine native T1-Serie und mehrere zeitlich definierte Serien nach intravenöser Gadoliniumgabe mit gleicher Schichtplanung aufnehmen.',
-        'After safety screening, acquire baseline T1 images and repeat at defined intervals after IV gadolinium using the same slice prescription.',
-        'پس از بررسی ایمنی، ابتدا تصاویر T1 پیش از تزریق و سپس چند سری در زمان‌های مشخص پس از تزریق وریدی گادولینیوم با همان موقعیت برش‌ها تهیه کنید.')],
-    [t('Bildqualität', 'Quality check', 'کنترل کیفیت'),
-      t('Sind die Serien deckungsgleich? Ist das Fett gleichmäßig unterdrückt? Die Anreicherung in den Gefäßen hilft, die Kontrastmittelgabe zu überprüfen.',
-        'Check alignment and uniform fat suppression. Vascular enhancement helps confirm contrast delivery.',
-        'هم‌ترازی تصاویر و یکنواختی سرکوب سیگنال چربی را بررسی کنید. مشاهدهٔ مادهٔ حاجب در عروق به تأیید تزریق موفق کمک می‌کند.')],
-  ]
   const steps = [
     [t('Fragestellung', 'Clinical question', 'پرسش بالینی'), t('Indikation, Voraufnahmen und Histologie abgleichen.', 'Review the indication, prior imaging and pathology.', 'اندیکاسیون، تصاویر قبلی و نتایج پاتولوژی را مرور کنید.')],
     [t('Technik', 'Technique', 'تکنیک'), t('Abdeckung, Bewegung, Fettsättigung und Kontrastmittelgabe prüfen. Einschränkungen dokumentieren.', 'Check coverage, motion, fat suppression and contrast delivery. Record limitations.', 'پوشش، حرکت، سرکوب چربی و تزریق را بررسی و محدودیت‌ها را ثبت کنید.')],
@@ -80,5 +61,5 @@ export function lessonContent(lang) {
     ['Mass · NME', t('Eine Mass nimmt Raum ein. NME hebt sich ohne Raumforderung vom BPE ab.', 'A mass occupies space. NME is distinct from BPE without forming a mass.', 'توده فضا اشغال می‌کند. در NME جذب مادهٔ حاجب از زمینه متمایز است، اما توده‌ای تشکیل نمی‌دهد.')],
     [t('Gesamtbild entscheidet', 'Integrate findings', 'تفسیر در کنار هم'), t('Morphologie mit T2, DWI/ADC und Kinetik abgleichen. Weder Diffusionsrestriktion noch Washout beweist Malignität.', 'Correlate morphology with T2, DWI/ADC and kinetics. Neither restriction nor washout proves malignancy.', 'مورفولوژی را در کنار T2، ‏DWI/ADC و دینامیک تفسیر کنید. محدودیت انتشار یا Washout به‌تنهایی بدخیمی را اثبات نمی‌کند.')],
   ].map(([title, detail]) => ({ title, detail }))
-  return { t, sections, indications, technique, steps, takeHome }
+  return { t, sections, indications, steps, takeHome }
 }

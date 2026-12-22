@@ -1,5 +1,4 @@
-import Image from 'next/image'
-import { useId, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import styles from './page.module.css'
 
 export function LessonTabs({ label, choices, children }) {
@@ -31,23 +30,6 @@ export function LessonTabs({ label, choices, children }) {
       {selected === index ? children(choice) : null}
     </div>)}
   </div>
-}
-
-export function ZoomFigure({ src, width, height, alt, title, tx }) {
-  const dialog = useRef(null)
-  const zoomLabel = tx('Zum Vergrößern Bild öffnen')
-  return <figure className={styles.imageFigure} data-no-zoom>
-    <button type="button" className={styles.imageButton} onClick={() => dialog.current.showModal()} aria-haspopup="dialog" aria-label={`${zoomLabel} · ${title}`}>
-      <Image src={src} width={width} height={height} alt={alt} sizes="(max-width: 760px) calc(100vw - 96px), 800px" />
-    </button>
-    <figcaption><strong>{title}</strong><span>{zoomLabel}</span></figcaption>
-    <dialog ref={dialog} className={styles.imageDialog} aria-label={title} onClick={event => {
-      if (event.target === event.currentTarget) dialog.current.close()
-    }}>
-      <form method="dialog"><button type="submit" aria-label={tx('Bild schließen')}>×</button></form>
-      <Image src={src} width={width} height={height} alt={alt} sizes="94vw" />
-    </dialog>
-  </figure>
 }
 
 // Rectangles in the published plates (C, D, G, E, F, I). Marker coordinates are
@@ -398,29 +380,6 @@ export function Kinetics({ t }) {
       'A fast rise with washout increases suspicion but does not prove malignancy. Persistent enhancement cannot exclude cancer.',
       'افزایش سریع و سپس افت سیگنال شک به بدخیمی را بیشتر می‌کند، اما آن را اثبات نمی‌کند. افزایش مداوم سیگنال نیز سرطان را رد نمی‌کند.')}</aside>
   </>
-}
-
-export function PositionCheck({ t }) {
-  const [offset,setOffset] = useState(false)
-  return <div className={styles.split}>
-    <svg viewBox="0 0 310 132" className={styles.art} aria-hidden="true">
-      <path d="M12 38H52V86Q52 115 87 115T132 86V38H178V86Q178 115 215 115T258 86V38H298" stroke="#90c8d4" fill="none" strokeWidth="13" strokeLinejoin="round"/>
-      <path fill="#edb699" d={offset
-        ? 'M15 12H295V31H248C238 33 258 94 221 98C183 101 193 33 165 31H118C107 39 110 96 81 93C54 90 67 45 39 40L30 31H15Z'
-        : 'M15 12H295V31H248C238 33 258 94 221 98C183 101 193 33 165 31H143C108 33 131 101 89 98C52 94 72 33 62 31H15Z'}/>
-      {offset && <circle cx="49" cy="40" r="15" fill="none" stroke="#ff976c" strokeWidth="3"/>}
-    </svg>
-    <div>
-      <strong>{t('Schema · Blick auf die Spulenöffnungen','Diagram · Coil openings','شماتیک دهانه‌های کویل')}</strong>
-      <p aria-live="polite">{offset ? t('Gewebe liegt auf dem Spulenrand. Vor der Aufnahme neu lagern.',
-        'Tissue rests on the coil edge. Reposition before scanning.',
-        'بخشی از بافت روی لبهٔ کویل قرار گرفته است. وضعیت بیمار را پیش از تصویربرداری اصلاح کنید.') :
-        t('Beide Brüste liegen frei in den Öffnungen.','Both breasts hang freely in the openings.','هر دو پستان آزادانه در دهانه‌های کویل قرار دارند.')}</p>
-      <button type="button" className={styles.toggle} aria-pressed={offset} onClick={() => setOffset(!offset)}>
-        {offset ? t('Lagerung korrigieren','Correct positioning','اصلاح وضعیت') : t('Lagerungsfehler zeigen','Show positioning error','نمایش وضعیت نادرست')}
-      </button>
-    </div>
-  </div>
 }
 
 function Projection({ t }) {

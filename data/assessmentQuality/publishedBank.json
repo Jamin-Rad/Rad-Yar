@@ -16179,15 +16179,17 @@
           "text": {
             "de": "Hochrisiko-Screening und die Grenze negativer MRT bei indizierter Biopsie einordnen.",
             "en": "Apply high-risk screening indications and the limits of negative MRI when biopsy is indicated.",
-            "fa": "تفسیر اندیکاسیون غربالگری پرخطر و محدودیت MRI منفی در بیوپسی دارای اندیکاسیون."
+            "fa": "شناخت موارد غربالگری پرخطر و ضرورت بیوپسی در یافتهٔ مشکوک با وجود MRI منفی."
           },
           "questionIds": [
             "mamma-mrt-basics-de-indication",
-            "mamma-mrt-basics-de-biopsy"
+            "mamma-mrt-basics-de-biopsy",
+            "mamma-mrt-basics-de-implant"
           ],
           "cardIds": [
             "mamma-mrt-basics-risk-context",
-            "mamma-mrt-basics-biopsy-limit"
+            "mamma-mrt-basics-biopsy-limit",
+            "mamma-mrt-basics-implant"
           ]
         },
         {
@@ -16195,7 +16197,7 @@
           "text": {
             "de": "Echtes Enhancement von vorbestehendem T1-Signal und Subtraktionsartefakt unterscheiden.",
             "en": "Distinguish true enhancement from pre-existing T1 signal and subtraction artifact.",
-            "fa": "افتراق تقویت واقعی از سیگنال بالای T1 قبلی و آرتیفکت تفریق."
+            "fa": "افتراق جذب واقعی مادهٔ حاجب از سیگنال بالای T1 پیش از تزریق و آرتیفکت تفریق."
           },
           "questionIds": [
             "mamma-mrt-basics-de-sensitivity",
@@ -16227,14 +16229,16 @@
           "text": {
             "de": "Gewebemenge von normaler Hintergrundanreicherung trennen.",
             "en": "Distinguish tissue amount from normal background enhancement.",
-            "fa": "تفکیک مقدار بافت از تقویت زمینه‌ای طبیعی."
+            "fa": "تفکیک مقدار بافت از جذب زمینه‌ای طبیعی."
           },
           "questionIds": [
-            "mamma-mrt-basics-de-fgt-bpe"
+            "mamma-mrt-basics-de-fgt-bpe",
+            "mamma-mrt-basics-de-bpe-timing"
           ],
           "cardIds": [
             "mamma-mrt-basics-05",
-            "mamma-mrt-basics-06"
+            "mamma-mrt-basics-06",
+            "mamma-mrt-basics-bpe-symmetry"
           ]
         },
         {
@@ -16252,6 +16256,76 @@
             "mamma-mrt-basics-07",
             "mamma-mrt-basics-08",
             "mamma-mrt-basics-09"
+          ]
+        },
+        {
+          "id": "extent-response",
+          "text": {
+            "de": "Tumorausdehnung, okkulten Primärtumor und Grenzen der Therapiekontrolle einordnen.",
+            "en": "Assess extent, occult primary and limitations of response imaging.",
+            "fa": "بررسی وسعت تومور، کانون اولیهٔ پنهان و محدودیت‌های ارزیابی پاسخ."
+          },
+          "questionIds": [
+            "mamma-mrt-basics-de-extent",
+            "mamma-mrt-basics-de-occult",
+            "mamma-mrt-basics-de-response"
+          ],
+          "cardIds": [
+            "mamma-mrt-basics-extent",
+            "mamma-mrt-basics-occult",
+            "mamma-mrt-basics-response"
+          ]
+        },
+        {
+          "id": "sequence-review",
+          "text": {
+            "de": "MIP und Einzelschichten vergleichen und T2-Shine-through erkennen.",
+            "en": "Correlate MIP with source slices and recognise T2 shine-through.",
+            "fa": "تطبیق MIP با برش‌های اصلی و افتراق اثر T2 shine-through."
+          },
+          "questionIds": [
+            "mamma-mrt-basics-de-projection",
+            "mamma-mrt-basics-de-shine"
+          ],
+          "cardIds": [
+            "mamma-mrt-basics-03",
+            "mamma-mrt-basics-t2",
+            "mamma-mrt-basics-shine"
+          ]
+        },
+        {
+          "id": "kinetics",
+          "text": {
+            "de": "Früh- und Spätphase mit dem jeweils richtigen Bezugswert bestimmen.",
+            "en": "Classify early and delayed kinetics using the appropriate reference signals.",
+            "fa": "تعیین الگوی فاز اولیه و تأخیری با استفاده از سیگنال مرجع درست."
+          },
+          "questionIds": [
+            "mamma-mrt-basics-de-early",
+            "mamma-mrt-basics-de-delayed"
+          ],
+          "cardIds": [
+            "mamma-mrt-basics-early",
+            "mamma-mrt-basics-delayed",
+            "mamma-mrt-basics-kinetic-roi"
+          ]
+        },
+        {
+          "id": "case-integration",
+          "text": {
+            "de": "Morphologie und Funktionsbefunde in beiden Fällen zusammenführen und die Beurteilung abschließen.",
+            "en": "Integrate morphology and functional findings in both cases and complete the report.",
+            "fa": "تطبیق مورفولوژی و یافته‌های عملکردی هر دو مورد بالینی و جمع‌بندی گزارش."
+          },
+          "questionIds": [
+            "mamma-mrt-basics-de-case-oval",
+            "mamma-mrt-basics-de-case-irregular",
+            "mamma-mrt-basics-de-report"
+          ],
+          "cardIds": [
+            "mamma-mrt-basics-case-oval",
+            "mamma-mrt-basics-case-irregular",
+            "mamma-mrt-basics-report"
           ]
         }
       ]

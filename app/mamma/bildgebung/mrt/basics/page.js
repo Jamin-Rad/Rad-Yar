@@ -3,7 +3,7 @@
 import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { lessonContent } from './content'
-import { LessonTabs, ZoomFigure, PositionCheck, Processing, Tissue, Kinetics, Workflow, Cases, SequenceViewer } from './LessonVisuals'
+import { LessonTabs, Processing, Tissue, Kinetics, Workflow, Cases, SequenceViewer } from './LessonVisuals'
 import styles from './page.module.css'
 
 const LESSON_PATH = '/mamma/bildgebung/mrt/basics'
@@ -22,7 +22,6 @@ const SOURCES = [
   { tag: 'DWI / ADC', title: 'Diffusion-weighted imaging of the breast', citation: 'Baltzer et al., EUSOBI consensus, European Radiology, 2020.', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7033067/' },
 ]
 const SECTION_ICONS = {
-  technique: 'M3 19V5M3 15h18v4M7 11h3m3 0h8M14 8a4 4 0 0 1 8 0',
   curve: 'M3 3v18h18M6 17l5-12 5 5 5 2',
   cases: 'M3 5h18v14H3zM7 9h3m-3 4h3m4-4h3m-3 4h3',
   target: 'M12 2v3m0 14v3M2 12h3m14 0h3M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
@@ -38,7 +37,7 @@ function renderSectionIcon(name) {
 
 export default function MammaMrtBasicsPage() {
   const { lang } = useLanguage()
-  const { t, sections, indications, technique, steps, takeHome } = lessonContent(lang)
+  const { t, sections, indications, steps, takeHome } = lessonContent(lang)
   const from = encodeURIComponent(LESSON_PATH + (lang === 'de' ? '' : '?lang=' + lang))
   const title = t('Mamma-MRT: Basics', 'Breast MRI Basics', 'مبانی MRI پستان')
   const chapters = {
@@ -57,17 +56,6 @@ export default function MammaMrtBasicsPage() {
       <aside className={styles.note}>{t('Ein unauffälliges MRT hebt eine bestehende Biopsieindikation bei einem suspekten Mammographie- oder Ultraschallbefund nicht auf.',
         'A negative MRI does not cancel an indicated biopsy of a suspicious mammographic or ultrasound finding.',
         'اگر یافتهٔ مشکوک در ماموگرافی یا سونوگرافی اندیکاسیون بیوپسی دارد، MRI منفی ضرورت نمونه‌برداری را برطرف نمی‌کند.')}</aside>
-    </>,
-    technik: <>
-      <div className={styles.split}>
-        <ZoomFigure src="/mamma/mrt/basics/position.png" width={1774} height={887}
-          title={t('Schema · Brustspule', 'Illustration · Breast coil', 'شماتیک کویل پستان')}
-          alt={t('Bauchlage mit frei in der Spule hängender Brust', 'Prone positioning with the breast hanging freely in the coil', 'وضعیت دمر و قرارگیری آزاد پستان در کویل')}
-          tx={key => key === 'Bild schließen' ? t(key, 'Close image', 'بستن تصویر') : t(key, 'Enlarge', 'بزرگ‌نمایی')} />
-        <div>{technique.slice(0,2).map(([label, text]) => <p key={label}><strong>{label}</strong><br/>{text}</p>)}</div>
-      </div>
-      <PositionCheck t={t}/>
-      <dl className={styles.findingRows}>{technique.slice(2).map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
     </>,
     sequenzen: <>
       <h3>{t('Aufnahmen derselben Patientin', 'Acquisitions from one patient', 'سکانس‌های یک بیمار')}</h3>

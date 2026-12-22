@@ -625,7 +625,14 @@ function QuizContent() {
           <div className={`${styles.questionBody} ${q.image ? styles.questionBodyWithImage : ''}`}>
             {q.image && (
               <figure className={styles.questionFigure}>
-                <img src={q.image.src} alt={q.image.alt || ''} className={styles.questionImage} />
+                {q.image.panel ? (
+                  <svg viewBox={q.image.panel.viewBox} role="img" aria-label={q.image.alt}
+                    style={{ display: 'block', width: '100%', height: 'auto', overflow: 'hidden' }}>
+                    <image href={q.image.src} width={q.image.panel.width} height={q.image.panel.height} />
+                  </svg>
+                ) : (
+                  <img src={q.image.src} alt={q.image.alt || ''} className={styles.questionImage} />
+                )}
                 {(q.image.caption || q.image.credit) && (
                   <figcaption className={styles.questionCaption}>
                     {q.image.caption && <span>{q.image.caption}</span>}
