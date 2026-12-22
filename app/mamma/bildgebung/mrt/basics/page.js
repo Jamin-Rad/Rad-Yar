@@ -46,11 +46,23 @@ export default function MammaMrtBasicsPage() {
         <div><dt>{t('Hohe Sensitivität', 'High sensitivity', 'حساسیت بالا')}</dt>
           <dd>{t('Die Kontrastmittel-MRT kann auch kleine Karzinome zeigen, die in der Mammographie durch dichtes Gewebe verdeckt sind.',
             'Contrast-enhanced MRI can reveal small cancers masked by dense tissue on mammography.',
-            'MRI با تزریق می‌تواند سرطان‌های کوچکی را نشان دهد که در ماموگرافی پشت بافت متراکم پنهان مانده‌اند.')}</dd></div>
+            'MRI با تزریق می‌تواند سرطان‌های کوچکی را نشان دهد که در ماموگرافی پشت بافت متراکم پنهان مانده‌اند.')}
+            <p className={styles.explanation}>{t(
+              'Viele invasive Mammakarzinome bilden neue, durchlässige Gefäße. Nach Kontrastmittelgabe reichern sie deshalb oft früh und kräftig an und heben sich vom umgebenden Drüsengewebe ab.',
+              'Many invasive breast cancers develop new, leaky blood vessels. They often enhance early and intensely after contrast injection, making them stand out from the surrounding glandular tissue.',
+              'در بسیاری از کارسینوم‌های مهاجم پستان، عروق جدیدی با نفوذپذیری بالا تشکیل می‌شوند. به همین دلیل، این تومورها اغلب مادهٔ حاجب را زود و به میزان زیاد جذب می‌کنند و از بافت غده‌ای اطراف متمایز می‌شوند.'
+            )}</p>
+          </dd></div>
         <div><dt>{t('Begrenzte Spezifität', 'Limited specificity', 'ویژگی محدود')}</dt>
           <dd>{t('Auch normales Drüsengewebe und gutartige Läsionen können Kontrastmittel aufnehmen.',
             'Normal glandular tissue and benign lesions can also enhance.',
-            'بافت طبیعی غده‌ای و ضایعات خوش‌خیم نیز ممکن است مادهٔ حاجب جذب کنند.')}</dd></div>
+            'بافت طبیعی غده‌ای و ضایعات خوش‌خیم نیز ممکن است مادهٔ حاجب جذب کنند.')}
+            <p className={styles.explanation}>{t(
+              'Für die Einordnung sind daher die Morphologie des Befunds und der zeitliche Verlauf der Kontrastmittelaufnahme wichtig. Der Vergleich mit Voraufnahmen zeigt, ob der Befund neu ist oder sich verändert hat.',
+              'Assess the morphology of the finding and how it enhances over time. Compare with prior images to see whether it is new or has changed.',
+              'برای تفسیر یافته، مورفولوژی و روند زمانی جذب مادهٔ حاجب را بررسی کنید. مقایسه با تصاویر قبلی نشان می‌دهد که آیا یافته جدید است یا نسبت به قبل تغییر کرده است.'
+            )}</p>
+          </dd></div>
       </dl>
       <LessonTabs label={sections[0].label} choices={indications}>{item => <><h3>{item.title}</h3><p>{item.text}</p></>}</LessonTabs>
       <aside className={styles.note}>{t('Ein unauffälliges MRT hebt eine bestehende Biopsieindikation bei einem suspekten Mammographie- oder Ultraschallbefund nicht auf.',

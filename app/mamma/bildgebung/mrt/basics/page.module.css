@@ -42,6 +42,30 @@
 .testPerformance > div + div { border-color: var(--lesson-secondary-strong); }
 .testPerformance dt { font-size: 1.25rem; font-weight: 750; }
 .testPerformance dd { margin: .3rem 0 0; }
+.chapter .testPerformance .explanation {
+  display: grid;
+  grid-template-columns: 1.15em minmax(0, 1fr);
+  gap: .55em;
+  margin-block-start: .7rem;
+  margin-inline-start: clamp(.15rem, 1vw, .65rem);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: max(.92em, .95rem);
+  line-height: 1.6;
+  color: var(--body);
+}
+.page[dir='rtl'] .explanation {
+  font-family: var(--font-persian, Tahoma, sans-serif);
+  line-height: 1.85;
+}
+.explanation::before {
+  content: '';
+  width: 1.1em;
+  height: 1.1em;
+  margin-block-start: .25em;
+  background-color: var(--lesson-accent-strong);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 11v5m0-9v.25'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.testPerformance > div + div .explanation::before { background-color: var(--lesson-secondary-strong); }
 .chapter .note { margin-block-start: 1rem; }
 
 .findingRows > div {
