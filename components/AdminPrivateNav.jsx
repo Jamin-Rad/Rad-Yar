@@ -12,7 +12,7 @@ export default function AdminPrivateNav() {
 
   async function handleLogout() {
     await fetch('/api/admin/logout', { method: 'POST' })
-    document.documentElement.classList.remove('admin-copy-enabled')
+    window.dispatchEvent(new Event('admin-session-change'))
     router.push('/admin/login')
   }
 

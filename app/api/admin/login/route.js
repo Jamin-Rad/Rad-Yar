@@ -15,12 +15,14 @@ export async function POST(request) {
   }
 
   const res = NextResponse.json({ ok: true })
-  res.cookies.set(ADMIN_COOKIE, sessionSecret, {
-    httpOnly: true,
+  const options = {
     secure: true,
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 60 * 24 * 30,
-  })
+  }
+  res.cookies.set(ADMIN_COOKIE, sessionSecret, { ...options, httpOnly: true })
+  // Only a hint to request verification when no Clerk user is signed in.
+  res.cookies.set('admin_copy_hint', '1', options)
   return res
 }

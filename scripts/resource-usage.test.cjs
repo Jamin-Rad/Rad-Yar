@@ -46,6 +46,51 @@ function load(source, mocks, globals = {}) {
   return module.exports
 }
 const read = name => fs.readFileSync(path.join(root, name), 'utf8')
+test('copy and selection follow the account and reset on sign-out', () => {
+  const permissions = load(read('lib/copyPermission.js'), {
+    '@/lib/emailIdentity': load(read('lib/emailIdentity.js'), {}),
+  })
+  const effects = []
+  let enabled, user
+  const doc = emitter({ documentElement: { classList: {
+    toggle: (_, value) => { enabled = value }, remove: () => { enabled = false },
+  } } })
+  const component = load(read('components/AdminCopyMode.jsx'), {
+    react: { useEffect: fn => effects.push(fn), useState: initial => [initial, () => {}] },
+    '@clerk/nextjs': { useUser: () => ({ user }), useAuth: () => ({ sessionId: user?.id }) },
+    '@/lib/copyPermission': permissions,
+  }, { document: doc, window: {}, Element: class {} }).default
+  for (const [emailAddress, allowed] of [
+    ['Dr.med.hamed.zia@gmail.com', true], ['dr.benjaminzia@gmail.com', true],
+    [null, false], ['dr.med.hamed.zia@example.org', false], ['dr.hamedzia@outlook.de', true],
+  ]) {
+    user = emailAddress && { id: emailAddress, emailAddresses: [{ emailAddress }] }
+    component()
+    const cleanup = effects.pop()()
+    assert.equal(enabled, allowed)
+    for (const type of ['selectstart', 'copy']) {
+      let blocked = false
+      doc.emit(type, { type, preventDefault() { blocked = true } })
+      assert.equal(blocked, !allowed)
+    }
+    cleanup()
+    assert.equal(enabled, false)
+  }
+})
+
+test('password admin copy access requires the valid session cookie', async () => {
+  let token
+  const { GET } = load(read('app/api/copy-permission/route.js'), {
+    'next/headers': { cookies: async () => ({ get: () => ({ value: token }) }) },
+    'next/server': { NextResponse: { json: data => data } },
+    '@clerk/nextjs/server': { currentUser: async () => null },
+    '@/lib/adminAuth': { ADMIN_COOKIE: 'admin_session', safeEqual: (a, b) => a === b },
+    '@/lib/copyPermission': { hasCopyAllowedEmail: () => false },
+  }, { process: { env: { ADMIN_SESSION_SECRET: 'test-secret' } } })
+  for (token of [undefined, 'wrong', 'test-secret', undefined]) {
+    assert.equal((await GET()).canCopy, token === 'test-secret')
+  }
+})
 test('copy verification is private to the session and emails, expires, and retries failures', async () => {
   const sessionStorage = storage(), win = emitter(), doc = emitter()
   let now = 1000, calls = 0, success = true, permission = false, sessionId = 'session-a'
