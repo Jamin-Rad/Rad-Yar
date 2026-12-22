@@ -523,9 +523,26 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 @media print { .chapterActions { display:none; } }
 
 .signature { display: block; width: clamp(86px, 9vw, 115px); height: auto; }
+/* Carry each lesson's two metal tones through the reading controls. */
 .page.atlas[lang] {
-  --atlas-paper: #fbf2df;
-  --atlas-rule: var(--line);
+  --strip: color-mix(in srgb,var(--polished) 55%,var(--atlas-paper));
+  --heading-paper: color-mix(in srgb,var(--polished) 32%,var(--atlas-paper));
+  --rim: var(--metal-glint);
+  --action-fill: var(--metal-button);
+}
+:global(html[data-theme="dark"]) .page.atlas[lang] {
+  --strip: color-mix(in srgb,var(--alloy) 62%,var(--paper));
+  --heading-paper: color-mix(in srgb,var(--alloy) 42%,var(--paper));
+}
+.page.atlas[data-lesson-shell="/msk/knie/meniskus"] {
+  --strip:#f6e5cf;
+  --heading-paper:#fbf2df;
+  --rim:linear-gradient(110deg,#98601b,#e4ab45 13%,#ffebac 26%,#bf8024 44%,#f8cf78 66%,#a4671e 83%,#f2c56e);
+  --action-fill:linear-gradient(167deg,#155354,#003332 80%,#002423);
+}
+:global(html[data-theme="dark"]) .page.atlas[data-lesson-shell="/msk/knie/meniskus"] {
+  --strip:#19303b;
+  --heading-paper:#192d39;
 }
 .page.atlas .semanticHero h1 {
   color: #fff3df;
@@ -546,12 +563,8 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 /* Integrated reading bars. Scale both sets of controls from the same type size. */
 .page.atlas :is(.integratedPath,.chapterActions) {
   --grain: url("/meniskus/paper-grain.svg");
-  --metal: linear-gradient(160deg,#77420b,#ffde88 14%,#fff5ce 24%,#bb771d 43%,#ffe4a0 60%,#a55b0b 82%,#ffecab);
-  --sheet: #f6e5cf;
-  --type: #280f2c;
-  --atlas-rule: #b28852;
-  --bronze: #80521e;
-  --reflection: #fff2cc;
+  --type: var(--ink);
+  --edge: color-mix(in srgb,var(--bronze) 20%,transparent);
   position: relative;
   padding: 7px 12px;
   padding-inline-start: 2.85em;
@@ -560,9 +573,9 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   font: 400 clamp(15px,1.24vw,17px)/1.2 Georgia,"Times New Roman",serif;
   border: 1px solid var(--atlas-rule);
   border-radius: .62em;
-  background: var(--grain),linear-gradient(100deg,#a6703926,transparent 13%,transparent 93%,#96652f26),var(--sheet);
+  background: var(--grain),linear-gradient(100deg,var(--edge),transparent 13%,transparent 93%,var(--edge)),var(--strip);
   box-shadow: inset 0 2px 1px #fff9,inset 0 -2px 4px #72421444,
-    0 1px #673a21,0 2px #ffe9ba,0 3px #391c30,0 4px #ebce9f,0 5px #805a38,0 7px 10px #0005;
+    0 1px var(--bronze),0 2px var(--reflection),0 3px var(--alloy),0 4px var(--reflection),0 5px var(--bronze),0 7px 10px #0005;
 }
 .integratedPath::before,.chapterActions::before {
   content: "";
@@ -576,25 +589,25 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
     linear-gradient(#fff9,transparent 7%,#62330044 45%,transparent 75%),
     repeating-linear-gradient(55deg,#fff3 0 1px,transparent 1px 2px),
     repeating-linear-gradient(-55deg,#51270040 0 1px,transparent 1px 2px),
-    linear-gradient(90deg,#804000,#ffdb70 10%,#c47b0f 18%,#ffcb5c 48%,#ac6007 84%,#ffdf89 93%,#763902);
+    linear-gradient(90deg,var(--bronze),var(--reflection) 10%,var(--bronze) 18%,var(--reflection) 48%,var(--bronze) 84%,var(--reflection) 93%,var(--bronze));
   box-shadow: inset 0 0 0 1px #53290088;
 }
 .chapterActions::before {
   height: 63%;
   background: linear-gradient(#ffffff60,transparent 13%),repeating-linear-gradient(55deg,#fff2 0 1px,transparent 1px 2px),
-    linear-gradient(90deg,#032829,#4a9297 10%,#104349 19%,#146169 62%,#022d32 91%,#38767a);
+    linear-gradient(90deg,var(--alloy),var(--polished) 10%,var(--alloy) 19%,var(--patina) 62%,var(--alloy) 91%,var(--polished));
 }
 .integratedPath .pathRing {
   width: 46px; height: 46px;
-  border: 1px solid #89551b;
-  box-shadow: inset 0 0 0 1px #ffe7b0,0 0 0 1px #fff8,0 1px 5px #592b0088;
+  border: 1px solid var(--bronze);
+  box-shadow: inset 0 0 0 1px var(--reflection),0 0 0 1px #fff8,0 1px 5px #592b0088;
   background: repeating-conic-gradient(#78582070 0deg 1deg,#fff9 1deg 2deg,transparent 2deg 10deg),
-    conic-gradient(#064349 var(--read),#ecd6b6 0);
+    conic-gradient(var(--alloy) var(--read),var(--reflection) 0);
 }
 .pathRing bdi {
-  width: 75%; height: 75%; border: 1px solid #905619;
-  background: var(--grain),var(--sheet); color: var(--type);
-  font-size: 15px; font-weight: 400; box-shadow: 0 0 0 1px #ffecbb,inset 0 1px 3px #885b3066;
+  width: 75%; height: 75%; border: 1px solid var(--bronze);
+  background: var(--grain),var(--strip); color: var(--type);
+  font-size: 15px; font-weight: 400; box-shadow: 0 0 0 1px var(--reflection),inset 0 1px 3px #885b3066;
 }
 .pathTitle strong { font: 600 1.23em/1.2 Georgia,"Times New Roman",serif; }
 .page[dir="ltr"] .pathTitle strong { font-style: italic; }
@@ -611,9 +624,9 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 .integratedPath .allChapters:hover { text-decoration:underline; text-underline-offset:4px; }
 .page.atlas :is(.pathContinue,.nextChapter) {
   justify-content:center; min-height:38px; padding:.32em .82em; gap:.45em;
-  font: inherit; white-space:nowrap; color:#ffefd6; text-shadow:0 1px 2px #000;
+  font: inherit; white-space:nowrap; color:white; text-shadow:0 1px 2px #000;
   border:2px solid transparent; border-radius:.55em;
-  background:var(--grain) padding-box,linear-gradient(167deg,#155354,#003332 80%,#002423) padding-box,var(--metal) border-box;
+  background:var(--grain) padding-box,var(--action-fill) padding-box,var(--rim) border-box;
   box-shadow: inset 0 0 0 1px #03191a,inset 0 2px 2px #fff6,0 1px 0 1px #6c390a,0 3px 5px #4e250082;
 }
 .page.atlas :is(.pathContinue,.nextChapter) svg { width:1.04em; height:1.04em; }
@@ -712,7 +725,8 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 }
 
 .page.atlas .chapterHeading {
-  --gilt: linear-gradient(110deg, #98601b, #e4ab45 13%, #ffebac 26%, #bf8024 44%, #f8cf78 66%, #a4671e 83%, #f2c56e);
+  --gilt: var(--rim);
+  --atlas-paper: var(--heading-paper);
   background:
     var(--gilt) bottom / 100% 3px no-repeat,
     linear-gradient(112deg,color-mix(in srgb,var(--reflection) 16%,transparent),transparent 40%,color-mix(in srgb,var(--patina) 12%,transparent)),
@@ -843,12 +857,4 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
 
 .returnLink { display:inline-flex; align-items:center; min-height:44px; margin-block-start:1rem; color:var(--ink); text-underline-offset:4px; }
 
-:global(html[data-theme="dark"]) .page.atlas[lang] { --atlas-paper:#192d39; }
-:global(html[data-theme="dark"]) .page.atlas :is(.integratedPath,.chapterActions) {
-  --sheet:#19303b;
-  --type:#fff0d6;
-  --atlas-rule:#ceaa69;
-  --bronze:#bc9659;
-  --reflection:#806138;
-}
 .page.atlas .pathRing bdi { font-size:clamp(12px,1.1vw,15px); }
