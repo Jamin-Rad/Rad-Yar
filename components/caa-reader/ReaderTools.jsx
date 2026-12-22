@@ -205,12 +205,15 @@ export default function ReaderTools({ t, count, mode, enabled, setEnabled, chang
       <Icon name={mode==='focus'?'focus':mode==='review'?'saved':'stack'}/><span>{t.view}</span><Icon name="down"/>
     </button>
     {menu && <div className={css.popover+' '+css.modes} id={id} role="group" aria-label={t.view}>
-      <strong>{t.view}</strong>
       {options.map(([key,label,icon])=>
-        <button key={key} aria-label={label} aria-pressed={mode===key}
+        <button type="button" key={key} aria-label={label} aria-pressed={mode===key}
           onClick={()=>{changeView(key);setMenu(false);view.current?.focus({preventScroll:true})}}>
-          <Icon name={icon}/>{label}{locked && key !== 'single' ? <Icon name="lock" /> : key==='review' && <b>{count}</b>}
-          {mode===key && <i><Icon name="check"/></i>}
+          <Icon name={icon} />
+          <span>{label}</span>
+          {key === 'review' && !locked && <b>{count}</b>}
+          {locked && key !== 'single'
+            ? <i className={css.modeLock}><Icon name="lock" /></i>
+            : mode === key && <i className={css.modeCheck}><Icon name="check" /></i>}
         </button>)}
     </div>}
   </div>
