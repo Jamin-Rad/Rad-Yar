@@ -308,31 +308,18 @@
 .floatLeft1 { top: 30%; right: 1%; --x: -4px; --y: 2px; --rot: 2.4deg; --dx: -7px; --dy: 9px; --drot: -1deg; --duration: 9.2s; }
 .floatLeft2 { top: 52%; left: 10%; --x: 2px; --y: 0px; --rot: -1.2deg; --dx: 6px; --dy: 8px; --drot: .7deg; --duration: 7.8s; }
 .floatLeft3 { top: 72%; right: 8%; --x: 0px; --y: -2px; --rot: 3.1deg; --dx: -9px; --dy: -7px; --drot: -1.2deg; --duration: 8.9s; }
-.cardColumnRight .floatIcon {
-  pointer-events: none;
+.floatRight0 { top: 8%; right: 6%; --x: 0px; --y: 0px; --rot: 2.8deg; --dx: -7px; --dy: -8px; --drot: -1deg; --duration: 8.1s; }
+.floatRight1 { top: 28%; left: 3%; --x: 4px; --y: 1px; --rot: -2.5deg; --dx: 8px; --dy: 9px; --drot: 1deg; --duration: 9.5s; }
+.floatRight2 { top: 51%; right: 1%; --x: -1px; --y: 2px; --rot: 1.4deg; --dx: -8px; --dy: 8px; --drot: -.8deg; --duration: 7.9s; }
+.floatRight3 { top: 73%; left: 9%; --x: 2px; --y: -2px; --rot: -3deg; --dx: 7px; --dy: -7px; --drot: .9deg; --duration: 8.7s; }
+
+/* Keep the visible reference cards above the transparent anatomy overlay. */
+.cardColumnRight .floatCard {
+  z-index: 6;
 }
 
-@media (min-width: 1025px) {
-  .cardColumnRight {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-top: 40px;
-    margin-top: 0;
-    min-height: 0;
-  }
-  .cardColumnRight .floatCard {
-    position: relative;
-    /* Keep the whole card above the transparent edges of the anatomy SVG. */
-    z-index: 6;
-    min-height: clamp(124px, 15vh, 149px);
-    animation: none;
-    overflow-wrap: anywhere;
-  }
-  .floatRight0 { --x: -6px; --rot: 2.8deg; }
-  .floatRight1 { --x: 8px; --rot: -2.5deg; }
-  .floatRight2 { --x: -4px; --rot: 1.4deg; }
-  .floatRight3 { --x: 10px; --rot: -3deg; }
+.cardColumnRight .floatIcon {
+  pointer-events: none;
 }
 
 .centerStage {
@@ -572,7 +559,6 @@
   .cardColumnRight { order: 2; }
   .columnLabel {
     position: static;
-    transform: none;
     grid-column: 1 / -1;
     margin: 0 0 -2px 2px;
   }
