@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { segments, lobes } from '@/lib/lungSegments'
 import { axisIndex, loadAtlas, layoutLabels, paintSlice, pointAt, project, regionAt, root } from '@/lib/realLungAtlas'
+import LungPlate from './LungPlate'
 import s from './LungSegmentAtlas.module.css'
 
 const copy={
@@ -167,7 +168,7 @@ export default function LungSegmentAtlas({lang='de'}){
  const t=copy[lang],labels=text[lang]
  const [,,,territories,vesselLabel,numLabel,lineLabel,opacityLabel,all,center]=labels
  const [data,setData]=useState(null), [error,setError]=useState(false),[revision,retry]=useState(0)
- const [mode,setMode]=useState('mpr'),[expanded,setExpanded]=useState(null),[mobile,setMobile]=useState('axial')
+ const [mode,setMode]=useState('atlas'),[expanded,setExpanded]=useState(null),[mobile,setMobile]=useState('axial')
  const [point,setPoint]=useState(null),[selected,setSelected]=useState(0),[filter,setFilter]=useState('R')
  const [regions,setRegions]=useState(true),[vessels,setVessels]=useState(false),[numbers,setNumbers]=useState(true)
  const [borders,setBorders]=useState(true)
@@ -175,12 +176,23 @@ export default function LungSegmentAtlas({lang='de'}){
  const [lines,setLines]=useState(true),[opacity,setOpacity]=useState(24)
  const [surface,setSurface]=useState(66),[shell,setShell]=useState(14)
  const volumeOpacity=vessels?shell:surface
+ const pending=useRef(7)
  const current=palette[selected], viewer=useRef(null)
  useEffect(()=>{
    let active=true
-   loadAtlas().then(d=>{if(active){setData(d);setPoint(d.centers[7])}}).catch(()=>{if(active)setError(true)})
+   loadAtlas().then(d=>{if(active){setData(d);setPoint(p=>p??d.centers[pending.current])}}).catch(()=>{if(active)setError(true)})
    return ()=>{active=false}
  },[revision])
+ function open(modeName){
+   if(mode==='atlas'&&selected){
+     pending.current=selected
+     if(data)setPoint(data.centers[selected])
+     setRegions(true)
+   }
+   setMode(modeName)
+   setExpanded(null)
+   viewer.current?.scrollIntoView({block:'start'})
+ }
  function select(id){
    setSelected(id)
    if(id)setFilter(palette[id].side)
@@ -197,10 +209,11 @@ export default function LungSegmentAtlas({lang='de'}){
  }
  return <section className={s.atlas} dir={lang==='fa'?'rtl':'ltr'} aria-label={t.title} ref={viewer} data-lung-atlas="">
   <div className={s.modeBar} role="group" aria-label={t.title}>
-    {['mpr','3d','pa'].map((m,i)=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>{setMode(m);setExpanded(null)}}>{['CT · MPR','3D','PA'][i]}</button>)}
+    {['atlas','mpr','3d','pa'].map((m,i)=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>open(m)}>{[lang==='fa'?'اطلس':'Atlas','CT · MPR','3D','PA'][i]}</button>)}
   </div>
-  {!data&&<div className={s.loading} role="status">{error?<>{t.error} <button type="button" onClick={()=>{setError(false);retry(r=>r+1)}}>{t.retry}</button></>:t.loading}</div>}
-  {data&&point&&<>
+  {mode==='atlas'&&<LungPlate {...{lang,palette,selected,open}} side={t.side} pick={select}/>}
+  {mode!=='atlas'&&!data&&<div className={s.loading} role="status">{error?<>{t.error} <button type="button" onClick={()=>{setError(false);retry(r=>r+1)}}>{t.retry}</button></>:t.loading}</div>}
+  {mode!=='atlas'&&data&&point&&<>
    {mode!=='pa'&&<div className={s.layers}>
     {toggles.map(([label,enabled,set])=><label key={label}><input type="checkbox" checked={enabled} onChange={e=>set(e.target.checked)}/>{label}</label>)}
     {mode==='mpr'&&regions&&<label>{opacityLabel}<input type="range" dir="ltr" min="10" max="85" value={opacity} onChange={e=>setOpacity(e.target.valueAsNumber)}/><output dir="ltr">{opacity}%</output></label>}
@@ -241,7 +254,7 @@ export default function LungSegmentAtlas({lang='de'}){
    </aside>
   </>}
   <footer className={s.notes}>
-   {(!vessels||mode==='pa')&&<p>{labels[13]}</p>}
+   {mode!=='atlas'&&(!vessels||mode==='pa')&&<p>{labels[13]}</p>}
    <details><summary>{t.refs}</summary><ul>
     <li><a href="https://www.kenhub.com/en/library/anatomy/bronchopulmonary-segments" target="_blank" rel="noreferrer">Kenhub · Bronchopulmonary segments</a></li>
     <li><a href="/educational/lung-atlas-v2/SOURCES.txt" target="_blank" rel="noreferrer">TCIA LIDC-IDRI · CC BY 3.0 · BronAtlas LIDC03</a></li>
