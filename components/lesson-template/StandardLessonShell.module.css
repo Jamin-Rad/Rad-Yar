@@ -830,7 +830,7 @@ button:hover .readMark { box-shadow: 0 0 0 4px color-mix(in srgb,var(--lesson-ac
   .page.atlas .integratedPath:has(.readerSlot:not(:empty)) .pathRing { display:none; }
   .page.atlas .integratedPath:has(.readerSlot:not(:empty)) .pathToggle { grid-area:1 / 1; }
 }
-.lesson[data-annotation-root]:not([data-marking]) [data-lesson-chapter] * {
+:global(html:not(.admin-copy-enabled)) .lesson[data-annotation-root]:not([data-marking]) [data-lesson-chapter] * {
   -webkit-user-select:none; user-select:none;
 }
 .lesson[data-annotation-root] { position:relative; }
