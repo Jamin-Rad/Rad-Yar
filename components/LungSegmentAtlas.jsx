@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { segments, lobes } from '@/lib/lungSegments'
-import { axisIndex, loadAtlas, paintSlice, pointAt, project, regionAt, root } from '@/lib/realLungAtlas'
+import { axisIndex, loadAtlas, layoutLabels, paintSlice, pointAt, project, regionAt, root } from '@/lib/realLungAtlas'
 import s from './LungSegmentAtlas.module.css'
 
 const copy={
@@ -35,14 +35,21 @@ const tips={
 const planes=['axial','coronal','sagittal']
 const hues={axial:'#65dced',coronal:'#ffbb66',sagittal:'#e595fa'}
 const text={
- de:['Axial','Koronar','Sagittal','Segmente','Pulmonalarterien','Nummern','Schnittlinien','Deckkraft','Alle zeigen','Zentrieren','Abstand','Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen','Scrollen zum Blättern · Klicken setzt den Schnittpunkt und wählt ein Segment.','Lehr-CT · Geschätzte Segmentgrenzen und Arterienverläufe. Nicht zur Diagnostik.','PA aus CT berechnet','Vergrößern','Drei Ebenen','WebGL 2 erforderlich','Bis zu den Segmentarterien'],
- en:['Axial','Coronal','Sagittal','Segments','Pulmonary arteries','Numbers','Crosshairs','Opacity','Show all','Centre','Spacing','Drag to rotate · Wheel or pinch to zoom','Scroll through slices. Click to move the crosshairs and select a segment.','Teaching CT · Estimated segment boundaries and arterial paths. For education only.','CT-derived PA projection','Enlarge','Three planes','WebGL 2 required','Through segmental arteries'],
- fa:['محوری','کرونال','ساژیتال','سگمان‌ها','شریان‌های ریوی','شماره‌ها','خطوط تقاطع','شدت رنگ','نمایش همه','مرکز سگمان','فاصله','برای چرخش بکشید و برای بزرگ‌نمایی از اسکرول یا دو انگشت استفاده کنید.','با اسکرول بین برش‌ها حرکت کنید. با کلیک، نقطهٔ تقاطع و سگمان را انتخاب کنید.','سی‌تی آموزشی · مرز سگمان‌ها و مسیر شریان‌ها تخمینی‌اند. برای تشخیص استفاده نشود.','نمای PA محاسبه‌شده از سی‌تی','بزرگ‌نمایی','سه نما','نیاز به WebGL 2','تا سطح شریان‌های سگمانی'],
+ de:['Axial','Koronar','Sagittal','Segmente','Pulmonalarterien','Nummern','Schnittlinien','Deckkraft','Alle zeigen','Zentrieren','Abstand','Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen','Scrollen zum Blättern · Klicken setzt den Schnittpunkt und wählt ein Segment.','Lehr-CT · Geschätzte Segmentgrenzen und Arterienverläufe. Links sind S1+2 und S7+8 zusammengefasst. Nicht zur Diagnostik.','PA aus CT berechnet','Vergrößern','Drei Ebenen','WebGL 2 erforderlich','Bis zu den Segmentarterien'],
+ en:['Axial','Coronal','Sagittal','Segments','Pulmonary arteries','Numbers','Crosshairs','Opacity','Show all','Centre','Spacing','Drag to rotate · Wheel or pinch to zoom','Scroll through slices. Click to move the crosshairs and select a segment.','Teaching CT · Estimated segment boundaries and arterial paths. Left S1+2 and S7+8 are shown as combined segments. For education only.','CT-derived PA projection','Enlarge','Three planes','WebGL 2 required','Through segmental arteries'],
+ fa:['محوری','کرونال','ساژیتال','سگمان‌ها','شریان‌های ریوی','شماره‌ها','خطوط تقاطع','شدت رنگ','نمایش همه','مرکز سگمان','فاصله','برای چرخش بکشید و برای بزرگ‌نمایی از اسکرول یا دو انگشت استفاده کنید.','با اسکرول بین برش‌ها حرکت کنید. با کلیک، نقطهٔ تقاطع و سگمان را انتخاب کنید.','سی‌تی آموزشی · مرز سگمان‌ها و مسیر شریان‌ها تخمینی‌اند. در ریهٔ چپ S1+2 و S7+8 به‌صورت ترکیبی نمایش داده می‌شوند. برای تشخیص استفاده نشود.','نمای PA محاسبه‌شده از سی‌تی','بزرگ‌نمایی','سه نما','نیاز به WebGL 2','تا سطح شریان‌های سگمانی'],
 }
 const clamp=(v,n)=>Math.max(0,Math.min(n-1,v))
-function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,numbers,lines,mip,labels,expand,expanded}){
+function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,numbers,borders,lines,mip,labels,expand,expanded}){
  const ref=useRef(null), drag=useRef(null)
- const [marks,setMarks]=useState([])
+ const [anchors,setMarks]=useState([])
+ const [[width,height],resize]=useState([0,0])
+ const marks=useMemo(()=>layoutLabels(anchors,width,height,palette,selected),[anchors,width,height,selected])
+ useEffect(()=>{
+   const observer=new ResizeObserver(([entry])=>resize([entry.contentRect.width,entry.contentRect.height]))
+   observer.observe(ref.current)
+   return ()=>observer.disconnect()
+ },[])
  const axis=axisIndex[plane], size=[d.nx,d.ny,d.nz][axis], slice=point[axis]
  const w=d.nx,h=plane==='axial'?d.ny:d.nz
  const [x,y]=project(plane,point,d)
@@ -66,9 +73,9 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,n
    return ()=>el.removeEventListener('wheel',scroll)
  },[plane,size])
  useEffect(()=>{
-   const job=requestAnimationFrame(()=>setMarks(paintSlice(ref.current,d,plane,slice,palette,selected,regions,vessels,opacity/100,numbers,mip)))
+   const job=requestAnimationFrame(()=>setMarks(paintSlice(ref.current,d,plane,slice,palette,selected,regions,vessels,opacity/100,numbers,mip,borders)))
    return ()=>cancelAnimationFrame(job)
- },[d,plane,slice,selected,regions,vessels,opacity,numbers,mip])
+ },[d,plane,slice,selected,regions,vessels,opacity,numbers,mip,borders])
  function down(e){
    if(e.button!==0)return
    drag.current={y:e.clientY,moved:false}
@@ -102,7 +109,19 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,n
        <i className={s.vertical} style={{left:(x+.5)/w*100+'%',background:hues[plane==='sagittal'?'coronal':'sagittal']}}/>
        <i className={s.horizontal} style={{top:(y+.5)/h*100+'%',background:hues[plane==='axial'?'coronal':'axial']}}/>
      </>}
-     {marks.map(m=><b className={selected&&m.y>.17?s.tag+' '+s.focusTag:s.tag} key={m.id} style={{left:m.x*100+'%',top:m.y*100+'%',borderColor:palette[m.id].color}}>{palette[m.id].code}</b>)}
+     {marks.some(m=>m.leader)&&<svg className={s.pointers} aria-hidden="true">
+       {marks.filter(m=>m.leader).map(m=><g key={m.id} stroke={palette[m.id].color}>
+        <line x1={m.x*width} y1={m.y*height} x2={m.tx*width} y2={m.ty*height}/>
+        <circle cx={m.x*width} cy={m.y*height} r="2" fill="#071325"/>
+       </g>)}
+     </svg>}
+     {marks.map(m=><button type="button" className={s.tag} key={m.id}
+      aria-label={palette[m.id].side+' '+palette[m.id].code+' · '+title}
+      onClick={()=>{
+       setPoint(pointAt(plane,Math.floor(m.x*w),Math.floor(m.y*h),slice,d))
+       select(m.id)
+      }}
+      style={{left:m.tx*100+'%',top:m.ty*100+'%',borderColor:palette[m.id].color}}>{palette[m.id].code}</button>)}
      <span className={s.left}>{plane==='sagittal'?'A':'R'}</span><span className={s.right}>{plane==='sagittal'?'P':'L'}</span>
      <span className={s.top}>{plane==='axial'?'A':'S'}</span><span className={s.bottom}>{plane==='axial'?'P':'I'}</span>
     </div>
@@ -151,6 +170,7 @@ export default function LungSegmentAtlas({lang='de'}){
  const [mode,setMode]=useState('mpr'),[expanded,setExpanded]=useState(null),[mobile,setMobile]=useState('axial')
  const [point,setPoint]=useState(null),[selected,setSelected]=useState(0),[filter,setFilter]=useState('R')
  const [regions,setRegions]=useState(true),[vessels,setVessels]=useState(false),[numbers,setNumbers]=useState(true)
+ const [borders,setBorders]=useState(true)
  const [mip,setMip]=useState(false)
  const [lines,setLines]=useState(true),[opacity,setOpacity]=useState(24)
  const [surface,setSurface]=useState(66),[shell,setShell]=useState(14)
@@ -172,7 +192,7 @@ export default function LungSegmentAtlas({lang='de'}){
  }
  const toggles=[[territories,regions,setRegions],[vesselLabel,vessels,setVessels]]
  if(mode==='mpr'){
-   if(regions)toggles.push([numLabel,numbers,setNumbers])
+   if(regions)toggles.push([numLabel,numbers,setNumbers],[{de:'Grenzen',en:'Borders',fa:'مرزها'}[lang],borders,setBorders])
    toggles.push([lineLabel,lines,setLines],['MIP · ≈9 mm',mip,setMip])
  }
  return <section className={s.atlas} dir={lang==='fa'?'rtl':'ltr'} aria-label={t.title} ref={viewer} data-lung-atlas="">
@@ -189,7 +209,7 @@ export default function LungSegmentAtlas({lang='de'}){
    {mode==='mpr'&&<>
     <div className={s.mobile}>{planes.map((p,i)=><button type="button" key={p} aria-pressed={mobile===p} onClick={()=>{setMobile(p);setExpanded(null)}}>{labels[i]}</button>)}</div>
     <div className={s.grid} data-expanded={expanded||''} data-active={mobile} dir="ltr">
-     {planes.map(plane=><Slice key={plane} {...{plane,d:data,point,setPoint,select,selected,regions,vessels,opacity,numbers,lines,mip,labels,expanded}}
+     {planes.map(plane=><Slice key={plane} {...{plane,d:data,point,setPoint,select,selected,regions,vessels,opacity,numbers,borders,lines,mip,labels,expanded}}
        expand={()=>{setMobile(plane);setExpanded(expanded?null:plane)}}/>)}
     </div>
    </>}

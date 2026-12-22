@@ -48,6 +48,10 @@ for lobe,ids in [(10,[12,13,14,15]),(11,[16,17,18,19]),(12,[2,3,4]),(13,[5,6]),(
             vacant=keep&(field==0)
             field[vacant]=ndi.grey_dilation(field,footprint=ndi.generate_binary_structure(3,1))[vacant]
     result[box][keep]=field[keep]
+# At the hilum a labelled bronchus can touch another lobe after resampling.
+# Leave that ambiguous sample uncoloured instead of assigning the wrong label.
+result[(a>1)&(result!=a)]=0
+assert not np.any((a>1)&(result>0)&(a!=result))
 for i in range(2,20):
     print(i,int((result==i).sum()),ndi.label(result==i)[1],round((result[a==i]==i).mean(),2),result[tuple(reversed(m['centers'][str(i)]))])
     assert ndi.label(result==i)[1]==1 and (result[a==i]==i).mean()>.85

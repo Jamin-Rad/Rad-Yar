@@ -4,7 +4,7 @@ import { segments } from '../lib/lungSegments.js'
 const planes = ['axial','coronal','sagittal']
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { axisIndex, offset, pointAt, project, regionAt, paintSlice } from '../lib/realLungAtlas.js'
+import { axisIndex, offset, pointAt, project, regionAt, paintSlice, labelAnchors, layoutLabels } from '../lib/realLungAtlas.js'
 
 {
   const version=2
@@ -39,7 +39,7 @@ test('Estimated CT regions cover all 18 segment centres without colouring centra
   for (let n=0; n<mask.length; n++) {
     const id = mask[n]
     if (!id) continue
-    if (id<2 || id>19 || branches[n]===1) assert.fail('Unexpected region at '+n)
+    if (id<2 || id>19 || (branches[n]!==0 && branches[n]!==id)) assert.fail('Unexpected region at '+n)
     counts[id]++
   }
   segments.forEach((segment,i) => {
@@ -136,4 +136,36 @@ test('Each 3D segment matches its CT volume, side and position',()=>{
     assert.ok(Math.hypot(...moment.map((m,k)=>m/volume-sum[k]/count))<2,segments[id-2].id)
     p+=nv*8+nf*6
   }
+})
+
+test('CT label pointers stay in their own segment and visible labels do not collide',()=>{
+  const data={nx:512,ny:512,nz:157,territories:gunzipSync(file('territories.gz'))}
+  const palette=Object.fromEntries(segments.map((v,i)=>[i+2,v]))
+  const seen=new Set()
+  for(const plane of planes){
+    const w=512,h=plane==='axial'?512:157
+    for(let slice=0;slice<(plane==='axial'?157:512);slice++){
+      const ids=new Uint8Array(w*h),centers={}
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        const id=regionAt(data,pointAt(plane,x,y,slice,data))
+        if(id<2)continue
+        ids[y*w+x]=id
+        const c=centers[id]??(centers[id]=[0,0,0])
+        c[0]+=x;c[1]+=y;c[2]++
+      }
+      const anchors=labelAnchors(ids,w,h,centers,0)
+      for(const width of [210,360,660]){
+        const height=plane==='axial'?width:width*.883
+        const marks=layoutLabels(anchors,width,height,palette,0)
+        assert.equal(marks.length,anchors.length,plane+' '+slice+' at '+width)
+        for(const m of marks){
+          seen.add(plane+'-'+m.id)
+          assert.equal(ids[Math.floor(m.y*h)*w+Math.floor(m.x*w)],m.id)
+          for(const b of marks)if(b!==m)
+            assert.ok(Math.abs(b.tx-m.tx)*width>=b.hw+m.hw-.001||Math.abs(b.ty-m.ty)*height>=b.hh+m.hh-.001)
+        }
+      }
+    }
+  }
+  assert.equal(seen.size,3*18)
 })
