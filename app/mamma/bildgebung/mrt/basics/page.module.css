@@ -27,8 +27,6 @@
   outline-offset: 3px;
 }
 
-.chapter [data-lesson-print-teaching-group] > header h3 { margin-block: 0; }
-.chapter [data-lesson-print-teaching-group] > header { margin-block-end: 1rem; }
 
 .testPerformance {
   display: grid;
@@ -57,7 +55,6 @@
 
 .findingRows dt { font-size: 1.12rem; font-weight: 750; line-height: 1.45; }
 .findingRows dd { min-width: 0; margin: 0; }
-.compareIntro > div { grid-template-columns: 3rem minmax(0, 1fr); }
 
 .disclosure { margin-block-start: .65rem; }
 .disclosure summary {
@@ -115,8 +112,6 @@
 
 .tabPanel { padding: clamp(12px, 2.6vw, 24px); }
 .chapter .tabPanel:focus-visible { outline-offset: -3px; }
-.sequencePoints { margin: .55rem 0 1rem; padding-inline-start: 1.25rem; }
-.sequencePoints li + li { margin-block-start: .25rem; }
 
 .chapter .workflow { display: grid; padding: 0; list-style: none; }
 .workflow > li {
@@ -125,17 +120,6 @@
   gap: .8rem;
   padding-block: 1rem;
   border-block-end: 1px solid var(--line);
-}
-
-.stepNumber {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  color: var(--lesson-accent-strong);
-  background: var(--lesson-accent-soft);
-  border-radius: 50%;
-  font-weight: 750;
 }
 
 .chapter .imageFigure {
@@ -157,7 +141,7 @@
 
 .chapter .imageButton:focus-visible { outline-offset: -3px; }
 .imageButton img { display: block; width: 100%; height: auto; }
-.imageFigure figcaption, .diagram figcaption {
+.imageFigure figcaption {
   display: flex;
   gap: .3rem .8rem;
   flex-wrap: wrap;
@@ -166,7 +150,7 @@
 }
 
 .imageFigure figcaption { padding: 9px 12px; }
-:is(.imageFigure, .diagram) figcaption > span { color: var(--muted); font-size: .82rem; }
+.imageFigure figcaption > span { color: var(--muted); font-size: .82rem; }
 .imageDialog {
   position: fixed;
   inset: 0;
@@ -194,52 +178,102 @@
 
 .imageDialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: 80dvh; object-fit: contain; }
 
-.diagram {
-  padding: clamp(10px, 2.4vw, 20px);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--canvas);
-}
-
-.diagram figcaption { margin-block-end: 12px; }
-.diagram p { margin-block-start: 10px; }
-.plot { max-width: 520px; color: var(--muted); font-size: .82rem; }
-.plot svg { display: block; width: 100%; height: auto; }
-.axis { stroke: var(--muted); stroke-width: 1.25; }
-.phaseLine { stroke: var(--muted); stroke-dasharray: 4 4; opacity: .7; }
-.inactiveCurve { stroke: var(--muted); stroke-width: 1.5; opacity: .65; }
-.activeCurve { stroke: var(--lesson-accent-strong); stroke-width: 3; stroke-linecap: round; }
-.plotLabels { display: grid; grid-template-columns: 38% 1fr auto; padding-inline-start: 6%; }
-.curveOptions { display: flex; flex-wrap: wrap; gap: .35rem; margin-block-start: 12px; }
-.curveOptions button { font-size: .875rem; }
-
-.subtraction {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.subtractionStage { position: relative; text-align: center; }
-.subtractionStage svg { display: block; width: 100%; height: auto; }
-.subtractionStage strong { display: block; margin-block-start: .45rem; font-size: .85rem; line-height: 1.35; }
-.operator {
-  position: absolute;
-  inset-inline-start: -10px;
-  inset-block-start: 23%;
-  transform: translateX(-50%);
-  color: var(--ink);
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.page[dir='rtl'] .operator { transform: translateX(50%); }
-
 @media (max-width: 760px) {
   .page :global([data-lesson-hero]) { grid-template-columns: minmax(0, 1fr) minmax(135px, 42%); }
   .page :global([data-lesson-hero]) figure { height: clamp(132px, 30vw, 175px); }
   .findingRows > div { grid-template-columns: minmax(0, 1fr); }
-  .compareIntro > div { grid-template-columns: 2.5rem minmax(0, 1fr); }
   .tabList button { flex: 1 1 4rem; padding-inline: 5px; }
   .workflow > li { grid-template-columns: 1.75rem minmax(0, 1fr); gap: .55rem; }
-  .stepNumber { width: 1.65rem; height: 1.65rem; font-size: .85rem; }
+}
+
+.chapter {
+  --lesson-accent-strong: #7a2348;
+  --lesson-accent-soft: #f9e6ef;
+  --lesson-secondary-strong: #1b6a75;
+  overflow-wrap: anywhere;
+}
+:global(html[data-theme='dark']) .chapter {
+  --lesson-accent-strong: #ffc4dc;
+  --lesson-accent-soft: #49283e;
+  --lesson-secondary-strong: #8ddde6;
+}
+.chapter .subhead { margin-block: 1.65rem .85rem; border-top: 1px solid var(--line); padding-block-start: 1.35rem; }
+.chapter .tabBox { margin-block: .9rem; }
+.chapter .tabPanel .tabBox { border: none; }
+.chapter .tabPanel .tabPanel { padding-inline: 0; }
+.chapter .tabList button { flex: 1 1 auto; font-size: .94rem; line-height: 1.4; }
+.chapter .tabList button[aria-selected='true'] { box-shadow: inset 0 -2px var(--lesson-accent-strong); }
+.chapter .split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 19rem),1fr));
+  gap: clamp(14px, 2.4vw, 32px);
+  align-items: center;
+}
+.split > * { min-width: 0; }
+.split > section { align-self: start; }
+.split > section p { font-size: .97em; }
+.chapter .split > :is(figure,div) { margin: 0; }
+.chapter .center { max-width: 32rem; margin-inline: auto; text-align: center; }
+.chapter .art, .chapter .scan {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 32rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #101e30;
+  direction: ltr;
+}
+.chapter .scan { background: black; border-radius: 6px; }
+.chapter .art { margin-block: .8rem; }
+.chapter .art text { font-family: system-ui, sans-serif; fill: #def1fa; }
+.chapter .credit { display: block; font-size: .82rem; margin-block: .6rem 1rem; line-height: 1.55; color: var(--body); }
+.chapter .toggle, .chapter .disclosure summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  line-height: 1.45;
+  background: transparent;
+  border: none;
+  color: var(--lesson-secondary-strong);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 650;
+  padding: .35rem 0;
+  cursor: pointer;
+}
+.chapter .toggle { margin-block-start: .4rem; }
+.toggle::before, .disclosure summary::before { content: '+'; font-size: 1.2em; }
+.toggle[aria-pressed='true']::before, .disclosure[open] summary::before { content: '−'; }
+.chapter .disclosure > strong { display: block; color: var(--lesson-accent-strong); }
+.chapter .curveOptions { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .7rem 1.15rem; }
+.chapter .curveOptions button { font-size: .9rem; flex: 1 1 auto; line-height: 1.4; padding-inline: .5rem; }
+.curveOptions bdi { white-space: nowrap; }
+.chapter .workflow { margin-bottom: 1rem; }
+.workflow input { accent-color: var(--lesson-secondary-strong); width: 1.25rem; height: 1.25rem; margin-top: .3rem; cursor: pointer; }
+.workflow li:has(:checked) { background: color-mix(in srgb, var(--lesson-secondary-strong) 7%, transparent); }
+.chapter .stages { display: flex; gap: 1.6rem; text-align: center; max-width: 40rem; margin-inline: auto; }
+.chapter .stages figure { flex: 1 1 0; position: relative; margin: 0; min-width: 0; }
+.stages figure + figure::before { position: absolute; content: '−'; left: -1.6rem; top: 35%; width: 1.6rem; font-weight: bold; }
+.stages figure:last-child::before { content: '='; }
+.chapter figcaption { color: var(--ink); font-size: .9rem; text-align: center; }
+@media (max-width: 500px) {
+  .chapter .tabPanel { padding: .8rem; }
+  .chapter .tabList { padding: .4rem; }
+  .chapter .tabList button { font-size: .88rem; padding: 5px 7px; }
+  .chapter .stages { font-size: .85rem; }
+  .chapter .note { padding: .8rem; }
+}
+
+.chapter .credit a { white-space: nowrap; }
+.chapter .tabPanel .tabList { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
+@media (min-width: 800px) {
+  .split > section { display:grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-items:start; }
+  .split > section .toggle { justify-self:start; margin:0; }
+}
+@media (max-width: 600px) {
+  .chapter .tabPanel .tabList { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .chapter .tabPanel .tabList button { padding-inline: 3px; }
 }
