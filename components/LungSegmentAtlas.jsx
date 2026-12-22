@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { segments, lobes } from '@/lib/lungSegments'
-import { axisIndex, loadAtlas, layoutLabels, paintSlice, pointAt, project, regionAt, root } from '@/lib/realLungAtlas'
+import { axisIndex, loadAtlas, layoutLabels, paintSlice, pointAt, project, regionAt } from '@/lib/realLungAtlas'
+import LungProjections from './LungProjections'
 import LungPlate from './LungPlate'
 import s from './LungSegmentAtlas.module.css'
 
@@ -26,13 +27,6 @@ const copy={
 const palette=Object.fromEntries(segments.map((v,i)=>[i+2,{
  ...v,code:v.code,rgb:v.color.slice(1).match(/.{2}/g).map(c=>parseInt(c,16))
 }]))
-const tips={
- upper:['Links sind S1 und S2 hier als S1+2 zusammengefasst.','On the left, S1 and S2 are grouped here as S1+2.','در سمت چپ، S1 و S2 در این اطلس با هم به‌صورت S1+2 نمایش داده می‌شوند.'],
- middle:['S4 liegt lateral, S5 medial am rechten Herzrand.','S4 is lateral. S5 lies medially along the right heart border.','S4 در خارج و S5 در داخل، کنار حاشیهٔ راست قلب قرار دارد.'],
- lingula:['Die Lingula gehört zum linken Oberlappen. S4 liegt über S5.','The lingula belongs to the left upper lobe. S4 lies above S5.','لینگولا بخشی از لوب فوقانی چپ است. S4 بالاتر از S5 قرار دارد.'],
- superior:['S6 liegt dorsal im oberen Anteil des Unterlappens.','S6 lies high and posteriorly within the lower lobe.','S6 در بخش فوقانی و خلفی لوب تحتانی قرار دارد.'],
- lower:['Basal verläuft B9 nach lateral, B10 nach dorsal. Links ist hier S7+8 zusammengefasst.','At the base, B9 runs laterally and B10 posteriorly. Left S7 and S8 are grouped here.','در قاعدهٔ ریه، B9 به خارج و B10 به عقب می‌رود. در سمت چپ S7 و S8 اینجا یکجا نمایش داده شده‌اند.'],
-}
 const planes=['axial','coronal','sagittal']
 const hues={axial:'#65dced',coronal:'#ffbb66',sagittal:'#e595fa'}
 const text={
@@ -95,10 +89,10 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,n
    const b=ref.current.getBoundingClientRect()
    const xyz=pointAt(plane,clamp(Math.floor((e.clientX-b.left)*w/b.width),w),clamp(Math.floor((e.clientY-b.top)*h/b.height),h),slice,d)
    setPoint(xyz)
-   select(regionAt(d,xyz))
+   if(regions)select(regionAt(d,xyz))
  }
  return <figure className={s.plane} style={{'--tone':hues[plane]}}>
-   <figcaption><strong>{title}{mip?' · MIP':''}</strong><output dir="ltr">{position+1} / {size}</output>
+   <figcaption><strong>{title}{mip?' · MIP ≈ 9 mm':''}</strong><output dir="ltr">{position+1} / {size}</output>
     <button type="button" onClick={expand} aria-label={(expanded?labels[16]:labels[15])+' · '+title}>{expanded?'⊟':'⛶'}</button>
    </figcaption>
    <div className={s.well}>
@@ -134,10 +128,10 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,n
  </figure>
 }
 
-function Diagram({selected,regions,numbers,pick,t,labels,lang}){
+function Diagram({selected,view,pick,t,labels,lang}){
  const canvas=useRef(null),tags=useRef(null),scene=useRef(null),callback=useRef(pick)
- const [status,setStatus]=useState('loading'),[view,setView]=useState(0)
- const fromSurface=useRef(false)
+ const [status,setStatus]=useState('loading')
+ const [numbers,setNumbers]=useState(true)
  const names={de:['Ventral','Dorsal','Lateral','Medial','3D-Schema nach Atlas'],en:['Anterior','Posterior','Lateral','Medial','3D atlas illustration'],fa:['قدامی','خلفی','جانبی','داخلی','مدل سه‌بعدی آموزشی بر اساس اطلس']}[lang]
  callback.current=pick
  useEffect(()=>{
@@ -145,29 +139,23 @@ function Diagram({selected,regions,numbers,pick,t,labels,lang}){
    import('@/lib/lungDiagram').then(mod=>{
      if(!active)return
      if(!canvas.current.getContext('webgl2',{alpha:true,antialias:true})){setStatus('webgl');return}
-     scene.current=mod.createDiagram(canvas.current,tags.current,palette,id=>{fromSurface.current=true;callback.current(id)})
+     scene.current=mod.createDiagram(canvas.current,tags.current,palette,id=>callback.current(id))
      setStatus('ready')
    }).catch(()=>{if(active)setStatus('error')})
    return ()=>{active=false;scene.current?.dispose();scene.current=null}
  },[])
- useEffect(()=>{
-   if(status!=='ready')return
-   if(selected&&!fromSurface.current){
-     const index=selected===8?3:[3,7,10,11,16,18,19].includes(selected)?1:0
-     scene.current.preset(index)
-     setView(index)
-   }
-   fromSurface.current=false
- },[selected,status])
- useEffect(()=>scene.current?.update(selected,regions,numbers),[status,selected,regions,numbers])
+ useEffect(()=>{if(status==='ready')scene.current.preset(view)},[status,view])
+ useEffect(()=>scene.current?.update(selected,true,numbers),[status,selected,numbers])
  return <>
   <div className={s.stage}>
    <canvas ref={canvas} role="img" aria-label={names[4]}/>
    <div ref={tags} className={s.diagramLabels} dir="ltr"/>
    {status!=='ready'&&<p role="status">{status==='webgl'?labels[17]:status==='loading'?t.loading:t.error}</p>}
   </div>
-  <div className={s.presets}>{names.slice(0,4).map((v,i)=><button type="button" key={v} disabled={status!=='ready'} aria-pressed={i===view} onClick={()=>{setView(i);scene.current?.preset(i)}}>{v}</button>)}</div>
-  <p>{names[4]} · {labels[11]}</p>
+  <div className={s.diagramBar}>
+   <label><input type="checkbox" checked={numbers} onChange={()=>setNumbers(!numbers)}/>{labels[5]}</label>
+   <button type="button" onClick={()=>scene.current?.preset(view)}>{names[view]} ↺</button>
+  </div>
  </>
 }
 
@@ -203,96 +191,76 @@ function Model({selected,regions,vessels,pick,t,labels,opacity,lang}){
 
 export default function LungSegmentAtlas({lang='de'}){
  const t=copy[lang],labels=text[lang]
- const [,,,territories,vesselLabel,numLabel,lineLabel,opacityLabel,all,center]=labels
+ const [,,,territories,vesselLabel,numLabel,lineLabel,,all,center]=labels
  const [data,setData]=useState(null), [error,setError]=useState(false),[revision,retry]=useState(0)
  const [mode,setMode]=useState('atlas'),[expanded,setExpanded]=useState(null),[mobile,setMobile]=useState('axial')
- const [point,setPoint]=useState(null),[selected,setSelected]=useState(0),[filter,setFilter]=useState('R')
- const [regions,setRegions]=useState(true),[vessels,setVessels]=useState(false),[numbers,setNumbers]=useState(true)
- const [borders,setBorders]=useState(true)
- const [mip,setMip]=useState(false)
- const [lines,setLines]=useState(true),[opacity,setOpacity]=useState(24)
- const [surface,setSurface]=useState(66),[shell,setShell]=useState(14)
- const volumeOpacity=vessels?shell:surface
- const pending=useRef(7)
- const current=palette[selected], viewer=useRef(null)
+ const [point,setPoint]=useState(null),[selected,setSelected]=useState(0)
+ const [layer,setLayer]=useState('segments'),[numbers,setNumbers]=useState(true),[lines,setLines]=useState(true)
+ const [view,setView]=useState(0),[three,setThree]=useState(false),[volume,setVolume]=useState(false)
+ const regions=layer==='segments',vessels=layer==='arteries'
+ const current=palette[selected], viewer=useRef(null),pending=useRef(7)
  useEffect(()=>{
+   if(mode!=='mpr'||data)return
    let active=true
-   loadAtlas().then(d=>{if(active){setData(d);setPoint(p=>p??d.centers[pending.current])}}).catch(()=>{if(active)setError(true)})
+   loadAtlas().then(d=>{if(active){setData(d);setPoint(d.centers[pending.current])}}).catch(()=>{if(active)setError(true)})
    return ()=>{active=false}
- },[revision])
- function open(modeName){
-   if(mode==='atlas'&&selected){
-     pending.current=selected
-     if(data)setPoint(data.centers[selected])
-     setRegions(true)
+ },[mode,revision,data])
+ function open(next){
+   if(next==='mpr'&&mode==='atlas'){
+     setVolume(false)
+     if(selected){
+       pending.current=selected
+       if(data)setPoint(data.centers[selected])
+       setLayer('segments')
+     }
    }
-   setMode(modeName)
+   setMode(next)
    setExpanded(null)
    viewer.current?.scrollIntoView({block:'start'})
  }
- function select(id){
-   setSelected(id)
-   if(id)setFilter(palette[id].side)
- }
+ function select(id){setSelected(palette[id]?id:0)}
  function pick(id){
    select(id)
-   if(id){pending.current=id;if(data)setPoint(data.centers[id])}
-   if(viewer.current?.getBoundingClientRect().top<60)viewer.current.scrollIntoView({block:'start'})
- }
- const toggles=mode==='3d'?[[territories,regions,setRegions],[numLabel,numbers,setNumbers]]:[[territories,regions,setRegions],[vesselLabel,vessels,setVessels]]
- if(mode==='mpr'){
-   if(regions)toggles.push([numLabel,numbers,setNumbers],[{de:'Grenzen',en:'Borders',fa:'مرزها'}[lang],borders,setBorders])
-   toggles.push([lineLabel,lines,setLines],['MIP · ≈9 mm',mip,setMip])
+   if(id&&data)setPoint(data.centers[id])
  }
  return <section className={s.atlas} dir={lang==='fa'?'rtl':'ltr'} aria-label={t.title} ref={viewer} data-lung-atlas="">
   <div className={s.modeBar} role="group" aria-label={t.title}>
-    {['atlas','3d','mpr','ct3d','pa'].map((m,i)=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>open(m)}>{[lang==='fa'?'اطلس':'Atlas','3D','CT · MPR','CT · 3D','PA'][i]}</button>)}
+   {['atlas','mpr','pa'].map((m,i)=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>open(m)}>{[lang==='fa'?'اطلس':'Atlas','CT',{de:'Röntgen',fa:'رادیوگرافی',en:'X-ray'}[lang]][i]}</button>)}
   </div>
-  {mode==='atlas'&&<LungPlate {...{lang,palette,selected,open}} side={t.side} pick={select}/>}
-  {mode!=='atlas'&&mode!=='3d'&&!data&&<div className={s.loading} role="status">{error?<>{t.error} <button type="button" onClick={()=>{setError(false);retry(r=>r+1)}}>{t.retry}</button></>:t.loading}</div>}
-  {mode!=='atlas'&&(mode==='3d'||data&&point)&&<>
-   {mode!=='pa'&&<div className={s.layers}>
-    {toggles.map(([label,enabled,set])=><label key={label}><input type="checkbox" checked={enabled} onChange={e=>set(e.target.checked)}/>{label}</label>)}
-    {mode==='mpr'&&regions&&<label>{opacityLabel}<input type="range" dir="ltr" min="10" max="85" value={opacity} onChange={e=>setOpacity(e.target.valueAsNumber)}/><output dir="ltr">{opacity}%</output></label>}
-    {mode==='ct3d'&&<label>{opacityLabel}<input type="range" dir="ltr" min="5" max="100" value={volumeOpacity} onChange={e=>(vessels?setShell:setSurface)(e.target.valueAsNumber)}/><output dir="ltr">{volumeOpacity}%</output></label>}
-   </div>}
-   {mode==='mpr'&&<>
+  {mode==='atlas'&&<LungPlate {...{lang,palette,selected,open,view,setView,three,setThree}} side={t.side} pick={select}
+    renderDiagram={()=><Diagram {...{selected,view,t,labels,lang}} pick={id=>select(id===selected?0:id)}/>}/>}
+  {mode==='pa'&&<LungProjections lang={lang}/>}
+  {mode==='mpr'&&(!data?<div className={s.loading} role="status">{error?<>{t.error} <button type="button" onClick={()=>{setError(false);retry(r=>r+1)}}>{t.retry}</button></>:t.loading}</div>:<>
+   <div className={s.layers}>
+    <div className={s.switches}>
+     {['segments','arteries'].map((key,i)=><button type="button" key={key} aria-pressed={layer===key} onClick={()=>{
+       setLayer(layer===key?'none':key)
+       setSelected(0)
+       if(key==='arteries')setVolume(false)
+     }}>{i?vesselLabel:territories}</button>)}
+    </div>
+    {!volume&&regions&&<label><input type="checkbox" checked={numbers} onChange={()=>setNumbers(!numbers)}/>{numLabel}</label>}
+    {!volume&&<label><input type="checkbox" checked={lines} onChange={()=>setLines(!lines)}/>{lineLabel}</label>}
+    <div className={s.switches}>
+     {['MPR','CT · 3D'].map((name,i)=><button type="button" key={name} aria-pressed={volume===!!i} onClick={()=>{setVolume(!!i);setExpanded(null)}}>{name}</button>)}
+    </div>
+   </div>
+   {volume?<Model {...{selected,regions,vessels,t,labels,lang}} opacity={30} pick={id=>regions&&pick(id)}/>:<>
     <div className={s.mobile}>{planes.map((p,i)=><button type="button" key={p} aria-pressed={mobile===p} onClick={()=>{setMobile(p);setExpanded(null)}}>{labels[i]}</button>)}</div>
     <div className={s.grid} data-expanded={expanded||''} data-active={mobile} dir="ltr">
-     {planes.map(plane=><Slice key={plane} {...{plane,d:data,point,setPoint,select,selected,regions,vessels,opacity,numbers,borders,lines,mip,labels,expanded}}
+     {planes.map(plane=><Slice key={plane} {...{plane,d:data,point,setPoint,select,selected,regions,vessels,opacity:30,numbers,borders:false,lines,mip:vessels,labels,expanded}}
        expand={()=>{setMobile(plane);setExpanded(expanded?null:plane)}}/>)}
     </div>
    </>}
-   {mode==='3d'&&<Diagram {...{selected,regions,numbers,t,labels,lang}} pick={id=>pick(id===selected?0:id)}/>}
-   {mode==='ct3d'&&<Model {...{selected,regions,vessels,pick,t,labels,lang,opacity:volumeOpacity}}/>}
-   {mode==='pa'&&<figure className={s.pa}><img src={root+'/pa.webp'} alt={labels[14]}/><figcaption>{labels[14]}</figcaption></figure>}
-   {vessels&&mode!=='3d'&&mode!=='pa'&&<p className={s.vesselNote}>{labels[18]} · {labels[13]}</p>}
-   <aside className={s.rail}>
-    <div className={s.selection} aria-live="polite">
-      {current?<><small>{t.side[current.side]} · {lobes[current.lobe][lang]}</small>
-       <strong><b dir="ltr" style={{'--seg-color':current.color}}>{current.code} · {current.code.replace('S','B')}</b>{current.name[lang]}</strong>
-       <p>{tips[current.code==='S6'?'superior':current.lobe][['de','en','fa'].indexOf(lang)]}</p>
-      </>:<p>{mode==='mpr'?labels[12]:t.selected}</p>}
-      <div className={s.actions}>
-       {current&&mode==='mpr'&&<button type="button" onClick={()=>pick(selected)}>◎ {center}</button>}
-       {current&&<button type="button" onClick={()=>pick(0)}>{all}</button>}
-      </div>
-    </div>
-    <div className={s.sideFilter} role="group" aria-label={t.selected}>{['R','L'].map(side=><button type="button" key={side} aria-pressed={filter===side} onClick={()=>{setFilter(side);if(current&&current.side!==side){setSelected(0);}}}>{t.side[side]}</button>)}</div>
-    {['R','L'].filter(side=>filter===side).map(side=><div key={side} className={s.side}>
-     <h3>{t.side[side]}</h3>
-     {Object.keys(lobes).map(lobe=>{
-       const rows=Object.entries(palette).filter(([,v])=>v.side===side&&v.lobe===lobe)
-       return rows.length>0&&<div key={lobe} className={s.lobe}><h4>{lobes[lobe][lang]}</h4><div>
-        {rows.map(([id,v])=><button type="button" key={id} aria-pressed={selected===+id}
-          onClick={()=>pick(+id)} style={{'--seg-color':v.color}}><b dir="ltr">{v.code}</b><span>{v.name[lang]}</span></button>)}
-       </div></div>
-     })}
-    </div>)}
-   </aside>
-  </>}
+   {current&&regions&&<div className={s.selection}>
+    <strong><b dir="ltr" style={{'--seg-color':current.color}}>{current.code}</b>{current.name[lang]}</strong>
+    <small>{t.side[current.side]} · {lobes[current.lobe][lang]}</small>
+    <div className={s.actions}><button type="button" onClick={()=>pick(selected)}>◎ {center}</button><button type="button" onClick={()=>select(0)}>{all}</button></div>
+   </div>}
+   {vessels&&<p className={s.vesselNote}>{labels[18]}</p>}
+  </>)}
   <footer className={s.notes}>
-   {mode!=='atlas'&&mode!=='3d'&&(!vessels||mode==='pa')&&<p>{labels[13]}</p>}
+   {mode==='mpr'&&<p>{labels[13]}</p>}
    <details><summary>{t.refs}</summary><ul>
     <li><a href="https://www.kenhub.com/en/library/anatomy/bronchopulmonary-segments" target="_blank" rel="noreferrer">Kenhub · Bronchopulmonary segments</a></li>
     <li><a href="/educational/lung-atlas-v2/SOURCES.txt" target="_blank" rel="noreferrer">TCIA LIDC-IDRI · CC BY 3.0 · BronAtlas LIDC03</a></li>

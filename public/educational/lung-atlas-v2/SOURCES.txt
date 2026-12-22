@@ -27,3 +27,4 @@ are possible. No explicit venous class or distal vascular tree is displayed.
 segments3d-av.gz: smoothed surfaces derived from these same CT masks.
 Reproduction: scripts/lung-ct-inference.py, scripts/build-lung-territories.py
 and scripts/build-lung-display.py. Educational use only.
+PA and lateral teaching projections are computed from the lung-window CT using scripts/build-lung-projections.mjs. The three transparent layers project estimated lobe territories independently, including the lingula with the left upper lobe. Neither projection is an acquired radiograph.

@@ -93,13 +93,13 @@ test('MIP and vessel overlay respect slab position and leave source voxels intac
     createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
     putImageData:({data})=>{rgb=Array.from(data.slice((50*512+100)*4,(50*512+100)*4+3))}
   })}
-  const render=(v,m)=>paintSlice(canvas,data,'axial',3,{},0,false,v,0,false,m)
+  const render=(v,m)=>paintSlice(canvas,data,'axial',3,{},0,false,v,.3,false,m)
   render(true,false)
   assert.deepEqual(rgb,[40,40,40])
   render(false,true)
   assert.deepEqual(rgb,[180,180,180])
   render(true,true)
-  assert.ok(rgb[0]>rgb[1])
+  assert.deepEqual(rgb,[202,148,145])
   render(false,false)
   assert.deepEqual(rgb,[40,40,40])
 })
@@ -201,4 +201,21 @@ test('Atlas surfaces map to all CT regions and close at the apex and base', asyn
     assert.equal([...edges.values()].filter(n=>n!==0).length,0)
   }
   assert.equal(ids.size,18)
+})
+
+test('Both DRRs have three independently visible, overlapping lobe layers',async()=>{
+  const {default:sharp}=await import('sharp')
+  for(const name of ['pa','lateral']){
+    const base=await sharp(file(name+'-drr.png')).metadata()
+    const channels=await Promise.all([0,1,2].map(async j=>{
+      const {data,info}=await sharp(file(name+'-lobe-'+j+'.png')).extractChannel('alpha').raw().toBuffer({resolveWithObject:true})
+      assert.equal(info.width,base.width)
+      assert.equal(info.height,base.height)
+      assert.ok(data.filter(x=>x>50).length>1000)
+      return data
+    }))
+    for(const j of [0,1,2]){
+      assert.ok(channels[j].some((v,i)=>v>50&&channels[(j+1)%3][i]>50))
+    }
+  }
 })

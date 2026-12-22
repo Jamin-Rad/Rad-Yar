@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import s from './LungSegmentAtlas.module.css'
 
 const words={
@@ -43,8 +42,7 @@ function Plate({box:[x,y,w,h],marks,title,active,choose,palette,lang}){
   })}
  </div>
 }
-export default function LungPlate({lang,palette,selected,pick,open,side}){
- const [view,setView]=useState(()=>Math.max(0,views.findIndex(a=>a[1].some(m=>m[0]===selected))))
+export default function LungPlate({lang,palette,selected,pick,open,side,view,setView,renderDiagram,three,setThree}){
  const w=words[lang], v=palette[selected]
  function choose(id){
    pick(id===selected?0:id)
@@ -57,7 +55,10 @@ export default function LungPlate({lang,palette,selected,pick,open,side}){
    <div><div className={s.directions} role="group" aria-label={w[5]}>
     {w.slice(0,4).map((name,i)=><button type="button" key={i} aria-pressed={view===i} onClick={()=>setView(i)}>{name}</button>)}
    </div>
-   <Plate {...props} title={w[5]+' · '+w[view]} box={views[view][0]} marks={views[view][1]}/>
+   <div className={s.switches}>
+    {['2D','3D'].map((name,i)=><button type="button" key={name} aria-pressed={three===!!i} onClick={()=>setThree(!!i)}>{name}</button>)}
+   </div>
+   {three?renderDiagram(choose):<Plate {...props} title={w[5]+' · '+w[view]} box={views[view][0]} marks={views[view][1]}/>}
    </div>
   </div>
   <div className={s.jump}>
@@ -65,7 +66,7 @@ export default function LungPlate({lang,palette,selected,pick,open,side}){
    <a href="/educational/lung-atlas-v2/lungenatlas.html" target="_blank" rel="noopener noreferrer">{{de:'Alle vier Ansichten',en:'All four views (DE)',fa:'هر چهار نما (آلمانی)'}[lang]}</a>
    <a href="/educational/lung-atlas-v2/lungenatlas.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
    <button type="button" onClick={()=>open('mpr')}>{w[7]}</button>
-   <button type="button" onClick={()=>open('3d')}>3D</button>
+
   </div>
   <p>{w[8]}</p>
  </>

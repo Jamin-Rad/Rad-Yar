@@ -26,13 +26,13 @@
 }
 .atlas :is(button,input,summary,a):focus-visible { outline: 2px solid var(--la-accent); outline-offset: 3px; }
 .atlas button[aria-pressed=true] { border-color:var(--la-accent); background:var(--la-active); }
-.modeBar, .sideFilter, .presets { display: flex; flex-wrap: wrap; gap: 7px; }
+.modeBar, .presets { display: flex; flex-wrap: wrap; gap: 7px; }
 
 .atlas {scroll-margin-top:78px;font-size:14px}
 .atlas[dir=rtl]{font-family:var(--font-persian)}
 .modeBar button,.mobile button {flex:1;font-weight:700}
 .modeBar button[aria-pressed=true]{background:var(--la-accent);color:var(--la-bg)}
-.layers,.layers label,.presets label,.actions,.selection,.sideFilter {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.layers,.layers label,.presets label,.actions,.selection {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .layers {gap:6px 20px;margin-block:12px}
 .layers label,.presets label {min-height:32px;cursor:pointer}
 .layers input,.presets input {accent-color:var(--la-accent);margin:0}
@@ -73,30 +73,18 @@
 .stage p{position:absolute;inset:40% 0 auto;text-align:center;color:#fff}
 .presets {align-items:center;margin:10px 0}
 .presets label {margin-inline-start:auto}
-.pa {margin:12px auto;text-align:center}
-.pa img {display:block;width:min(100%,580px);margin:auto}
 .selection {padding:12px 0;gap:6px 16px}
-.selection strong,.lobe button {display:flex;align-items:center;gap:8px}
-.selection b,.lobe b {color:#081322;background:var(--seg-color);padding:3px 6px;border-radius:5px;white-space:nowrap;font:700 13px system-ui}
-.selection small,.lobe h4 {color:var(--la-muted);font-size:.87rem}
+.selection strong {display:flex;align-items:center;gap:8px}
+.selection b {color:#081322;background:var(--seg-color);padding:3px 6px;border-radius:5px;white-space:nowrap;font:700 13px system-ui}
+.selection small {color:var(--la-muted);font-size:.87rem}
 .actions {margin-inline-start:auto}
 .actions button {font-size:.82rem;min-height:34px}
-.sideFilter {border-top:1px solid var(--la-line);padding-top:12px}
-.sideFilter button {flex:1}
-.side {display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:14px}
-.side h3,.mobile {display:none}
-.lobe h4 {margin:12px 0 7px}
-.lobe>div {display:grid;gap:5px}
-.lobe:last-child>div {grid-template-columns:repeat(2,minmax(0,1fr))}
-.lobe button {padding:5px 7px;text-align:start;font-size:.84rem;overflow-wrap:anywhere;flex-wrap:wrap}
-.lobe button:hover {border-color:var(--seg-color)}
+.mobile {display:none}
 .notes,.atlas .vesselNote {font-size:.82rem;margin-top:12px}
 .notes summary {cursor:pointer;color:var(--la-accent);margin-top:5px}
 .vesselNote:before {content:'';display:inline-block;width:10px;height:10px;background:#ff4a3f;margin-inline-end:6px;border-radius:50%}
 .loading {padding:12vh 0;text-align:center}
 @container(max-width:720px){
- .side {display:block}
- .lobe>div {grid-template-columns:repeat(2,minmax(0,1fr))}
  .layers {gap:3px 12px;font-size:13px}
  .plane figcaption {gap:4px;padding-inline:5px;font-size:12px}
  .plane output {font-size:10px}
@@ -152,4 +140,30 @@
  .modeBar{gap:3px}
  .modeBar button{font-size:11px;padding:3px}
  .diagramLabels button{padding:3px}
+}
+.switches,.diagramBar{display:flex;align-items:center;justify-content:center;gap:6px}
+.switches button,.diagramBar button{font-size:13px;font-weight:650;min-height:36px}
+.sheet .switches{margin:5px auto 10px}
+.sheet .switches button,.diagramBar button{background:#fff;color:#274459;border:1px solid #c1d5df;min-width:76px}
+.sheet .switches button[aria-pressed=true]{color:#fff;background:#155763;border-color:#155763}
+.sheet .stage{height:auto;aspect-ratio:1.13;width:100%;margin:auto}
+.sheet .stage canvas{position:absolute;inset:0}
+.sheet .diagramBar{justify-content:space-between;margin-top:8px;color:#245266}
+.diagramBar input{accent-color:#136070}
+.layers .switches:last-child{margin-inline-start:auto}
+.swatch{width:12px;height:12px;display:inline-block;background:var(--lobe);border-radius:50%;box-shadow:0 0 0 1px #182f4233}
+.radiographs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.radiographs figure{margin:0;overflow:hidden;border:1px solid var(--la-line);border-radius:12px;background:#05090e}
+.radiographs figcaption{padding:8px 14px;font-weight:700;color:white}
+.radiographs figure div{position:relative}
+.radiographs img{display:block;width:100%;height:auto}
+.radiographs img+img{position:absolute;inset:0}
+.radiographs b{position:absolute;top:8px;left:12px;color:white;text-shadow:0 1px 3px black}
+.radiographs b:last-child{left:auto;right:12px}
+@container(max-width:740px){
+ .radiographs{grid-template-columns:1fr}
+ .layers .switches:last-child{margin-inline-start:0}
+ .switches button{padding:4px 8px}
+ .sheet .stage{aspect-ratio:1.05}
+ .sheet .diagramLabels button{font-size:11px}
 }
