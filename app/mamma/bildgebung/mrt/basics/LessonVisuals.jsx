@@ -3,7 +3,7 @@ import { CaseSequence } from '@/components/LessonCaseFile'
 import { useId, useRef, useState } from 'react'
 import styles from './page.module.css'
 
-export function LessonTabs({ label, choices, children }) {
+export function LessonTabs({ label, choices, children, keepMounted = false }) {
   const [selected, setSelected] = useState(0)
   const id = useId()
 
@@ -29,7 +29,7 @@ export function LessonTabs({ label, choices, children }) {
     </div>
     {choices.map((choice, index) => <div key={choice.key} className={styles.tabPanel} role="tabpanel"
       id={`${id}-panel-${choice.key}`} aria-labelledby={`${id}-tab-${choice.key}`} hidden={selected !== index} tabIndex={0}>
-      {selected === index ? children(choice) : null}
+      {keepMounted || selected === index ? children(choice) : null}
     </div>)}
   </div>
 }
@@ -273,7 +273,7 @@ export function Workflow({ t, steps, lang }) {
       'در Non-Mass Enhancement جذب از زمینه متمایز است، اما توده تشکیل نمی‌دهد. توزیع در این مثال سگمنتال است. الگوهای دیگر شامل فوکال، خطی، ناحیه‌ای و منتشرند.')},
   ]
   return <>
-    <h3>{t('Schema · Welche Struktur reichert an?', 'Diagram · What is enhancing?', 'شماتیک · کدام ساختار مادهٔ حاجب جذب می‌کند؟')}</h3>
+    <h3 className={styles.subhead}>{t('Schema · Welche Struktur reichert an?', 'Diagram · What is enhancing?', 'شماتیک · کدام ساختار مادهٔ حاجب جذب می‌کند؟')}</h3>
     <LessonTabs label="BPE / Mass / NME" choices={types}>{item =>
       <div className={styles.split}><Pair signal={1} mode={item.key}/><p>{item.text}</p></div>}
     </LessonTabs>
@@ -282,7 +282,7 @@ export function Workflow({ t, steps, lang }) {
         'Previously, a focus was a tiny enhancing finding under 5 mm that was difficult to characterise. BI-RADS v2025 no longer lists it separately.',
         'در گذشته Focus به کانون جذب کوچک‌تر از ۵ میلی‌متر گفته می‌شد که توصیف دقیق آن دشوار بود. در BI-RADS نسخهٔ ۲۰۲۵ این ردهٔ مستقل حذف شده است.')}</p>
     </details>
-    <h3 className={styles.subhead}>{t('Befundcheck','Reading checklist','چک‌لیست گزارش')} · <bdi>{done.length}/9</bdi></h3>
+    <h3 className={styles.subhead}>{t('Befundcheck','Reading checklist','چک‌لیست گزارش')} · <bdi>{done.length}/{steps.length}</bdi></h3>
     <ol className={styles.workflow}>{steps.map(([title,text],i) => <li key={i}>
       <input type="checkbox" aria-label={title} checked={done.includes(i)} onChange={() => setDone(done.includes(i) ? done.filter(j=>j!==i) : [...done,i])}/>
       <div><strong>{i+1}. {title}</strong><br/>{text}</div>
@@ -292,10 +292,22 @@ export function Workflow({ t, steps, lang }) {
 }
 
 export function Processing({ t }) {
-  const [motion,setMotion] = useState(false)
+  const methods = [
+    { key: 'sub', label: t('Subtraktion', 'Subtraction', 'تفریق تصاویر'), content: <Subtraction t={t}/> },
+    { key: 'mip', label: 'MIP', content: <MipGuide t={t}/> },
+    { key: 'kinetics', label: t('Kontrastmitteldynamik', 'Enhancement kinetics', 'دینامیک جذب مادهٔ حاجب'), content: <Kinetics t={t}/> },
+  ]
   return <>
     <h3 className={styles.subhead}>{t('Wie wird die Kontrastmittelaufnahme sichtbar?', 'How is enhancement visualised?', 'جذب مادهٔ حاجب چگونه دیده می‌شود؟')}</h3>
-    <h4 className={styles.method}> {t('Subtraktion', 'Subtraction', 'تفریق تصاویر')} </h4>
+    <LessonTabs keepMounted label={t('Bildverarbeitung und Dynamik', 'Post-processing and kinetics', 'پردازش تصویر و دینامیک جذب')} choices={methods}>
+      {method => method.content}
+    </LessonTabs>
+  </>
+}
+
+function Subtraction({ t }) {
+  const [motion,setMotion] = useState(false)
+  return <>
     <p>{t('Ein heller Bereich auf der T1-Aufnahme nach Kontrastmittelgabe kann schon vor der Injektion hell gewesen sein. Die Subtraktion zeigt, wo das Signal tatsächlich zugenommen hat.',
       'An area that looks bright on postcontrast T1 images may already have been bright before injection. Subtraction shows where the signal actually increased.',
       'ناحیه‌ای که در تصویر T1 پس از تزریق روشن است، ممکن است پیش از تزریق هم روشن بوده باشد. تصویر تفریقی نشان می‌دهد سیگنال در کدام نواحی واقعاً افزایش یافته است.')}</p>
@@ -326,6 +338,11 @@ export function Processing({ t }) {
       t('Bei guter Überlagerung bleibt hier nur der anreichernde Herd hell.',
         'With correct alignment only the enhancing lesion remains bright here.',
         'در این مثال با هم‌ترازی درست، فقط کانون جذب مادهٔ حاجب روشن می‌ماند.')}</p>
+  </>
+}
+
+function MipGuide({ t }) {
+  return <>
     <h4 className={styles.method} dir="ltr">Maximum Intensity Projection (MIP)</h4>
     <p>{t('Die MIP fasst mehrere Schichten in einem Übersichtsbild zusammen. In der Mamma-MRT werden dafür häufig die frühen Subtraktionsbilder beider Brüste verwendet.',
       'A maximum intensity projection combines multiple slices into one overview. Breast MRI often uses early subtraction images of both breasts for this purpose.',
@@ -342,8 +359,6 @@ export function Processing({ t }) {
     <p className={styles.mipLimit}><strong>{t('Grenze','Limitation','محدودیت')}</strong> · {t('Strukturen überlagern sich. Lage und Ausdehnung auf den Einzelschichten prüfen.',
       'Structures overlap. Confirm location and extent on individual slices.',
       'ساختارها روی هم می‌افتند. محل و وسعت یافته را در برش‌های اصلی بررسی کنید.')}</p>
-    <h4 className={styles.method}>{t('Kontrastmitteldynamik', 'Enhancement kinetics', 'دینامیک جذب مادهٔ حاجب')}</h4>
-    <Kinetics t={t}/>
   </>
 }
 

@@ -1,4 +1,4 @@
-import { LessonTabs } from './LessonVisuals'
+import { LessonTabs, Workflow } from './LessonVisuals'
 import styles from './page.module.css'
 
 function GuidePoint({ main, cue, detail }) {
@@ -8,8 +8,8 @@ function GuidePoint({ main, cue, detail }) {
   </>
 }
 
-export default function SequenceGuide({ t }) {
-  const protocols = [
+function protocols(t) {
+  return [
     {
       key: 'tumour',
       acquisition: t('Sequenzen für Tumorsuche und Staging', 'Sequences for tumour detection and staging', 'سکانس‌های تشخیص تومور و مرحله‌بندی'),
@@ -86,27 +86,36 @@ export default function SequenceGuide({ t }) {
       ],
     },
   ]
+}
+
+export default function SequenceGuide({ t }) {
   return <>
     <h3>{t('Welche Sequenzen brauche ich?', 'Which sequences do I need?', 'به چه سکانس‌هایی نیاز داریم؟')}</h3>
-    <p data-reading-point="">
-      <span data-reading-line="">{t('Das Standardprotokoll zur Tumorsuche kombiniert T2 mit dynamischen T1-Aufnahmen vor und nach Kontrastmittelgabe.',
-        'The standard breast cancer protocol combines T2 with dynamic T1 imaging before and after contrast.',
-        'پروتکل استاندارد بررسی تومور شامل T2 و تصاویر دینامیک T1 پیش و پس از تزریق مادهٔ حاجب است.')}</span>
-      <span data-reading-line="">{' '}<strong>{t('DWI und ADC', 'DWI and ADC', 'DWI و نقشهٔ ADC')}</strong>{' '}{t('ergänzen die Beurteilung.', 'provide additional information.', 'به ارزیابی دقیق‌تر ضایعه کمک می‌کنند.')}</span>
-    </p>
-    <p data-reading-point="">
-      <span data-reading-line="">{t('Geht es nur um die Integrität eines Silikonimplantats, reichen native Aufnahmen mit speziellen Silikonsequenzen.',
-        'For silicone implant integrity alone, use noncontrast imaging with dedicated silicone sequences.',
-        'اگر سؤال فقط سلامت ایمپلنت سیلیکونی است، تصویربرداری بدون تزریق همراه با سکانس‌های اختصاصی سیلیکون کافی است.')}</span>
-      <span data-reading-line="">{' '}<strong>{t('Bei zusätzlichem Tumorverdacht', 'If cancer is also suspected,', 'در صورت شک هم‌زمان به بدخیمی،')}</strong>{' '}{t('beide Protokolle kombinieren.', 'combine both protocols.', 'هر دو پروتکل را انجام دهید.')}</span>
-    </p>
-    <LessonTabs label={t('Fragestellung','Clinical question','پرسش بالینی')} choices={protocols}>{({ acquisition, interpretation, series, read }) => <>
+    <LessonTabs label={t('Fragestellung','Clinical question','پرسش بالینی')} choices={protocols(t)}>{({ key, acquisition, series }) => <>
       <h4 className={styles.protocolHeading}><strong><span>{t('Aufnahme', 'Acquisition', 'تصویربرداری')}</span>{acquisition}</strong></h4>
+      {key === 'tumour' ? <p data-reading-point="">
+          <span data-reading-line="">{t('Das Standardprotokoll zur Tumorsuche kombiniert T2 mit dynamischen T1-Aufnahmen vor und nach Kontrastmittelgabe.',
+            'The standard breast cancer protocol combines T2 with dynamic T1 imaging before and after contrast.',
+            'پروتکل استاندارد بررسی تومور شامل T2 و تصاویر دینامیک T1 پیش و پس از تزریق مادهٔ حاجب است.')}</span>
+          <span data-reading-line="">{' '}<strong>{t('DWI und ADC', 'DWI and ADC', 'DWI و نقشهٔ ADC')}</strong>{' '}{t('ergänzen die Beurteilung.', 'provide additional information.', 'به ارزیابی دقیق‌تر ضایعه کمک می‌کنند.')}</span>
+        </p> : <p data-reading-point="">
+          <span data-reading-line="">{t('Geht es nur um die Integrität eines Silikonimplantats, reichen native Aufnahmen mit speziellen Silikonsequenzen.',
+            'For silicone implant integrity alone, use noncontrast imaging with dedicated silicone sequences.',
+            'اگر سؤال فقط سلامت ایمپلنت سیلیکونی است، تصویربرداری بدون تزریق همراه با سکانس‌های اختصاصی سیلیکون کافی است.')}</span>
+          <span data-reading-line="">{' '}<strong>{t('Bei zusätzlichem Tumorverdacht', 'If cancer is also suspected,', 'در صورت شک هم‌زمان به بدخیمی،')}</strong>{' '}{t('beide Protokolle kombinieren.', 'combine both protocols.', 'هر دو پروتکل را انجام دهید.')}</span>
+        </p>}
       <dl className={styles.findingRows} data-protocol="">{series.map(([name, main, cue, detail]) =>
         <div key={name}><dt><bdi>{name}</bdi></dt><dd><GuidePoint main={main} cue={cue} detail={detail} /></dd></div>)}</dl>
+    </>}</LessonTabs>
+  </>
+}
+
+export function SystematicReading({ t, steps, lang }) {
+  return <LessonTabs keepMounted label={t('Befundung nach Fragestellung', 'Interpretation by indication', 'تفسیر بر اساس پرسش بالینی')}
+    choices={protocols(t)}>{({ key, interpretation, read }) => <>
       <h4 className={styles.readHeading}><strong><span>{t('Befundung', 'Interpretation', 'تفسیر تصاویر')}</span>{interpretation}</strong></h4>
       <ol className={styles.readOrder}>{read.map(([name, main, cue, detail]) =>
         <li key={name}><strong>{name}</strong><p><GuidePoint main={main} cue={cue} detail={detail} /></p></li>)}</ol>
+      {key === 'tumour' && <Workflow t={t} steps={steps} lang={lang}/>}
     </>}</LessonTabs>
-  </>
 }

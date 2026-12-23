@@ -317,7 +317,7 @@ p.followUp.followUp { margin-block-start: 1em; }
 }
 .chapter .findingRows[data-protocol] > div:last-child { border-block-end: 0; }
 .chapter .readHeading {
-  margin-block: 1rem .85rem;
+  margin-block: 0 .85rem;
 }
 .chapter .readOrder li + li {
   border-block-start: 1px solid var(--line);
@@ -352,15 +352,13 @@ p.followUp.followUp { margin-block-start: 1em; }
 }
 
 .chapter .method {
-  margin-block: 1.65rem .7rem;
-  padding-block-start: 1.25rem;
-  border-block-start: 1px solid var(--line);
+  margin-block: 0 .7rem;
   font-size: 1.24em;
   font-weight: 800;
   line-height: 1.4;
   color: var(--lesson-accent-strong);
 }
-.chapter .subhead + .method { border: 0; padding: 0; margin-block-start: .95rem; }
+.chapter .protocolHeading + p { margin-block: .75rem; }
 .chapter:dir(rtl) .method { text-align: right; }
 .chapter .simulatorTitle { font-size: 1.08em; margin: 1.5rem 0 .75rem; }
 .chapter .projection {

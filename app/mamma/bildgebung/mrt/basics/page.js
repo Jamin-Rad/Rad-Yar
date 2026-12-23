@@ -4,8 +4,8 @@ import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { lessonContent } from './content'
 import InteractiveTeachingGroups from '@/components/lesson-template/InteractiveTeachingGroups'
-import { Processing, Tissue, Workflow, Cases, SequenceViewer } from './LessonVisuals'
-import SequenceGuide from './SequenceGuide'
+import { Processing, Tissue, Cases, SequenceViewer } from './LessonVisuals'
+import SequenceGuide, { SystematicReading } from './SequenceGuide'
 import styles from './page.module.css'
 
 const LESSON_PATH = '/mamma/bildgebung/mrt/basics'
@@ -90,11 +90,12 @@ export default function MammaMrtBasicsPage() {
     </>,
     sequenzen: <>
       <SequenceGuide t={t} />
+      <h3 className={styles.subhead}>{t('Bildbeispiel · Tumorstaging', 'Image example · Tumour staging', 'نمونهٔ تصویری مرحله‌بندی تومور')}</h3>
       <SequenceViewer t={t} lang={lang} />
       <Processing t={t} />
     </>,
     'fgt-bpe': <Tissue t={t}/>,
-    systematik: <Workflow t={t} steps={steps} lang={lang}/>,
+    systematik: <SystematicReading t={t} steps={steps} lang={lang}/>,
     faelle: <Cases t={t}/>,
     prinzip: <TakeHomeList items={takeHome} />,
   }

@@ -87,7 +87,14 @@ for(const lang of ['de','en','fa']){
           for (const heading of ['protocolHeading', 'readHeading']) {
             if (!html.includes('<h4 class="' + heading + '"><strong>')) failures.push('missing bold ' + heading)
           }
-          if (!html.includes('data-protocol=')) failures.push('missing sequence guide')
+          const lesson = require('next/dist/compiled/node-html-parser').parse(html)
+          const sequences = lesson.querySelector('#sequenzen-panel')
+          const reading = lesson.querySelector('#systematik-panel')
+          if (!sequences?.querySelector('[data-protocol]') || sequences.querySelector('.readOrder')) failures.push('unexpected interpretation in protocol')
+          if (reading?.querySelectorAll('.readOrder').map(list => list.querySelectorAll('li').length).join() !== '4,3') failures.push('missing tumour or implant workflow')
+          for (const key of ['sub', 'mip', 'kinetics']) {
+            if (!sequences?.querySelector('[role="tab"][id$="-tab-' + key + '"]')) failures.push('missing processing tab ' + key)
+          }
         }
       }
       if(record.renderedLang!==lang) failures.push('incorrect locale')
