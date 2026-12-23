@@ -1,5 +1,6 @@
 import { readingLines } from '@/components/lesson-template/LessonReading'
-import { useId, useState } from 'react'
+import { CaseSequence } from '@/components/LessonCaseFile'
+import { useId, useRef, useState } from 'react'
 import styles from './page.module.css'
 
 export function LessonTabs({ label, choices, children }) {
@@ -57,16 +58,15 @@ function Panel({ t, index, panel, name, marked, roi }) {
   </svg>
 }
 
-function Viewer({ t, index, descriptions }) {
+function Viewer({ t, index }) {
   const [marked, setMarked] = useState(false)
   const names = [t('T1 nativ','Precontrast T1','T1 پیش از تزریق'), 'T2 FS', t('T1 nach KM','Postcontrast T1','T1 پس از تزریق'), 'DWI', 'ADC', t('Kurve','Curve','منحنی')]
-  const choices = (descriptions ? [0,2,1,3,4] : [2,0,1,3,4,5]).map(key => ({ key, label: names[key] }))
+  const choices = [2,0,1,3,4,5].map(key => ({ key, label: names[key] }))
   return <>
     <LessonTabs label={t('Bildauswahl','Image selection','انتخاب تصویر')} choices={choices}>{({ key, label }) =>
-      <div className={descriptions ? styles.split : styles.center}>
+      <div className={styles.center}>
         <Panel t={t} index={index} panel={key} name={label} marked={marked}/>
         <div>
-          {descriptions && <p>{descriptions[key]}</p>}
           {plates[index][key][4] && <button className={styles.toggle} type="button" aria-pressed={marked} onClick={() => setMarked(!marked)}>
             {marked ? t('Pfeil ausblenden','Hide arrow','پنهان کردن فلش') : t('Läsion markieren','Show lesion','نمایش محل ضایعه')}
           </button>}
@@ -77,24 +77,53 @@ function Viewer({ t, index, descriptions }) {
   </>
 }
 
-export function SequenceViewer({ t }) {
-  return <Viewer t={t} index={0} descriptions={[
-    t('Vor der Injektion prüfen, was bereits hell ist, etwa Fett oder Blutprodukte. Die passende native Serie ist die Referenz für die Subtraktion.',
-      'Check for intrinsic high signal from fat or blood products before injection. Use the matching precontrast series as the subtraction reference.',
-      'پیش از تزریق، نواحی با سیگنال بالا مانند چربی یا فرآورده‌های خونی را شناسایی کنید. سری متناظر پیش از تزریق مبنای تفریق است.'),
-    t('Bei unterdrücktem Fettsignal treten Flüssigkeit und Ödem hell hervor. Auch die beiden ovalen Läsionen rechts sind signalreich. Das allein beweist keine Zyste.',
-      'With fat suppressed, fluid and oedema stand out. Both oval lesions in the right breast are bright, but high T2 signal alone cannot establish a cyst.',
-      'با سرکوب سیگنال چربی، مایع و ادم روشن دیده می‌شوند. هر دو ضایعهٔ بیضی در پستان راست نیز سیگنال بالایی دارند. این یافته به‌تنهایی برای تشخیص کیست کافی نیست.'),
-    t('Die dynamischen Serien zeigen Ort, Muster und Verlauf der Kontrastmittelaufnahme. Hier reichern die glatt begrenzten Läsionen homogen an.',
-      'Dynamic series show where, how and when tissue enhances. Here the circumscribed lesions enhance homogeneously.',
-      'سری‌های دینامیک محل، الگو و تغییرات زمانی جذب مادهٔ حاجب را نشان می‌دهند. در این نمونه، ضایعات با حدود مشخص، جذب یکنواخت دارند.'),
-    t('Hohes Signal bei hohem b-Wert immer mit der berechneten ADC-Karte vergleichen. Nur so lässt sich ein T2-Shine-through-Effekt erkennen.',
-      'Compare high signal at a high b value with the calculated ADC map to check for T2 shine-through.',
-      'سیگنال بالای DWI در b-value بالا را با نقشهٔ محاسبه‌شدهٔ ADC مقایسه کنید تا اثر T2 shine-through را از محدودیت انتشار افتراق دهید.'),
-    t('Den ADC im soliden, anreichernden Anteil mit der DWI vergleichen. Ist das Signal bei hohem b-Wert hoch, der ADC aber nicht erniedrigt, kann ein T2-Shine-through vorliegen.',
-      'Compare ADC and DWI in the solid enhancing component. High signal on high-b-value DWI without low ADC may reflect T2 shine-through.',
-      'در بخش جامد ضایعه که مادهٔ حاجب جذب می‌کند، نقشهٔ ADC را با DWI تطبیق دهید. اگر سیگنال DWI در b بالا زیاد است ولی ADC کاهش نیافته، اثر T2 shine-through مطرح می‌شود.'),
-  ]}/>
+// The published axial postcontrast and subtraction stacks span native slices 14–47.
+// Other planes and acquisitions retain their own position when switching tabs.
+const series = [
+  ['t2', 24, 12, 'T2 FS'],
+  ['t1', 104, 26, 'T1 nativ', 'Precontrast T1', 'T1 پیش از تزریق'],
+  ['post', 34, 13, 'T1 nach KM', 'Postcontrast T1', 'T1 پس از تزریق'],
+  ['sub', 34, 13, 'Subtraktion', 'Subtraction', 'تفریق'],
+  ['dwi', 16, 8, 'DWI b800'],
+  ['adc', 16, 8, 'ADC'],
+  ['cor', 53, 26, 'T1 nach KM · koronar', 'Postcontrast T1 · coronal', 'T1 پس از تزریق · کرونال'],
+].map(([key, count, initial, ...labels]) => ({
+  key, initial, labels,
+  frames: Array.from({ length: count }, (_, n) => '/mamma/mrt/basics/251669/' + key + '/' + (n + 1) + '.webp'),
+}))
+
+export function SequenceViewer({ t, lang }) {
+  const positions = useRef({})
+  const choices = series.map(item => ({ ...item, label: item.labels.length === 1 ? item.labels[0] : t(...item.labels) }))
+
+  function remember(key, index) {
+    const saved = positions.current
+    saved[key] = index
+    if (key === 'post' || key === 'sub') {
+      saved.post = saved.sub = index
+      saved.t1 = index + 13
+    } else if (key === 't1' && index >= 13 && index < 47) {
+      saved.post = saved.sub = index - 13
+    }
+  }
+
+  return <>
+    <LessonTabs label={t('MRT-Sequenz auswählen', 'Select MRI sequence', 'انتخاب سکانس MRI')} choices={choices}>
+      {({ key, label, initial, frames }) => <div className={styles.stack}>
+        <CaseSequence key={key} lang={lang} onFrameChange={index => remember(key, index)} caseData={{
+          frames, initialFrame: positions.current[key] ?? initial, alt: label,
+          progressive: true, compactScroll: true, aspectRatio: key === 'adc' || key === 'dwi' ? 192 / 106 : 1,
+        }}/>
+        <small>{t('Mit dem Mausrad, den Pfeiltasten oder durch seitliches Wischen durch die Schichten blättern.',
+          'Scroll, use the arrow keys or swipe sideways to browse slices.',
+          'برای مرور برش‌ها از اسکرول ماوس، کلیدهای جهت یا کشیدن انگشت به طرفین استفاده کنید.')}</small>
+      </div>}
+    </LessonTabs>
+    <small className={styles.credit}>
+      <bdi dir="ltr">Case courtesy of Benjamin Zia, <a href="https://radiopaedia.org/cases/251669/studies/187889" target="_blank" rel="noreferrer">Radiopaedia.org, rID: 251669</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></bdi>
+      <br/>{t('T1 nativ aus der zugehörigen Originaluntersuchung.', 'Precontrast T1 from the corresponding original examination.', 'تصاویر T1 پیش از تزریق از مطالعهٔ اصلی همین بیمار تهیه شده‌اند.')}
+    </small>
+  </>
 }
 
 export function Cases({ t }) {

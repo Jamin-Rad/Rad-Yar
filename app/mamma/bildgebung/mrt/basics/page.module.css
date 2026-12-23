@@ -334,3 +334,19 @@ p.followUp.followUp { margin-block-start: 1em; }
   font-size: .94em;
   font-weight: 720;
 }
+
+.stack {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #07090e;
+}
+.chapter .stack > small {
+  display: block;
+  padding: .65rem 1rem;
+  text-align: center;
+  font-size: .85rem;
+  color: #e6eaf2;
+  line-height: 1.5;
+}

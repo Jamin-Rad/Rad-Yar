@@ -91,8 +91,7 @@ export default function MammaMrtBasicsPage() {
     </>,
     sequenzen: <>
       <SequenceGuide t={t} />
-      <h3 className={styles.subhead}>{t('Dieselbe Läsion im Sequenzvergleich', 'Compare the same lesion across sequences', 'مقایسهٔ یک ضایعه در سکانس‌های مختلف')}</h3>
-      <SequenceViewer t={t} />
+      <SequenceViewer t={t} lang={lang} />
       <Processing t={t} />
     </>,
     'fgt-bpe': <Tissue t={t}/>,
