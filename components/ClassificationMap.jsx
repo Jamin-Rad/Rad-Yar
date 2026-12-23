@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { anatomyOrgans } from '@/lib/referenceAnatomy'
 import { contours, targets, views, viewFor } from '@/lib/classificationMap'
 import s from './ClassificationAtlas.module.css'
@@ -17,11 +17,14 @@ const compact = {
   fa: { 'neck-nodes': 'غدد گردن', 'thoracic-vessels': 'آئورت و عروق', gallbladder: 'کیسهٔ صفرا', ear: 'مجرای گوش', eye: 'کاسهٔ چشم' },
 }
 const defaults = { overview:'breast', head:'brain', chest:'lung', abdomen:'liver', pelvis:'gyn', skeleton:'spine' }
-const allOrgans = { de:'Alle Organe & Strukturen', en:'All organs & structures', fa:'همهٔ اندام‌ها و ساختارها' }
+const moreLabel = { de:'Weitere', en:'Others', fa:'سایر' }
+const labelled = new Set([...views.overview.left, ...views.overview.right].map(([id]) => id))
+const others = anatomyOrgans.filter(o => !labelled.has(o.id) && !['oncology','ct-density'].includes(o.id))
 // Draw deep structures first so their hit areas never cover the heart or liver.
 const overviewAreas = ['spine', ...Object.keys(targets).filter(id => id !== 'spine')]
 
-export default function ClassificationMap({ lang, value, onSelect }) {
+export default function ClassificationMap({ lang, value, onSelect, children }) {
+  const menu = useRef(null)
   const [view, setView] = useState(() => viewFor(value))
   const [hover, setHover] = useState(null)
   const ui = copy[lang]
@@ -91,14 +94,26 @@ export default function ClassificationMap({ lang, value, onSelect }) {
       </button>}
     </div>
     <div className={s.other}>
-      <select aria-label={allOrgans[lang]} value={pins.some(pin => pin.id === value) ? '' : value || ''} onChange={event => {
-        setView('overview')
-        onSelect(event.target.value)
-      }}>
-        <option value="" disabled>{allOrgans[lang]}</option>
-        {anatomyOrgans.map(o => <option key={o.id} value={o.id}>{name(o.id)}</option>)}
-      </select>
-      {['oncology','ct-density'].map(id => <button key={id} onClick={() => onSelect(id)} aria-pressed={value === id}>{name(id)}</button>)}
+      {children}
+      <button onClick={() => onSelect('oncology')} aria-pressed={value === 'oncology'}>{name('oncology')}</button>
+      <details ref={menu} className={s.more}
+        onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false }}
+        onKeyDown={e => {
+          if (e.key === 'Escape') {
+            menu.current.open = false
+            menu.current.querySelector('summary').focus()
+          }
+        }}>
+        <summary>{moreLabel[lang]} <span aria-hidden="true">⌃</span></summary>
+        <div>
+          {others.map(({id}) => <button key={id} aria-pressed={value === id} onClick={() => {
+            menu.current.open = false
+            menu.current.querySelector('summary').focus({ preventScroll:true })
+            setView(viewFor(id))
+            onSelect(id)
+          }}>{name(id)}</button>)}
+        </div>
+      </details>
     </div>
   </section>
 }

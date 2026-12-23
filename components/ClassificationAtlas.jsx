@@ -7,7 +7,6 @@ import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { classificationIcon, searchClassifications, searchCopy } from '@/lib/classificationAtlas'
 import { anatomyOrgans, classificationMatchesOrgan } from '@/lib/referenceAnatomy'
-import Navbar from './Navbar'
 import ClassificationMap from './ClassificationMap'
 import s from './ClassificationAtlas.module.css'
 
@@ -73,7 +72,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const search = searchCopy[lang]
   const input = useRef(null)
   const [query, setQuery] = useState('')
-  const validGroup = anatomyOrgans.some(organ => organ.id === initialGroup) || ['all', 'saved'].includes(initialGroup) || groups.some(group => group.id === initialGroup)
+  const validGroup = anatomyOrgans.some(organ => organ.id === initialGroup && organ.id !== 'ct-density') || ['all', 'saved'].includes(initialGroup) || groups.some(group => group.id === initialGroup)
   const [filter, setFilter] = useState(validGroup ? initialGroup : 'breast')
   const resultsRef = useRef(null)
   const [sort, setSort] = useState('az')
@@ -137,6 +136,8 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const items = groups.flatMap(group => group.items.map(item => ({ ...item, group })))
   const organ = anatomyOrgans.find(o => o.id === filter)
   const breast = !query.trim() && organ?.id === 'breast'
+  const schema = query.trim() || !organ || organ.id === 'oncology' ? null :
+    breast ? '/images/classifications/breast-schema.webp' : '/images/classifications/organs/' + organ.id + '.webp'
   const filtered = items.filter(item => {
     if (query.trim() || filter === 'all') return true
     if (filter === 'saved') return saved.includes(item.id)
@@ -155,20 +156,11 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const returnTo = '/klassifikationen?lang=' + lang + (filter ? '&group=' + filter : '')
   function chooseOrgan(id, { scroll = true } = {}) {
     selectGroup(id)
-    if (scroll && window.matchMedia('(max-width: 850px)').matches) {
+    if (scroll && (window.matchMedia('(max-width: 850px)').matches || resultsRef.current?.getBoundingClientRect().top < 0)) {
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }))
     }
   }
-  return <>
-    <Navbar>
-      <div className={s.search} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
-        <Icon type="search"/>
-        <input ref={input} type="search" aria-label={search.placeholder} placeholder={search.placeholder}
-          value={query} onChange={event => setQuery(event.target.value)} maxLength={100}/>
-        {query && <button aria-label={search.clear} onClick={() => { setQuery(''); input.current.focus() }}><Icon type="close"/></button>}
-      </div>
-    </Navbar>
-    <main className={s.page} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+  return <main className={s.page} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
     <dialog ref={dialog} className={s.dialog} aria-labelledby="favourites-title" aria-describedby="favourites-message"
       onClick={event => { if (event.target === dialog.current) dialog.current.close() }}>
       <div>
@@ -180,8 +172,19 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         <Link href={'/sign-in?redirect_url=' + encodeURIComponent(returnTo)}>{ui.login}</Link>
       </div>
     </dialog>
-    <div className={s.layout} data-searching={Boolean(query.trim())}>
-      <ClassificationMap lang={lang} value={query.trim() ? null : organ?.id} onSelect={chooseOrgan}/>
+    <div className={s.layout}>
+      <ClassificationMap lang={lang} value={query.trim() ? null : organ?.id} onSelect={chooseOrgan}>
+        <form className={s.search} role="search" onSubmit={event => {
+          event.preventDefault()
+          input.current.blur()
+          resultsRef.current?.scrollIntoView({ block: 'start' })
+        }}>
+          <button type="submit" aria-label={search.results}><Icon type="search"/></button>
+          <input ref={input} type="search" aria-label={search.placeholder} placeholder={search.placeholder}
+            value={query} onChange={event => setQuery(event.target.value)} maxLength={100}/>
+          {query && <button type="button" aria-label={search.clear} onClick={() => { setQuery(''); input.current.focus() }}><Icon type="close"/></button>}
+        </form>
+      </ClassificationMap>
       <section ref={resultsRef} className={s.results}>
         <h1>{ui.title}</h1>
         <div className={s.controls} data-first={visible.length > 4 || undefined}>
@@ -198,8 +201,8 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
             <option value="group">{ui.byGroup}</option>
           </select>}
         </div>
-        {breast && <figure className={s.schema}>
-          <Image src="/images/classifications/breast-schema.webp" unoptimized width={1100} height={668} alt={heading}/>
+        {schema && <figure className={s.schema}>
+          <Image key={schema} src={schema} unoptimized width={breast ? 1100 : 512} height={breast ? 668 : 512} alt={heading}/>
           <figcaption>{{ de:'Schema', en:'Schematic', fa:'تصویر شماتیک' }[lang]}</figcaption>
         </figure>}
         {current?.error && <div role="alert" className={s.empty}>
@@ -230,6 +233,5 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         </div>
       </section>
     </div>
-    </main>
-  </>
+  </main>
 }

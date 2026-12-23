@@ -1,7 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { anatomyOrgans } from '../lib/referenceAnatomy.js'
 import { views, targets, viewFor } from '../lib/classificationMap.js'
+
+test('each selectable anatomical structure has a distinct WebP illustration', () => {
+  const schemas = new Set()
+  for (const { id } of anatomyOrgans) {
+    if (id === 'oncology' || id === 'ct-density') continue
+    const file = id === 'breast' ? 'breast-schema.webp' : 'organs/' + id + '.webp'
+    const image = readFileSync(new URL('../public/images/classifications/' + file, import.meta.url))
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP', id)
+    const data = image.toString('base64')
+    assert.ok(!schemas.has(data), id)
+    schemas.add(data)
+  }
+})
 
 test('each mapped structure has a visible label and an anchor inside its view', () => {
   const mapped = new Set()
