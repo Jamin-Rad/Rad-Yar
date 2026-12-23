@@ -36,6 +36,13 @@ function renderSectionIcon(name) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={SECTION_ICONS[name]} /></svg>
 }
 
+function Caution({ t, children }) {
+  return <aside className={styles.caution}>
+    <strong><span aria-hidden="true">⚠︎</span> {t('Achtung', 'Caution', 'توجه')}</strong>
+    <p>{children}</p>
+  </aside>
+}
+
 export default function MammaMrtBasicsPage() {
   const { lang } = useLanguage()
   const { t, sections, indications, steps, takeHome } = lessonContent(lang)
@@ -69,10 +76,10 @@ export default function MammaMrtBasicsPage() {
         id: 'breast-mri-indications',
         title: t('Indikationen für die Mamma-MRT', 'Indications for breast MRI', 'اندیکاسیون‌های MRI پستان'),
         items: indications,
-      }]} />
-      <aside className={styles.note}>{t('Ein unauffälliges MRT hebt eine bestehende Biopsieindikation bei einem suspekten Mammographie- oder Ultraschallbefund nicht auf.',
+      }]} renderExtra={item => item.warning && <Caution t={t}>{item.warning}</Caution>} />
+      <Caution t={t}>{t('Ein unauffälliges MRT hebt eine bestehende Biopsieindikation bei einem suspekten Mammographie- oder Ultraschallbefund nicht auf.',
         'A negative MRI does not cancel an indicated biopsy of a suspicious mammographic or ultrasound finding.',
-        'اگر یافتهٔ مشکوک در ماموگرافی یا سونوگرافی اندیکاسیون بیوپسی دارد، MRI منفی ضرورت نمونه‌برداری را برطرف نمی‌کند.')}</aside>
+        'اگر یافتهٔ مشکوک در ماموگرافی یا سونوگرافی اندیکاسیون بیوپسی دارد، MRI منفی ضرورت نمونه‌برداری را برطرف نمی‌کند.')}</Caution>
     </>,
     sequenzen: <>
       <h3>{t('Aufnahmen derselben Patientin', 'Acquisitions from one patient', 'سکانس‌های یک بیمار')}</h3>

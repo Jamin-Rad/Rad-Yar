@@ -69,6 +69,19 @@
 }
 .testPerformance > div + div .explanation::before { background-color: var(--lesson-secondary-strong); }
 .chapter .note { margin-block-start: 1rem; }
+.chapter .caution {
+  --warning-text: #981d30;
+  margin-block-start: 1rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid currentColor;
+  border-radius: 6px;
+  color: var(--warning-text);
+  background: color-mix(in srgb, var(--warning-text) 6%, var(--paper));
+}
+:global(html[data-theme='dark']) .chapter .caution { --warning-text: #ffabb3; }
+.chapter .caution > strong,
+.chapter .caution > p { color: inherit; }
+.chapter .caution > p { margin-block-start: .2rem; font-size: 1em; line-height: 1.65; }
 
 .findingRows > div {
   display: grid;
