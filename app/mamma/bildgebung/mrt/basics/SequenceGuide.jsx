@@ -19,9 +19,7 @@ export default function SequenceGuide({ t }) {
           t('Grenze', 'Limitation', 'محدودیت'),
           t('Ein hohes T2-Signal allein beweist keine Zyste.', 'High T2 signal alone does not establish a cyst.', 'سیگنال بالای T2 به‌تنهایی برای تشخیص کیست کافی نیست.')],
         ['T1 · DCE',
-          t('Beide Brüste mit identischer Schichtführung vor und mehrfach nach Kontrastmittelgabe abbilden.', 'Image both breasts with matching geometry before contrast and at multiple time points afterwards.', 'از هر دو پستان یک سری T1 پیش از تزریق و چند فاز پس از تزریق با برش‌های منطبق بگیرید.'),
-          t('Auswertung', 'Interpretation', 'تفسیر'),
-          t('Die frühe Phase zeigt die Morphologie, der Vergleich mit späteren Phasen die Anreicherungskinetik.', 'Assess morphology on early images and compare with delayed phases for enhancement kinetics.', 'مورفولوژی ضایعه را در فاز زودرس و روند جذب مادهٔ حاجب را با مقایسهٔ فازهای زودرس و تأخیری ارزیابی کنید.')],
+          t('Beide Brüste mit identischer Schichtführung vor und mehrfach nach Kontrastmittelgabe abbilden.', 'Image both breasts with matching geometry before contrast and at multiple time points afterwards.', 'از هر دو پستان یک سری T1 پیش از تزریق و چند فاز پس از تزریق با برش‌های منطبق بگیرید.')],
         ['DWI + ADC',
           t('Ergänzend möglichst vor der Kontrastmittelgabe aufnehmen.', 'Add DWI, preferably before contrast, and review the ADC map.', 'ترجیحاً پیش از تزریق، DWI بگیرید و نقشهٔ ADC را بررسی کنید.'),
           t('Aussagekraft', 'Diagnostic value', 'ارزش تشخیصی'),
@@ -45,9 +43,6 @@ export default function SequenceGuide({ t }) {
           t('Diffusion', 'Diffusion', 'انتشار'),
           t('Ist der solide Anteil bei hohem b-Wert hell und auf der ADC-Karte signalarm?', 'Is the solid component bright on high-b-value DWI with low ADC?', 'آیا بخش جامد در DWI با b بالا روشن است و در همان محل ADC پایین دارد؟')],
       ],
-      report: t('Seite, Lage, Größe und Morphologie angeben. Bei bekanntem Karzinom zusätzlich Gesamtausdehnung, weitere Herde beidseits, Bezug zu Haut, Mamille und Thoraxwand sowie auffällige Lymphknoten dokumentieren. Mit BI-RADS und Empfehlung abschließen.',
-        'Report side, location, size and morphology. For known cancer, include total extent, additional lesions in either breast, relation to the skin, nipple and chest wall, and abnormal nodes. Conclude with BI-RADS and a recommendation.',
-        'سمت، محل، اندازه و مورفولوژی را ثبت کنید. در کارسینوم شناخته‌شده، وسعت کلی درگیری، کانون‌های دیگر در هر دو پستان، ارتباط با پوست، نوک پستان و دیوارهٔ قفسهٔ سینه و لنف‌نودهای مشکوک را هم ذکر کنید. در پایان ردهٔ BI-RADS و اقدام پیشنهادی را بنویسید.'),
     },
     {
       key: 'rupture',
@@ -79,9 +74,6 @@ export default function SequenceGuide({ t }) {
           t('Abgleich', 'Cross-check', 'تطبیق'),
           t('Mit der silikonunterdrückten Serie abgleichen und die erfasste Axilla mitbeurteilen.', 'Cross-check with silicone suppression and review the included axilla.', 'یافته را با تصاویر سرکوب سیلیکون تطبیق دهید و بخش قابل مشاهدهٔ آگزیلا را هم بررسی کنید.')],
       ],
-      report: t('Für jede Seite Implantatlage und Integrität beschreiben. Bei Ruptur zwischen intra- und extrakapsulär unterscheiden. Lage von freiem Silikon und auffällige Flüssigkeitsansammlungen angeben.',
-        'Describe implant position and integrity on each side. Distinguish intracapsular from extracapsular rupture. Document the location of free silicone and any abnormal fluid collection.',
-        'برای هر سمت، موقعیت و سلامت ایمپلنت را گزارش کنید. در صورت پارگی، داخل‌کپسولی یا خارج‌کپسولی بودن آن را مشخص کنید. محل سیلیکون آزاد و هرگونه تجمع غیرطبیعی مایع را ذکر کنید.'),
     },
   ]
   return <>
@@ -98,14 +90,13 @@ export default function SequenceGuide({ t }) {
         'اگر سؤال فقط سلامت ایمپلنت سیلیکونی است، تصویربرداری بدون تزریق همراه با سکانس‌های اختصاصی سیلیکون کافی است.')}</span>
       <span data-reading-line="">{' '}<strong>{t('Bei zusätzlichem Tumorverdacht', 'If cancer is also suspected,', 'در صورت شک هم‌زمان به بدخیمی،')}</strong>{' '}{t('beide Protokolle kombinieren.', 'combine both protocols.', 'هر دو پروتکل را انجام دهید.')}</span>
     </p>
-    <LessonTabs label={t('Fragestellung','Clinical question','پرسش بالینی')} choices={protocols}>{({ series, read, report }) => <>
-      <h4 className={styles.protocolHeading}>{t('Protokoll', 'Protocol', 'پروتکل تصویربرداری')}</h4>
+    <LessonTabs label={t('Fragestellung','Clinical question','پرسش بالینی')} choices={protocols}>{({ series, read }) => <>
+      <h4 className={styles.protocolHeading}><strong>{t('Welche Sequenzen aufnehmen?', 'Which sequences should you acquire?', 'چه سکانس‌هایی بگیریم؟')}</strong></h4>
       <dl className={styles.findingRows} data-protocol="">{series.map(([name, main, cue, detail]) =>
         <div key={name}><dt><bdi>{name}</bdi></dt><dd><GuidePoint main={main} cue={cue} detail={detail} /></dd></div>)}</dl>
-      <h4 className={styles.readHeading}>{t('Vorschlag für die Befundung', 'Suggested reading order', 'ترتیب پیشنهادی بررسی تصاویر')}</h4>
+      <h4 className={styles.readHeading}><strong>{t('Bilder Schritt für Schritt beurteilen', 'Review the images step by step', 'ارزیابی گام‌به‌گام تصاویر')}</strong></h4>
       <ol className={styles.readOrder}>{read.map(([name, main, cue, detail]) =>
         <li key={name}><strong>{name}</strong><p><GuidePoint main={main} cue={cue} detail={detail} /></p></li>)}</ol>
-      <aside className={styles.note}><strong>{t('Für den Bericht', 'In the report', 'در گزارش')}</strong><p>{report}</p></aside>
     </>}</LessonTabs>
   </>
 }

@@ -84,8 +84,10 @@ for(const lang of ['de','en','fa']){
           failures.push('no editorial reading cues in this locale')
         }
         if (record.route === '/mamma/bildgebung/mrt/basics') {
-          const report = html.match(/<aside class="note"><strong>[^<]+<\/strong><p>([^<]+)<\/p><\/aside>/)
-          if (!report || !html.includes('data-protocol=')) failures.push('missing sequence guide or continuous report paragraph')
+          for (const heading of ['protocolHeading', 'readHeading']) {
+            if (!html.includes('<h4 class="' + heading + '"><strong>')) failures.push('missing bold ' + heading)
+          }
+          if (!html.includes('data-protocol=')) failures.push('missing sequence guide')
         }
       }
       if(record.renderedLang!==lang) failures.push('incorrect locale')
