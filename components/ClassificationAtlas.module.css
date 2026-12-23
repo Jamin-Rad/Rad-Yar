@@ -1,4 +1,5 @@
 .page {
+  --title-height: clamp(56px,8svh,86px);
   --atlas-header: calc(64px + var(--jaminova-header-height, 0px));
   padding-top: 64px;
   --bg: #050f1d;
@@ -54,7 +55,6 @@
 .controls button { padding: 6px 0; }
 .favourites { margin-inline-start: auto; gap: 7px; }
 .toolbar { justify-content: space-between; }
-.toolbar select { background: var(--surface); color: var(--ink); padding: 8px; border-radius: 8px; border: 1px solid var(--line); }
 .card { display: flex; align-items: center; border-top: 1px solid var(--line); }
 .card a { flex: 1; display: flex; align-items: center; }
 .card h3 { font-weight: 850; line-height: 1.2; }
@@ -90,15 +90,33 @@
   scroll-margin-top: calc(var(--atlas-header) + 4px);
   padding: clamp(24px,4vh,52px) 3vw;
   border-inline-start: 1px solid var(--line);
-  min-height: calc(100svh - var(--atlas-header));
+  min-height: calc(100svh - var(--atlas-header) - var(--title-height));
 }
-.results h1 { font-size: clamp(16px,1.55vw,24px); color: var(--gold); font-weight: 550; }
+.page .title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2vw;
+  height: var(--title-height);
+  font: 650 clamp(20px,3vw,44px)/1.1 var(--font-fraunces, Georgia),serif;
+  letter-spacing: -.025em;
+  color: #ffce91;
+}
+.title::before, .title::after {
+  content: '';
+  width: 10vw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffae5677);
+}
+.title::after { transform: rotate(180deg); }
+.accountLinks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.accountLinks a { border: 1px solid #596d89; padding: 10px 16px; border-radius: 12px; font-weight: 650; }
+.accountLinks a:first-child { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.accountLinks a:hover { border-color: white; }
 .toolbar { padding: 8px 0 18px; }
 .toolbar h2 { font: italic 800 clamp(38px,4.7vw,80px)/1.13 var(--font-fraunces, Georgia),serif; overflow-wrap: anywhere; }
-.toolbar select { max-width: 32%; font-size: 14px; }
 .schema { position: relative; margin: 0 0 3vh; }
 .schema img { width: 100%; height: clamp(164px,34svh,440px); display: block; object-fit: contain; mix-blend-mode: screen; }
-.schema figcaption { position: absolute; bottom: 1%; inset-inline-end: 0; font-style: italic; color: var(--muted); }
 .controls { order: 2; border-block-start: 1px solid var(--line); padding-block: 18px; flex-wrap: wrap; }
 .controls[data-first] { order: 0; border: 0; padding-block: 0 12px; }
 .controls > button { display: inline-flex; gap: 8px; align-items: center; min-height: 42px; }
@@ -155,13 +173,13 @@
 .figure {
   --pin: #ff9a9f;
   position: relative;
-  width: min(100%, max(385px, 100svh - var(--atlas-header) - 126px));
+  width: min(100%, max(385px, 100svh - var(--atlas-header) - var(--title-height) - 126px));
   margin: 4px auto;
   background: radial-gradient(ellipse,#235fa52b,transparent 71%);
   isolation: isolate;
 }
 .figure[data-view=overview] {
-  width: min(100%, max(340px, (100svh - var(--atlas-header) - 126px) * .826));
+  width: min(100%, max(340px, (100svh - var(--atlas-header) - var(--title-height) - 126px) * .826));
   background: radial-gradient(ellipse 32% 2.5% at 50% 96%,#429fff66,transparent), radial-gradient(ellipse closest-side,#1849864a,transparent);
 }
 .figure > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }

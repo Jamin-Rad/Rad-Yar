@@ -11,9 +11,9 @@ import ClassificationMap from './ClassificationMap'
 import s from './ClassificationAtlas.module.css'
 
 const labels = {
-  de: { ref: 'Referenz', title: 'Klassifikationen & Scores', groups: 'Fachbereiche', all: 'Alle', saved: 'Favoriten', heading: 'Alle Klassifikationen', sort: 'Sortierung', byGroup: 'Fachbereich', reset: 'Alle anzeigen', save: 'Als Favorit speichern', none: 'Mit dem Lesezeichen speicherst du deine Favoriten in deinem Konto.', prompt: 'Registriere dich oder melde dich an, um Favoriten in deinem Konto zu speichern.', join: 'Registrieren', login: 'Anmelden', close: 'Schließen', error: 'Favoriten konnten nicht synchronisiert werden.', retry: 'Erneut versuchen', loading: 'Favoriten werden geladen …' },
-  en: { ref: 'Reference', title: 'Classifications & scores', groups: 'Specialties', all: 'All', saved: 'Favourites', heading: 'All classifications', sort: 'Sort', byGroup: 'Specialty', reset: 'Show all', save: 'Save to favourites', none: 'Use the bookmark to save favourites to your account.', prompt: 'Sign up or sign in to save favourites to your account.', join: 'Sign up', login: 'Sign in', close: 'Close', error: 'Could not sync favourites.', retry: 'Try again', loading: 'Loading favourites …' },
-  fa: { ref: 'مرجع', title: 'طبقه‌بندی‌ها و امتیازها', groups: 'بخش‌ها', all: 'همه', saved: 'نشان‌شده‌ها', heading: 'همهٔ طبقه‌بندی‌ها', sort: 'مرتب‌سازی', byGroup: 'بخش', reset: 'نمایش همه', save: 'نشان کردن', none: 'با آیکون نشانک، موارد دلخواه را در حساب خود ذخیره کنید.', prompt: 'برای ذخیرهٔ نشانک‌ها در حساب کاربری، ثبت‌نام کنید یا وارد شوید.', join: 'ثبت‌نام', login: 'ورود', close: 'بستن', error: 'همگام‌سازی نشانک‌ها انجام نشد.', retry: 'تلاش دوباره', loading: 'در حال دریافت نشانک‌ها…' },
+  de: { ref: 'Referenz', title: 'Klassifikationen & Scores', groups: 'Fachbereiche', all: 'Alle', saved: 'Favoriten', heading: 'Alle Klassifikationen', reset: 'Alle anzeigen', save: 'Als Favorit speichern', none: 'Mit dem Lesezeichen speicherst du deine Favoriten in deinem Konto.', prompt: 'Registriere dich oder melde dich an, um Favoriten in deinem Konto zu speichern.', join: 'Registrieren', login: 'Anmelden', close: 'Schließen', error: 'Favoriten konnten nicht synchronisiert werden.', retry: 'Erneut versuchen', loading: 'Favoriten werden geladen …' },
+  en: { ref: 'Reference', title: 'Classifications & scores', groups: 'Specialties', all: 'All', saved: 'Favourites', heading: 'All classifications', reset: 'Show all', save: 'Save to favourites', none: 'Use the bookmark to save favourites to your account.', prompt: 'Sign up or sign in to save favourites to your account.', join: 'Sign up', login: 'Sign in', close: 'Close', error: 'Could not sync favourites.', retry: 'Try again', loading: 'Loading favourites …' },
+  fa: { ref: 'مرجع', title: 'طبقه‌بندی‌ها و امتیازها', groups: 'بخش‌ها', all: 'همه', saved: 'نشان‌شده‌ها', heading: 'همهٔ طبقه‌بندی‌ها', reset: 'نمایش همه', save: 'نشان کردن', none: 'با آیکون نشانک، موارد دلخواه را در حساب خود ذخیره کنید.', prompt: 'برای ذخیرهٔ نشانک‌ها در حساب کاربری، ثبت‌نام کنید یا وارد شوید.', join: 'ثبت‌نام', login: 'ورود', close: 'بستن', error: 'همگام‌سازی نشانک‌ها انجام نشد.', retry: 'تلاش دوباره', loading: 'در حال دریافت نشانک‌ها…' },
 }
 
 function Icon({ type, filled = false }) {
@@ -73,9 +73,8 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const input = useRef(null)
   const [query, setQuery] = useState('')
   const validGroup = anatomyOrgans.some(organ => organ.id === initialGroup && organ.id !== 'ct-density') || ['all', 'saved'].includes(initialGroup) || groups.some(group => group.id === initialGroup)
-  const [filter, setFilter] = useState(validGroup ? initialGroup : 'breast')
+  const [filter, setFilter] = useState(validGroup ? initialGroup : 'saved')
   const resultsRef = useRef(null)
-  const [sort, setSort] = useState('az')
   const { userId } = useAuth()
   const dialog = useRef(null)
   const [account, setAccount] = useState(null)
@@ -85,10 +84,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const busy = Boolean(userId && (!current || current.pending))
   useEffect(() => {
     setAccount(null)
-    if (!userId) {
-      if (initialGroup === 'saved' && userId === null) dialog.current.showModal()
-      return
-    }
+    if (!userId) return
     dialog.current.close()
     let active = true
     requestFavourites(userId).then(ids => {
@@ -97,7 +93,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
       if (active) setAccount({ userId, error: true })
     })
     return () => { active = false }
-  }, [userId, reload, initialGroup])
+  }, [userId, reload])
 
   useEffect(() => {
     const keydown = event => {
@@ -111,7 +107,6 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   }, [])
 
   function selectGroup(id) {
-    if (id === 'saved' && !userId) return dialog.current.showModal()
     setFilter(id)
     setQuery('')
     const url = new URL(window.location.href)
@@ -146,12 +141,8 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   })
   const visible = searchClassifications(filtered, query, lang)
   const compare = new Intl.Collator(lang, { sensitivity: 'base', numeric: true })
-  visible.sort((a, b) => {
-    const nameOrder = compare.compare(a.name[lang], b.name[lang])
-    if (breast) return nameOrder
-    if (sort === 'group') return compare.compare(a.group.name[lang], b.group.name[lang]) || nameOrder
-    return sort === 'za' ? -nameOrder : nameOrder
-  })
+  const byName = (a,b) => compare.compare(a.name[lang], b.name[lang])
+  visible.sort(byName)
   const heading = organ?.name[lang] || (filter === 'saved' ? ui.saved : groups.find(g => g.id === filter)?.name[lang]) || (filter === 'all' ? ui.heading : guide[lang][0])
   const returnTo = '/klassifikationen?lang=' + lang + (filter ? '&group=' + filter : '')
   function chooseOrgan(id, { scroll = true } = {}) {
@@ -172,9 +163,10 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         <Link href={'/sign-in?redirect_url=' + encodeURIComponent(returnTo)}>{ui.login}</Link>
       </div>
     </dialog>
+    <h1 className={s.title}>{ui.title}</h1>
     <div className={s.layout}>
       <ClassificationMap lang={lang} value={query.trim() ? null : organ?.id} onSelect={chooseOrgan}
-        oncologyItems={items.filter(item => classificationMatchesOrgan(item, 'oncology'))}>
+        oncologyItems={items.filter(item => classificationMatchesOrgan(item, 'oncology')).sort(byName)}>
         <form className={s.search} role="search" onSubmit={event => {
           event.preventDefault()
           input.current.blur()
@@ -187,7 +179,6 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         </form>
       </ClassificationMap>
       <section ref={resultsRef} className={s.results}>
-        <h1>{ui.title}</h1>
         <div className={s.controls} data-first={visible.length > 4 || undefined}>
           <button onClick={() => chooseOrgan('all')} aria-pressed={filter === 'all'}><Icon type="all"/>{ui.heading}</button>
           <button className={s.favourites} onClick={() => chooseOrgan('saved')} aria-pressed={filter === 'saved'}>
@@ -196,15 +187,9 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         </div>
         <div className={s.toolbar}>
           <h2 aria-live="polite">{query.trim() ? search.results : heading}</h2>
-          {visible.length > 1 && !breast && <select aria-label={ui.sort} value={sort} onChange={event => setSort(event.target.value)}>
-            <option value="az">{lang === 'fa' ? 'الف تا ی' : 'A – Z'}</option>
-            <option value="za">{lang === 'fa' ? 'ی تا الف' : 'Z – A'}</option>
-            <option value="group">{ui.byGroup}</option>
-          </select>}
         </div>
         {schema && <figure className={s.schema}>
           <Image key={schema} src={schema} unoptimized width={breast ? 1100 : 512} height={breast ? 668 : 512} alt={heading}/>
-          <figcaption>{{ de:'Schema', en:'Schematic', fa:'تصویر شماتیک' }[lang]}</figcaption>
         </figure>}
         {current?.error && <div role="alert" className={s.empty}>
           <p>{ui.error}</p>
@@ -212,7 +197,11 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         </div>}
         {!visible.length && !current?.error && <div className={s.empty}>
           <p>{!query.trim() && filter === 'saved' && !saved.length ? (!userId ? ui.prompt : busy ? ui.loading : ui.none) : query.trim() ? search.empty : organ ? guide[lang][2] : guide[lang][1]}</p>
-          {(filter || query.trim()) && <button onClick={() => selectGroup('all')}>{ui.reset}</button>}
+          {!query.trim() && filter === 'saved' && !userId && <div className={s.accountLinks}>
+            <Link href={'/sign-in?redirect_url=' + encodeURIComponent(returnTo)}>{ui.login}</Link>
+            <Link href="/sign-up">{ui.join}</Link>
+          </div>}
+          {(filter !== 'saved' || query.trim()) && <button onClick={() => selectGroup('all')}>{ui.reset}</button>}
         </div>}
         <div>
           {visible.map(({ id, name, path, group, subject }) =>

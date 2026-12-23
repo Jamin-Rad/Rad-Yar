@@ -13,7 +13,7 @@ const copy = {
 const organs = Object.fromEntries(anatomyOrgans.map(o => [o.id,o]))
 const short = { prostate:8, kidney:9, hip:10, ankle:11, bones:12 }
 const compact = {
-  de: { 'neck-nodes': 'Halslymph­knoten', 'thoracic-vessels': 'Aorta & Gefäße', gallbladder: 'Gallenblase', 'abdominal-vessels': 'Bauch­gefäße' },
+  de: { thyroid: 'Schild­drüse', 'neck-nodes': 'Halslymph­knoten', 'thoracic-vessels': 'Aorta & Gefäße', gallbladder: 'Gallenblase', 'abdominal-vessels': 'Bauch­gefäße' },
   en: { 'neck-nodes': 'Neck nodes', 'thoracic-vessels': 'Aorta & vessels', gallbladder: 'Gallbladder', 'abdominal-vessels': 'Vessels', ear: 'Ear', eye: 'Orbit' },
   fa: { 'neck-nodes': 'غدد گردن', 'thoracic-vessels': 'آئورت و عروق', gallbladder: 'کیسهٔ صفرا', ear: 'مجرای گوش', eye: 'کاسهٔ چشم' },
 }
@@ -74,13 +74,17 @@ export default function ClassificationMap({ lang, value, onSelect, oncologyItems
       style={{aspectRatio: width + ' / ' + size}}>
       <svg viewBox={[x0,top,width,size].join(' ')} aria-hidden="true">
         <image href="/classification-body.png" width="887" height="1774" pointerEvents="none"/>
-        {targets.breast.map(([cx,cy,rx]) => <image key={cx}
+        {targets.breast.map(([cx,cy,rx],i) => <image key={cx}
           href="/images/classifications/breast-lobules.webp" pointerEvents="none"
-          x={cx-rx-5} y={cy-rx-5} width={2*rx+10} height={2*rx+10} opacity=".93"/>)}
+          transform={`translate(${cx} ${cy}) scale(${i ? -1 : 1} 1)`}
+          x={-rx-7} y={-rx-16} width={2*rx+14} height={2*rx+14} opacity=".95"/>)}
         {areas.map(id => <g key={id} {...events(id)} className={s.target} data-organ={id}
           data-active={id === value} data-hover={id === hover}>
           <title>{name(id)}</title>
-          {contours[id] ? <path d={contours[id]}/> : targets[id].map(([cx,cy,rx,ry]) => <ellipse key={cx} {...{cx,cy,rx,ry}} />)}
+          {id === 'breast' ? targets.breast.map(([cx,cy],i) =>
+            <path key={cx} transform={`translate(${cx} ${cy}) scale(${i ? -1 : 1} 1)`}
+              d="M-54 -64 Q-31 -46 -15 -46 C20 -50 49 -24 49 1 C49 28 24 46 0 46 C-39 46 -60 14 -39 -25 Q-35 -31 -46 -42 Z"/>) :
+            contours[id] ? <path d={contours[id]}/> : targets[id].map(([cx,cy,rx,ry]) => <ellipse key={cx} {...{cx,cy,rx,ry}} />)}
         </g>)}
       </svg>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className={s.leaders} aria-hidden="true">
