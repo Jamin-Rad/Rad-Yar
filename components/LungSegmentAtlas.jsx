@@ -30,9 +30,9 @@ const palette=Object.fromEntries(segments.map((v,i)=>[i+2,{
 const planes=['axial','coronal','sagittal']
 const hues={axial:'#65dced',coronal:'#ffbb66',sagittal:'#e595fa'}
 const text={
- de:['Axial','Koronar','Sagittal','Segmente','Pulmonalarterien','Nummern','Schnittlinien','Deckkraft','Alle zeigen','Zentrieren','Abstand','Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen','Scrollen zum Blättern · Klicken setzt den Schnittpunkt und wählt ein Segment.','Synthetisches Thoraxmodell einer jungen Erwachsenen. Segmentgrenzen und Arterien sind angenähert. Nur zur Lehre.','PA','Vergrößern','Drei Ebenen','WebGL 2 erforderlich','Bis zu den Segmentarterien'],
- en:['Axial','Coronal','Sagittal','Segments','Pulmonary arteries','Numbers','Crosshairs','Opacity','Show all','Centre','Spacing','Drag to rotate · Wheel or pinch to zoom','Scroll through slices. Click to move the crosshairs and select a segment.','Synthetic young adult female chest model. Segment boundaries and arteries are approximate. For education only.','PA','Enlarge','Three planes','WebGL 2 required','Through segmental arteries'],
- fa:['محوری','کرونال','ساژیتال','سگمان‌ها','شریان‌های ریوی','شماره‌ها','خطوط تقاطع','شدت رنگ','نمایش همه','مرکز سگمان','فاصله','برای چرخش بکشید و برای بزرگ‌نمایی از اسکرول یا دو انگشت استفاده کنید.','با اسکرول بین برش‌ها حرکت کنید. با کلیک، نقطهٔ تقاطع و سگمان را انتخاب کنید.','مدل مصنوعی قفسهٔ سینهٔ زن جوان با محدودهٔ تقریبی سگمان‌ها و شریان‌ها. فقط برای آموزش.','PA','بزرگ‌نمایی','سه نما','نیاز به WebGL 2','تا سطح شریان‌های سگمانی'],
+ de:['Axial','Koronar','Sagittal','Segmente','Pulmonalarterien','Alle zeigen','Zentrieren','Vergrößern','Drei Ebenen','WebGL 2 erforderlich','Bis zu den Segmentarterien'],
+ en:['Axial','Coronal','Sagittal','Segments','Pulmonary arteries','Show all','Centre','Enlarge','Three planes','WebGL 2 required','Through segmental arteries'],
+ fa:['محوری','کرونال','ساژیتال','سگمان‌ها','شریان‌های ریوی','نمایش همه','مرکز سگمان','بزرگ‌نمایی','سه نما','نیاز به WebGL 2','تا سطح شریان‌های سگمانی'],
 }
 const clamp=(v,n)=>Math.max(0,Math.min(n-1,v))
 function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,mip,labels,expand,expanded}){
@@ -93,7 +93,7 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,m
  }
  return <figure className={s.plane} style={{'--tone':hues[plane]}}>
    <figcaption><strong>{title}{mip?' · MIP ≈ 9 mm':''}</strong><output dir="ltr">{position+1} / {size}</output>
-    <button type="button" onClick={expand} aria-label={(expanded?labels[16]:labels[15])+' · '+title}>{expanded?'⊟':'⛶'}</button>
+    <button type="button" onClick={expand} aria-label={(expanded?labels[8]:labels[7])+' · '+title}>{expanded?'⊟':'⛶'}</button>
    </figcaption>
    <div className={s.well}>
     <div className={s.frame} dir="ltr" style={{aspectRatio:w*d.spacing[0]+'/'+(h*d.spacing[plane==='axial'?1:2])}}>
@@ -126,10 +126,10 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,m
  </figure>
 }
 
-function Diagram({selected,view,pick,t,labels,lang}){
- const canvas=useRef(null),tags=useRef(null),scene=useRef(null),callback=useRef(pick)
+function Diagram({selected,view,pick,t,labels,lang,scene}){
+ const canvas=useRef(null),tags=useRef(null),callback=useRef(pick)
  const [status,setStatus]=useState('loading')
- const names={de:['Ventral','Dorsal','Lateral','Medial','3D-Schema nach Atlas'],en:['Anterior','Posterior','Lateral','Medial','3D atlas illustration'],fa:['قدامی','خلفی','جانبی','داخلی','مدل سه‌بعدی آموزشی بر اساس اطلس']}[lang]
+ const title={de:'3D-Schema nach Atlas',en:'3D atlas illustration',fa:'مدل سه‌بعدی آموزشی بر اساس اطلس'}[lang]
  callback.current=pick
  useEffect(()=>{
    let active=true
@@ -145,25 +145,23 @@ function Diagram({selected,view,pick,t,labels,lang}){
  useEffect(()=>scene.current?.update(selected,true,true),[status,selected])
  return <>
   <div className={s.stage}>
-   <canvas ref={canvas} role="img" aria-label={names[4]}/>
+   <canvas ref={canvas} role="img" aria-label={title}/>
    <div ref={tags} className={s.diagramLabels} dir="ltr"/>
-   {status!=='ready'&&<p role="status">{status==='webgl'?labels[17]:status==='loading'?t.loading:t.error}</p>}
-  </div>
-  <div className={s.diagramBar}>
-   <button type="button" onClick={()=>scene.current?.preset(view)}>{names[view]} ↺</button>
+   {status!=='ready'&&<p role="status">{status==='webgl'?labels[9]:status==='loading'?t.loading:t.error}</p>}
   </div>
  </>
 }
 
 export default function LungSegmentAtlas({lang='de'}){
  const t=copy[lang],labels=text[lang]
- const [,,,territories,vesselLabel,,,,all,center]=labels
+ const [,,,territories,vesselLabel,all,center]=labels
  const [data,setData]=useState(null), [error,setError]=useState(false),[revision,retry]=useState(0)
  const [mode,setMode]=useState('atlas'),[expanded,setExpanded]=useState(null),[mobile,setMobile]=useState('axial')
  const [point,setPoint]=useState(null),[selected,setSelected]=useState(0)
  const [layer,setLayer]=useState('segments')
  const [view,setView]=useState(0),[three,setThree]=useState(false)
  const regions=layer==='segments',vessels=layer==='arteries'
+ const scene=useRef(null)
  const current=palette[selected], viewer=useRef(null),pending=useRef(7)
  useEffect(()=>{
    if(mode!=='mpr'||data)return
@@ -192,8 +190,9 @@ export default function LungSegmentAtlas({lang='de'}){
   <div className={s.modeBar} role="group" aria-label={t.title}>
    {['atlas','mpr','pa'].map((m,i)=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>open(m)}>{[lang==='fa'?'اطلس':'Atlas','CT',{de:'Röntgen',fa:'رادیوگرافی',en:'X-ray'}[lang]][i]}</button>)}
   </div>
-  {mode==='atlas'&&<LungPlate {...{lang,palette,selected,open,view,setView,three,setThree}} side={t.side} pick={select}
-    renderDiagram={()=><Diagram {...{selected,view,t,labels,lang}} pick={id=>select(id===selected?0:id)}/>}/>}
+  {mode==='atlas'&&<LungPlate {...{lang,palette,selected,view,three,setThree}} side={t.side} pick={select}
+    setView={next=>next===view?scene.current?.preset(view):setView(next)}
+    renderDiagram={()=><Diagram {...{selected,view,t,labels,lang,scene}} pick={id=>select(id===selected?0:id)}/>}/>}
   {mode==='pa'&&<LungProjections lang={lang}/>}
   {mode==='mpr'&&(!data?<div className={s.loading} role="status">{error?<>{t.error} <button type="button" onClick={()=>{setError(false);retry(r=>r+1)}}>{t.retry}</button></>:t.loading}</div>:<>
    <div className={s.layers}>
@@ -203,7 +202,6 @@ export default function LungSegmentAtlas({lang='de'}){
        setSelected(0)
      }}>{i?vesselLabel:territories}</button>)}
     </div>
-    <small>{{de:'Synthetisches Lehrmodell',en:'Synthetic teaching model',fa:'مدل آموزشی مصنوعی'}[lang]}</small>
    </div>
     <div className={s.mobile}>{planes.map((p,i)=><button type="button" key={p} aria-pressed={mobile===p} onClick={()=>{setMobile(p);setExpanded(null)}}>{labels[i]}</button>)}</div>
     <div className={s.grid} data-expanded={expanded||''} data-active={mobile} dir="ltr">
@@ -215,11 +213,11 @@ export default function LungSegmentAtlas({lang='de'}){
     <small>{t.side[current.side]} · {lobes[current.lobe][lang]}</small>
     <div className={s.actions}><button type="button" onClick={()=>pick(selected)}>◎ {center}</button><button type="button" onClick={()=>select(0)}>{all}</button></div>
    </div>}
-   {vessels&&<p className={s.vesselNote}>{labels[18]}</p>}
+   {vessels&&<p className={s.vesselNote}>{labels[10]}</p>}
   </>)}
   <footer className={s.notes}>
-   {mode==='mpr'&&<p>{labels[13]}</p>}
    <details><summary>{t.refs}</summary><ul>
+    <li>{{de:'CT und Röntgenbilder sind Simulationen. Das CT verwendet anatomische Vorlagen aus LIDC03.',en:'CT and radiographs are simulated. The CT uses LIDC03 anatomical priors.',fa:'تصاویر CT و رادیوگرافی شبیه‌سازی شده‌اند. برای CT از نقشه‌های آناتومیک LIDC03 استفاده شده است.'}[lang]}</li>
     <li><a href="https://www.kenhub.com/en/library/anatomy/bronchopulmonary-segments" target="_blank" rel="noreferrer">Kenhub · Bronchopulmonary segments</a></li>
     <li><a href="/educational/lung-atlas-v2/SOURCES.txt" target="_blank" rel="noreferrer">TCIA LIDC-IDRI · CC BY 3.0 · BronAtlas LIDC03</a></li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10902601/" target="_blank" rel="noreferrer">Fleischner Society · Glossary of Terms for Thoracic Imaging</a></li>

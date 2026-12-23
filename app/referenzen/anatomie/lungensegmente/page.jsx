@@ -6,9 +6,9 @@ import LungSegmentAtlas from '@/components/LungSegmentAtlas'
 import s from './page.module.css'
 
 const copy = {
-  de: ['Befundrelevante Anatomie','Lungensegmente','Bronchopulmonale Anatomie · 3D-Atlas, synthetisches Lehr-CT und Röntgenaufnahmen in zwei Ebenen'],
-  en: ['Quick Anatomy','Lung segments','Bronchopulmonary anatomy · 3D atlas, synthetic teaching CT and PA and lateral chest radiographs'],
-  fa: ['آناتومی سریع','سگمنت‌های ریه','آناتومی برونکوپولمونال · اطلس سه‌بعدی، سی‌تی مصنوعی و رادیوگرافی PA و لترال'],
+  de: ['Befundrelevante Anatomie','Lungensegmente','Bronchopulmonale Anatomie · 3D-Atlas, simuliertes Thorax-CT und simulierte Röntgenaufnahmen (p. a. und seitlich)'],
+  en: ['Quick Anatomy','Lung segments','Bronchopulmonary anatomy · 3D atlas, simulated CT, PA and lateral chest images'],
+  fa: ['آناتومی سریع','سگمنت‌های ریه','آناتومی برونکوپولمونال · اطلس سه‌بعدی، شبیه‌سازی سی‌تی و رادیوگرافی PA و لترال'],
 }
 const language = (params) => ['fa','en','de'].includes(params.lang)?params.lang:'de'
 export async function generateMetadata({ searchParams }) {

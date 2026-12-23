@@ -1,16 +1,14 @@
-Chest radiographs (original PNGs, CC0 1.0, Stillwaterising, 2010).
-https://commons.wikimedia.org/wiki/File:Chest_Xray_PA_3-8-2010.png
-https://commons.wikimedia.org/wiki/File:Chest_Xray_Lateral_3-8-2010.png
-https://creativecommons.org/publicdomain/zero/1.0/
-The colored shapes are separate schematic projections based on film landmarks.
-They are not patient-specific lobe segmentations.
+chest-teaching.png: original AI-generated PA and lateral teaching illustrations.
+Separate schematic lobe outlines were drawn for these simulated projections.
+They are not patient-specific segmentations or clinical radiographs.
+pleura.png: AI-generated grayscale texture for the interactive atlas surface.
 
-CT tab: synthetic teaching volume, phantom-*.webp. Designed as a young adult
-female thorax without deliberate pathology. No clinical normality assessment.
-The script scripts/build-lung-phantom.mjs uses binary bone and tissue classes,
-airway, lung and vessel masks from LIDC03, geometric soft-tissue approximations,
-procedural branches and synthetic window intensities. It does not display the
-original CT or represent an examination of an actual young woman.
+phantom-*.webp: synthetic educational thorax, designed to resemble a young
+adult woman. scripts/build-lung-phantom.mjs estimates tissue classes and
+partial volume fractions from the windowed LIDC03 data (full-*.webp) and
+uses airway, lung and vessel masks registered to that volume. The outer
+contour, tissue intensities and noise are simulated. This is not a clinical
+examination of a young woman and has not been validated as a normal study.
 
 Source data for the phantom:
 CT: Armato et al., TCIA LIDC-IDRI, CC BY 3.0

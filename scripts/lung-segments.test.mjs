@@ -159,11 +159,14 @@ test('Atlas surfaces map to all CT regions and close at the apex and base', asyn
   assert.equal(ids.size,18)
 })
 
-test('Both radiographs are original full resolution PNG files',async()=>{
+test('Simulated PA and lateral views share a plate with two distinct panels',async()=>{
   const {default:sharp}=await import('sharp')
-  for(const [name,w,h] of [['pa',2412,1956],['lateral',1956,2412]]){
-    const base=await sharp(file('chest-'+name+'.png')).metadata()
-    assert.deepEqual([base.width,base.height,base.format],[w,h,'png'])
+  const plate=sharp(file('chest-teaching.png'))
+  const {width,height,format}=await plate.metadata()
+  assert.deepEqual([width,height,format],[1839,855,'png'])
+  for(const [left,w] of [[0,920],[1040,720]]){
+    const panel=await plate.clone().extract({left,top:0,width:w,height}).greyscale().toBuffer()
+    assert.ok((await sharp(panel).stats()).channels[0].stdev>25)
   }
 })
 

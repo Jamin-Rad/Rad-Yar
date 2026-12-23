@@ -1,9 +1,9 @@
 import s from './LungSegmentAtlas.module.css'
 
 const words={
- de:['Ventral','Dorsal','Lateral','Medial','Segmentbronchien','Lungensegmente','Bronchus (B) oder Segment (S) auswählen.','Im CT zeigen','Schema · In CT und dessen 3D-Rekonstruktion sind links S1+2 und S7+8 jeweils zusammengefasst.'],
- en:['Anterior','Posterior','Lateral','Medial','Segmental bronchi','Lung segments','Select a bronchus (B) or segment (S).','Show in CT','Diagram · CT and its 3D reconstruction group left S1+2 and S7+8 as two combined regions.'],
- fa:['قدامی','خلفی','جانبی','داخلی','برونش‌های سگمانی','سگمان‌های ریه','یک برونش (B) یا سگمان (S) را انتخاب کنید.','نمایش در CT','طرح آموزشی · در CT و بازسازی سه‌بعدی آن در ریهٔ چپ، S1+2 و S7+8 هر کدام یک ناحیه‌اند.']
+ de:['Ventral','Dorsal','Lateral','Medial','Segmentbronchien','Lungensegmente','Bronchus (B) oder Segment (S) auswählen.'],
+ en:['Anterior','Posterior','Lateral','Medial','Segmental bronchi','Lung segments','Select a bronchus (B) or segment (S).'],
+ fa:['قدامی','خلفی','جانبی','داخلی','برونش‌های سگمانی','سگمان‌های ریه','یک برونش (B) یا سگمان (S) را انتخاب کنید.']
 }
 // Coordinates in the original 1015 × 1464 reference coordinate system. The optional second point is the bronchial tip.
 const tree=[
@@ -42,7 +42,7 @@ function Plate({box:[x,y,w,h],marks,title,active,choose,palette,lang}){
   })}
  </div>
 }
-export default function LungPlate({lang,palette,selected,pick,open,side,view,setView,renderDiagram,three,setThree}){
+export default function LungPlate({lang,palette,selected,pick,side,view,setView,renderDiagram,three,setThree}){
  const w=words[lang], v=palette[selected]
  function choose(id){
    pick(id===selected?0:id)
@@ -58,16 +58,11 @@ export default function LungPlate({lang,palette,selected,pick,open,side,view,set
    <div className={s.switches}>
     {['2D','3D'].map((name,i)=><button type="button" key={name} aria-pressed={three===!!i} onClick={()=>setThree(!!i)}>{name}</button>)}
    </div>
-   {three?renderDiagram(choose):<Plate {...props} title={w[5]+' · '+w[view]} box={views[view][0]} marks={views[view][1]}/>}
+   {three?renderDiagram():<Plate {...props} title={w[5]+' · '+w[view]} box={views[view][0]} marks={views[view][1]}/>}
    </div>
   </div>
   <div className={s.jump}>
    <strong aria-live="polite">{v?<><b dir="ltr" style={{background:v.color}}>{v.code}</b> {side[v.side]} · {v.name[lang]}</>:w[6]}</strong>
-   <a href="/educational/lung-atlas-v2/lungenatlas.html" target="_blank" rel="noopener noreferrer">{{de:'Alle vier Ansichten',en:'All four views (DE)',fa:'هر چهار نما (آلمانی)'}[lang]}</a>
-   <a href="/educational/lung-atlas-v2/lungenatlas.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
-   <button type="button" onClick={()=>open('mpr')}>{w[7]}</button>
-
   </div>
-  <p>{w[8]}</p>
  </>
 }
