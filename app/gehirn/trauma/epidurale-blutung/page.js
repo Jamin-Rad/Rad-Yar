@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
@@ -100,7 +101,7 @@ function CaseCard({ item, lang, imageUi, onZoom, openLabel }) {
       <div className={local.caseBody}>
         <span className={local.caseLabel}>{localize(item.label, lang)}</span>
         <h3>{localize(item.title, lang)}</h3>
-        <p>{localize(item.text, lang)}</p>
+        <p>{readingLines(localize(item.text, lang))}</p>
         <small>{item.credit}</small>
         <a href={item.url} target="_blank" rel="noopener noreferrer">{openLabel} ↗</a>
       </div>

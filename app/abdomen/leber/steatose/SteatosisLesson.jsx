@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import { useState } from 'react'
 import LessonTakeHome from '@/components/LessonTakeHome'
@@ -35,7 +36,7 @@ function HeroDiagram({ lang }) {
 
 function Callout({ block, lang }) {
   const warning = block.tone === 'warning'
-  return <aside className={warning ? reference.warning : reference.rememberNote}><span className={`${reference.calloutLabel} ${typography.handwritten}`}><Icon name={warning ? 'warning' : 'spark'} />{pick(warning ? { de: 'CAVE', en: 'Caution', fa: 'احتیاط' } : { de: 'Merke', en: 'Key point', fa: 'نکته کلیدی' }, lang)}</span><p className={styles.bodyText}>{pick(block.text, lang)}</p></aside>
+  return <aside className={warning ? reference.warning : reference.rememberNote}><span className={`${reference.calloutLabel} ${typography.handwritten}`}><Icon name={warning ? 'warning' : 'spark'} />{pick(warning ? { de: 'CAVE', en: 'Caution', fa: 'احتیاط' } : { de: 'Merke', en: 'Key point', fa: 'نکته کلیدی' }, lang)}</span><p className={styles.bodyText}>{readingLines(pick(block.text, lang))}</p></aside>
 }
 
 function Table({ block, lang }) {
@@ -60,7 +61,7 @@ function SelfCheck({ lang }) {
 }
 
 function Block({ block, lang }) {
-  if (block.type === 'text') return <p className={styles.bodyText}>{pick(block.text, lang)}</p>
+  if (block.type === 'text') return <p className={styles.bodyText}>{readingLines(pick(block.text, lang))}</p>
   if (block.type === 'note') return <Callout block={block} lang={lang} />
   if (block.type === 'table') return <Table block={block} lang={lang} />
   if (block.type === 'diagram') return <Diagram lang={lang} />

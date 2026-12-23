@@ -79,6 +79,15 @@ for(const lang of ['de','en','fa']){
       record.renderedLang=html.match(/<main[^>]*\blang="([^"]+)"/)?.[1]||lang
       record.summaryTitle=/Take Home Message/i.test(summaryHtml)
       const failures=[]
+      if (process.argv.includes('--verify-reading')) {
+        if (!html.includes('data-reading-cue=') && !html.includes('class="guideCue"')) {
+          failures.push('no editorial reading cues in this locale')
+        }
+        if (record.route === '/mamma/bildgebung/mrt/basics') {
+          const report = html.match(/<aside class="note"><strong>[^<]+<\/strong><p>([^<]+)<\/p><\/aside>/)
+          if (!report || !html.includes('data-protocol=')) failures.push('missing sequence guide or continuous report paragraph')
+        }
+      }
       if(record.renderedLang!==lang) failures.push('incorrect locale')
       if(!html.includes('class="chapterActions"')) failures.push('missing chapter reading controls')
       if(!html.includes('class="signature"') || !html.includes('class="integratedPath"')) failures.push('missing shared header or learning path')

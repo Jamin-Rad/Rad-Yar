@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -883,7 +884,7 @@ function Cards({ items }) {
       {items.map(item => (
         <article className={styles.infoCard} key={item.title}>
           <h3>{item.title}</h3>
-          <p>{item.text}</p>
+          <p>{readingLines(item.text)}</p>
         </article>
       ))}
     </div>

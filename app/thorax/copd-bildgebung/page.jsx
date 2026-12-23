@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -49,9 +50,9 @@ function ChapterContent({ chapter, lang }) {
       <table><thead><tr><th scope="col">{t(L('Muster', 'Pattern', 'الگو'))}</th><th scope="col">{t(L('Strukturierte Beschreibung', 'Structured description', 'توصیف ساختاریافته'))}</th></tr></thead><tbody>{chapter.rows.map(([label, description], i) => <tr key={i}><th scope="row">{t(label)}</th><td>{t(description)}</td></tr>)}</tbody></table>
     </div>}
     {chapter.id === 'emphysema-patterns' && <figure className={styles.figure}><img src={lesson.heroImage} alt={t(lesson.heroAlt)}/><figcaption>{t(chapter.visualNote)}</figcaption></figure>}
-    {chapter.points && <ul className={styles.points}>{chapter.points.map((point, i) => <li key={i}>{t(point)}</li>)}</ul>}
+    {chapter.points && <ul className={styles.points}>{chapter.points.map((point, i) => <li key={i}>{readingLines(t(point))}</li>)}</ul>}
     {chapter.note && <aside className={styles.note}><strong>{t(L('Formulierungsbeispiel', 'Example wording', 'نمونهٔ عبارت‌بندی'))}</strong><p>{t(chapter.note)}</p></aside>}
-    {chapter.cave && <aside className={styles.cave}><strong>{t(L('Einordnung', 'Interpretation', 'تفسیر'))}</strong><p>{t(chapter.cave)}</p></aside>}
+    {chapter.cave && <aside className={styles.cave}><strong>{t(L('Einordnung', 'Interpretation', 'تفسیر'))}</strong><p>{readingLines(t(chapter.cave))}</p></aside>}
   </div>
 }
 

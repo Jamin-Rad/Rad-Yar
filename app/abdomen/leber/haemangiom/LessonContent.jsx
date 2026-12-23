@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import { useState } from 'react'
 import Image from 'next/image'
@@ -20,7 +21,7 @@ function Icon({name}) {
 }
 function Note({block,lang}) {
  const warning=block.tone==='warning'
- return <aside className={warning?reference.warning:reference.rememberNote}><span className={`${reference.calloutLabel} ${typography.handwritten}`}><Icon name={warning?'warning':'spark'}/>{pick(COPY.ui[warning?'warning':'key'],lang)}</span><p className={styles.noteText}>{pick(block.text,lang)}</p></aside>
+ return <aside className={warning?reference.warning:reference.rememberNote}><span className={`${reference.calloutLabel} ${typography.handwritten}`}><Icon name={warning?'warning':'spark'}/>{pick(COPY.ui[warning?'warning':'key'],lang)}</span><p className={styles.noteText}>{readingLines(pick(block.text,lang))}</p></aside>
 }
 const PHASES=[
  {title:L('Nativ','Unenhanced','بدون کنتراست'),text:L('Die Läsion ist hypodens. Das allein ist unspezifisch.','The lesion is hypoattenuating. This alone is nonspecific.','ضایعه هیپودنس است؛ این یافته به‌تنهایی اختصاصی نیست.')},
@@ -40,7 +41,7 @@ function TeachingCase({lang}) {
  ]
  return <figure className={styles.realCase}>
   <div className={styles.caseHeading}><span className={styles.caseBadge}>CT</span><h3>{pick(L('Erst das typische Muster sehen','See the typical pattern first','اول الگوی تیپیک را ببینید'),lang)}</h3></div>
-  <p>{pick(L('Verfolge dieselbe Läsion in Segment VII durch drei beschriftete Phasen. Achte darauf, wann die peripheren Kontrastknoten sichtbar werden und wie weit sie sich später nach innen ausbreiten.','Follow the same segment VII lesion through three labelled phases. Note when the peripheral enhancing nodules become visible and how far they extend inward later.','همان ضایعهٔ سگمان ۷ را در سه فاز برچسب‌خورده دنبال کنید. ببینید ندول‌های محیطی از چه زمانی دیده می‌شوند و بعد تا کجا به سمت مرکز گسترش می‌یابند.'),lang)}</p>
+  <p>{readingLines(pick(L('Verfolge dieselbe Läsion in Segment VII durch drei beschriftete Phasen. Achte darauf, wann die peripheren Kontrastknoten sichtbar werden und wie weit sie sich später nach innen ausbreiten.','Follow the same segment VII lesion through three labelled phases. Note when the peripheral enhancing nodules become visible and how far they extend inward later.','همان ضایعهٔ سگمان ۷ را در سه فاز برچسب‌خورده دنبال کنید. ببینید ندول‌های محیطی از چه زمانی دیده می‌شوند و بعد تا کجا به سمت مرکز گسترش می‌یابند.'),lang))}</p>
   <div className={styles.casePhaseGrid}>
    {phases.map(phase=><div className={styles.casePhase} key={phase.src}>
     <strong className={styles.casePhaseLabel}>{pick(phase.title,lang)}</strong>
@@ -65,7 +66,7 @@ function SelfCheck({lang}) {
 function Block({block,lang}) {
  const c=value=>pick(value,lang)
  switch(block.type) {
-  case 'text':return <p className={styles.bodyText}>{c(block.text)}</p>
+  case 'text':return <p className={styles.bodyText}>{readingLines(c(block.text))}</p>
   case 'note':return <Note block={block} lang={lang}/>
   case 'phaseDiagram':return <PhaseDiagram lang={lang}/>
   case 'dwiDiagram':return <DwiDiagram lang={lang}/>

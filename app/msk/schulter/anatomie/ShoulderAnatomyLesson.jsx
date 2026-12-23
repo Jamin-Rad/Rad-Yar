@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useMemo, useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, LessonSources } from '@/components/lesson-template/StandardLessonShell'
@@ -43,7 +44,7 @@ function LandmarkStage({ step, lang, showParagraphs = true }) {
   const [show,setShow]=useState(true)
   const target=step.targets.find(item=>item.id===targetId) || step.targets[0]
   return <div className={styles.stage} data-landmark-stage={step.id}>
-    {showParagraphs ? <div className={styles.explanation}>{step.paragraphs.map((p,i)=><p key={i}>{t(p)}</p>)}</div> : null}
+    {showParagraphs ? <div className={styles.explanation}>{step.paragraphs.map((p,i)=><p key={i}>{readingLines(t(p))}</p>)}</div> : null}
     <div className={styles.targetChoices} role="group" aria-label={t(copy.choose)}>{step.targets.map(item=><button type="button" key={item.id} aria-pressed={item.id===target.id} onClick={()=>{setTargetId(item.id);setShow(true)}}>{t(item.label)}</button>)}</div>
     <div className={styles.viewer}>
       <div className={styles.modeChoices} role="group" aria-label={t(copy.views)}>{MODES.map(key=><button type="button" key={key} aria-pressed={mode===key} data-mode={key} onClick={()=>setMode(key)}>{t(copy[key])}</button>)}</div>

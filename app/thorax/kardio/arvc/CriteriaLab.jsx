@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { localizeArvcTree } from './lessonTranslations'
 
@@ -32,7 +33,7 @@ function CategoryDisclosure({ number, title, rows, note, languageIndex }) {
           <dd><ul>{findings.map(finding => <li key={finding[0]}>{finding[languageIndex]}</li>)}</ul></dd>
         </div>)}
       </dl>
-      {note && <p className={styles.criteriaNote}>{note}</p>}
+      {note && <p className={styles.criteriaNote}>{readingLines(note)}</p>}
     </div>
   </details>
 }
@@ -141,7 +142,7 @@ function EtfExplanation({ lang }) {
       </div>
       <ul className={styles.mriNotes}>
         <li>{copy.lvCineNote}</li>
-        <li>{copy.volumeNote}</li>
+        <li>{readingLines(copy.volumeNote)}</li>
         <li>{copy.efNote}</li>
       </ul>
       <details className={styles.cmrDisclosure}>
@@ -319,7 +320,7 @@ export default function CriteriaOverview() {
         <dl className={styles.paduaPatterns}>
           <div><dt>{rv}</dt><dd>{rvRule}</dd></div>
           <div><dt>{biv}</dt><dd>{bivRule}</dd></div>
-          <div><dt>{lv}</dt><dd>{lvRule}</dd></div>
+          <div><dt>{lv}</dt><dd>{readingLines(lvRule)}</dd></div>
         </dl>
         <Link className={styles.paduaCalculatorLink} href={lang === 'de' ? '/padua-rechner' : '/padua-rechner?lang=' + lang}>Zum ACM-Rechner <Icon name="arrow"/></Link>
       </div>

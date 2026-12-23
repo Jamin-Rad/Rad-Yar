@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
@@ -82,7 +83,7 @@ function Cards({ items }) {
 }
 
 function Callout({ type = 'note', label, children }) {
-  return <div className={`${shared.callout} ${type === 'cave' ? shared.cave : ''}`}><strong>{label}</strong><p>{children}</p></div>
+  return <div className={`${shared.callout} ${type === 'cave' ? shared.cave : ''}`}><strong>{label}</strong><p>{readingLines(children)}</p></div>
 }
 
 function Section({ id, title, lead, titleClassName = '', children }) {
@@ -135,7 +136,7 @@ function CaseCard({ item, lang, imageUi, onZoom, openLabel }) {
       <div className={local.caseBody}>
         <span className={local.caseLabel}>{localize(item.label, lang)}</span>
         <h3>{localize(item.title, lang)}</h3>
-        <p>{localize(item.text, lang)}</p>
+        <p>{readingLines(localize(item.text, lang))}</p>
         <small>{item.credit}</small>
         <a href={item.url} target="_blank" rel="noopener noreferrer">{openLabel} ↗</a>
       </div>

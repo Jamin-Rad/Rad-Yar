@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 
 import { useEffect, useState } from 'react'
@@ -33,7 +34,7 @@ function Table({ headers, rows }) {
 }
 
 function Cards({ items, lang }) {
-  return <div className={styles.cardsGrid}>{items.map(item => <div className={styles.infoCard} key={L(item.title, lang)}><span className={styles.cardIcon}>{item.icon}</span><h3>{L(item.title, lang)}</h3><p>{L(item.text, lang)}</p></div>)}</div>
+  return <div className={styles.cardsGrid}>{items.map(item => <div className={styles.infoCard} key={L(item.title, lang)}><span className={styles.cardIcon}>{item.icon}</span><h3>{L(item.title, lang)}</h3><p>{readingLines(L(item.text, lang))}</p></div>)}</div>
 }
 
 function Callout({ label, cave = false, children }) {

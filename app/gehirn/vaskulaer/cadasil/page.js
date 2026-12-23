@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 
 import { useEffect, useState } from 'react'
@@ -101,7 +102,7 @@ function Callout({ label, cave = false, children }) {
   return (
     <div className={`${styles.callout} ${cave ? styles.cave : ''}`}>
       <strong>{cave ? '⚠️' : '💡'} {label}</strong>
-      <p>{children}</p>
+      <p>{readingLines(children)}</p>
     </div>
   )
 }

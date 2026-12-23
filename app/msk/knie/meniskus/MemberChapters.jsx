@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import TeachingRows from '@/components/lesson-template/TeachingRows'
 import { styles, Table, Callout, ImageFigure } from './MeniscusAnatomy'
 import { outline } from './outline'
@@ -1142,7 +1143,7 @@ export default function MemberChapters({ id }) {
     </div>
   </>
   if (id === 'grading') return <>
-    <p className={styles.subSectionLead}>{copy.grading.lead}</p>
+    <p className={styles.subSectionLead}>{readingLines(copy.grading.lead)}</p>
     <LotyschClassification copy={copy.grading} lang={lang} />
     <p className={contentStyles.classificationSourceNote} data-pdf-source-note="msk-p46-stoller-lotysch">{copy.grading.sourceCrossReference}</p>
 
@@ -1224,7 +1225,7 @@ export default function MemberChapters({ id }) {
     <Callout type="cave" label={copy.caveLabel}>{copy.discoid.cave}</Callout>
   </>
   if (id === 'therapie') return <>
-    <p>{copy.therapy.lead}</p>
+    <p>{readingLines(copy.therapy.lead)}</p>
     <div className={contentStyles.discoidCriteriaWrap}>
       <table className={`${contentStyles.discoidCriteriaTable} ${contentStyles.therapyTable}`} data-therapy-table aria-label={copy.therapy.title}>
         <thead><tr>{copy.therapy.tableHeaders.map(header => <th key={header} scope="col">{header}</th>)}</tr></thead>
@@ -1261,5 +1262,5 @@ export default function MemberChapters({ id }) {
 
 function MeniscusNote({ item, lang }) {
   if (item.rows) return <TeachingRows rows={item.rows[lang] || item.rows.de} />
-  return <p>{item.text[lang] || item.text.de}</p>
+  return <p>{readingLines(item.text[lang] || item.text.de)}</p>
 }

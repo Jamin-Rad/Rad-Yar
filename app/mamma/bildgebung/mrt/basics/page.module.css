@@ -281,3 +281,29 @@ p.followUp.followUp { margin-block-start: 1em; }
 .readOrder li + li { margin-block-start: .9rem; }
 .readOrder p { line-height: 1.65; }
 .chapter .findingRows dt { overflow-wrap: anywhere; hyphens: auto; }
+
+.chapter .findingRows[data-protocol] dt,
+.chapter .readOrder li > strong {
+  color: var(--lesson-accent-strong);
+}
+.chapter .findingRows[data-protocol] > div:last-child { border-block-end: 0; }
+.chapter .readHeading {
+  border-block-start: 1px solid var(--lesson-accent-strong);
+  padding-block-start: 1.15rem;
+  margin-block-start: .55rem;
+}
+.chapter .readOrder li + li {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: .9rem;
+}
+.chapter :is(.findingRows[data-protocol], .readOrder) [data-reading-line] + [data-reading-line] {
+  margin-block-start: .35rem;
+  margin-inline-start: clamp(.25rem, 1vw, .9rem);
+  padding-inline-start: .85rem;
+}
+.chapter .guideCue {
+  display: inline-block;
+  margin-inline-end: .38em;
+  font-size: .94em;
+  font-weight: 720;
+}

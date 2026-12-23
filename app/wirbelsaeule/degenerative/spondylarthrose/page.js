@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
@@ -23,9 +24,9 @@ function SelfCheck({ lang }) {
 }
 function Chapter({ id, lang }) {
   const c = value => pick(value, lang)
-  if (id === 'structure') return <><p className={reference.lead}>{c(COPY.basics)}</p><Table headers={COPY.headers} rows={COPY.structureRows} lang={lang} /><p>{c(COPY.structuralNote)}</p></>
-  if (id === 'activity') return <><p className={reference.lead}>{c(COPY.activityIntro)}</p><Table headers={COPY.activityHeaders} rows={COPY.activityRows} lang={lang} /><aside className={reference.warning}><span className={reference.calloutLabel}>{c(COPY.caution)}</span><p>{c(COPY.clinicalCaution)}</p></aside></>
-  if (id === 'space') return <><p className={reference.lead}>{c(COPY.spaceIntro)}</p><figure className={styles.diagram}><img src="/educational/spondylarthrose-schematic.svg" alt={c(COPY.heroAlt)} width="840" height="600" /><figcaption>{c(COPY.diagramCaption)}</figcaption></figure><Table headers={COPY.headers} rows={COPY.spaceRows} lang={lang} /><p>{c(COPY.report)}</p><SelfCheck lang={lang} /></>
+  if (id === 'structure') return <><p className={reference.lead}>{readingLines(c(COPY.basics))}</p><Table headers={COPY.headers} rows={COPY.structureRows} lang={lang} /><p>{readingLines(c(COPY.structuralNote))}</p></>
+  if (id === 'activity') return <><p className={reference.lead}>{readingLines(c(COPY.activityIntro))}</p><Table headers={COPY.activityHeaders} rows={COPY.activityRows} lang={lang} /><aside className={reference.warning}><span className={reference.calloutLabel}>{c(COPY.caution)}</span><p>{c(COPY.clinicalCaution)}</p></aside></>
+  if (id === 'space') return <><p className={reference.lead}>{readingLines(c(COPY.spaceIntro))}</p><figure className={styles.diagram}><img src="/educational/spondylarthrose-schematic.svg" alt={c(COPY.heroAlt)} width="840" height="600" /><figcaption>{c(COPY.diagramCaption)}</figcaption></figure><Table headers={COPY.headers} rows={COPY.spaceRows} lang={lang} /><p>{c(COPY.report)}</p><SelfCheck lang={lang} /></>
   return <LessonTakeHome points={COPY.summary.map(rule => ({ title: pick(rule, lang), detail: "" }))} lang={lang} idPrefix="spondylarthrose-take-home" />
 }
 

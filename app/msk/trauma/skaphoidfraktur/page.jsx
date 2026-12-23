@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import Image from 'next/image'
 import { useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -33,7 +34,7 @@ function Decision({ lang, section }) {
       {section.options.map((option, index) => <label key={index}><input type="radio" name="scaphoid-herbert-subtype" checked={answer === index} onChange={() => setAnswer(index)}/><span>{pick(option, lang)}</span></label>)}
     </fieldset>
     {answer !== null ? <p className={`${styles.feedback} ${answer === section.answer ? styles.correct : ''}`} role="status"><strong>{answer === section.answer ? c('Richtig. ', 'Correct. ', 'درست است. ') : c('Noch einmal prüfen. ', 'Review this once more. ', 'دوباره بررسی کنید. ')}</strong>{pick(section.feedback[answer], lang)}</p> : null}
-    <p className={styles.note}>{pick(section.note, lang)}</p>
+    <p className={styles.note}>{readingLines(pick(section.note, lang))}</p>
   </div>
 }
 export default function SkaphoidfrakturPage() {

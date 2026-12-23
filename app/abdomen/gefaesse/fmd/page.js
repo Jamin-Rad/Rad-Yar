@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useLanguage } from '@/providers/LanguageProvider'
 import LessonReferenceShell from '@/components/LessonReferenceShell'
 import styles from './page.module.css'
@@ -121,7 +122,7 @@ function FmdSchematic({ lang }) {
 export default function FmdPage() {
   const { lang } = useLanguage()
   const c = C[lang] || C.de
-  const L = ({ title, text }) => <article className={styles.card} key={title}><h3>{title}</h3><p>{text}</p></article>
+  const L = ({ title, text }) => <article className={styles.card} key={title}><h3>{title}</h3><p>{readingLines(text)}</p></article>
   const localizedChecks = Object.fromEntries(['de', 'en', 'fa'].map(locale => [locale, FMD_QUESTIONS[locale].find(item => item.id === `fmd-imaging-sequence-${locale}`)]))
   const check = { question: Object.fromEntries(Object.entries(localizedChecks).map(([locale,item])=>[locale,item.question])), options: localizedChecks.de.options.map((_,i)=>Object.fromEntries(Object.entries(localizedChecks).map(([locale,item])=>[locale,item.options[i].text]))), answer: 0, explanation: Object.fromEntries(Object.entries(localizedChecks).map(([locale,item])=>[locale,item.explanation])), diagramCaption: { de: C.de.diagramCaption, en: C.en.diagramCaption, fa: C.fa.diagramCaption } }
   const goals = FMD_LEARNING_GOALS.map(goal => goal[lang])

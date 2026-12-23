@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 
 import { useEffect, useMemo, useState } from 'react'
@@ -375,7 +376,7 @@ function Card({ title, bullets }) {
     <article className={styles.card}>
       <h3>{title}</h3>
       <ul>
-        {bullets.map(item => <li key={item}>{item}</li>)}
+        {bullets.map(item => <li key={item}>{readingLines(item)}</li>)}
       </ul>
     </article>
   )
@@ -456,7 +457,7 @@ function BicepsTeaching({ lang, zoomLabel, onImageZoom }) {
   return (
     <div className={styles.bicepsTeaching} data-teaching="biceps-femoris">
       <h3>{copy.title}</h3>
-      {copy.paragraphs.map(text => <p key={text}>{text}</p>)}
+      {copy.paragraphs.map(text => <p key={text}>{readingLines(text)}</p>)}
       <Figure src="/knieligamente/biceps-femoris-injury-followup.jpg" caption={copy.caption} zoomLabel={zoomLabel} onZoom={() => onImageZoom({ src: '/knieligamente/biceps-femoris-injury-followup.jpg', alt: copy.caption })} />
       <fieldset className={styles.bicepsDecision}>
         <legend>{copy.question}</legend>

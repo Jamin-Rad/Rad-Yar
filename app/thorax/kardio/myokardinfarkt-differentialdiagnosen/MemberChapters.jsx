@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -206,7 +207,7 @@ function RadiopaediaCase({ caseId, lang }) {
 function LgeBasics({ lang }) {
   const t = value => pick(value, lang)
   return <div className={styles.lgeBasics}>
-    <article><span>01</span><div><h3>{t(L('Wie entsteht das Bild?', 'How is the image created?', 'تصویر چگونه ایجاد می‌شود؟'))}</h3><p>{t(L('Etwa 10–15 Minuten nach Gadolinium wird eine T1-gewichtete Inversion-Recovery-Sequenz aufgenommen. Die Inversionszeit wird so gewählt, dass normales Myokard dunkel erscheint.', 'A T1-weighted inversion-recovery sequence is acquired about 10–15 minutes after gadolinium administration. The inversion time is selected to null normal myocardium so that it appears dark.', 'حدود ۱۰ تا ۱۵ دقیقه پس از تزریق گادولینیوم، یک سکانس T1-weighted inversion-recovery گرفته می‌شود. زمان inversion به‌گونه‌ای انتخاب می‌شود که میوکارد طبیعی null شده و تیره دیده شود.'))}</p></div></article>
+    <article><span>01</span><div><h3>{t(L('Wie entsteht das Bild?', 'How is the image created?', 'تصویر چگونه ایجاد می‌شود؟'))}</h3><p>{readingLines(t(L('Etwa 10–15 Minuten nach Gadolinium wird eine T1-gewichtete Inversion-Recovery-Sequenz aufgenommen. Die Inversionszeit wird so gewählt, dass normales Myokard dunkel erscheint.', 'A T1-weighted inversion-recovery sequence is acquired about 10–15 minutes after gadolinium administration. The inversion time is selected to null normal myocardium so that it appears dark.', 'حدود ۱۰ تا ۱۵ دقیقه پس از تزریق گادولینیوم، یک سکانس T1-weighted inversion-recovery گرفته می‌شود. زمان inversion به‌گونه‌ای انتخاب می‌شود که میوکارد طبیعی null شده و تیره دیده شود.')))}</p></div></article>
     <article><span>02</span><div><h3>{t(L('Warum wird geschädigtes Myokard hell?', 'Why does injured myocardium become bright?', 'چرا میوکارد آسیب‌دیده روشن می‌شود؟'))}</h3><p>{t(L('Bei Nekrose oder Fibrose ist der Extrazellulärraum vergrößert: Gadolinium reichert sich stärker an und wird gegenüber dem genullten, dunklen Normalmyokard hell. Entscheidend sind danach Wandschicht und Verteilung.', 'Necrosis or fibrosis expands the extracellular space, allowing more gadolinium to accumulate. The injured tissue therefore appears bright against nulled, dark normal myocardium. The involved wall layer and distribution then determine the interpretation.', 'در نکروز یا فیبروز، فضای خارج‌سلولی افزایش می‌یابد و گادولینیوم بیشتری تجمع پیدا می‌کند؛ بنابراین بافت آسیب‌دیده در برابر میوکارد طبیعیِ null‌شده و تیره، روشن دیده می‌شود. سپس لایهٔ درگیر دیواره و نحوهٔ توزیع برای تفسیر تعیین‌کننده‌اند.'))}</p></div></article>
   </div>
 }

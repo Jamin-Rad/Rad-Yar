@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import Image from 'next/image'
 import { useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -32,7 +33,7 @@ function SelfCheck({ lang, section }) {
       {section.options.map((option, index) => <label key={index}><input type="radio" name="distal-femur-pattern" checked={answer === index} onChange={() => setAnswer(index)}/><span>{pick(option, lang)}</span></label>)}
     </fieldset>
     {answer !== null ? <p className={`${styles.feedback} ${answer === section.answer ? styles.correct : ''}`} role="status"><strong>{answer === section.answer ? c('Richtig. ', 'Correct. ', 'درست است. ') : c('Prüfen Sie das Muster erneut. ', 'Review the pattern. ', 'الگو را دوباره بررسی کنید. ')}</strong>{pick(section.feedback[answer], lang)}</p> : null}
-    <p className={styles.note}>{pick(section.note, lang)}</p>
+    <p className={styles.note}>{readingLines(pick(section.note, lang))}</p>
   </div>
 }
 export default function DistaleFemurfrakturPage() {

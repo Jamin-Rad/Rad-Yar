@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
@@ -22,9 +23,9 @@ function SelfCheck({ lang }) {
 }
 function Chapter({ id, lang }) {
   const c = value => pick(value, lang)
-  if (id === 'location') return <><p className={reference.lead}>{c(COPY.basics)}</p><Table headers={COPY.locationHeaders} rows={COPY.locationRows} lang={lang} /><p>{c(COPY.risks)}</p></>
+  if (id === 'location') return <><p className={reference.lead}>{c(COPY.basics)}</p><Table headers={COPY.locationHeaders} rows={COPY.locationRows} lang={lang} /><p>{readingLines(c(COPY.risks))}</p></>
   if (id === 'pattern') return <><p className={reference.lead}>{c(COPY.patternIntro)}</p><Table headers={COPY.patternHeaders} rows={COPY.patternRows} lang={lang} /><figure className={styles.sourceCase}><p><strong>{c(COPY.imageTask)}</strong></p><div className={styles.radiographs}>{['Image1261', 'Image1262'].map((image, index) => <img key={image} className={index === 1 ? styles.sourceMirror : undefined} src={`/educational/knocheninfarkt/pdf-p123-${image}.jpg`} alt={c(COPY.imageAlt[index])} width={index ? 371 : 270} height={index ? 475 : 497} loading="lazy" />)}</div><figcaption>{c(COPY.imageCaption)}</figcaption></figure></>
-  if (id === 'mimics') return <><p className={reference.lead}>{c(COPY.mimicIntro)}</p><Table headers={COPY.mimicHeaders} rows={COPY.mimicRows} lang={lang} /><aside className={reference.warning}><span className={reference.calloutLabel}>{c(COPY.caution)}</span><p>{c(COPY.warning)}</p></aside><p>{c(COPY.report)}</p><SelfCheck lang={lang} /></>
+  if (id === 'mimics') return <><p className={reference.lead}>{readingLines(c(COPY.mimicIntro))}</p><Table headers={COPY.mimicHeaders} rows={COPY.mimicRows} lang={lang} /><aside className={reference.warning}><span className={reference.calloutLabel}>{c(COPY.caution)}</span><p>{readingLines(c(COPY.warning))}</p></aside><p>{c(COPY.report)}</p><SelfCheck lang={lang} /></>
   return <LessonTakeHome points={COPY.summary.map(rule => ({ title: pick(rule, lang), detail: "" }))} lang={lang} idPrefix="knocheninfarkt-take-home" />
 }
 

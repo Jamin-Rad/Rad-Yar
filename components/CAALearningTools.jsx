@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import CAAPoints from './CAAPoints'
 import { Fragment, useId, useState } from 'react'
 import { CAA_INTERACTION_COPY as COPY } from '@/data/caaInteractions'
@@ -186,7 +187,7 @@ export function BostonCountingGuide({ copy, lang }) {
   return <div className={styles.countingGuide} data-learning-tool="counting">
     <Tabs items={copy.countingTabs} value={selected} onChange={setSelected} id={id} label={copy.countingGuideTitle} lang={lang} />
     <div className={styles.countingPanel} id={id + '-panel'} role="tabpanel" aria-labelledby={id + '-tab-' + selected} data-counting-kind={selected === 0 ? 'bleeding' : 'wm'}>
-      {selected === 0 ? <><p>{pick(copy.countingIntro,lang)}</p><ul className={styles.countingLesions}>{copy.countingLesions.map((text,index)=><li key={index}>{pick(text,lang)}</li>)}</ul><ul className={styles.countingRules}>{copy.counting.slice(1).map((text,index)=><li key={index}>{pick(text,lang)}</li>)}</ul></> : <WhiteMatterRules items={copy.wm} lang={lang} attention={copy.attention} />}
+      {selected === 0 ? <><p>{pick(copy.countingIntro,lang)}</p><ul className={styles.countingLesions}>{copy.countingLesions.map((text,index)=><li key={index}>{pick(text,lang)}</li>)}</ul><ul className={styles.countingRules}>{copy.counting.slice(1).map((text,index)=><li key={index}>{readingLines(pick(text,lang))}</li>)}</ul></> : <WhiteMatterRules items={copy.wm} lang={lang} attention={copy.attention} />}
     </div>
   </div>
 }
@@ -231,7 +232,7 @@ export function PatternExplorer({ lang }) {
     <Tabs items={COPY.distributionTabs} value={pattern} onChange={setPattern} id={id} label={COPY.distributionTitle} lang={lang} />
     <div id={id + '-panel'} role="tabpanel" aria-labelledby={id + '-tab-' + pattern} className={styles.explorerBody}>
       <BrainFigure pattern={['lobar', 'deep', 'mixed'][pattern]} lang={lang} />
-      <div className={styles.copy}><h4>{pick(COPY.distributionTitles[pattern], lang)}</h4><p>{pick(COPY.distributionText[pattern], lang)}</p>
+      <div className={styles.copy}><h4>{pick(COPY.distributionTitles[pattern], lang)}</h4><p>{readingLines(pick(COPY.distributionText[pattern], lang))}</p>
         <Legend items={[[COPY.distributionTabs[0], '#53205f'], [COPY.distributionTabs[1], '#087e88']]} lang={lang} />
       </div>
     </div>

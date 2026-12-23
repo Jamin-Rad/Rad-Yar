@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import TopicAssessment from '@/components/lesson-template/TopicAssessment'
 import { REMAINING_BLOCK_QUESTIONS, REMAINING_BLOCK_TOPICS } from '@/data/technikRemainingBlocks'
 import { ACCESS_QUESTIONS } from '@/data/technikTopicAccessAssessment'
@@ -246,7 +247,7 @@ export default function TechnikGrundlagenStandardPage() {
               </div>:<img src={block.visual.srcLocalized ? t(block.visual.srcLocalized) : block.visual.src} alt={t(block.visual.alt)} loading="lazy" style={{display:'block',width:'100%',height:'auto',borderRadius:10}}/>}
             </>:null}
             {block.visual.legend?(Array.isArray(block.visual.legend)?<ul>{block.visual.legend.map((item,index)=><li key={index}>{t(item)}</li>)}</ul>:<p style={{marginTop:10,fontWeight:600}}>{t(block.visual.legend)}</p>):null}
-            <p style={{marginTop:10}}>{t(block.visual.caption)}</p>
+            <p style={{marginTop:10}}>{readingLines(t(block.visual.caption))}</p>
             {block.visual.images?<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,220px),1fr))',gap:14,marginTop:14}}>{block.visual.images.map((item,index)=><figure key={index} style={{margin:0,minWidth:0}}><img src={item.src} alt={t(item.alt)} loading="lazy" style={{display:'block',width:'100%',height:'auto',borderRadius:10}}/><figcaption style={{marginTop:6}}>{t(item.caption)}</figcaption></figure>)}</div>:null}
           </div>:null}
           {block.supplement?<aside className={styles.callout}><strong>{t(L('Zusatzbeziehung (nicht aus der PDF)','Supplemental relationship (not stated in the PDF)','رابطهٔ تکمیلی (در PDF نیامده است)'))}</strong><p>{t(block.supplement)}</p></aside>:null}

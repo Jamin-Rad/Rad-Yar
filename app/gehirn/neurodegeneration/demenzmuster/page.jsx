@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -65,7 +66,7 @@ function Icon({ name }) {
 function Rows({ rows, lang }) {
   const t = value => localize(value, lang)
   return <dl className={styles.rows}>{rows.map(([label, detail]) => <div key={label.de}>
-    <dt>{t(label)}</dt><dd>{t(detail)}</dd>
+    <dt>{t(label)}</dt><dd>{readingLines(t(detail))}</dd>
   </div>)}</dl>
 }
 
@@ -96,7 +97,7 @@ function ScaleExplorer({ lang }) {
   return <Tabs items={scales} selected={selected} onSelect={setSelected} label={copy.scales} lang={lang}>
     {scale => <div className={styles.scaleContent}>
       <div className={styles.scaleHeader}><h3>{scale.title}</h3><span dir="ltr">{scale.range}</span></div>
-      <p>{t(scale.method)}</p>
+      <p>{readingLines(t(scale.method))}</p>
       <ol className={styles.grades} start={0}>{scale.grades.map((grade, index) => <li key={grade.de}>
         <span aria-hidden="true">{new Intl.NumberFormat(lang).format(index)}</span><p>{t(grade)}</p>
       </li>)}</ol>

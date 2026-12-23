@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import StandardLessonShell, { LessonSection, LessonSources } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -36,7 +37,7 @@ function Icon({ name }) {
 }
 
 function Cards({ items, lang }) {
-  return <div className={styles.cards}>{items.map((item, index) => <article key={`${index}-${value(item.title, lang)}`} className={styles.card}><h3>{value(item.title, lang)}</h3><p>{value(item.text, lang)}</p></article>)}</div>
+  return <div className={styles.cards}>{items.map((item, index) => <article key={`${index}-${value(item.title, lang)}`} className={styles.card}><h3>{value(item.title, lang)}</h3><p>{readingLines(value(item.text, lang))}</p></article>)}</div>
 }
 
 function DataTable({ headers, rows, lang }) {
@@ -48,7 +49,7 @@ function DataTable({ headers, rows, lang }) {
 }
 
 function Callout({ label, children, warning = false }) {
-  return <aside className={`${styles.callout} ${warning ? styles.warning : ''}`}><strong>{label}</strong><p>{children}</p></aside>
+  return <aside className={`${styles.callout} ${warning ? styles.warning : ''}`}><strong>{label}</strong><p>{readingLines(children)}</p></aside>
 }
 
 function SelfCheck({ lang }) {

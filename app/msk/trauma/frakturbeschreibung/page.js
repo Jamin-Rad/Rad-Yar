@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 
 import { useEffect, useState } from 'react'
@@ -22,7 +23,7 @@ const UI={
 function Section({id,title,lead,children,open,onToggle}){useMobileLearningLayout();return <section id={id} className={styles.section}><button type="button" className={styles.sectionHeader} onClick={()=>onToggle(id)} aria-expanded={open}><h2>{title}</h2><span>{open?'−':'+'}</span></button><div className={styles.sectionBody} hidden={!open}>{lead&&<p className={styles.lead}>{lead}</p>}{children}</div></section>}
 function Table({headers,rows}){return <div className={styles.tableWrap}><table className={styles.table}><thead><tr>{headers.map((h,i)=><th key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={i}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div>}
 function Cards({items,lang}){return <div className={styles.cardsGrid}>{items.map(item=><div className={styles.infoCard} key={L(item.title,lang)}><span className={styles.cardIcon}>{item.icon}</span><h3>{L(item.title,lang)}</h3><p>{L(item.text,lang)}</p></div>)}</div>}
-function Callout({label,cave=false,children}){return <div className={`${styles.callout} ${cave?styles.cave:''}`}><strong>{cave?'⚠️':'💡'} {label}</strong><p>{children}</p></div>}
+function Callout({label,cave=false,children}){return <div className={`${styles.callout} ${cave?styles.cave:''}`}><strong>{cave?'⚠️':'💡'} {label}</strong><p>{readingLines(children)}</p></div>}
 function MorphologyLegend({lang}) {
  const t=value=>L(value,lang)
  return <div dir={lang==='fa'?'rtl':'ltr'}>

@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -44,11 +45,11 @@ function Check({ lang }) {
 function Chapter({ chapter, lang }) {
   const t = value => pick(value, lang)
   return <div className={styles.body}>
-    <p>{t(chapter.lead)}</p>
+    <p>{readingLines(t(chapter.lead))}</p>
     {chapter.rows && <div className={styles.tableWrap} role="region" tabIndex={0} aria-label={t(chapter.title)}><table><tbody>{chapter.rows.map(([label, description], index) => <tr key={index}><th scope="row">{t(label)}</th><td>{t(description)}</td></tr>)}</tbody></table></div>}
     {chapter.visualNote && <figure className={styles.figure}><img src={lesson.heroImage} alt={t(lesson.heroAlt)} /><figcaption>{t(chapter.visualNote)}</figcaption></figure>}
     {chapter.note && <aside className={styles.note}><strong>{t(L('Formulierungsbeispiel', 'Example wording', 'نمونهٔ عبارت‌بندی'))}</strong><p>{t(chapter.note)}</p></aside>}
-    {chapter.cave && <aside className={styles.cave}><strong>{t(L('Einordnung', 'Interpretation', 'تفسیر'))}</strong><p>{t(chapter.cave)}</p></aside>}
+    {chapter.cave && <aside className={styles.cave}><strong>{t(L('Einordnung', 'Interpretation', 'تفسیر'))}</strong><p>{readingLines(t(chapter.cave))}</p></aside>}
   </div>
 }
 

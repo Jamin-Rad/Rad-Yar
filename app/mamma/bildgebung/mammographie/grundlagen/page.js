@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -58,7 +59,7 @@ function ActionCase({ lang }) {
   const advance = () => { if (step < CASE_STEPS.length - 1) { setStep(value => value + 1); setAnswer(null) } }
   const restart = () => { setStep(0); setAnswer(null) }
   return <div className={styles.caseModule}>
-    <header><div><small>{tx(L(`Entscheidung ${step + 1} von 3`, `Decision ${step + 1} of 3`, `تصمیم ${step + 1} از ۳`))}</small><h3>{tx(item.question)}</h3><p>{tx(item.context)}</p></div><strong>{step + 1}/3</strong></header>
+    <header><div><small>{tx(L(`Entscheidung ${step + 1} von 3`, `Decision ${step + 1} of 3`, `تصمیم ${step + 1} از ۳`))}</small><h3>{tx(item.question)}</h3><p>{readingLines(tx(item.context))}</p></div><strong>{step + 1}/3</strong></header>
     <div className={styles.answers}>{item.options.map((option, index) => <button key={index} type="button" className={`${answer === index ? styles.selected : ''} ${answer !== null && index === item.correct ? styles.correct : ''} ${answer === index && !correct ? styles.wrong : ''}`} onClick={() => choose(index)}><span>{String.fromCharCode(65 + index)}</span>{tx(option)}</button>)}</div>
     {answer !== null && <div className={`${styles.caseFeedback} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`} role="status"><strong>{correct ? '✓' : '!'}</strong><p>{tx(item.optionFeedback?.[answer] ?? (correct ? item.feedback : item.wrong))}</p></div>}
     {correct && (step < 2 ? <button className={styles.nextButton} type="button" onClick={advance}>{tx(L('Nächste Entscheidung', 'Next decision', 'تصمیم بعدی'))} →</button> : <button className={styles.nextButton} type="button" onClick={restart}>{tx(L('Fall wiederholen', 'Restart case', 'تکرار مورد'))} ↻</button>)}

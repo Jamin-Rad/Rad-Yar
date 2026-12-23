@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
@@ -22,8 +23,8 @@ function SelfCheck({ lang }) {
 }
 function Chapter({ id, lang }) {
   const c = value => pick(value, lang)
-  if (id === 'selection') return <><p className={reference.lead}>{c(COPY.basics)}</p><p>{c(COPY.targets)}</p><Table headers={COPY.selectionHeaders} rows={COPY.selectionRows} lang={lang} /><details className={styles.sources}><summary>{c(COPY.scopeTitle)}</summary><Table headers={COPY.scopeHeaders} rows={COPY.scopeRows} lang={lang} /></details></>
-  if (id === 'reference') return <><p className={reference.lead}>{c(COPY.referenceIntro)}</p><Table headers={COPY.responseHeaders} rows={COPY.responseRows} lang={lang} /><figure className={styles.diagram}><img src="/educational/recist-1-1-schematic.svg" alt={c(COPY.heroAlt)} width="840" height="520" /><figcaption>{c(COPY.diagramCaption)}</figcaption></figure></>
+  if (id === 'selection') return <><p className={reference.lead}>{readingLines(c(COPY.basics))}</p><p>{readingLines(c(COPY.targets))}</p><Table headers={COPY.selectionHeaders} rows={COPY.selectionRows} lang={lang} /><details className={styles.sources}><summary>{c(COPY.scopeTitle)}</summary><Table headers={COPY.scopeHeaders} rows={COPY.scopeRows} lang={lang} /></details></>
+  if (id === 'reference') return <><p className={reference.lead}>{readingLines(c(COPY.referenceIntro))}</p><Table headers={COPY.responseHeaders} rows={COPY.responseRows} lang={lang} /><figure className={styles.diagram}><img src="/educational/recist-1-1-schematic.svg" alt={c(COPY.heroAlt)} width="840" height="520" /><figcaption>{c(COPY.diagramCaption)}</figcaption></figure></>
   if (id === 'overall') return <><p className={reference.lead}>{c(COPY.overallIntro)}</p><Table headers={COPY.overallHeaders} rows={COPY.overallRows} lang={lang} /><SelfCheck lang={lang} /></>
   return <LessonTakeHome points={COPY.summary.map(rule => ({ title: pick(rule, lang), detail: "" }))} lang={lang} idPrefix="recist-1-1-take-home" />
 }

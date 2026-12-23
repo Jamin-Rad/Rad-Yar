@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -91,7 +92,7 @@ function Cards({ items, lang }) {
         <div className={styles.infoCard} key={L(item.title, lang)}>
           {item.icon && <span style={{ display: 'block', marginBottom: 4, fontSize: 20 }}>{item.icon}</span>}
           <h3>{L(item.title, lang)}</h3>
-          <p>{L(item.text, lang)}</p>
+          <p>{readingLines(L(item.text, lang))}</p>
         </div>
       ))}
     </div>
@@ -102,7 +103,7 @@ function Callout({ label, cave = false, children }) {
   return (
     <div className={`${styles.callout} ${cave ? styles.cave : ''}`}>
       <strong>{cave ? '⚠️' : '💡'} {label}</strong>
-      <p>{children}</p>
+      <p>{readingLines(children)}</p>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useState, useCallback } from 'react'
 import Link from 'next/link'
@@ -49,7 +50,7 @@ function Cards({ items, lang }) {
         <div className={styles.infoCard} key={L(item.title, lang)}>
           <span className={styles.cardIcon}>{item.icon}</span>
           <h3>{L(item.title, lang)}</h3>
-          <p>{L(item.text, lang)}</p>
+          <p>{readingLines(L(item.text, lang))}</p>
         </div>
       ))}
     </div>
@@ -60,7 +61,7 @@ function Callout({ label, cave = false, children }) {
   return (
     <div className={`${styles.callout} ${cave ? styles.cave : ''}`}>
       <strong>{cave ? '⚠️' : '💡'} {label}</strong>
-      <p>{children}</p>
+      <p>{readingLines(children)}</p>
     </div>
   )
 }
@@ -135,7 +136,7 @@ function CaseGallery({ title, images, radiopaediaUrl, copy }) {
           <button key={i} type="button" onClick={() => setModalIndex(i)} aria-label={`${copy.zoom}: ${img.caption}`}
             style={{ border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px', padding: 0, cursor: 'zoom-in', overflow: 'hidden', background: 'rgba(255,255,255,0.06)', flex: '1 1 200px', maxWidth: '340px' }}>
             <img src={img.src} alt={img.caption} style={{ width: '100%', height: '180px', objectFit: 'cover', display: 'block' }} />
-            <p style={{ fontSize: '0.72rem', padding: '0.35rem 0.5rem', margin: 0, opacity: 0.75, lineHeight: 1.3 }}>{img.caption}</p>
+            <p style={{ fontSize: '0.72rem', padding: '0.35rem 0.5rem', margin: 0, opacity: 0.75, lineHeight: 1.3 }}>{readingLines(img.caption)}</p>
           </button>
         ))}
       </div>

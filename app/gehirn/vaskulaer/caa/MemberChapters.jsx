@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { CAATermList } from '@/components/CAAPoints'
 import { Icon, Note, Paragraphs } from './CAAFoundations'
 
@@ -55,7 +56,7 @@ function CTAtlas({ lang }) {
           </div>
           <figcaption>
             <h4>{pick(title, lang)}</h4>
-            <p>{pick(caption, lang)}</p>
+            <p>{readingLines(pick(caption, lang))}</p>
             <small dir="ltr">
               <a href={`https://pmc.ncbi.nlm.nih.gov/articles/PMC11592298/#biomolecules-14-01459-f${number}`} target="_blank" rel="noopener noreferrer">Jensen-Kondering et al. · Fig. {figure}</a>
               {' · '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
@@ -128,7 +129,7 @@ export default function MemberChapters({ id }) {
   </TeachingGroups>;
   if (id === 'fallbeispiele') return <CAACaseGallery lang={lang} showTitle={false} />;
   if (id === 'klinik') return <>
-    <p className={reference.lead}>{c(COPY.clinicalIntro)}</p>
+    <p className={reference.lead}>{readingLines(c(COPY.clinicalIntro))}</p>
     <TeachingGroups direction={lang === 'fa' ? 'rtl' : 'ltr'}>
       <TeachingGroup id="caa-acute" title={c(COPY.acuteTitle)}>
         <ClinicalExplorer title={COPY.acuteTitle} items={COPY.acute} kind="acute" lang={lang} showTitle={false} />
@@ -145,7 +146,7 @@ export default function MemberChapters({ id }) {
     </TeachingGroups>
   </>;
   if (id === 'differenzial') return <>
-    <p className={reference.lead}>{c(COPY.ddIntro)}</p>
+    <p className={reference.lead}>{readingLines(c(COPY.ddIntro))}</p>
     <TeachingGroups direction={lang === 'fa' ? 'rtl' : 'ltr'}>
       <TeachingGroup id="caa-mimics" title={c(COPY.mimicTitle)}>
         <div className={styles.mimics}><TeachingList items={COPY.mimics} lang={lang} /></div>

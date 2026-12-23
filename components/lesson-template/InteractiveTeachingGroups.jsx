@@ -36,7 +36,7 @@ function InteractiveTeachingGroup({ group, resolve, direction, renderVisual, ren
   }
 
   return <TeachingGroup id={prefix} title={resolve(group.title)} tone={group.tone}>
-    {group.intro ? <p className={styles.intro}>{resolve(group.intro)}</p> : null}
+    {group.intro ? <p className={styles.intro}>{readingLines(resolve(group.intro))}</p> : null}
     <div className={`${styles.explorer} ${group.categoryInTabs ? styles.labelledTabs : ''} ${group.visualPlacement === 'inline' ? styles.inlineDiagramExplorer : ''}`} dir="ltr">
       <div className={styles.tabs} role="tablist" aria-orientation="vertical" aria-label={resolve(group.title)} dir={direction}>
         {group.items.map((item, index) => <button

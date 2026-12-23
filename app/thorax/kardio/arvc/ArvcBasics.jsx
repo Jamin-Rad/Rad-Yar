@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import InteractiveTeachingGroups, { TeachingGroup, TeachingGroups } from '@/components/lesson-template/InteractiveTeachingGroups'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { VentricularDistributionIllustration } from './AcmIllustrations'
@@ -39,7 +40,7 @@ export default function Definition() {
         <TeachingGroup id="arvc-basics" title="Was ist ACM?">
           <div className={styles.foundationCopy}>
             {(INTRO[_arvcLang] || INTRO.de).map((paragraph, index) => (
-              <p key={paragraph} className={index === 0 ? styles.lead : styles.bodyText}>{paragraph}</p>
+              <p key={paragraph} className={index === 0 ? styles.lead : styles.bodyText}>{readingLines(paragraph)}</p>
             ))}
           </div>
         </TeachingGroup>

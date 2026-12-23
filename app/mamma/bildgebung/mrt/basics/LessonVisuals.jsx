@@ -1,3 +1,4 @@
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useId, useState } from 'react'
 import styles from './page.module.css'
 
@@ -128,7 +129,7 @@ export function Cases({ t }) {
   return <LessonTabs label={t('Fallauswahl','Select case','انتخاب مورد')} choices={cases.map((item,key) => ({...item,key,label:t('Fall ','Case ','مورد ') + (key+1)}))}>
     {item => <article key={item.key}>
       <h3>{t('Anamnese und Vorbefunde','History and prior imaging','شرح حال و بررسی‌های قبلی')}</h3>
-      <p>{item.history}</p>
+      <p>{readingLines(item.history)}</p>
       <Viewer t={t} index={item.key}/>
       <dl className={styles.findingRows}>
         <div><dt>{t('MRT-Morphologie','MRI morphology','مورفولوژی در MRI')}</dt><dd>{item.shape}</dd></div>

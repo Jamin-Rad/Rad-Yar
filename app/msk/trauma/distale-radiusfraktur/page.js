@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -32,11 +33,11 @@ function Table({ headers, rows }) {
 }
 
 function Cards({ items, lang }) {
-  return <div className={styles.cardsGrid}>{items.map(item => <div className={styles.infoCard} key={L(item.title, lang)}><span className={styles.cardIcon}>{item.icon}</span><h3>{L(item.title, lang)}</h3><p>{L(item.text, lang)}</p></div>)}</div>
+  return <div className={styles.cardsGrid}>{items.map(item => <div className={styles.infoCard} key={L(item.title, lang)}><span className={styles.cardIcon}>{item.icon}</span><h3>{L(item.title, lang)}</h3><p>{readingLines(L(item.text, lang))}</p></div>)}</div>
 }
 
 function Callout({ label, cave = false, children }) {
-  return <div className={`${styles.callout} ${cave ? styles.cave : ''}`}><strong>{cave ? '⚠️' : '💡'} {label}</strong><p>{children}</p></div>
+  return <div className={`${styles.callout} ${cave ? styles.cave : ''}`}><strong>{cave ? '⚠️' : '💡'} {label}</strong><p>{readingLines(children)}</p></div>
 }
 
 function ReadButton({ isRead, toggleRead, authError, copy }) {
@@ -59,7 +60,7 @@ function CaseGallery({ title, image, radiopaediaUrl, copy }) {
   const [open, setOpen] = useState(false)
   return <div style={{ margin: '1.3rem 0' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '.8rem', flexWrap: 'wrap' }}><h3>{title}</h3><a href={radiopaediaUrl} target="_blank" rel="noopener noreferrer">Radiopaedia ↗</a></div>
-    <button type="button" onClick={() => setOpen(true)} aria-label={`${copy.zoom}: ${image.caption}`} style={{ display: 'block', width: '100%', maxWidth: '520px', padding: 0, overflow: 'hidden', border: '1px solid rgba(148,163,184,.3)', borderRadius: '12px', background: '#050505', color: 'inherit', cursor: 'zoom-in' }}><img src={image.src} alt={image.caption} style={{ display: 'block', width: '100%', height: 'auto' }} /><p style={{ margin: 0, padding: '.7rem', fontSize: '.8rem', opacity: .78 }}>{image.caption}</p></button>
+    <button type="button" onClick={() => setOpen(true)} aria-label={`${copy.zoom}: ${image.caption}`} style={{ display: 'block', width: '100%', maxWidth: '520px', padding: 0, overflow: 'hidden', border: '1px solid rgba(148,163,184,.3)', borderRadius: '12px', background: '#050505', color: 'inherit', cursor: 'zoom-in' }}><img src={image.src} alt={image.caption} style={{ display: 'block', width: '100%', height: 'auto' }} /><p style={{ margin: 0, padding: '.7rem', fontSize: '.8rem', opacity: .78 }}>{readingLines(image.caption)}</p></button>
     {open && <div className={styles.strokeImageModal} role="dialog" aria-modal="true" onClick={() => setOpen(false)}><div className={styles.strokeImageModalContent} onClick={event => event.stopPropagation()}><button type="button" className={styles.strokeImageModalClose} onClick={() => setOpen(false)} aria-label={copy.close}>×</button><img src={image.src} alt={image.caption} style={{ maxHeight: '76vh', maxWidth: '100%', objectFit: 'contain' }} /><p style={{ textAlign: 'center' }}>{image.caption}</p><p style={{ textAlign: 'center' }}><a href={radiopaediaUrl} target="_blank" rel="noopener noreferrer">{copy.radiopaedia} ↗</a></p></div></div>}
   </div>
 }

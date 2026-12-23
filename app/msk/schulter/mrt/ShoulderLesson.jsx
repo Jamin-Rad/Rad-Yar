@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import Link from 'next/link'
 import { useState } from 'react'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
@@ -85,7 +86,7 @@ function TeachingContent({ lesson, diagram, lang, text }) {
   return <>
     <p className={styles.goal}><strong>{text.goal}</strong> {lesson.goal}</p>
     <dl className={styles.findings}>
-      {lesson.topics.map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}
+      {lesson.topics.map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{readingLines(detail)}</dd></div>)}
     </dl>
     <ShoulderDiagram lesson={diagram} lang={lang} schemaLabel={text.schema} />
     {lesson.table ? <Comparison table={lesson.table} label={text.comparison} /> : null}

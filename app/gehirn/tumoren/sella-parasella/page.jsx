@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
@@ -22,9 +23,9 @@ function SelfCheck({ lang }) {
 }
 function ChapterContent({ id, lang }) {
   const text = value => c(value, lang)
-  if (id === 'orientation') return <><p className={reference.lead}>{text(COPY.intro)}</p><p>{text(COPY.anatomy)}</p><figure className={styles.diagram}><img src="/educational/sella-parasella/hero.svg" alt={text(COPY.heroAlt)} width="840" height="520"/><figcaption>{text(COPY.caption)}</figcaption><div className={styles.legend}><strong>{text(COPY.diagramLegendTitle)}</strong><ol>{COPY.diagramLegend.map((item, index) => <li key={index}>{text(item)}</li>)}</ol></div></figure></>
-  if (id === 'patterns') return <><p className={reference.lead}>{lang === 'de' ? 'MRT-Befund systematisch nach Zentrum, Flüssigkeits-/Gewebeanteilen und Kontrastmittelaufnahme vergleichen.' : lang === 'en' ? 'Compare MRI descriptors systematically by centre, fluid/tissue components and enhancement.' : 'توصیف MRI را بر اساس مرکز، اجزای مایع/بافت و enhancement به‌صورت منظم مقایسه کنید.'}</p><Table lang={lang}/><p className={styles.note}>{text(COPY.size)}</p></>
-  if (id === 'limits') return <><p className={reference.lead}>{text(COPY.protocol)}</p><aside className={reference.warning}><span className={reference.calloutLabel}>{lang === 'de' ? 'CAVE' : lang === 'en' ? 'Caution' : 'هشدار'}</span><p>{text(COPY.caution)}</p></aside><SelfCheck lang={lang}/></>
+  if (id === 'orientation') return <><p className={reference.lead}>{text(COPY.intro)}</p><p>{readingLines(text(COPY.anatomy))}</p><figure className={styles.diagram}><img src="/educational/sella-parasella/hero.svg" alt={text(COPY.heroAlt)} width="840" height="520"/><figcaption>{text(COPY.caption)}</figcaption><div className={styles.legend}><strong>{text(COPY.diagramLegendTitle)}</strong><ol>{COPY.diagramLegend.map((item, index) => <li key={index}>{text(item)}</li>)}</ol></div></figure></>
+  if (id === 'patterns') return <><p className={reference.lead}>{lang === 'de' ? 'MRT-Befund systematisch nach Zentrum, Flüssigkeits-/Gewebeanteilen und Kontrastmittelaufnahme vergleichen.' : lang === 'en' ? 'Compare MRI descriptors systematically by centre, fluid/tissue components and enhancement.' : 'توصیف MRI را بر اساس مرکز، اجزای مایع/بافت و enhancement به‌صورت منظم مقایسه کنید.'}</p><Table lang={lang}/><p className={styles.note}>{readingLines(text(COPY.size))}</p></>
+  if (id === 'limits') return <><p className={reference.lead}>{readingLines(text(COPY.protocol))}</p><aside className={reference.warning}><span className={reference.calloutLabel}>{lang === 'de' ? 'CAVE' : lang === 'en' ? 'Caution' : 'هشدار'}</span><p>{readingLines(text(COPY.caution))}</p></aside><SelfCheck lang={lang}/></>
   return <LessonTakeHome points={COPY.summary.map(rule => ({ title: c(rule, lang), detail: "" }))} lang={lang} idPrefix="sella-parasella-take-home" />
 }
 

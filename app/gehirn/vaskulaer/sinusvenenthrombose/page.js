@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import { useState } from 'react'
 import Image from 'next/image'
@@ -18,7 +19,7 @@ function Cards({ items, lang }) {
   return <div className={styles.cardsGrid}>{items.map(item => <article className={styles.infoCard} key={L(item.title, lang)}><span className={styles.cardIcon} aria-hidden="true">{item.icon}</span><h3>{L(item.title, lang)}</h3><p>{L(item.text, lang)}</p></article>)}</div>
 }
 function Callout({ label, cave = false, children }) {
-  return <aside className={cave ? reference.warning : reference.rememberNote}><span className={reference.calloutLabel}>{cave ? '⚠️' : '✦'} {label}</span><div className={reference.calloutBody}><p>{children}</p></div></aside>
+  return <aside className={cave ? reference.warning : reference.rememberNote}><span className={reference.calloutLabel}>{cave ? '⚠️' : '✦'} {label}</span><div className={reference.calloutBody}><p>{readingLines(children)}</p></div></aside>
 }
 function QuickCheck({ lang }) {
   const [selected, setSelected] = useState(null)

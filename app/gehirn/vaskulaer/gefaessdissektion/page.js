@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
@@ -37,11 +38,11 @@ function Table({ headers, rows }) {
 }
 
 function Cards({ items, lang }) {
-  return <div className={styles.cardsGrid}>{items.map(item => <div className={styles.infoCard} key={localize(item.title, lang)}><h3>{localize(item.title, lang)}</h3><p>{localize(item.text, lang)}</p></div>)}</div>
+  return <div className={styles.cardsGrid}>{items.map(item => <div className={styles.infoCard} key={localize(item.title, lang)}><h3>{localize(item.title, lang)}</h3><p>{readingLines(localize(item.text, lang))}</p></div>)}</div>
 }
 
 function Callout({ label, cave, children }) {
-  return <div className={`${styles.callout} ${cave ? styles.cave : ''}`}><strong>{cave ? '⚠️' : '💡'} {label}</strong><p>{children}</p></div>
+  return <div className={`${styles.callout} ${cave ? styles.cave : ''}`}><strong>{cave ? '⚠️' : '💡'} {label}</strong><p>{readingLines(children)}</p></div>
 }
 
 function ReadButton({ isRead, toggleRead, authError, copy }) {

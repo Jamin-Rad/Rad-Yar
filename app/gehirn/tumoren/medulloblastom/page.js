@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
@@ -22,9 +23,9 @@ function SelfCheck({ lang }) {
 }
 function Chapter({ id, lang }) {
   const c = value => pick(value, lang)
-  if (id === 'location') return <><p className={reference.lead}>{c(COPY.basics)}</p><p>{c(COPY.location)}</p><p>{c(COPY.obstruction)}</p></>
-  if (id === 'pattern') return <><p className={reference.lead}>{c(COPY.patternIntro)}</p><figure className={styles.diagram}><img src="/educational/medulloblastom/source-mri.png" alt={c(COPY.figureAlt)} width="1340" height="550" /><figcaption>{c(COPY.figureCaption)}{' '}<a href="https://radiopaedia.org/cases/10997" target="_blank" rel="noopener noreferrer">{c(COPY.sourceLabel)}</a></figcaption></figure><Table headers={COPY.patternHeaders} rows={COPY.patternRows} lang={lang} /><details className={styles.sources}><summary>{c(COPY.ctTitle)}</summary><p>{c(COPY.ct)}</p></details></>
-  if (id === 'extent') return <><p className={reference.lead}>{c(COPY.extentIntro)}</p><p>{c(COPY.limit)}</p><SelfCheck lang={lang} /></>
+  if (id === 'location') return <><p className={reference.lead}>{readingLines(c(COPY.basics))}</p><p>{readingLines(c(COPY.location))}</p><p>{c(COPY.obstruction)}</p></>
+  if (id === 'pattern') return <><p className={reference.lead}>{readingLines(c(COPY.patternIntro))}</p><figure className={styles.diagram}><img src="/educational/medulloblastom/source-mri.png" alt={c(COPY.figureAlt)} width="1340" height="550" /><figcaption>{c(COPY.figureCaption)}{' '}<a href="https://radiopaedia.org/cases/10997" target="_blank" rel="noopener noreferrer">{c(COPY.sourceLabel)}</a></figcaption></figure><Table headers={COPY.patternHeaders} rows={COPY.patternRows} lang={lang} /><details className={styles.sources}><summary>{c(COPY.ctTitle)}</summary><p>{c(COPY.ct)}</p></details></>
+  if (id === 'extent') return <><p className={reference.lead}>{readingLines(c(COPY.extentIntro))}</p><p>{readingLines(c(COPY.limit))}</p><SelfCheck lang={lang} /></>
   return <LessonTakeHome points={COPY.summary.map(rule => ({ title: pick(rule, lang), detail: "" }))} lang={lang} idPrefix="medulloblastom-take-home" />
 }
 

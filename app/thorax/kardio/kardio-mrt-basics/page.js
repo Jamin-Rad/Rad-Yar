@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -131,7 +132,8 @@ function MarkdownBlock({ markdown }) {
       paragraph.push(next)
       index += 1
     }
-    nodes.push(<p key={`p-${index}`}>{inline(paragraph.join(' '))}</p>)
+    const text = paragraph.join(' ')
+    nodes.push(<p key={`p-${index}`}>{text.includes('**') ? inline(text) : readingLines(text)}</p>)
   }
   return nodes
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, LessonSources , TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
@@ -27,7 +28,7 @@ function RadiographSeries({ lang }) {
         <figcaption><strong>{t(image.period)}</strong><span>{t(L("Beckenübersicht und Lauenstein-Aufnahme. Fall: H. Salam, Radiopaedia, rID 9742; gekürzter Bildausschnitt.", "Pelvic overview and Lauenstein view. Case: H. Salam, Radiopaedia, rID 9742; cropped excerpt.", 'نمای کلی لگن و نمای لائونشتاین. کیس: H. Salam، رادیوپدیا، rID 9742؛ برش تصویر.'))}</span></figcaption>
       </figure>)}
     </div>
-    <p className={styles.seriesNote}>{t(L('Die Reihenfolge folgt den ersten drei klar beschrifteten Zeilen auf PDF S. 126. Die widersprüchlich beschriftete Schlusszeile ist nicht enthalten. Kein Therapie- oder Prognosevergleich.', 'Order follows the first three clearly labelled rows on PDF p. 126. The final row with conflicting timing is omitted. This is not a treatment or prognosis comparison.', 'ترتیب تصاویر از سه ردیف نخست با برچسب روشن در صفحهٔ ۱۲۶ PDF پیروی می‌کند. ردیف پایانی با زمان متناقض حذف شده است. این تصویر مقایسهٔ درمان یا پیش‌آگهی نیست.'))}</p>
+    <p className={styles.seriesNote}>{readingLines(t(L('Die Reihenfolge folgt den ersten drei klar beschrifteten Zeilen auf PDF S. 126. Die widersprüchlich beschriftete Schlusszeile ist nicht enthalten. Kein Therapie- oder Prognosevergleich.', 'Order follows the first three clearly labelled rows on PDF p. 126. The final row with conflicting timing is omitted. This is not a treatment or prognosis comparison.', 'ترتیب تصاویر از سه ردیف نخست با برچسب روشن در صفحهٔ ۱۲۶ PDF پیروی می‌کند. ردیف پایانی با زمان متناقض حذف شده است. این تصویر مقایسهٔ درمان یا پیش‌آگهی نیست.')))}</p>
   </section>
 }
 

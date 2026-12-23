@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
@@ -29,15 +30,15 @@ function CaseFigure({ lang }) {
       <section><h3>DWI</h3><img src="/educational/pcnsl/case-59537/dwi-axial.png" width="448" height="448" loading="lazy" alt={c(COPY.caseDwiAlt)} /></section>
       <section><h3>ADC</h3><img src="/educational/pcnsl/case-59537/adc-axial.png" width="448" height="448" loading="lazy" alt={c(COPY.caseAdcAlt)} /></section>
     </div>
-    <p>{c(COPY.caseNote)}</p>
+    <p>{readingLines(c(COPY.caseNote))}</p>
     <a href="https://radiopaedia.org/cases/primary-diffuse-large-b-cell-lymphoma-of-the-cns?lang=gb" target="_blank" rel="noopener noreferrer">Radiopaedia · rID 59537</a>
   </figure>
 }
 function Chapter({ id, lang }) {
   const c = value => pick(value, lang)
-  if (id === 'location') return <><p className={reference.lead}>{c(COPY.basics)}</p><p>{c(COPY.location)}</p><figure className={styles.diagram}><img src="/educational/pcnsl-schematic.svg" alt={c(COPY.heroAlt)} width="840" height="600" /><figcaption>{c(COPY.diagramCaption)}</figcaption></figure><p>{c(COPY.immuneContext)}</p></>
+  if (id === 'location') return <><p className={reference.lead}>{readingLines(c(COPY.basics))}</p><p>{readingLines(c(COPY.location))}</p><figure className={styles.diagram}><img src="/educational/pcnsl-schematic.svg" alt={c(COPY.heroAlt)} width="840" height="600" /><figcaption>{c(COPY.diagramCaption)}</figcaption></figure><p>{c(COPY.immuneContext)}</p></>
   if (id === 'pattern') return <><p className={reference.lead}>{c(COPY.patternIntro)}</p><Table headers={COPY.patternHeaders} rows={COPY.patternRows} lang={lang} /><CaseFigure lang={lang} /><details className={styles.sources}><summary>{c(COPY.advanced)}</summary><Table headers={COPY.patternHeaders} rows={COPY.advancedRows} lang={lang} /></details></>
-  if (id === 'differentials') return <><p className={reference.lead}>{c(COPY.differentialIntro)}</p><Table headers={COPY.patternHeaders} rows={COPY.differentialRows} lang={lang} /><aside className={reference.warning}><span className={reference.calloutLabel}>{c(COPY.caution)}</span><p>{c(COPY.warning)}</p></aside><SelfCheck lang={lang} /></>
+  if (id === 'differentials') return <><p className={reference.lead}>{readingLines(c(COPY.differentialIntro))}</p><Table headers={COPY.patternHeaders} rows={COPY.differentialRows} lang={lang} /><aside className={reference.warning}><span className={reference.calloutLabel}>{c(COPY.caution)}</span><p>{readingLines(c(COPY.warning))}</p></aside><SelfCheck lang={lang} /></>
   return <LessonTakeHome points={COPY.summary.map(rule => ({ title: pick(rule, lang), detail: "" }))} lang={lang} idPrefix="zns-lymphom-take-home" />
 }
 

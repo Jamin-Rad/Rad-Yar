@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
@@ -28,15 +29,15 @@ function CaseFigure({ lang }) {
       <section><h3>Sagittal T1 C+</h3><img src="/educational/meningeom/case-50810/t1c-sagittal.jpg" width="557" height="630" loading="lazy" alt={c(COPY.caseSagittalAlt)} /></section>
       <section><h3>Coronal T1 C+</h3><img src="/educational/meningeom/case-50810/t1c-coronal.jpg" width="630" height="621" loading="lazy" alt={c(COPY.caseCoronalAlt)} /></section>
     </div>
-    <p>{c(COPY.caseNote)}</p>
+    <p>{readingLines(c(COPY.caseNote))}</p>
     <a href="https://radiopaedia.org/cases/meningioma-56?lang=gb" target="_blank" rel="noopener noreferrer">Radiopaedia · rID 50810</a>
   </figure>
 }
 function Chapter({ id, lang }) {
   const c = value => pick(value, lang)
-  if (id === 'location') return <><p className={reference.lead}>{c(COPY.basics)}</p><p>{c(COPY.scope)}</p><p>{c(COPY.location)}</p><Table headers={COPY.headers} rows={COPY.locationRows} lang={lang} /><figure className={styles.diagram}><img src="/educational/meningeom/hero.svg" alt={c(COPY.heroAlt)} width="840" height="520" /><figcaption>{c(COPY.diagramCaption)}</figcaption></figure><details className={styles.sources}><summary>{c(COPY.extraTitle)}</summary><p>{c(COPY.extra)}</p></details></>
+  if (id === 'location') return <><p className={reference.lead}>{readingLines(c(COPY.basics))}</p><p>{c(COPY.scope)}</p><p>{readingLines(c(COPY.location))}</p><Table headers={COPY.headers} rows={COPY.locationRows} lang={lang} /><figure className={styles.diagram}><img src="/educational/meningeom/hero.svg" alt={c(COPY.heroAlt)} width="840" height="520" /><figcaption>{c(COPY.diagramCaption)}</figcaption></figure><details className={styles.sources}><summary>{c(COPY.extraTitle)}</summary><p>{c(COPY.extra)}</p></details></>
   if (id === 'pattern') return <><p className={reference.lead}>{c(COPY.patternIntro)}</p><Table headers={COPY.headers} rows={COPY.patternRows} lang={lang} /><CaseFigure lang={lang} /><details className={styles.sources}><summary>{c(COPY.advancedTitle)}</summary><Table headers={COPY.headers} rows={COPY.advancedRows} lang={lang} /></details></>
-  if (id === 'limits') return <><p className={reference.lead}>{c(COPY.limitsIntro)}</p><p>{c(COPY.diffusion)}</p><p>{c(COPY.mediaLimit)}</p><SelfCheck lang={lang} /></>
+  if (id === 'limits') return <><p className={reference.lead}>{c(COPY.limitsIntro)}</p><p>{readingLines(c(COPY.diffusion))}</p><p>{c(COPY.mediaLimit)}</p><SelfCheck lang={lang} /></>
   return <LessonTakeHome points={COPY.summary.map(rule => ({ title: pick(rule, lang), detail: "" }))} lang={lang} idPrefix="meningeom-take-home" />
 }
 

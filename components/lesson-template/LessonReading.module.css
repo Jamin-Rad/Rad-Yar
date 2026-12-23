@@ -176,6 +176,17 @@
     color: var(--reading-tone);
     font-weight: 730;
   }
+  /* Labels are separate from the source string used by saved highlights. */
+  .reading [data-reading-cue]::before {
+    content: attr(data-reading-cue);
+    color: var(--reading-tone);
+    font-weight: 750;
+    margin-inline-end: .38em;
+    font-size: .96em;
+  }
+  .reading [data-reading-part="named"] + [data-reading-part="named"] {
+    margin-block-start: .45rem;
+  }
   .reading [data-reading-line] + [data-reading-line]::before,
   .reading [data-reading-answer]::before,
   .reading :where(article,section,details,[role="tabpanel"],[data-landmark-stage] > div) > p:not([class]) + p:not([class],:has(button,a,img,svg))::before {

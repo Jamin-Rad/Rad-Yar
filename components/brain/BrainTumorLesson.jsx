@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -26,7 +27,7 @@ function Check({ item, lang }) {
 
 function CaseFigure({ item, lang }) {
   return <figure className={styles.caseFigure}>
-    <p className={styles.scanTask}>{value(item.task, lang)}</p>
+    <p className={styles.scanTask}>{readingLines(value(item.task, lang))}</p>
     <img src={item.src} alt={value(item.alt, lang)} />
     {item.frames ? <ul className={styles.frameLabels}>{item.frames.map((label, index) => <li key={index}>{value(label, lang)}</li>)}</ul> : null}
     <figcaption>{value(item.caption, lang)}</figcaption>

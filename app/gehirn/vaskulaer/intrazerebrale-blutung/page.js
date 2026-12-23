@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 
 import { useEffect, useMemo, useState } from 'react'
@@ -69,11 +70,11 @@ function Table({ headers, rows }) {
 }
 
 function Callout({ type = 'note', label, children }) {
-  return <div className={`${styles.callout} ${type === 'cave' ? styles.cave : ''}`.trim()}><strong>{label}</strong><p>{children}</p></div>
+  return <div className={`${styles.callout} ${type === 'cave' ? styles.cave : ''}`.trim()}><strong>{label}</strong><p>{readingLines(children)}</p></div>
 }
 
 function Cards({ items }) {
-  return <div className={styles.cardsGrid}>{items.map(item => <div className={styles.infoCard} key={item.title}><h3>{item.title}</h3><p>{item.text}</p></div>)}</div>
+  return <div className={styles.cardsGrid}>{items.map(item => <div className={styles.infoCard} key={item.title}><h3>{item.title}</h3><p>{readingLines(item.text)}</p></div>)}</div>
 }
 
 function Section({ id, title, lead, children }) {
@@ -118,7 +119,7 @@ function CaseCard({ item, lang, openCase, onZoom, zoomLabel }) {
           <span className={styles.caseLabel}>{localize(item.label, lang)}</span>
         </div>
         <h3>{localize(item.title, lang)}</h3>
-        <p>{localize(item.text, lang)}</p>
+        <p>{readingLines(localize(item.text, lang))}</p>
         <small>{localize(item.credit, lang)}</small>
         <a href={item.url} target="_blank" rel="noopener noreferrer" className={styles.caseExternalLink}>{openCase} ↗</a>
       </div>

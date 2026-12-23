@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
@@ -27,12 +28,12 @@ function Check({ lang }) {
 
 function ChapterContent({ chapter, lang }) {
   const t = value => pick(value, lang)
-  return <div className={styles.body}><p>{t(chapter.lead)}</p>
+  return <div className={styles.body}><p>{readingLines(t(chapter.lead))}</p>
     {chapter.rows && <div className={styles.tableWrap} role="region" tabIndex={0} aria-label={t(L('Strukturierte Befundpunkte', 'Structured reporting points', 'موارد ساختاریافتهٔ گزارش'))}><table><thead><tr><th scope="col">{t(L('Bereich', 'Region', 'ناحیه'))}</th><th scope="col">{t(L('Was beschreiben?', 'What to describe', 'چه چیزی را توصیف کنیم؟'))}</th></tr></thead><tbody>{chapter.rows.map(([label, description], i) => <tr key={i}><th scope="row">{t(label)}</th><td>{t(description)}</td></tr>)}</tbody></table></div>}
     {chapter.id === 'extent' && <figure className={styles.figure}><img src={lesson.heroImage} alt={t(lesson.heroAlt)}/><figcaption>{t(chapter.visualNote)}</figcaption></figure>}
-    {chapter.points && <ul className={styles.points}>{chapter.points.map((point, i) => <li key={i}>{t(point)}</li>)}</ul>}
-    {chapter.note && <aside className={styles.note}><strong>{t(L('Formulierungsbeispiel', 'Example wording', 'نمونهٔ عبارت‌بندی'))}</strong><p>{t(chapter.note)}</p></aside>}
-    {chapter.cave && <aside className={styles.cave}><strong>{t(L('Einordnung', 'Interpretation', 'تفسیر'))}</strong><p>{t(chapter.cave)}</p></aside>}
+    {chapter.points && <ul className={styles.points}>{chapter.points.map((point, i) => <li key={i}>{readingLines(t(point))}</li>)}</ul>}
+    {chapter.note && <aside className={styles.note}><strong>{t(L('Formulierungsbeispiel', 'Example wording', 'نمونهٔ عبارت‌بندی'))}</strong><p>{readingLines(t(chapter.note))}</p></aside>}
+    {chapter.cave && <aside className={styles.cave}><strong>{t(L('Einordnung', 'Interpretation', 'تفسیر'))}</strong><p>{readingLines(t(chapter.cave))}</p></aside>}
   </div>
 }
 

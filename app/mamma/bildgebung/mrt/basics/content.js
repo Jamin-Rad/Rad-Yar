@@ -53,9 +53,9 @@ export function lessonContent(lang) {
       }],
     ['implant', t('Implantatdiagnostik', 'Implant assessment', 'بررسی ایمپلنت پستان'),
       t('Ist das Silikonimplantat intakt?', 'Is the silicone implant intact?', 'آیا ایمپلنت سیلیکونی سالم است؟'),
-      t('Bei reiner Rupturfrage genügen spezielle Sequenzen zur Silikondarstellung ohne intravenöses Kontrastmittel.\n\nBesteht zusätzlich Tumorverdacht, wird das Protokoll um dynamische T1-gewichtete Aufnahmen vor und nach intravenöser Kontrastmittelgabe ergänzt.',
-        'For suspected rupture alone, use silicone-specific sequences without IV contrast.\n\nIf malignancy is also suspected, add dynamic T1-weighted imaging before and after IV contrast administration.',
-        'اگر هدف فقط ارزیابی پارگی ایمپلنت است، سکانس‌های اختصاصی سیلیکون بدون تزریق وریدی کافی‌اند.\n\nاگر هم‌زمان به بدخیمی شک داریم، تصاویر دینامیک T1 پیش و پس از تزریق وریدی مادهٔ حاجب را به پروتکل اضافه می‌کنیم.')],
+      t('Bei reiner Rupturfrage genügen spezielle Sequenzen zur Silikondarstellung ohne intravenöses Kontrastmittel.',
+        'For suspected rupture alone, use silicone-specific sequences without IV contrast.',
+        'اگر هدف فقط ارزیابی پارگی ایمپلنت است، سکانس‌های اختصاصی سیلیکون بدون تزریق وریدی کافی‌اند.')],
   ].map(([id, label, question, copy, extra]) => {
     const [text, followUp] = copy.split('\n\n')
     return { id, label, question, text, followUp, ...extra }

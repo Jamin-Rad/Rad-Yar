@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -52,7 +53,7 @@ function TumourLesson({ tumour, lang }) {
   return <>
     <div className={`${styles.tumourIntro} ${styles[tumour.tone]}`}>
       <span>{tx(tumour.short)}</span>
-      <p>{tx(tumour.definition)}</p>
+      <p>{readingLines(tx(tumour.definition))}</p>
     </div>
     <div className={styles.lessonColumns}>
       <article className={styles.patternColumn}>

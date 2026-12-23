@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -70,7 +71,7 @@ function CaseFigure({ figure, id, lang }) {
 }
 
 function Paragraphs({ text }) {
-  return text.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)
+  return text.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{readingLines(paragraph)}</p>)
 }
 
 function CaseFigures({ lang }) {

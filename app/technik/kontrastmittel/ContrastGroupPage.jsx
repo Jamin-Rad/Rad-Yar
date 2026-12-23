@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -56,7 +57,7 @@ function CardBlock({ block, lang }) {
       {block.items.map((item, index) => (
         <article className={styles.infoCard} key={`${index}-${localizeContrast(item.title, lang)}`}>
           <h3>{localizeContrast(item.title, lang)}</h3>
-          {item.text ? <p>{localizeContrast(item.text, lang)}</p> : null}
+          {item.text ? <p>{readingLines(localizeContrast(item.text, lang))}</p> : null}
           {item.bullets?.length ? <ul>{item.bullets.map((bullet, bulletIndex) => <li key={bulletIndex}>{localizeContrast(bullet, lang)}</li>)}</ul> : null}
         </article>
       ))}
@@ -94,13 +95,13 @@ function ContentBlock({ block, lang, ui, withLang, onOpen }) {
     <div className={`${styles.callout} ${block.variant === 'cave' ? styles.calloutCave : ''}`} data-book-note>
       <strong>{localizeContrast(block.title, lang) || (block.variant === 'cave' ? ui.cave : ui.key)}</strong>
       {block.intro ? <p>{localizeContrast(block.intro, lang)}</p> : null}
-      {block.rows ? <TeachingRows rows={localizeContrast(block.rows, lang)} /> : <p>{localizeContrast(block.text, lang)}</p>}
+      {block.rows ? <TeachingRows rows={localizeContrast(block.rows, lang)} /> : <p>{readingLines(localizeContrast(block.text, lang))}</p>}
     </div>
   )
   if (block.type === 'prose') return (
     <div className={styles.proseBlock}>
       {block.title ? <h3>{localizeContrast(block.title, lang)}</h3> : null}
-      {block.paragraphs.map((paragraph, index) => <p key={index}>{localizeContrast(paragraph, lang)}</p>)}
+      {block.paragraphs.map((paragraph, index) => <p key={index}>{readingLines(localizeContrast(paragraph, lang))}</p>)}
     </div>
   )
   if (block.type === 'list') return (
@@ -111,7 +112,7 @@ function ContentBlock({ block, lang, ui, withLang, onOpen }) {
   )
   if (block.type === 'steps') return (
     <ol className={styles.steps} data-book-group>
-      {block.items.map((item, index) => <li key={index}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{localizeContrast(item.title, lang)}</h3><p>{localizeContrast(item.text, lang)}</p></div></li>)}
+      {block.items.map((item, index) => <li key={index}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{localizeContrast(item.title, lang)}</h3><p>{readingLines(localizeContrast(item.text, lang))}</p></div></li>)}
     </ol>
   )
   if (block.type === 'takehome') return (

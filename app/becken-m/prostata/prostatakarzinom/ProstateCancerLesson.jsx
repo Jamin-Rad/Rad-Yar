@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import Link from 'next/link'
 import { isLessonPdfLink } from '@/lib/lessonSourceText'
@@ -49,7 +50,7 @@ function SourceLinks({ ids, lang }) {
 }
 
 function Callout({ warning = false, lang, children }) {
-  return <aside className={`${styles.callout} ${warning ? styles.warning : ''}`}><strong>{pick(warning ? COPY.warning : COPY.key, lang)}</strong><p>{children}</p></aside>
+  return <aside className={`${styles.callout} ${warning ? styles.warning : ''}`}><strong>{pick(warning ? COPY.warning : COPY.key, lang)}</strong><p>{readingLines(children)}</p></aside>
 }
 
 function CasePractice({ lang }) {
@@ -91,9 +92,9 @@ function LessonContent({ section, lang, withLang }) {
   if (section.kind === 'take-home') return <ol className={styles.takeHome}>{section.points.map((point, i) => <li key={i}><span>{String(i + 1).padStart(2, '0')}</span><strong>{c(point)}</strong></li>)}</ol>
   if (section.kind === 'sources') return <><p className={styles.lead}>{c(L('Stand der Quellenprüfung: 2. November 2026. Die Jahreszahl der jeweiligen Leitlinie bleibt sichtbar; ein neues Abrufdatum bedeutet keine neue Leitlinienversion. Protokoll und Fallbeispiele sind eine didaktische Synthese, kein validierter Entscheidungsrechner.', 'Sources checked on 2 November 2026. Each guideline retains its publication year; a new access date does not imply a new edition. The protocol and cases are educational synthesis, not a validated decision calculator.', 'منابع در ۲ نوامبر ۲۰۲۶ بررسی شدند. سال انتشار هر راهنما مشخص است؛ تاریخ بازبینی جدید به معنی نسخه جدید راهنما نیست. پروتکل و کیس‌ها جمع‌بندی آموزشی‌اند، نه ابزار تصمیم‌گیری اعتبارسنجی‌شده.'))}</p><ol className={styles.sourceList}>{PROSTATE_SOURCES.map(source => <li key={source.id}>{isLessonPdfLink(source.url) ? <span lang="en" dir="ltr">{source.title}</span> : <a href={source.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">{source.title}<Arrow /></a>}<p>{c(source.note)}</p></li>)}</ol></>
   return <>
-    {section.lead ? <p className={styles.lead}>{c(section.lead)}</p> : null}
+    {section.lead ? <p className={styles.lead}>{readingLines(c(section.lead))}</p> : null}
     {section.id === 'grundlagen' ? <div className={styles.goals}><h3>{c(COPY.goalsTitle)}</h3><ul>{COPY.goals.map((g, i) => <li key={i}>{c(g)}</li>)}</ul></div> : null}
-    {section.cards ? <div className={styles.learningRows}>{section.cards.map((card, i) => <div className={styles.learningRow} key={i}><span className={styles.rowNumber}>{String(i + 1).padStart(2, '0')}</span><div><h3>{c(card.title)}</h3><p>{c(card.text)}</p></div></div>)}</div> : null}
+    {section.cards ? <div className={styles.learningRows}>{section.cards.map((card, i) => <div className={styles.learningRow} key={i}><span className={styles.rowNumber}>{String(i + 1).padStart(2, '0')}</span><div><h3>{c(card.title)}</h3><p>{readingLines(c(card.text))}</p></div></div>)}</div> : null}
     {section.id === 'anatomie' ? <ZoneDiagram lang={lang} /> : null}
     {section.id === 'bildmuster' ? <MriExamples lang={lang} /> : null}
     {section.id === 'pirads' ? <PiradsTrainer lang={lang} /> : null}

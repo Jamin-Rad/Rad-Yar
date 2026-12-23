@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import TopicAssessment from '@/components/lesson-template/TopicAssessment'
 import { hccPhaseCheck } from '@/data/assessmentQuality/atvLiver'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
@@ -800,7 +801,7 @@ function Table({ headers, rows }) {
 }
 
 function Callout({ type = 'note', label, children }) {
-  return <div className={`${styles.callout} ${type === 'cave' ? styles.cave : ''}`.trim()}><strong>{type === 'cave' ? '⚠️' : '💡'} {label}</strong><p>{children}</p></div>
+  return <div className={`${styles.callout} ${type === 'cave' ? styles.cave : ''}`.trim()}><strong>{type === 'cave' ? '⚠️' : '💡'} {label}</strong><p>{readingLines(children)}</p></div>
 }
 
 function Section({ id, title, lead, children }) {
@@ -901,7 +902,7 @@ export default function HccPage() {
           <Section id="fallbeispiele" title={copy.cases.title} lead={copy.cases.lead} migrationChapter>
             <figure className={styles.pdfCase}>
               <img src="/abdomen/hcc/abdomen-pdf-p19-multiphase.png" alt={copy.cases.pdfExample.alt} />
-              <figcaption><strong>{copy.cases.pdfExample.title}</strong><p>{copy.cases.pdfExample.text}</p><small>{copy.cases.pdfExample.credit}</small></figcaption>
+              <figcaption><strong>{copy.cases.pdfExample.title}</strong><p>{readingLines(copy.cases.pdfExample.text)}</p><small>{copy.cases.pdfExample.credit}</small></figcaption>
             </figure>
             <div className={styles.caseGrid}>{copy.cases.items.map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer" className={styles.caseCardLink}><div className={styles.caseImage} aria-hidden="true">CT</div><div className={styles.caseBody}><div className={styles.caseLabelRow}>{item.tags.map(tag => <span key={tag} className={styles.caseLabel}>{tag}</span>)}</div><h3>{item.title}</h3><p>{item.text}</p><small>{item.credit}</small><strong>{copy.cases.open}</strong></div></a>)}</div>
           </Section>

@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -39,7 +40,7 @@ function Check({ lang }) {
 function ChapterContent({ chapter, lang }) {
   const t = value => pick(value, lang)
   return <div className={styles.body}>
-    <p>{t(chapter.lead)}</p>
+    <p>{readingLines(t(chapter.lead))}</p>
     {chapter.points && <ul className={styles.points}>{chapter.points.map((point, i) => <li key={i}>{t(point)}</li>)}</ul>}
     {chapter.id === 'pattern' && <figure className={styles.figure}><img src={lesson.heroImage} alt={t(lesson.heroAlt)}/><figcaption>{t(chapter.visualNote)}</figcaption></figure>}
     {chapter.rows && <div className={styles.tableWrap} role="region" tabIndex={0} aria-label={t(L('HRCT-Musterkategorien', 'HRCT pattern categories', 'دسته‌های الگوی HRCT'))}>
@@ -48,7 +49,7 @@ function ChapterContent({ chapter, lang }) {
       </table>
     </div>}
     {chapter.note && <aside className={styles.note}><strong>{t(L('Merke', 'Key point', 'نکتهٔ اصلی'))}</strong><p>{t(chapter.note)}</p></aside>}
-    {chapter.cave && <aside className={styles.cave}><strong>{t(L('CAVE', 'Caution', 'احتیاط'))}</strong><p>{t(chapter.cave)}</p></aside>}
+    {chapter.cave && <aside className={styles.cave}><strong>{t(L('CAVE', 'Caution', 'احتیاط'))}</strong><p>{readingLines(t(chapter.cave))}</p></aside>}
   </div>
 }
 export default function UipIpfPage() {

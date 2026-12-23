@@ -1,3 +1,4 @@
+import { readingLines } from '@/components/lesson-template/LessonReading'
 const L=(de,en,fa)=>({de,en,fa})
 const copy={
  psc:{title:L('Klinischen Kontext mitdenken','Include the clinical context','زمینهٔ بالینی را در نظر بگیرید'),text:L('PSC ist häufig mit chronisch-entzündlicher Darmerkrankung, besonders Colitis ulcerosa, verbunden. Das Risiko für Cholangiokarzinom und Gallenblasenmalignome ist erhöht; PSC ist aber keine obligate Krebsvorstufe.\nNeue Beschwerden, zunehmende Cholestase oder eine auffällige Striktur erfordern eine gezielte klinische Einordnung.','PSC is frequently associated with inflammatory bowel disease, especially ulcerative colitis. Cholangiocarcinoma and gallbladder malignancy risks are increased, but cancer is not inevitable.\nNew symptoms, worsening cholestasis or a concerning stricture require focused clinical assessment.','PSC اغلب با بیماری التهابی روده، به‌ویژه کولیت اولسراتیو، همراه است. خطر کلانژیوکارسینوما و بدخیمی کیسهٔ صفرا افزایش دارد، اما سرطان پیامد اجتناب‌ناپذیر نیست.\nعلائم جدید، تشدید کلستاز یا تنگی مشکوک نیاز به ارزیابی بالینی هدفمند دارد.'),href:'https://doi.org/10.1002/hep.32771',source:'AASLD Practice Guidance 2022',related:'/abdomen/gi/kolitis-patterns',label:L('Zu den Kolitismustern','Colitis patterns','الگوهای کولیت')},
@@ -5,7 +6,7 @@ const copy={
 }
 export function AbdomenClinicalContext({kind,lang}){
  const c=copy[kind]
- return <aside><h3>{c.title[lang]}</h3><p>{c.text[lang]}</p><p><a href={c.href} target="_blank" rel="noopener noreferrer">{c.source}</a> · <a href={`${c.related}${lang==='de'?'':`?lang=${lang}`}`}>{c.label[lang]}</a></p></aside>
+ return <aside><h3>{c.title[lang]}</h3><p>{readingLines(c.text[lang])}</p><p><a href={c.href} target="_blank" rel="noopener noreferrer">{c.source}</a> · <a href={`${c.related}${lang==='de'?'':`?lang=${lang}`}`}>{c.label[lang]}</a></p></aside>
 }
 const rows=[
  [L('Verteilung','Distribution','توزیع'),L('Potenziell gesamter GI-Trakt, häufig terminales Ileum; diskontinuierliche Abschnitte.','Potentially any GI segment, often the terminal ileum; discontinuous segments.','احتمال درگیری هر بخش دستگاه گوارش، اغلب ایلئوم انتهایی؛ قطعات ناپیوسته.'),L('Typischerweise Kolon, kontinuierlich vom Rektum aus; Ausnahmen, etwa Backwash-Ileitis, beachten.','Typically the colon, continuous from the rectum; recognize exceptions such as backwash ileitis.','معمولاً کولون، به‌صورت پیوسته از رکتوم؛ استثناهایی مانند backwash ileitis را در نظر بگیرید.')],

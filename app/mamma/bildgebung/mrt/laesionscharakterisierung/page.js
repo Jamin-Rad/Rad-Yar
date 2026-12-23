@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
@@ -49,12 +50,12 @@ function scrollSectionToTop(id) {
 
 function DescriptorGrid({ items, className = '' }) {
   const { lang } = useLanguage()
-  return <div className={`${styles.descriptorGrid} ${className}`}>{items.map(item => <article className={`${styles.descriptor} ${item.level ? styles[item.level] : ''}`} key={pick(item.term, 'de')}><h3>{pick(item.term, lang)}</h3><p>{pick(item.text, lang)}</p>{item.sub && <p className={`${styles.descriptorSub} ${item.subStrong ? styles.descriptorSubStrong : ''}`}>{pick(item.sub, lang)}</p>}{item.subItems && <ul className={`${styles.descriptorSub} ${styles.descriptorSubList}`}>{item.subItems.map(subItem => <li key={pick(subItem, 'de')}>{pick(subItem, lang)}</li>)}</ul>}</article>)}</div>
+  return <div className={`${styles.descriptorGrid} ${className}`}>{items.map(item => <article className={`${styles.descriptor} ${item.level ? styles[item.level] : ''}`} key={pick(item.term, 'de')}><h3>{pick(item.term, lang)}</h3><p>{readingLines(pick(item.text, lang))}</p>{item.sub && <p className={`${styles.descriptorSub} ${item.subStrong ? styles.descriptorSubStrong : ''}`}>{readingLines(pick(item.sub, lang))}</p>}{item.subItems && <ul className={`${styles.descriptorSub} ${styles.descriptorSubList}`}>{item.subItems.map(subItem => <li key={pick(subItem, 'de')}>{pick(subItem, lang)}</li>)}</ul>}</article>)}</div>
 }
 
 function ReasoningPath({ items }) {
   const { lang } = useLanguage()
-  return <div className={styles.reasoningPath}>{items.map(item => <article key={pick(item.title, 'de')}><h3>{pick(item.title, lang)}</h3><p>{pick(item.text, lang)}</p></article>)}</div>
+  return <div className={styles.reasoningPath}>{items.map(item => <article key={pick(item.title, 'de')}><h3>{pick(item.title, lang)}</h3><p>{readingLines(pick(item.text, lang))}</p></article>)}</div>
 }
 
 function ReportExample({ label, text, checklist }) {

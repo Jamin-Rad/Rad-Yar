@@ -1,4 +1,5 @@
 'use client'
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import LessonTakeHome from '@/components/LessonTakeHome'
 
@@ -20,9 +21,9 @@ function SelfCheck({ lang }) {
 }
 function LessonContent({ id, lang }) {
   const strings = value => c(value, lang)
-  if (id === 'approach') return <><p className={reference.lead}>{strings(COPY.intro)}</p><p>{strings(COPY.scope)}</p><p className={styles.prompt}>{strings(COPY.questions)}</p><figure className={styles.diagram}><img src="/educational/hiv-enzephalopathie/hero.svg" alt={strings(COPY.heroAlt)} width="840" height="520"/><figcaption>{strings(COPY.diagramCaption)}</figcaption></figure></>
-  if (id === 'findings') return <><div className={styles.findings}>{COPY.findings.map((item, index) => <section key={index}><h3>{strings(item.title)}</h3><p>{strings(item.text)}</p></section>)}</div><figure className={styles.case}><img src="/educational/hiv-enzephalopathie/pdf-case.png" alt={strings(COPY.caseCaption)} width="590" height="620"/><figcaption>{strings(COPY.caseCaption)}</figcaption></figure></>
-  if (id === 'limits') return <><aside className={reference.warning}><span className={reference.calloutLabel}>{lang === 'de' ? 'CAVE' : lang === 'en' ? 'Caution' : 'هشدار'}</span><p>{strings(COPY.warning)}</p></aside><SelfCheck lang={lang}/></>
+  if (id === 'approach') return <><p className={reference.lead}>{readingLines(strings(COPY.intro))}</p><p>{strings(COPY.scope)}</p><p className={styles.prompt}>{strings(COPY.questions)}</p><figure className={styles.diagram}><img src="/educational/hiv-enzephalopathie/hero.svg" alt={strings(COPY.heroAlt)} width="840" height="520"/><figcaption>{strings(COPY.diagramCaption)}</figcaption></figure></>
+  if (id === 'findings') return <><div className={styles.findings}>{COPY.findings.map((item, index) => <section key={index}><h3>{strings(item.title)}</h3><p>{readingLines(strings(item.text))}</p></section>)}</div><figure className={styles.case}><img src="/educational/hiv-enzephalopathie/pdf-case.png" alt={strings(COPY.caseCaption)} width="590" height="620"/><figcaption>{strings(COPY.caseCaption)}</figcaption></figure></>
+  if (id === 'limits') return <><aside className={reference.warning}><span className={reference.calloutLabel}>{lang === 'de' ? 'CAVE' : lang === 'en' ? 'Caution' : 'هشدار'}</span><p>{readingLines(strings(COPY.warning))}</p></aside><SelfCheck lang={lang}/></>
   return <LessonTakeHome points={COPY.summary.map(rule => ({ title: c(rule, lang), detail: "" }))} lang={lang} idPrefix="hiv-enzephalopathie-take-home" />
 }
 

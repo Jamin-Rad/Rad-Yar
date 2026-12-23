@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useRef, useState } from 'react'
 import { MIGRAINE_IMAGE, MIGRAINE_CASES, MIGRAINE_SECTIONS, MIGRAINE_SOURCES } from '@/data/migraine'
 import { MIGRAINE_HOTSPOTS, MIGRAINE_PEARLS, MIGRAINE_PROTOCOL_SCENARIOS } from '@/data/migraineInteractive'
@@ -45,7 +46,7 @@ export function AuraComparison({ lang }) {
   const section = MIGRAINE_SECTIONS.find(item => item.id === 'stroke-mimic')
   const row = section.rows[feature]
   return <div className={styles.interactiveTool} data-aura-comparison>
-    <div className={styles.toolHeader}><h4>{c(L('Aura und Ischämie im direkten Vergleich', 'Compare aura and ischaemia', 'مقایسه مستقیم اورا و ایسکمی'))}</h4><p>{c(L('Wechsle zwischen Verlauf, Diffusion und Perfusion. Dies sind typische Muster mit Überschneidungen, keine Ausschlussregeln.', 'Switch between course, diffusion and perfusion. These are overlapping patterns, not exclusion rules.', 'بین سیر علائم، انتشار و پرفیوژن جابه‌جا شوید. این الگوها هم‌پوشانی دارند و قواعد قطعی رد تشخیص نیستند.'))}</p></div>
+    <div className={styles.toolHeader}><h4>{c(L('Aura und Ischämie im direkten Vergleich', 'Compare aura and ischaemia', 'مقایسه مستقیم اورا و ایسکمی'))}</h4><p>{readingLines(c(L('Wechsle zwischen Verlauf, Diffusion und Perfusion. Dies sind typische Muster mit Überschneidungen, keine Ausschlussregeln.', 'Switch between course, diffusion and perfusion. These are overlapping patterns, not exclusion rules.', 'بین سیر علائم، انتشار و پرفیوژن جابه‌جا شوید. این الگوها هم‌پوشانی دارند و قواعد قطعی رد تشخیص نیستند.')))}</p></div>
     <div className={styles.segmented} role="group" aria-label={c(L('Vergleichsmerkmal', 'Comparison feature', 'ویژگی مقایسه'))}>{section.rows.map((item, index) => <button type="button" key={index} aria-pressed={feature === index} aria-controls="migraine-comparison-detail" onClick={() => setFeature(index)}>{c(item[0])}</button>)}</div>
     <div id="migraine-comparison-detail" className={styles.comparisonGrid} aria-live="polite"><div><span>{c(section.headers[1])}</span><h4>{c(row[0])}</h4><p>{c(row[1])}</p></div><div><span>{c(section.headers[2])}</span><h4>{c(row[0])}</h4><p>{c(row[2])}</p></div></div>
     <fieldset className={styles.quickDecision}><legend>{c(L('Transferfrage: neue Hemiparese, frühe DWI negativ. Was jetzt?', 'Apply it: new hemiparesis, early DWI negative. What next?', 'کاربرد: همی‌پارزی جدید و DWI زودرس منفی. گام بعدی چیست؟'))}</legend><div className={styles.segmented}>{[L('Als Aura abschließen', 'Conclude aura', 'نتیجه‌گیری به نفع اورا'), L('Stroke-Pfad fortführen', 'Continue stroke pathway', 'ادامه مسیر سکته')].map((option, index) => <button key={index} type="button" aria-pressed={answer === index} onClick={() => setAnswer(index)}>{c(option)}</button>)}</div></fieldset>

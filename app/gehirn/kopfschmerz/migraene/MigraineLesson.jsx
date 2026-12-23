@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import ChapterLesson from '@/components/lesson-template/ChapterLesson'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -75,7 +76,7 @@ function SourceLinks({ ids, lang }) {
 }
 
 function Callout({ warning = false, lang, children }) {
-  return <aside className={warning ? reference.warning : reference.rememberNote}><span className={reference.calloutLabel}><Icon name={warning ? 'warning' : 'spark'} />{pick(warning ? COPY.warning : COPY.key, lang)}</span><div className={reference.calloutBody}><p>{children}</p></div></aside>
+  return <aside className={warning ? reference.warning : reference.rememberNote}><span className={reference.calloutLabel}><Icon name={warning ? 'warning' : 'spark'} />{pick(warning ? COPY.warning : COPY.key, lang)}</span><div className={reference.calloutBody}><p>{readingLines(children)}</p></div></aside>
 }
 
 function CasePractice({ lang }) {
@@ -117,9 +118,9 @@ function LessonContent({ section, lang, withLang }) {
   if (section.kind === 'take-home') return <LessonTakeHome points={MIGRAINE_TAKE_HOME} lang={lang} idPrefix="migraine-take-home" />
   if (section.kind === 'sources') return <><p className={reference.lead}>{c(L('Stand der Quellenprüfung: 15. Oktober 2026. Die Jahreszahl der jeweiligen Leitlinie bleibt sichtbar; ein neues Abrufdatum bedeutet keine neue Leitlinienversion. Protokoll und Fallbeispiele sind eine didaktische Synthese, kein validierter Entscheidungsrechner.', 'Sources checked on 15 October 2026. Each guideline retains its publication year; a new access date does not imply a new edition. The protocol and cases are educational synthesis, not a validated decision calculator.', 'منابع در ۱۵ اکتبر ۲۰۲۶ بررسی شدند. سال انتشار هر راهنما مشخص است؛ تاریخ بازبینی جدید به معنی نسخه جدید راهنما نیست. پروتکل و کیس‌ها جمع‌بندی آموزشی‌اند، نه ابزار تصمیم‌گیری اعتبارسنجی‌شده.'))}</p><ol className={styles.sourceList}>{MIGRAINE_SOURCES.map(source => <li key={source.id}><a href={source.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">{source.title}<Arrow /></a><p>{c(source.note)}</p></li>)}</ol></>
   return <>
-    {section.lead ? <p className={styles.paragraph}>{c(section.lead)}</p> : null}
+    {section.lead ? <p className={styles.paragraph}>{readingLines(c(section.lead))}</p> : null}
     {section.id === 'grundlagen' ? <div className={styles.goals}><h4>{c(COPY.goalsTitle)}</h4><ul>{COPY.goals.map((g, i) => <li key={i}>{c(g)}</li>)}</ul></div> : null}
-    {section.cards ? <dl className={styles.teachingList}>{section.cards.map((card, i) => <div key={i}><dt>{c(card.title)}</dt><dd>{c(card.text)}</dd></div>)}</dl> : null}
+    {section.cards ? <dl className={styles.teachingList}>{section.cards.map((card, i) => <div key={i}><dt>{c(card.title)}</dt><dd>{readingLines(c(card.text))}</dd></div>)}</dl> : null}
     {section.id === 'bildmuster' ? <MriHotspots lang={lang} /> : null}
     {section.id === 'protokoll' ? <ProtocolTrainer lang={lang} /> : null}
     {section.id === 'stroke-mimic' ? <AuraComparison lang={lang} /> : null}

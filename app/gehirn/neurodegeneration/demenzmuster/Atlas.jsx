@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useId, useRef, useState } from 'react'
 import { CaseSequence } from '@/components/LessonCaseFile'
 import { caseUrl, cases, license, studyUrl } from './caseContent'
@@ -61,7 +62,7 @@ function ImageDialog({ dialog, src, alt, caption, credit, lang }) {
     <div>
       <button type="button" onClick={() => dialog.current.close()}>{t(ui.close)} <span aria-hidden="true">×</span></button>
       <img src={src} alt={alt} loading="lazy" decoding="async" data-no-zoom />
-      <p>{caption}</p>
+      <p>{readingLines(caption)}</p>
       {credit && <small>{credit}</small>}
     </div>
   </dialog>
@@ -75,7 +76,7 @@ export function ImageFigure({ src, alt, label, caption, credit, lang, montage = 
       <img src={src} alt={alt} loading="lazy" decoding="async" data-no-zoom />
       <span className={styles.zoomLabel} aria-hidden="true">⌕ <span>{t(ui.zoom)}</span></span>
     </button>
-    <figcaption>{label && <strong>{label}</strong>}<p>{caption}</p>{credit && <small>{credit}</small>}</figcaption>
+    <figcaption>{label && <strong>{label}</strong>}<p>{readingLines(caption)}</p>{credit && <small>{credit}</small>}</figcaption>
     <ImageDialog dialog={dialog} src={src} alt={alt} caption={caption} credit={credit} lang={lang}/>
   </figure>
 }

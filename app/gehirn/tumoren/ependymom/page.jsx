@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import { useState } from 'react'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -47,7 +48,7 @@ function CaseFrames({ lang }) {
   ]
   return <figure className={styles.caseFigure}>
     <figcaption className={styles.caseHeading}>{value(C.scanTitle, lang)}</figcaption>
-    <p className={styles.scanTask}>{value(C.scanTask, lang)}</p>
+    <p className={styles.scanTask}>{readingLines(value(C.scanTask, lang))}</p>
     <div className={styles.caseGrid}>{frames.map((frame, index) => <figure key={frame.src}>
       <img src={`/educational/ependymoma/${frame.src}`} alt={`${value(C.frameAlt, lang)} · ${value(frame.label, lang)}`} />
       <figcaption>{value(frame.label, lang)}</figcaption>

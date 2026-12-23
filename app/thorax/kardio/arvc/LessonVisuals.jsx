@@ -1,5 +1,6 @@
 'use client'
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import Image from 'next/image'
 
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -82,7 +83,7 @@ export function MrtOverview() {
           </dl>
           <aside className={styles.mrtKeyPoint}>
             <strong>Diagnostische Bedeutung</strong>
-            <p>Regionale RV-Akinesie, Dyskinesie oder ein Aneurysma ergeben zusammen mit globaler RV-Dilatation oder verminderter RVEF ein Major-Kriterium. An der freien RV-Wand reicht der regionale Befund allein für Minor.</p>
+            <p>{readingLines(arvcText('Regionale RV-Akinesie, Dyskinesie oder ein Aneurysma ergeben zusammen mit globaler RV-Dilatation oder verminderter RVEF ein Major-Kriterium. An der freien RV-Wand reicht der regionale Befund allein für Minor.', lang))}</p>
           </aside>
           <details className={styles.mrtDetails}>
             <summary>Warum bewegt sich die Wand anders?</summary>

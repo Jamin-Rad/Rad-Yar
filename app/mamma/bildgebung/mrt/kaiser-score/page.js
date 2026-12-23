@@ -1,6 +1,7 @@
 'use client'
 
 
+import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { createContext, useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
@@ -132,7 +133,7 @@ function DecisionTrainer({ lang, withLang }) {
   })
 
   return <div className={styles.trainerShell}>
-    <header className={styles.trainerHeader}><div><span>{ui.trainerEyebrow}</span><h3>{ui.trainerTitle}</h3><p>{ui.trainerIntro}</p></div><button type="button" className={styles.resetButton} onClick={() => setAnswers({})}>{ui.reset}</button></header>
+    <header className={styles.trainerHeader}><div><span>{ui.trainerEyebrow}</span><h3>{ui.trainerTitle}</h3><p>{readingLines(ui.trainerIntro)}</p></div><button type="button" className={styles.resetButton} onClick={() => setAnswers({})}>{ui.reset}</button></header>
     <div className={styles.progressSteps} aria-hidden="true">{[1,2,3].map(step => <span key={step} className={(resolution.step || 3) >= step || score ? styles.progressDone : ''}><b>{step}</b><small>{ui.step} {step}</small></span>)}</div>
 
     <div className={styles.pathStrip}><span>{ui.path}</span><div>{history.length ? history.map(key => <strong key={key}>{ui.labels[key]}: {ui.options[answers[key]][0]}</strong>) : <em>—</em>}</div></div>
