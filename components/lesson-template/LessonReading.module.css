@@ -69,7 +69,7 @@
   .reading > [data-reading-prose] > h3:not(:has(svg,button,img)),
   .reading :where(section,article,div):not(:where(nav *,figure *,table *,form *,[role],aside *,[data-lesson-print-teaching-group] *)) > h3:first-child:has(+ :is(p,ul,ol,dl)):not(:has(svg,button,img,a)) {
     position: relative;
-    padding-inline-start: 1.05em;
+    padding-inline-start: .98em;
     text-align: start;
     line-height: 1.4;
     margin-block-end: .55em;
@@ -82,49 +82,36 @@
   .reading :where(section,article,div):not(:where(nav *,figure *,table *,form *,[role],aside *,[data-lesson-print-teaching-group] *)) > h3:first-child:has(+ :is(p,ul,ol,dl)):not(:has(svg,button,img,a))::before {
     content: "";
     position: absolute;
-    inset-inline-start: .08em;
-    inset-block-start: .45em;
-    width: .5em;
-    height: .5em;
-    border-radius: .12em;
-    background: var(--reading-tone);
-    box-shadow: 0 0 0 .12em var(--reading-rule);
+    inset-inline-start: .15em;
+    inset-block-start: var(--reading-bar-start, .07em);
+    inline-size: clamp(5px, .31em, 8px);
+    block-size: 1.26em;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--reading-tone), color-mix(in srgb, var(--reading-tone) 42%, var(--paper, white)));
+    box-shadow: 0 0 0 .17em color-mix(in srgb, var(--reading-tone) 9%, transparent);
   }
   .reading > h3:not(:first-child),
   .reading > [data-reading-prose] > h3:not(:first-child) {
-    margin-block-start: 1.7em;
+    --reading-bar-start: .92em;
+    margin-block-start: 1.5em;
     border-block-start: 1px solid var(--reading-rule);
     padding-block-start: .85em;
   }
-  .reading > h3:not(:first-child)::before,
-  .reading > [data-reading-prose] > h3:not(:first-child)::before {
-    inset-block-start: 1.3em;
+
+  /* Compact cards get a quiet stroke, leaving the full accent for section titles. */
+  .reading :is(article, [role="tabpanel"]) > h3:first-child:has(+ p)::before {
+    inline-size: .2em;
+    box-shadow: none;
   }
 
-  /* Main points use a diamond. Supporting lines stay aligned on wrapping. */
+  /* Keep the main text flush. Indent only the secondary explanation. */
   .reading > p:not([role],:has(a,button,img,svg),:empty),
   .reading > [data-reading-prose] > p:not([role],:has(a,button,img,svg),:empty),
   .reading > div:not([role],:has(> fieldset)) > p:first-child:has(+ :is(p,div,section,dl,ul,ol)):not([role],:has(a,button,img,svg)),
   .reading [data-landmark-stage] > div > p:first-child:has(+ p) {
-    position: relative;
-    padding-inline-start: 1.16em;
     max-inline-size: 80ch;
     margin-block: .85em;
     line-height: 1.75;
-  }
-  .reading > p:not([role],:has(a,button,img,svg),:empty)::before,
-  .reading > [data-reading-prose] > p:not([role],:has(a,button,img,svg),:empty)::before,
-  .reading > div:not([role],:has(> fieldset)) > p:first-child:has(+ :is(p,div,section,dl,ul,ol)):not([role],:has(a,button,img,svg))::before,
-  .reading [data-landmark-stage] > div > p:first-child:has(+ p)::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: .12em;
-    inset-block-start: .68em;
-    width: .41em;
-    height: .41em;
-    border-radius: .09em;
-    background: var(--reading-tone);
-    transform: rotate(45deg);
   }
   .reading > p:first-child,
   .reading > [data-reading-prose] > p:first-child { margin-block-start: 0; }
@@ -138,8 +125,9 @@
   .reading [data-reading-answer],
   .reading :where(article,section,details,[role="tabpanel"],[data-landmark-stage] > div) > p:not([class]) + p:not([class],:has(button,a,img,svg)) {
     position: relative;
-    padding-inline-start: 1.2em;
-    margin-block-start: .5em;
+    margin-inline-start: clamp(.35rem, 1.2vw, .9rem);
+    padding-inline-start: .9em;
+    margin-block-start: .55em;
     font-size: max(.94em, .9375rem);
     line-height: 1.7;
   }
@@ -148,12 +136,12 @@
   .reading :where(article,section,details,[role="tabpanel"],[data-landmark-stage] > div) > p:not([class]) + p:not([class],:has(button,a,img,svg))::before {
     content: "";
     position: absolute;
-    inset-inline-start: .12em;
-    inset-block-start: .8em;
-    width: .58em;
-    height: 2px;
-    background: var(--reading-tone);
-    border-radius: 2px;
+    inset-inline-start: 0;
+    inset-block: .22em;
+    inline-size: 2px;
+    border-radius: 999px;
+    background: linear-gradient(var(--reading-tone), var(--reading-rule));
+    opacity: .58;
   }
   .reading :where(ul,ol):not([class],[role],nav *,table *,figure *,:has(button,input)) :is(ul,ol) {
     font-size: max(.94em, .9375rem);
