@@ -94,6 +94,25 @@ test('MIP and vessel overlay respect slab position and leave source voxels intac
   assert.deepEqual(rgb,[40,40,40])
 })
 
+test('CT highlights only interlobar contacts, including during selection',()=>{
+  const d={nx:512,ny:512,nz:3,spacing:[.625,.625,1.8],gray:new Uint8Array(512*512*3),territories:new Uint8Array(288*288*3)}
+  const palette=Object.fromEntries(segments.map((s,i)=>[i+2,{...s,rgb:[0,0,0]}]))
+  let pixels
+  const canvas={getContext:()=>({
+    createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
+    putImageData:({data})=>{pixels=data}
+  })}
+  for(const plane of planes){
+    for(const [a,b,expected] of [[2,5,250],[5,7,250],[14,16,250],[13,14,0],[2,3,0],[2,0,0],[2,16,0]]){
+      for(let z=0;z<3;z++)for(let y=0;y<288;y++)for(let x=0;x<288;x++)
+        d.territories[(z*288+y)*288+x]=(plane==='sagittal'?y:x)<144?a:b
+      const anchors=paintSlice(canvas,d,plane,1,palette,a,true,false,.3,true,false,true)
+      assert.deepEqual(anchors.map(m=>m.id),[a])
+      for(const x of [255,256])assert.equal(pixels[(512+x)*4],expected,plane+' '+a+' '+b)
+    }
+  }
+})
+
 test('CT label pointers stay in their own segment and visible labels do not collide',()=>{
   const data={nx:512,ny:512,nz:157,territories:gunzipSync(file('territories.gz'))}
   const palette=Object.fromEntries(segments.map((v,i)=>[i+2,v]))

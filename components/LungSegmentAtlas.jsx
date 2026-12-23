@@ -68,7 +68,7 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,m
    return ()=>el.removeEventListener('wheel',scroll)
  },[plane,size])
  useEffect(()=>{
-   const job=requestAnimationFrame(()=>setMarks(paintSlice(ref.current,d,plane,slice,palette,selected,regions,vessels,opacity/100,true,mip,false)))
+   const job=requestAnimationFrame(()=>setMarks(paintSlice(ref.current,d,plane,slice,palette,selected,regions,vessels,opacity/100,true,mip,regions)))
    return ()=>cancelAnimationFrame(job)
  },[d,plane,slice,selected,regions,vessels,opacity,mip])
  function down(e){
