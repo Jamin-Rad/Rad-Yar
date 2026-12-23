@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import { useRef, useState } from 'react'
+import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
 import { anatomyOrgans } from '@/lib/referenceAnatomy'
 import { contours, targets, views, viewFor } from '@/lib/classificationMap'
 import s from './ClassificationAtlas.module.css'
@@ -18,13 +19,20 @@ const compact = {
 }
 const defaults = { overview:'breast', head:'brain', chest:'lung', abdomen:'liver', pelvis:'gyn', skeleton:'spine' }
 const moreLabel = { de:'Weitere', en:'Others', fa:'سایر' }
-const labelled = new Set([...views.overview.left, ...views.overview.right].map(([id]) => id))
-const others = anatomyOrgans.filter(o => !labelled.has(o.id) && !['oncology','ct-density'].includes(o.id))
+const mapped = new Set([...Object.keys(targets), 'prostate'])
+const others = anatomyOrgans.filter(o => !mapped.has(o.id) && o.id !== 'ct-density')
 // Draw deep structures first so their hit areas never cover the heart or liver.
 const overviewAreas = ['spine', ...Object.keys(targets).filter(id => id !== 'spine')]
 
-export default function ClassificationMap({ lang, value, onSelect, children }) {
+export default function ClassificationMap({ lang, value, onSelect, oncologyItems, children }) {
   const menu = useRef(null)
+  useEffect(() => {
+    function dismiss(event) {
+      if (menu.current?.open && !menu.current.contains(event.target)) menu.current.open = false
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [])
   const [view, setView] = useState(() => viewFor(value))
   const [hover, setHover] = useState(null)
   const ui = copy[lang]
@@ -95,9 +103,14 @@ export default function ClassificationMap({ lang, value, onSelect, children }) {
     </div>
     <div className={s.other}>
       {children}
-      <button onClick={() => onSelect('oncology')} aria-pressed={value === 'oncology'}>{name('oncology')}</button>
-      <details ref={menu} className={s.more}
-        onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false }}
+      <details ref={menu} className={s.more} data-active={others.some(o => o.id === value)}
+        onToggle={e => {
+          if (!e.currentTarget.open) return
+          const list = e.currentTarget.querySelector('[role="region"]')
+          list.scrollTop = 0
+          list.scrollIntoView({ block: 'nearest' })
+        }}
+        onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false }}
         onKeyDown={e => {
           if (e.key === 'Escape') {
             menu.current.open = false
@@ -105,13 +118,19 @@ export default function ClassificationMap({ lang, value, onSelect, children }) {
           }
         }}>
         <summary>{moreLabel[lang]} <span aria-hidden="true">⌃</span></summary>
-        <div>
-          {others.map(({id}) => <button key={id} aria-pressed={value === id} onClick={() => {
-            menu.current.open = false
-            menu.current.querySelector('summary').focus({ preventScroll:true })
-            setView(viewFor(id))
-            onSelect(id)
-          }}>{name(id)}</button>)}
+        <div tabIndex={0} role="region" aria-label={moreLabel[lang]}>
+          {others.map(({id}) => <div key={id}>
+            <button aria-pressed={value === id} onClick={() => {
+              menu.current.open = false
+              menu.current.querySelector('summary').focus({ preventScroll:true })
+              onSelect(id)
+            }}>{name(id)}</button>
+            {id === 'oncology' && oncologyItems.map(({id, path, name, subject}) =>
+              <Link key={id} prefetch={false} href={path + (lang === 'de' ? '' : '?lang=' + lang)}>
+                <strong dir="auto">{name[lang]}</strong>
+                <small dir="auto">{subject[lang]}</small>
+              </Link>)}
+          </div>)}
         </div>
       </details>
     </div>

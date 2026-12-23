@@ -156,7 +156,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const returnTo = '/klassifikationen?lang=' + lang + (filter ? '&group=' + filter : '')
   function chooseOrgan(id, { scroll = true } = {}) {
     selectGroup(id)
-    if (scroll && (window.matchMedia('(max-width: 850px)').matches || resultsRef.current?.getBoundingClientRect().top < 0)) {
+    if (scroll && (window.matchMedia('(max-width: 850px)').matches || resultsRef.current?.getBoundingClientRect().top < 64)) {
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }))
     }
   }
@@ -173,7 +173,8 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
       </div>
     </dialog>
     <div className={s.layout}>
-      <ClassificationMap lang={lang} value={query.trim() ? null : organ?.id} onSelect={chooseOrgan}>
+      <ClassificationMap lang={lang} value={query.trim() ? null : organ?.id} onSelect={chooseOrgan}
+        oncologyItems={items.filter(item => classificationMatchesOrgan(item, 'oncology'))}>
         <form className={s.search} role="search" onSubmit={event => {
           event.preventDefault()
           input.current.blur()
