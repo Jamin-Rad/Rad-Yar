@@ -67,12 +67,18 @@ export default function SequenceGuide({ t }) {
   ]
   return <>
     <h3>{t('Welche Sequenzen brauche ich?', 'Which sequences do I need?', 'به چه سکانس‌هایی نیاز داریم؟')}</h3>
-    <p>{t('Das Standardprotokoll zur Tumorsuche kombiniert T2 mit dynamischen T1-Aufnahmen vor und nach Kontrastmittelgabe. DWI und ADC ergänzen die Beurteilung.',
-      'The standard breast cancer protocol combines T2 with dynamic T1 imaging before and after contrast. DWI and ADC provide additional information.',
-      'پروتکل استاندارد بررسی تومور شامل T2 و تصاویر دینامیک T1 پیش و پس از تزریق مادهٔ حاجب است. DWI و نقشهٔ ADC به ارزیابی دقیق‌تر ضایعه کمک می‌کنند.')}</p>
-    <p>{t('Geht es nur um die Integrität eines Silikonimplantats, reichen native Aufnahmen mit speziellen Silikonsequenzen. Bei zusätzlichem Tumorverdacht beide Protokolle kombinieren.',
-      'For silicone implant integrity alone, use noncontrast imaging with dedicated silicone sequences. If cancer is also suspected, combine both protocols.',
-      'اگر سؤال فقط سلامت ایمپلنت سیلیکونی است، تصویربرداری بدون تزریق همراه با سکانس‌های اختصاصی سیلیکون کافی است. در صورت شک هم‌زمان به بدخیمی، هر دو پروتکل را انجام دهید.')}</p>
+    <p data-reading-point="">
+      <span data-reading-line="">{t('Das Standardprotokoll zur Tumorsuche kombiniert T2 mit dynamischen T1-Aufnahmen vor und nach Kontrastmittelgabe.',
+        'The standard breast cancer protocol combines T2 with dynamic T1 imaging before and after contrast.',
+        'پروتکل استاندارد بررسی تومور شامل T2 و تصاویر دینامیک T1 پیش و پس از تزریق مادهٔ حاجب است.')}</span>
+      <span data-reading-line="">{' '}<strong>{t('DWI und ADC', 'DWI and ADC', 'DWI و نقشهٔ ADC')}</strong>{' '}{t('ergänzen die Beurteilung.', 'provide additional information.', 'به ارزیابی دقیق‌تر ضایعه کمک می‌کنند.')}</span>
+    </p>
+    <p data-reading-point="">
+      <span data-reading-line="">{t('Geht es nur um die Integrität eines Silikonimplantats, reichen native Aufnahmen mit speziellen Silikonsequenzen.',
+        'For silicone implant integrity alone, use noncontrast imaging with dedicated silicone sequences.',
+        'اگر سؤال فقط سلامت ایمپلنت سیلیکونی است، تصویربرداری بدون تزریق همراه با سکانس‌های اختصاصی سیلیکون کافی است.')}</span>
+      <span data-reading-line="">{' '}<strong>{t('Bei zusätzlichem Tumorverdacht', 'If cancer is also suspected,', 'در صورت شک هم‌زمان به بدخیمی،')}</strong>{' '}{t('beide Protokolle kombinieren.', 'combine both protocols.', 'هر دو پروتکل را انجام دهید.')}</span>
+    </p>
     <LessonTabs label={t('Fragestellung','Clinical question','پرسش بالینی')} choices={protocols}>{({ series, read, report }) => <>
       <h4 className={styles.protocolHeading}>{t('Protokoll', 'Protocol', 'پروتکل تصویربرداری')}</h4>
       <dl className={styles.findingRows}>{series.map(([name, text]) =>

@@ -116,6 +116,38 @@
   .reading > p:first-child,
   .reading > [data-reading-prose] > p:first-child { margin-block-start: 0; }
 
+  /* Set the opening statement apart from follow-up prose. Keep sibling
+     paragraphs on one level, even in long chapters. */
+  .reading > p:not([class],[role],:has(a,button,img,svg)):first-child,
+  .reading > [data-reading-prose] > p:not([class],[role],:has(a,button,img,svg)):first-child,
+  .reading > h3 + p:not([class],[role],:has(a,button,img,svg)),
+  .reading > [data-reading-prose] > h3 + p:not([class],[role],:has(a,button,img,svg)) {
+    font-family: var(--font-newsreader-core, Georgia, serif);
+    font-size: clamp(1.19rem, 1.08rem + .35vw, 1.38rem);
+    line-height: 1.52;
+    font-weight: 520;
+    color: var(--ink);
+    max-inline-size: 68ch;
+  }
+  .reading:lang(fa) > :is(p:first-child, h3 + p):not([class],[role]),
+  .reading:lang(fa) > [data-reading-prose] > :is(p:first-child, h3 + p):not([class],[role]) {
+    font-size: clamp(1.1rem, 1.03rem + .32vw, 1.25rem);
+    font-weight: 620;
+    line-height: 1.9;
+  }
+  .reading > p + p:not([class],[role],:has(a,button,img,svg)),
+  .reading > [data-reading-prose] > p + p:not([class],[role],:has(a,button,img,svg)) {
+    margin-inline-start: clamp(.8rem, 2.2vw, 1.75rem);
+    font-family: var(--font-main, system-ui, sans-serif);
+    font-weight: 450;
+    font-size: clamp(1rem, .97rem + .2vw, 1.125rem);
+    max-inline-size: 74ch;
+  }
+  .reading > p[data-reading-point] + p[data-reading-point] {
+    padding-block-start: 1em;
+    border-block-start: 1px solid var(--reading-rule);
+  }
+
   .reading :where(p,dd,li) > [data-reading-line] {
     display: block;
     white-space: normal;
@@ -125,11 +157,24 @@
   .reading [data-reading-answer],
   .reading :where(article,section,details,[role="tabpanel"],[data-landmark-stage] > div) > p:not([class]) + p:not([class],:has(button,a,img,svg)) {
     position: relative;
-    margin-inline-start: clamp(.35rem, 1.2vw, .9rem);
-    padding-inline-start: .9em;
-    margin-block-start: .55em;
-    font-size: max(.94em, .9375rem);
-    line-height: 1.7;
+    margin-inline-start: clamp(.7rem, 1.8vw, 1.5rem);
+    padding-inline-start: 1em;
+    margin-block-start: .6rem;
+    font-family: var(--font-inter-core, system-ui, sans-serif);
+    font-weight: 420;
+    font-size: clamp(.9375rem, .9em, 1rem);
+    line-height: 1.75;
+  }
+  .reading [data-reading-point] [data-reading-line] + [data-reading-line] {
+    padding-block: .4em;
+    background: linear-gradient(to right, color-mix(in srgb, var(--reading-tone) 6%, transparent), transparent 92%);
+  }
+  .reading:dir(rtl) [data-reading-point] [data-reading-line] + [data-reading-line] {
+    background-image: linear-gradient(to left, color-mix(in srgb, var(--reading-tone) 6%, transparent), transparent 92%);
+  }
+  .reading [data-reading-line] + [data-reading-line] > strong {
+    color: var(--reading-tone);
+    font-weight: 730;
   }
   .reading [data-reading-line] + [data-reading-line]::before,
   .reading [data-reading-answer]::before,
