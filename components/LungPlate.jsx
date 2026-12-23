@@ -81,11 +81,12 @@ function Plate({box:[x,y,w,h],marks,title,active,choose,palette,lang}){
   })}
  </div>
 }
-export default function LungPlate({lang,palette,selected,pick,side,view,setView,renderDiagram,three,setThree}){
+export default function LungPlate({lang,palette,selected,pick,side,view,setView,renderDiagram,three,setThree,solo,changeLung}){
  const w=words[lang], v=palette[selected]
  function choose(id){
    pick(id===selected?0:id)
-   if(!views[view][1].some(m=>m[0]===id))setView(views.findIndex(a=>a[1].some(m=>m[0]===id)))
+   const showsSegment=a=>a[1].some(m=>m[0]===id)
+   if(!showsSegment(views[view]))setView(solo?(view===2?3:2):views.findIndex(showsSegment))
  }
  const props={lang,palette,active:selected,choose}
  return <>
@@ -94,8 +95,13 @@ export default function LungPlate({lang,palette,selected,pick,side,view,setView,
    <div><div className={s.directions} role="group" aria-label={w[5]}>
     {w.slice(0,4).map((name,i)=><button type="button" key={i} aria-pressed={view===i} onClick={()=>setView(i)}>{name}</button>)}
    </div>
-   <div className={s.switches}>
-    {['2D','3D'].map((name,i)=><button type="button" key={name} aria-pressed={three===!!i} onClick={()=>setThree(!!i)}>{name}</button>)}
+   <div className={s.atlasControls}>
+    <div className={s.switches}>
+     {['2D','3D'].map((name,i)=><button type="button" key={name} aria-pressed={three===!!i} onClick={()=>setThree(!!i)}>{name}</button>)}
+    </div>
+    {solo&&<div className={s.lungSwitch} role="group" aria-label={{de:'Lungenseite',en:'Lung side',fa:'سمت ریه'}[lang]}>
+     {['R','L'].map(key=><button type="button" key={key} aria-pressed={key===solo} onClick={()=>changeLung(key)}>{side[key]}</button>)}
+    </div>}
    </div>
    {three?renderDiagram():<Plate {...props} title={w[5]+' · '+w[view]} box={views[view][0]} marks={views[view][1]}/>}
    </div>

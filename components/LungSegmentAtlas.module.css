@@ -141,7 +141,11 @@
 }
 .switches{display:flex;align-items:center;justify-content:center;gap:6px}
 .switches button{font-size:13px;font-weight:650;min-height:36px}
-.sheet .switches{margin:5px auto 10px}
+.atlasControls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:5px 0 10px}
+.lungSwitch{display:flex;gap:2px;background:#edf4f6;padding:3px;border-radius:11px}
+.lungSwitch button{font-size:13px;font-weight:650;min-height:32px;padding:4px 10px;background:transparent;color:#365264;border:1px solid transparent;border-radius:8px}
+.lungSwitch button:hover{color:#085361}
+.lungSwitch button[aria-pressed=true]{color:#085361;background:white;border-color:#95c7ce;box-shadow:0 1px 3px #15385215}
 .sheet .switches button{background:#fff;color:#274459;border:1px solid #c1d5df;min-width:76px}
 .sheet .switches button[aria-pressed=true]{color:#fff;background:#155763;border-color:#155763}
 .sheet .stage{background:white;height:auto;aspect-ratio:1.13;width:100%;margin:auto}

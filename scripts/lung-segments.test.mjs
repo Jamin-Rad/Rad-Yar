@@ -207,6 +207,28 @@ test('Atlas picking follows the plate landmarks on the costal, mediastinal, ante
   }
 })
 
+test('3D side views isolate one lung at the orbit centre and paired views restore both',async()=>{
+  const { buildAtlasLung,positionAtlasLungs }=await import('../lib/lungDiagram.js')
+  const { Box3, Vector3 }=await import('three')
+  const lungs=[-1,1].map(side=>buildAtlasLung(side,atlasPalette))
+  for(const view of [2,3]){
+    for(const side of ['R','L']){
+      positionAtlasLungs(lungs,view,side)
+      const visible=lungs.filter(lung=>lung.visible)
+      assert.deepEqual(visible.map(lung=>lung.userData.side),[side])
+      const lung=visible[0]
+      const center=new Box3().setFromObject(lung,true).getCenter(new Vector3())
+      assert.ok(center.length()<6)
+      const outward=new Vector3(side==='R'?-1:1,0,0).applyQuaternion(lung.quaternion)
+      assert.ok(view===2?outward.z>.98:outward.z<-.98)
+    }
+    positionAtlasLungs(lungs,view-2,'L')
+    assert.ok(lungs.every(lung=>lung.visible))
+    assert.ok(lungs[0].position.x<0&&lungs[1].position.x>0)
+  }
+  for(const lung of lungs)lung.children.forEach(mesh=>{mesh.geometry.dispose();mesh.material.dispose()})
+})
+
 test('The plate and CT palette agree for each branch and for combined left territories',async()=>{
   const {default:sharp}=await import('sharp')
   const {paintPlate}=await import('../lib/lungPlateColors.js')

@@ -120,7 +120,7 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,m
  </figure>
 }
 
-function Diagram({selected,view,pick,t,labels,lang,scene}){
+function Diagram({selected,view,solo,pick,t,labels,lang,scene}){
  const canvas=useRef(null),tags=useRef(null),callback=useRef(pick)
  const [status,setStatus]=useState('loading')
  const title={de:'3D-Schema nach Atlas',en:'3D atlas illustration',fa:'مدل سه‌بعدی آموزشی بر اساس اطلس'}[lang]
@@ -135,11 +135,11 @@ function Diagram({selected,view,pick,t,labels,lang,scene}){
    }).catch(()=>{if(active)setStatus('error')})
    return ()=>{active=false;scene.current?.dispose();scene.current=null}
  },[])
- useEffect(()=>{if(status==='ready')scene.current.preset(view)},[status,view])
+ useEffect(()=>{if(status==='ready')scene.current.preset(view,solo)},[status,view,solo])
  useEffect(()=>scene.current?.update(selected,true,true),[status,selected])
  return <>
   <div className={s.stage}>
-   <canvas ref={canvas} role="img" aria-label={title}/>
+   <canvas ref={canvas} role="img" aria-label={solo?title+' · '+t.side[solo]:title}/>
    <div ref={tags} className={s.diagramLabels} dir="ltr"/>
    {status!=='ready'&&<p role="status">{status==='webgl'?labels[9]:status==='loading'?t.loading:t.error}</p>}
   </div>
@@ -154,6 +154,8 @@ export default function LungSegmentAtlas({lang='de'}){
  const [point,setPoint]=useState(null),[selected,setSelected]=useState(0)
  const [layer,setLayer]=useState('segments')
  const [view,setView]=useState(0),[three,setThree]=useState(false)
+ const [lung,setLung]=useState('R')
+ const solo=three&&view>=2?lung:null
  const regions=layer==='segments',vessels=layer==='arteries'
  const scene=useRef(null)
  const current=palette[selected], viewer=useRef(null),pending=useRef(7)
@@ -175,7 +177,15 @@ export default function LungSegmentAtlas({lang='de'}){
    setExpanded(null)
    viewer.current?.scrollIntoView({block:'start'})
  }
- function select(id){setSelected(palette[id]?id:0)}
+ function select(id){
+   if(palette[id])setLung(palette[id].side)
+   setSelected(palette[id]?id:0)
+ }
+ function changeLung(next){
+   if(lung===next)return
+   setSelected(0)
+   setLung(next)
+ }
  function pick(id){
    select(id)
    if(id&&data)setPoint(data.centers[id])
@@ -184,9 +194,9 @@ export default function LungSegmentAtlas({lang='de'}){
   <div className={s.modeBar} role="group" aria-label={t.title}>
    {['atlas','mpr','pa'].map((m,i)=><button type="button" key={m} aria-pressed={mode===m} onClick={()=>open(m)}>{[lang==='fa'?'اطلس':'Atlas','CT',{de:'Röntgen',fa:'رادیوگرافی',en:'X-ray'}[lang]][i]}</button>)}
   </div>
-  {mode==='atlas'&&<LungPlate {...{lang,palette,selected,view,three,setThree}} side={t.side} pick={select}
-    setView={next=>next===view?scene.current?.preset(view):setView(next)}
-    renderDiagram={()=><Diagram {...{selected,view,t,labels,lang,scene}} pick={id=>select(id===selected?0:id)}/>}/>}
+  {mode==='atlas'&&<LungPlate {...{lang,palette,selected,view,three,setThree,solo,changeLung}} side={t.side} pick={select}
+    setView={next=>next===view?scene.current?.preset(view,solo):setView(next)}
+    renderDiagram={()=><Diagram {...{selected,view,solo,t,labels,lang,scene}} pick={id=>select(id===selected?0:id)}/>}/>}
   {mode==='pa'&&<LungProjections lang={lang}/>}
   {mode==='mpr'&&(!data?<div className={s.loading} role="status">{error?<>{t.error} <button type="button" onClick={()=>{setError(false);retry(r=>r+1)}}>{t.retry}</button></>:t.loading}</div>:<>
    <div className={s.layers}>
