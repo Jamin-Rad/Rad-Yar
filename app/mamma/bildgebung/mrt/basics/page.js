@@ -82,9 +82,9 @@ export default function MammaMrtBasicsPage() {
         {item.examples && <ul className={styles.examples}>{item.examples.map(example => <li key={example}>{example}</li>)}</ul>}
         {item.warning && <Caution t={t}>{item.warning}</Caution>}
       </>} />
-      <Caution t={t}>{t('Ein unauffälliges MRT hebt eine bestehende Biopsieindikation bei einem suspekten Mammographie- oder Ultraschallbefund nicht auf.',
+      <Caution t={t}><em>{t('Ein unauffälliges MRT hebt eine bestehende Biopsieindikation bei einem suspekten Mammographie- oder Ultraschallbefund nicht auf.',
         'A negative MRI does not cancel an indicated biopsy of a suspicious mammographic or ultrasound finding.',
-        'اگر یافتهٔ مشکوک در ماموگرافی یا سونوگرافی اندیکاسیون بیوپسی دارد، MRI منفی ضرورت نمونه‌برداری را برطرف نمی‌کند.')}</Caution>
+        'اگر یافتهٔ مشکوک در ماموگرافی یا سونوگرافی اندیکاسیون بیوپسی دارد، MRI منفی ضرورت نمونه‌برداری را برطرف نمی‌کند.')}</em></Caution>
     </>,
     sequenzen: <>
       <h3>{t('Aufnahmen derselben Patientin', 'Acquisitions from one patient', 'سکانس‌های یک بیمار')}</h3>
