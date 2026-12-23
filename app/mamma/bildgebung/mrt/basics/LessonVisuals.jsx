@@ -59,13 +59,13 @@ function Panel({ t, index, panel, name, marked, roi }) {
 function Viewer({ t, index, descriptions }) {
   const [marked, setMarked] = useState(false)
   const names = [t('T1 nativ','Precontrast T1','T1 پیش از تزریق'), 'T2 FS', t('T1 nach KM','Postcontrast T1','T1 پس از تزریق'), 'DWI', 'ADC', t('Kurve','Curve','منحنی')]
-  const choices = (descriptions ? [0,1,2,3] : [2,0,1,3,4,5]).map(key => ({ key, label: names[key] }))
+  const choices = (descriptions ? [0,2,1,3,4] : [2,0,1,3,4,5]).map(key => ({ key, label: names[key] }))
   return <>
     <LessonTabs label={t('Bildauswahl','Image selection','انتخاب تصویر')} choices={choices}>{({ key, label }) =>
       <div className={descriptions ? styles.split : styles.center}>
         <Panel t={t} index={index} panel={key} name={label} marked={marked}/>
         <div>
-          {descriptions && <><h3>{label}</h3><p>{descriptions[key]}</p></>}
+          {descriptions && <p>{descriptions[key]}</p>}
           {plates[index][key][4] && <button className={styles.toggle} type="button" aria-pressed={marked} onClick={() => setMarked(!marked)}>
             {marked ? t('Pfeil ausblenden','Hide arrow','پنهان کردن فلش') : t('Läsion markieren','Show lesion','نمایش محل ضایعه')}
           </button>}
@@ -90,6 +90,9 @@ export function SequenceViewer({ t }) {
     t('Hohes Signal bei hohem b-Wert immer mit der berechneten ADC-Karte vergleichen. Nur so lässt sich ein T2-Shine-through-Effekt erkennen.',
       'Compare high signal at a high b value with the calculated ADC map to check for T2 shine-through.',
       'سیگنال بالای DWI در b-value بالا را با نقشهٔ محاسبه‌شدهٔ ADC مقایسه کنید تا اثر T2 shine-through را از محدودیت انتشار افتراق دهید.'),
+    t('Den ADC im soliden, anreichernden Anteil mit der DWI vergleichen. Ist das Signal bei hohem b-Wert hoch, der ADC aber nicht erniedrigt, kann ein T2-Shine-through vorliegen.',
+      'Compare ADC and DWI in the solid enhancing component. High signal on high-b-value DWI without low ADC may reflect T2 shine-through.',
+      'در بخش جامد ضایعه که مادهٔ حاجب جذب می‌کند، نقشهٔ ADC را با DWI تطبیق دهید. اگر سیگنال DWI در b بالا زیاد است ولی ADC کاهش نیافته، اثر T2 shine-through مطرح می‌شود.'),
   ]}/>
 }
 
@@ -266,7 +269,7 @@ export function Processing({ t }) {
     {key:'adc',label:'ADC'},
   ]
   return <>
-    <h3 className={styles.subhead}>{t('Aus den Aufnahmen berechnet','Derived from acquisitions','تصاویر حاصل از پردازش')}</h3>
+    <h3 className={styles.subhead}>{t('Subtraktion, MIP und ADC richtig lesen','Reading subtraction images, MIP and ADC','تفسیر تصاویر تفریقی، MIP و نقشهٔ ADC')}</h3>
     <LessonTabs label={t('Bildverarbeitung','Post-processing','پردازش تصویر')} choices={choices}>{({key}) => {
       if (key === 'mip') return <>
         <h3>Maximum Intensity Projection</h3><Projection t={t}/>

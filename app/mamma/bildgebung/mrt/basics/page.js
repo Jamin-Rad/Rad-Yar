@@ -5,6 +5,7 @@ import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from 
 import { lessonContent } from './content'
 import InteractiveTeachingGroups from '@/components/lesson-template/InteractiveTeachingGroups'
 import { Processing, Tissue, Kinetics, Workflow, Cases, SequenceViewer } from './LessonVisuals'
+import SequenceGuide from './SequenceGuide'
 import styles from './page.module.css'
 
 const LESSON_PATH = '/mamma/bildgebung/mrt/basics'
@@ -20,6 +21,8 @@ const SOURCES = [
   { tag: 'Mamma-MRT', title: 'Breast MRI: State of the Art', citation: 'Mann et al., Radiology, 2019.', href: 'https://doi.org/10.1148/radiol.2019182947' },
   { tag: 'ACR', title: 'Breast Cancer Screening for Women at Higher-Than-Average Risk', citation: 'Monticciolo et al., JACR, 2023.', href: 'https://pubmed.ncbi.nlm.nih.gov/37150275/' },
   { tag: 'EUSOBI', title: 'Breast MRI: EUSOBI recommendations for women’s information', citation: 'Mann et al., European Radiology, 2015.', href: 'https://pubmed.ncbi.nlm.nih.gov/26002130/' },
+  { tag: 'ACR', title: 'MRI Exam-Specific Parameters: Breast', citation: 'American College of Radiology, 2025.', href: 'https://accreditationsupport.acr.org/support/solutions/articles/11000114407-mri-exam-specific-parameters-breast-revised-3-19-2025-' },
+  { tag: 'Implantate', title: 'Imaging of the Reconstructed Breast', citation: 'Diagnostics, 2023.', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10605380/' },
   { tag: 'DWI / ADC', title: 'Diffusion-weighted imaging of the breast', citation: 'Baltzer et al., EUSOBI consensus, European Radiology, 2020.', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7033067/' },
 ]
 const SECTION_ICONS = {
@@ -87,7 +90,8 @@ export default function MammaMrtBasicsPage() {
         'اگر یافتهٔ مشکوک در ماموگرافی یا سونوگرافی اندیکاسیون بیوپسی دارد، MRI منفی ضرورت نمونه‌برداری را برطرف نمی‌کند.')}</em></Caution>
     </>,
     sequenzen: <>
-      <h3>{t('Aufnahmen derselben Patientin', 'Acquisitions from one patient', 'سکانس‌های یک بیمار')}</h3>
+      <SequenceGuide t={t} />
+      <h3 className={styles.subhead}>{t('Dieselbe Läsion im Sequenzvergleich', 'Compare the same lesion across sequences', 'مقایسهٔ یک ضایعه در سکانس‌های مختلف')}</h3>
       <SequenceViewer t={t} />
       <Processing t={t} />
     </>,
