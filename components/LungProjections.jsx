@@ -1,16 +1,12 @@
 import { useState } from 'react'
-import { lobes } from '@/lib/lungSegments'
+import { lobes, lobeColors } from '@/lib/lungSegments'
 import { root } from '@/lib/realLungAtlas'
 import s from './LungSegmentAtlas.module.css'
 
-const palette=['#46e5dc','#ffba39','#b79aff']
 const names=['upper','middle','lower']
 const abbreviations={de:['OL','ML','UL'],en:['UL','ML','LL'],fa:['UL','ML','LL']}
-const note={
- de:'Synthetische Röntgenbilder · Schematische Lappenprojektionen',
- en:'Synthetic radiographs · Schematic lobe projections',
- fa:'رادیوگرافی‌های مصنوعی با نمایش شماتیک لوب‌ها'
-}
+const description={de:'Simulierte Thoraxaufnahme',en:'Simulated chest radiograph',fa:'رادیوگرافی شبیه‌سازی‌شدهٔ قفسهٔ سینه'}
+const palette=names.map(name=>lobeColors[name])
 // The two panels share a single original 1839 × 855 teaching plate. Coordinates
 // are in plate pixels. The coloured fields are intentionally superimposed.
 const views=[
@@ -40,7 +36,7 @@ export default function LungProjections({lang}){
    {views.map(({left,width,areas},i)=><figure key={left}>
      <figcaption>{i?(lang==='fa'?'لترال':'Lateral'):'PA'}</figcaption>
      <div style={{aspectRatio:width+'/855'}}>
-      <img src={root+'/chest-teaching.png'} style={{width:183900/width+'%',left:-100*left/width+'%'}} alt={i?'Lateral':'PA'}/>
+      <img src={root+'/chest-teaching.png'} style={{width:183900/width+'%',left:-100*left/width+'%'}} alt={description[lang]+' · '+(i?'Lateral':'PA')}/>
       <svg viewBox={left+' 0 '+width+' 855'} aria-hidden="true">
        {areas.map((parts,j)=>visible[j]&&<g key={j} stroke={palette[j]} fill={palette[j]} fillOpacity=".29" strokeWidth="1.5" strokeLinejoin="round">
         {parts.map(([path],k)=><path key={k} d={path}/>)}
@@ -52,6 +48,5 @@ export default function LungProjections({lang}){
      </div>
    </figure>)}
   </div>
-  <p>{note[lang]}</p>
  </>
 }

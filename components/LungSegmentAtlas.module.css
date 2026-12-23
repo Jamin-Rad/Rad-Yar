@@ -81,8 +81,7 @@
 .actions {margin-inline-start:auto}
 .actions button {font-size:.82rem;min-height:34px}
 .mobile {display:none}
-.notes,.atlas .vesselNote {font-size:.82rem;margin-top:12px}
-.notes summary {cursor:pointer;color:var(--la-accent);margin-top:5px}
+.atlas .vesselNote {font-size:.82rem;margin-top:12px}
 .vesselNote:before {content:'';display:inline-block;width:10px;height:10px;background:#ff4a3f;margin-inline-end:6px;border-radius:50%}
 .loading {padding:12vh 0;text-align:center}
 @container(max-width:720px){
@@ -112,7 +111,7 @@
 .sheet>div+div{display:flex;flex-direction:column;align-self:stretch}
 .sheet>div+div .crop{width:88%}
 .sheet>div:first-child{align-self:start}
-.crop img {position:absolute;height:auto;max-width:none;user-select:none;pointer-events:none}
+.crop canvas,.crop img {position:absolute;height:auto;max-width:none;user-select:none;pointer-events:none}
 .crop button{position:absolute;transform:translate(-50%,-50%);background:transparent;min-height:0;height:8%;border:0;padding:0;border-radius:8px}
 .crop .tip{width:5%;height:6%;border-radius:50%}
 .crop button.tip[aria-pressed=true]{box-shadow:0 0 0 2px var(--seg);background:transparent}

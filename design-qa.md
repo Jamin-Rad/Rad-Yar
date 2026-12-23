@@ -35,3 +35,19 @@ Passed: page identity, meaningful content, no framework error overlay after fix,
 
 ## Remaining differences
 P3: regenerated anatomical illustrations, lighting and existing arrow icons are faithful to the concept but are not identical raster pixels to the generated mock. Header/footer differ intentionally because the user required the actual site components. Local Next/Clerk development badges are visible only in the development preview captures. No actionable P0/P1/P2 findings remain for the amended concept.
+
+# Lung atlas 3D visual QA
+
+final result: passed
+
+Compared the supplied four-view plate and its localized 2D rendering with the previous and revised WebGL meshes. The comparison sheet in the parent workspace, Lung3D-review.png, shows the 2D plate, original 3D render and final 3D render from left to right. Rows show anterior, posterior, lateral and medial views. Each capture is fitted to the same comparison cell with its aspect ratio preserved.
+
+- The original rounded silhouettes and nearly straight basal borders obscured the left cardiac notch and the lateral sweep of S8 to S10. Independent contours now support the notch, sloped diaphragm and oblique basal interfaces.
+- Early oblique rotations clipped the base. Lung3D-reviewOblique.png shows both lungs inside the frame after rotation at default zoom.
+- Lung3D-reviewPhone.png shows the light theme at 390 × 900. The atlas has no horizontal overflow. The desktop run used 2360 × 1160 and the dark theme.
+- The Browser plugin was unavailable. The local Playwright library exercised the atlas at /referenzen/anatomie/lungensegmente?lang=de, the four presets, rotation, reset, 2D/3D switching, and anterior S3 and mediobasal S7 selection. No rendering errors occurred. Clerk reported development keys.
+- All 11 lung atlas tests passed, including surface closure and 28 ray intersections across both lungs.
+
+The plate contains independent illustrations. The posterior extent of S10 and the contour around the medial root still vary slightly in projection. The comparison assesses visual fidelity and interaction only. Clinical validation is outside this review.
+
+The release pass compared the updated plate, prior mesh and revised 3D atlas in Lung3D-release.png. Lung3D-releaseDorsal.png and Lung3D-releaseMedial.png show the posterior boundaries and hilar openings. Lung3D-releaseCT.png and Lung3D-releaseXR.png show the new color families. All 12 atlas tests passed, including palette and surface checks. Segment selection worked on desktop and the 390 px layout had no horizontal overflow.

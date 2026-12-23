@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { segments, lobes } from '@/lib/lungSegments'
+import { atlasPalette as palette, lobes } from '@/lib/lungSegments'
 import { axisIndex, loadAtlas, layoutLabels, paintSlice, pointAt, project, regionAt } from '@/lib/realLungAtlas'
 import LungProjections from './LungProjections'
 import LungPlate from './LungPlate'
@@ -11,22 +11,16 @@ const copy={
  de:{
   title:'Lungensegmente',
   loading:'CT und 3D-Daten werden geladen …',error:'Der Datensatz konnte nicht geladen werden.',retry:'Erneut versuchen', views:['Vorne','Hinten','Rechts','Links'], selected:'Segment wählen', side:{R:'Rechte Lunge',L:'Linke Lunge'},
-  refs:'Datenquellen und Lizenzen',
  },
  en:{
   title:'Lung segments',
   loading:'Loading CT and 3D data…',error:'The dataset could not be loaded.',retry:'Try again',views:['Front','Back','Right','Left'],selected:'Choose a lung segment',side:{R:'Right lung',L:'Left lung'},
-  refs:'Data sources and licences',
  },
  fa:{
   title:'سگمنت‌های ریه',
   loading:'در حال بارگیری سی‌تی و مدل سه‌بعدی…',error:'داده‌ها بارگیری نشدند.',retry:'تلاش دوباره',views:['قدام','خلف','راست','چپ'],selected:'سگمنت ریه را انتخاب کنید',side:{R:'ریهٔ راست',L:'ریهٔ چپ'},
-  refs:'منابع داده و مجوزها',
  },
 }
-const palette=Object.fromEntries(segments.map((v,i)=>[i+2,{
- ...v,code:v.code,rgb:v.color.slice(1).match(/.{2}/g).map(c=>parseInt(c,16))
-}]))
 const planes=['axial','coronal','sagittal']
 const hues={axial:'#65dced',coronal:'#ffbb66',sagittal:'#e595fa'}
 const text={
@@ -215,14 +209,6 @@ export default function LungSegmentAtlas({lang='de'}){
    </div>}
    {vessels&&<p className={s.vesselNote}>{labels[10]}</p>}
   </>)}
-  <footer className={s.notes}>
-   <details><summary>{t.refs}</summary><ul>
-    <li>{{de:'CT und Röntgenbilder sind Simulationen. Das CT verwendet anatomische Vorlagen aus LIDC03.',en:'CT and radiographs are simulated. The CT uses LIDC03 anatomical priors.',fa:'تصاویر CT و رادیوگرافی شبیه‌سازی شده‌اند. برای CT از نقشه‌های آناتومیک LIDC03 استفاده شده است.'}[lang]}</li>
-    <li><a href="https://www.kenhub.com/en/library/anatomy/bronchopulmonary-segments" target="_blank" rel="noreferrer">Kenhub · Bronchopulmonary segments</a></li>
-    <li><a href="/educational/lung-atlas-v2/SOURCES.txt" target="_blank" rel="noreferrer">TCIA LIDC-IDRI · CC BY 3.0 · BronAtlas LIDC03</a></li>
-    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10902601/" target="_blank" rel="noreferrer">Fleischner Society · Glossary of Terms for Thoracic Imaging</a></li>
-    <li><a href="https://academic.oup.com/imaging/article/22/1/20120007/7641659" target="_blank" rel="noreferrer">Godley &amp; Ellis · Thoracic anatomy</a></li>
-   </ul></details>
-  </footer>
+  <link rel="license" href="/educational/lung-atlas-v2/SOURCES.txt"/>
  </section>
 }

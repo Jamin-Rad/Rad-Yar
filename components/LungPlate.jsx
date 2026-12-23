@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react'
+import { paintPlate } from '@/lib/lungPlateColors'
 import s from './LungSegmentAtlas.module.css'
 
 const words={
@@ -23,10 +25,47 @@ const views=[
  [[544,1166,460,273],[[2,655,1206],[3,696,1243],[4,622,1274],[6,617,1340],[7,716,1299],[8,667,1350],[9,636,1390],[10,679,1397],[11,716,1360],
  [12,901,1210],[12,850,1251],[13,943,1282],[14,944,1340],[15,930,1374],[16,847,1308],[17,913,1392],[18,881,1408],[19,842,1367]]]
 ]
+// Both the tree and the four selectable views use crops of one plate.
+// Decode and shade it once, including across 2D/3D switches.
+let cachedPlate
+function Illustration({palette,title,x,y,w,h}){
+ const ref=useRef(null)
+ const [fallback,setFallback]=useState(false)
+ useEffect(()=>{
+   if(fallback)return
+   let active=true
+   if(!cachedPlate){
+     const img=new Image()
+     img.src='/educational/lung-atlas-v2/bronchi-unlabelled.png'
+     cachedPlate=img.decode().then(()=>{
+       const source=document.createElement('canvas')
+       source.width=img.naturalWidth
+       source.height=img.naturalHeight
+       const ctx=source.getContext('2d')
+       ctx.drawImage(img,0,0)
+       const pixels=ctx.getImageData(0,0,source.width,source.height)
+       paintPlate(pixels,palette)
+       ctx.putImageData(pixels,0,0)
+       return source
+     })
+   }
+   cachedPlate.then(source=>{
+     if(!active)return
+     const canvas=ref.current
+     const scaleX=source.width/1015, scaleY=source.height/1464
+     canvas.width=Math.round(w*scaleX)
+     canvas.height=Math.round(h*scaleY)
+     canvas.getContext('2d').drawImage(source,x*scaleX,y*scaleY,w*scaleX,h*scaleY,0,0,canvas.width,canvas.height)
+   }).catch(()=>{cachedPlate=null;if(active)setFallback(true)})
+   return ()=>{active=false}
+ },[palette,x,y,w,h,fallback])
+ if(fallback)return <img src="/educational/lung-atlas-v2/bronchi-unlabelled.png" alt={title} draggable={false}
+   style={{width:101500/w+'%',left:-100*x/w+'%',top:-100*y/h+'%'}}/>
+ return <canvas ref={ref} role="img" aria-label={title} style={{inset:0,width:'100%',height:'100%'}}/>
+}
 function Plate({box:[x,y,w,h],marks,title,active,choose,palette,lang}){
  return <div className={s.crop} style={{aspectRatio:w+'/'+h}}>
-  <img src="/educational/lung-atlas-v2/bronchi-unlabelled.png" alt={title} draggable={false}
-    style={{width:101500/w+'%',left:-100*x/w+'%',top:-100*y/h+'%'}}/>
+  <Illustration {...{palette,title,x,y,w,h}}/>
   {marks.map(([id,a,b,c,d],i)=>{
     const v=palette[id], branch=marks===tree
     const number=id===12?(marks[i-1]?.[0]===12?'2':'1'):v.code.slice(1)

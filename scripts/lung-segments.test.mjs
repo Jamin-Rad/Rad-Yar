@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { segments } from '../lib/lungSegments.js'
+import { atlasPalette, segments } from '../lib/lungSegments.js'
 const planes = ['axial','coronal','sagittal']
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -156,6 +156,7 @@ test('Atlas surfaces map to all CT regions and close at the apex and base', asyn
     for (const mesh of lung.children) {
       const {id,seg} = mesh.userData
       ids.add(id)
+      assert.equal(mesh.material.color.getHexString(),atlasPalette[id].color.slice(1))
       assert.equal(palette[id].side,side<0 ? 'R' : 'L')
       assert.equal(palette[id].code.split('+').map(x=>Number(x.replace('S',''))).includes(seg),true)
       const {position} = mesh.geometry.attributes
@@ -176,6 +177,59 @@ test('Atlas surfaces map to all CT regions and close at the apex and base', asyn
     assert.equal([...edges.values()].filter(n=>n!==0).length,0)
   }
   assert.equal(ids.size,18)
+})
+
+test('Atlas picking follows the plate landmarks on the costal, mediastinal, anterior and posterior surfaces',async()=>{
+  const { buildAtlasLung }=await import('../lib/lungDiagram.js')
+  const { Raycaster,Vector3 }=await import('three')
+  const palette=Object.fromEntries(segments.map((v,i)=>[i+2,v]))
+  for(const side of [-1,1]){
+    const lung=buildAtlasLung(side,palette)
+    const observed=new Set()
+    // Look along the four principal axes. Each sample is a transverse
+    // coordinate, cranio-caudal position and expected plate number.
+    function sample(direction,landmarks){
+      const [x,,z]=direction
+      const ray=new Raycaster()
+      for(const [u,y,seg] of landmarks){
+        ray.set(new Vector3(x?200*x:side*u,y,z?200*z:u),new Vector3(-x,0,-z))
+        const hit=ray.intersectObjects(lung.children,false)[0]
+        assert.equal(hit?.object.userData.seg,seg,JSON.stringify({side,direction,u,y}))
+        observed.add(seg)
+      }
+    }
+    sample([0,0,1],[[-20,100,1],[-20,40,3],[20,-20,4],side<0?[-20,-40,5]:[20,-60,5]])
+    sample([0,0,-1],[[0,80,2],[0,0,6],[10,-80,10]])
+    sample([side,0,0],[[-65,-80,10],[-35,-80,9],[10,-80,8],[40,20,3]])
+    sample([-side,0,0],[[50,40,3],[-60,0,6],[0,-40,side<0?7:8]])
+    assert.equal(observed.size,lung.children.length)
+    lung.children.forEach(mesh=>{mesh.geometry.dispose();mesh.material.dispose()})
+  }
+})
+
+test('The plate and CT palette agree for each branch and for combined left territories',async()=>{
+  const {default:sharp}=await import('sharp')
+  const {paintPlate}=await import('../lib/lungPlateColors.js')
+  const {data,info:{width,height}}=await sharp(file('bronchi-unlabelled.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  const pixels=new Uint8ClampedArray(data)
+  paintPlate({data:pixels,width,height},atlasPalette)
+  const probes=[
+    [468,902,2],[414,944,3],[472,968,4],[434,1015,5],[491,1030,6],
+    [900,975,7],[667,1350,8],[418,1076,9],[944,1067,10],[880,1078,11],
+    [590,902,12],[793,909,12],[583,968,13],[611,1010,14],[615,1050,15],
+    [787,975,16],[649,1090,17],[743,1071,18],[795,1076,19],
+    [139,533,5],[154,580,6],[181,306,2],[202,744,10]
+  ]
+  for(const [x,y,id] of probes){
+    const i=4*(Math.round(x*width/1015)+width*Math.round(y*height/1464))
+    const [r,g,b]=pixels.slice(i,i+3)
+    const [R,G,B]=atlasPalette[id].rgb
+    // Allow local shading, but preserve hue and chromatic direction.
+    const delta=Math.atan2(Math.sqrt(3)*(g-b),2*r-g-b)-Math.atan2(Math.sqrt(3)*(G-B),2*R-G-B)
+    assert.ok(Math.cos(delta)>.97,atlasPalette[id].id+' at '+x+','+y)
+  }
+  assert.notEqual(atlasPalette[5].color,atlasPalette[14].color)
+  assert.notEqual(atlasPalette[6].color,atlasPalette[15].color)
 })
 
 test('Simulated PA and lateral views share a plate with two distinct panels',async()=>{
