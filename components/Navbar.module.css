@@ -379,3 +379,9 @@
   .adminMenuToggle { width: 28px; }
   .langBtn { min-width: 25px; padding-inline: 4px; }
 }
+
+@media (min-width: 1101px) {
+  .nav[data-inline-search] { padding-inline: 3vw; gap: 20px; }
+  .nav[data-inline-search] .authSlot { order: 2; }
+  .nav[data-inline-search] .brandGroup { flex-shrink: 0; }
+}

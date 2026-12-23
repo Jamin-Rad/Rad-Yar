@@ -1,6 +1,5 @@
 import { subjects } from '@/data/classificationSubjects'
 import { LanguageProvider } from '@/providers/LanguageProvider'
-import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ClassificationAtlas from '@/components/ClassificationAtlas'
 import { buildClassificationTopics } from '@/lib/classificationAtlas'
@@ -22,7 +21,6 @@ export default async function Page({ searchParams }) {
   const query = await searchParams
   const lang = pageLang(query)
   return <LanguageProvider key={lang} initialLang={lang}>
-    <Navbar/>
     <ClassificationAtlas groups={groups} initialGroup={query.group}/>
     <Footer/>
   </LanguageProvider>

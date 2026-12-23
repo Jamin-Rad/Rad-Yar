@@ -16,28 +16,29 @@ const compact = {
   en: { 'neck-nodes': 'Neck nodes', 'thoracic-vessels': 'Aorta & vessels', gallbladder: 'Gallbladder', 'abdominal-vessels': 'Vessels', ear: 'Ear', eye: 'Orbit' },
   fa: { 'neck-nodes': 'غدد گردن', 'thoracic-vessels': 'آئورت و عروق', gallbladder: 'کیسهٔ صفرا', ear: 'مجرای گوش', eye: 'کاسهٔ چشم' },
 }
-const defaults = { overview:'lung', head:'brain', chest:'lung', abdomen:'liver', pelvis:'gyn', skeleton:'spine' }
+const defaults = { overview:'breast', head:'brain', chest:'lung', abdomen:'liver', pelvis:'gyn', skeleton:'spine' }
+const allOrgans = { de:'Alle Organe & Strukturen', en:'All organs & structures', fa:'همهٔ اندام‌ها و ساختارها' }
+// Draw deep structures first so their hit areas never cover the heart or liver.
+const overviewAreas = ['spine', ...Object.keys(targets).filter(id => id !== 'spine')]
 
 export default function ClassificationMap({ lang, value, onSelect }) {
   const [view, setView] = useState(() => viewFor(value))
   const [hover, setHover] = useState(null)
   const ui = copy[lang]
-  const { size, top, left, right } = views[view]
-  const x0 = (887 - size) / 2
+  const { size, width = size, top, left, right } = views[view]
+  const x0 = (887 - width) / 2
+  const overview = view === 'overview'
   const pins = [...left, ...right].map(([id,y],i) => {
     const start = i < left.length
     const shapes = targets[id]
     const [cx,cy] = start ? shapes[0] : shapes.at(-1)
-    return { id, start, y, x: (cx-x0)*100/size, py: (cy-top)*100/size }
+    return { id, start, y, x: (cx-x0)*100/width, py: (cy-top)*100/size }
   })
   const name = id => organs[id].name[lang]
-  const areas = view === 'overview'
-    ? Object.keys(targets).filter(id => !['spine','ankle','knee','bones','breast','rectum'].includes(id))
-    : pins.map(pin => pin.id)
+  const areas = overview ? overviewAreas : pins.map(pin => pin.id)
   function events(id) {
     return {
       onClick: () => {
-        if (view === 'overview') setView(viewFor(id))
         setHover(null)
         onSelect(id)
       },
@@ -52,40 +53,51 @@ export default function ClassificationMap({ lang, value, onSelect }) {
           setView(key)
           setHover(null)
           const region = views[key]
+          if (key === 'overview' && organs[value]) return
           if (![...region.left, ...region.right].some(([id]) => id === value) && !(value === 'prostate' && key === 'pelvis')) {
             onSelect(defaults[key], { scroll: false })
           }
         }}>{ui[i]}</button>)}
     </nav>
-    <div className={s.figure} dir="ltr" data-no-zoom="">
-      <svg viewBox={[x0,top,size,size].join(' ')} aria-hidden="true">
+    <div className={s.figure} dir="ltr" data-no-zoom="" data-view={view}
+      style={{aspectRatio: width + ' / ' + size}}>
+      <svg viewBox={[x0,top,width,size].join(' ')} aria-hidden="true">
         <image href="/classification-body.png" width="887" height="1774" pointerEvents="none"/>
-        {areas.map(id => <g key={id} {...events(id)} className={s.target}
+        {targets.breast.map(([cx,cy,rx]) => <image key={cx}
+          href="/images/classifications/breast-lobules.webp" pointerEvents="none"
+          x={cx-rx-5} y={cy-rx-5} width={2*rx+10} height={2*rx+10} opacity=".93"/>)}
+        {areas.map(id => <g key={id} {...events(id)} className={s.target} data-organ={id}
           data-active={id === value} data-hover={id === hover}>
           <title>{name(id)}</title>
           {contours[id] ? <path d={contours[id]}/> : targets[id].map(([cx,cy,rx,ry]) => <ellipse key={cx} {...{cx,cy,rx,ry}} />)}
         </g>)}
       </svg>
-      <svg viewBox="0 0 100 100" className={s.leaders} aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className={s.leaders} aria-hidden="true">
         {pins.map(({id,x,y,py,start}) => <g key={id} data-active={value === id} data-hover={hover === id}>
           <path d={`M${x} ${py} L${start ? 28 : 72} ${y} H${start ? 21 : 79}`}/>
-          <circle cx={x} cy={py} r=".86"/>
+          <ellipse cx={x} cy={py} rx=".85" ry={.85*width/size}/>
         </g>)}
       </svg>
-      {pins.map(({id,start,x,y,py}) => <div key={id} {...events(id)} className={s.callout} data-hover={hover === id}>
-        <span aria-hidden="true" style={{left:x+'%',top:py+'%'}}/>
+      {pins.map(({id,start,y}) => <div key={id} {...events(id)} className={s.callout} data-hover={hover === id}>
         <button dir={lang === 'fa' ? 'rtl' : 'ltr'} aria-pressed={value === id}
           aria-label={name(id)} title={name(id)} style={{top:y+'%', [start?'left':'right']:0}}
           onFocus={() => setHover(id)} onBlur={() => setHover(null)}>
           {compact[lang][id] || ui[short[id]] || name(id)}
         </button>
       </div>)}
-      {view === 'pelvis' && <button className={s.inset} aria-pressed={value === 'prostate'}
+      {(view === 'pelvis' || (overview && value === 'prostate')) && <button className={s.inset} aria-pressed={value === 'prostate'}
         aria-label={name('prostate')} {...events('prostate')}>
         <Image src="/prostata/prostate-mri-glass.webp" width={54} height={54} alt=""/>{ui[8]}
       </button>}
     </div>
-    <div className={s.other}><small>{ui[7]}</small>
+    <div className={s.other}>
+      <select aria-label={allOrgans[lang]} value={pins.some(pin => pin.id === value) ? '' : value || ''} onChange={event => {
+        setView('overview')
+        onSelect(event.target.value)
+      }}>
+        <option value="" disabled>{allOrgans[lang]}</option>
+        {anatomyOrgans.map(o => <option key={o.id} value={o.id}>{name(o.id)}</option>)}
+      </select>
       {['oncology','ct-density'].map(id => <button key={id} onClick={() => onSelect(id)} aria-pressed={value === id}>{name(id)}</button>)}
     </div>
   </section>

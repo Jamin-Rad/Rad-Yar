@@ -16,7 +16,7 @@ function HexLogo({ size = 32 }) {
   return <RadYarIcon size={size} />
 }
 
-export default function Navbar({ onHomeClick } = {}) {
+export default function Navbar({ onHomeClick, children } = {}) {
   const { lang, setLang } = useLanguage()
   const [lastControlsLang, setLastControlsLang] = useState('de')
   const controlsLang = lang === 'fa' ? lastControlsLang : lang
@@ -36,7 +36,7 @@ export default function Navbar({ onHomeClick } = {}) {
 
   return (
     <>
-      <nav className={styles.nav} dir="ltr" lang={controlsLang} data-radyar-navbar data-print-exclude>
+      <nav className={styles.nav} dir="ltr" lang={controlsLang} data-radyar-navbar data-print-exclude data-inline-search={children ? true : undefined}>
         <div className={styles.brandGroup} dir="ltr">
           <Link href="/" onClick={onHomeClick} className={styles.brand} dir="ltr">
             <HexLogo size={28} />
@@ -48,6 +48,7 @@ export default function Navbar({ onHomeClick } = {}) {
           <AdminHeaderLinks />
         </div>
 
+        {children}
         <div className={styles.right} data-lang={lang}>
           <div className={styles.authSlot}>
             {!authReady && <Link href="/sign-in" className={styles.signInBtn}>{signInLabel}</Link>}

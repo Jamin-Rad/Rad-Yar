@@ -6,7 +6,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { classificationIcon, searchClassifications, searchCopy } from '@/lib/classificationAtlas'
-import { anatomyZones, anatomyOrgans, classificationMatchesOrgan } from '@/lib/referenceAnatomy'
+import { anatomyOrgans, classificationMatchesOrgan } from '@/lib/referenceAnatomy'
+import Navbar from './Navbar'
 import ClassificationMap from './ClassificationMap'
 import s from './ClassificationAtlas.module.css'
 
@@ -24,6 +25,26 @@ function Icon({ type, filled = false }) {
     close: 'M5 5l14 14M19 5 5 19',
   }
   return <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[type]}/></svg>
+}
+
+const breastLabels = {
+  'bi-rads': ['BI-RADS', 'Befundkategorien'],
+  'mamma-mrt-dichte': ['Mamma-MRT', 'Drüsengewebe und BPE'],
+}
+
+function BreastIcon({ id }) {
+  return <svg className={s.art} viewBox="0 0 64 64" aria-hidden="true">
+    {id === 'bi-rads' ? <g stroke="#ffb5ce" strokeWidth="1.2">
+      <rect x="13" y="35" width="9" height="15" rx="2" fill="#b75879"/>
+      <rect x="27" y="25" width="9" height="25" rx="2" fill="#da7794"/>
+      <rect x="41" y="14" width="9" height="36" rx="2" fill="#f697af"/>
+    </g> : <g stroke="#d9c9ee" strokeWidth="1.5">
+      <circle cx="34" cy="29" r="20" fill="#88799e"/>
+      <circle cx="34" cy="29" r="12" fill="#111832"/>
+      <path d="M12 42H42L34 51H6Z" fill="#9788ad"/>
+      <path d="M8 41L20 34H45L34 41Z" fill="#e1d3f0"/>
+    </g>}
+  </svg>
 }
 
 const guide = {
@@ -53,7 +74,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const input = useRef(null)
   const [query, setQuery] = useState('')
   const validGroup = anatomyOrgans.some(organ => organ.id === initialGroup) || ['all', 'saved'].includes(initialGroup) || groups.some(group => group.id === initialGroup)
-  const [filter, setFilter] = useState(validGroup ? initialGroup : 'lung')
+  const [filter, setFilter] = useState(validGroup ? initialGroup : 'breast')
   const resultsRef = useRef(null)
   const [sort, setSort] = useState('az')
   const { userId } = useAuth()
@@ -115,7 +136,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
 
   const items = groups.flatMap(group => group.items.map(item => ({ ...item, group })))
   const organ = anatomyOrgans.find(o => o.id === filter)
-  const zone = anatomyZones.find(z => z.id === organ?.zone)
+  const breast = !query.trim() && organ?.id === 'breast'
   const filtered = items.filter(item => {
     if (query.trim() || filter === 'all') return true
     if (filter === 'saved') return saved.includes(item.id)
@@ -126,6 +147,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
   const compare = new Intl.Collator(lang, { sensitivity: 'base', numeric: true })
   visible.sort((a, b) => {
     const nameOrder = compare.compare(a.name[lang], b.name[lang])
+    if (breast) return nameOrder
     if (sort === 'group') return compare.compare(a.group.name[lang], b.group.name[lang]) || nameOrder
     return sort === 'za' ? -nameOrder : nameOrder
   })
@@ -137,7 +159,16 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }))
     }
   }
-  return <main className={s.page} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+  return <>
+    <Navbar>
+      <div className={s.search} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+        <Icon type="search"/>
+        <input ref={input} type="search" aria-label={search.placeholder} placeholder={search.placeholder}
+          value={query} onChange={event => setQuery(event.target.value)} maxLength={100}/>
+        {query && <button aria-label={search.clear} onClick={() => { setQuery(''); input.current.focus() }}><Icon type="close"/></button>}
+      </div>
+    </Navbar>
+    <main className={s.page} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
     <dialog ref={dialog} className={s.dialog} aria-labelledby="favourites-title" aria-describedby="favourites-message"
       onClick={event => { if (event.target === dialog.current) dialog.current.close() }}>
       <div>
@@ -150,18 +181,9 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
       </div>
     </dialog>
     <div className={s.layout} data-searching={Boolean(query.trim())}>
-      <header className={s.hero}>
-        <h1>{ui.title}</h1>
-        <div className={s.search}>
-          <Icon type="search"/>
-          <input ref={input} type="search" aria-label={search.placeholder} placeholder={search.placeholder}
-            value={query} onChange={event => setQuery(event.target.value)} maxLength={100}/>
-          {query && <button aria-label={search.clear} onClick={() => { setQuery(''); input.current.focus() }}><Icon type="close"/></button>}
-        </div>
-      </header>
       <ClassificationMap lang={lang} value={query.trim() ? null : organ?.id} onSelect={chooseOrgan}/>
       <section ref={resultsRef} className={s.results}>
-        {!query.trim() && zone && <div className={s.crumb}>{zone.name[lang]} <span>/</span> <strong>{heading}</strong></div>}
+        <h1>{ui.title}</h1>
         <div className={s.controls} data-first={visible.length > 4 || undefined}>
           <button onClick={() => chooseOrgan('all')} aria-pressed={filter === 'all'}><Icon type="all"/>{ui.heading}</button>
           <button className={s.favourites} onClick={() => chooseOrgan('saved')} aria-pressed={filter === 'saved'}>
@@ -170,12 +192,16 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         </div>
         <div className={s.toolbar}>
           <h2 aria-live="polite">{query.trim() ? search.results : heading}</h2>
-          {visible.length > 1 && <select aria-label={ui.sort} value={sort} onChange={event => setSort(event.target.value)}>
+          {visible.length > 1 && !breast && <select aria-label={ui.sort} value={sort} onChange={event => setSort(event.target.value)}>
             <option value="az">{lang === 'fa' ? 'الف تا ی' : 'A – Z'}</option>
             <option value="za">{lang === 'fa' ? 'ی تا الف' : 'Z – A'}</option>
             <option value="group">{ui.byGroup}</option>
           </select>}
         </div>
+        {breast && <figure className={s.schema}>
+          <Image src="/images/classifications/breast-schema.webp" unoptimized width={1100} height={668} alt={heading}/>
+          <figcaption>{{ de:'Schema', en:'Schematic', fa:'تصویر شماتیک' }[lang]}</figcaption>
+        </figure>}
         {current?.error && <div role="alert" className={s.empty}>
           <p>{ui.error}</p>
           <button onClick={() => setReload(value => value + 1)}>{ui.retry}</button>
@@ -188,11 +214,12 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
           {visible.map(({ id, name, path, group, subject }) =>
             <article key={id} className={s.card}>
               <Link prefetch={false} href={path + (lang === 'de' ? '' : '?lang=' + lang)}>
-                <Image className={s.art} data-no-zoom="" alt="" src={classificationIcon(id)} width={96} height={96} unoptimized/>
+                {breast && breastLabels[id] ? <BreastIcon id={id}/> :
+                  <Image className={s.art} data-no-zoom="" alt="" src={classificationIcon(id)} width={96} height={96} unoptimized/>}
                 <div>
                   {(filter === 'all' || query.trim()) && <span>{group.name[lang]}</span>}
-                  <h3 dir="auto">{name[lang]}</h3>
-                  <p>{subject[lang]}</p>
+                  <h3 dir="auto">{breast && lang === 'de' && breastLabels[id]?.[0] || name[lang]}</h3>
+                  <p>{breast && lang === 'de' && breastLabels[id]?.[1] || subject[lang]}</p>
                 </div>
                 <b aria-hidden="true">›</b>
               </Link>
@@ -203,5 +230,6 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         </div>
       </section>
     </div>
-  </main>
+    </main>
+  </>
 }

@@ -5,7 +5,7 @@ import { views, targets, viewFor } from '../lib/classificationMap.js'
 
 test('each mapped structure has a visible label and an anchor inside its view', () => {
   const mapped = new Set()
-  for (const { top, size, left, right } of Object.values(views)) {
+  for (const { top, size, width = size, left, right } of Object.values(views)) {
     for (const side of [left, right]) {
       let previous = 0
       for (const [id, y] of side) {
@@ -13,7 +13,7 @@ test('each mapped structure has a visible label and an anchor inside its view', 
         assert.ok(y > previous && y < 100, id)
         previous = y
         const [cx, cy] = side === left ? targets[id][0] : targets[id].at(-1)
-        assert.ok(Math.abs(cx - 443.5) < size / 2 && cy > top && cy < top + size, id)
+        assert.ok(Math.abs(cx - 443.5) < width / 2 && cy > top && cy < top + size, id)
       }
     }
   }
@@ -24,5 +24,15 @@ test('each mapped structure has a visible label and an anchor inside its view', 
   for (const id of mapped) {
     const view = views[viewFor(id)]
     assert.ok([...view.left,...view.right].some(([key]) => key === id))
+  }
+})
+
+test('overview fits the full image and exposes paired breast and leg targets', () => {
+  const { top, size, width, left, right } = views.overview
+  assert.ok(top <= 0 && top + size >= 1774 && width >= 887)
+  for (const id of ['breast', 'knee', 'ankle']) {
+    assert.ok([...left,...right].some(([key]) => key === id))
+    assert.equal(targets[id].length, 2)
+    assert.equal(viewFor(id), 'overview')
   }
 })
