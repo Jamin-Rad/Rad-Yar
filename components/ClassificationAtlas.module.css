@@ -235,3 +235,5 @@
   .callout button { font-size: clamp(11px,3vw,15px); min-height: 29px; padding: 3px 1px; }
   .more summary { padding-inline: 10px; }
 }
+
+.card .art[src*="breast-schema"] { object-fit: cover; }

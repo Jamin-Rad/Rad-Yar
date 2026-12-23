@@ -31,18 +31,14 @@ const breastLabels = {
   'mamma-mrt-dichte': ['Mamma-MRT', 'Drüsengewebe und BPE'],
 }
 
-function BreastIcon({ id }) {
+function BreastMRIIcon() {
   return <svg className={s.art} viewBox="0 0 64 64" aria-hidden="true">
-    {id === 'bi-rads' ? <g stroke="#ffb5ce" strokeWidth="1.2">
-      <rect x="13" y="35" width="9" height="15" rx="2" fill="#b75879"/>
-      <rect x="27" y="25" width="9" height="25" rx="2" fill="#da7794"/>
-      <rect x="41" y="14" width="9" height="36" rx="2" fill="#f697af"/>
-    </g> : <g stroke="#d9c9ee" strokeWidth="1.5">
+    <g stroke="#d9c9ee" strokeWidth="1.5">
       <circle cx="34" cy="29" r="20" fill="#88799e"/>
       <circle cx="34" cy="29" r="12" fill="#111832"/>
       <path d="M12 42H42L34 51H6Z" fill="#9788ad"/>
       <path d="M8 41L20 34H45L34 41Z" fill="#e1d3f0"/>
-    </g>}
+    </g>
   </svg>
 }
 
@@ -207,7 +203,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
           {visible.map(({ id, name, path, group, subject }) =>
             <article key={id} className={s.card}>
               <Link prefetch={false} href={path + (lang === 'de' ? '' : '?lang=' + lang)}>
-                {breast && breastLabels[id] ? <BreastIcon id={id}/> :
+                {breast && id === 'mamma-mrt-dichte' ? <BreastMRIIcon/> :
                   <Image className={s.art} data-no-zoom="" alt="" src={classificationIcon(id)} width={96} height={96} unoptimized/>}
                 <div>
                   {(filter === 'all' || query.trim()) && <span>{group.name[lang]}</span>}

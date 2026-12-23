@@ -1912,8 +1912,8 @@ export const KLASSIFIKATIONEN = [
           ['0', { de: 'Unvollständig', en: 'Incomplete', fa: 'ناقص' }, { de: 'Zusatzdiagnostik', en: 'Additional imaging', fa: 'تصویربرداری تکمیلی' }],
           ['1', { de: 'Negativ', en: 'Negative', fa: 'منفی' }, { de: 'Routine', en: 'Routine', fa: 'روتین' }],
           ['2', { de: 'Benigne', en: 'Benign', fa: 'خوش‌خیم' }, { de: 'Routine', en: 'Routine', fa: 'روتین' }],
-          ['3', { de: 'Wahrscheinlich benigne (< 2 %)', en: 'Probably benign (< 2%)', fa: 'احتمالاً خوش‌خیم (< ۲٪)' }, { de: 'Kontrolle in 6 Mon.', en: 'Short-interval 6-mo follow-up', fa: 'کنترل ۶ ماهه' }],
-          ['4', { de: 'Suspekt (2–95 %)', en: 'Suspicious (2–95%)', fa: 'مشکوک (۲–۹۵٪)' }, { de: 'Biopsie', en: 'Biopsy', fa: 'بیوپسی' }],
+          ['3', { de: 'Wahrscheinlich benigne (≤ 2 %)', en: 'Probably benign (≤ 2%)', fa: 'احتمالاً خوش‌خیم (حداکثر ۲٪)' }, { de: 'Kontrolle in 6 Mon.', en: 'Short-interval 6-mo follow-up', fa: 'کنترل ۶ ماهه' }],
+          ['4', { de: 'Suspekt (> 2 bis < 95 %)', en: 'Suspicious (> 2 to < 95%)', fa: 'مشکوک (بیش از ۲٪ و کمتر از ۹۵٪)' }, { de: 'Biopsie', en: 'Biopsy', fa: 'بیوپسی' }],
           ['5', { de: 'Hochsuspekt (≥ 95 %)', en: 'Highly suspicious (≥ 95%)', fa: 'بسیار مشکوک (≥ ۹۵٪)' }, { de: 'Biopsie / Therapie', en: 'Biopsy / treatment', fa: 'بیوپسی / درمان' }],
           ['6', { de: 'Histologisch gesichertes Karzinom', en: 'Biopsy-proven malignancy', fa: 'بدخیمی اثبات‌شده' }, { de: 'Therapie', en: 'Treatment', fa: 'درمان' }],
         ],
@@ -1953,9 +1953,9 @@ export const KLASSIFIKATIONEN = [
           {
             stage: { de: 'Kategorie 4 – Suspekt (4A / 4B / 4C)', en: 'Category 4 – Suspicious (4A / 4B / 4C)', fa: 'دسته ۴ – مشکوک (4A/4B/4C)' },
             text: {
-              de: 'Breites Spektrum mit 2–95 % Malignitätswahrscheinlichkeit – deshalb unterteilt: 4A gering verdächtig (2–10 %), 4B mäßig (10–50 %), 4C hoch (50–95 %). In jedem Fall ist eine histologische Sicherung (Stanz- oder Vakuumbiopsie) erforderlich.',
-              en: 'Broad spectrum with 2–95% probability of malignancy – hence subdivided: 4A low suspicion (2–10%), 4B moderate (10–50%), 4C high (50–95%). In every case histological confirmation (core or vacuum biopsy) is required.',
-              fa: 'طیف گسترده با احتمال بدخیمی ۲–۹۵٪ – به همین دلیل تقسیم می‌شود: 4A کم (۲–۱۰٪)، 4B متوسط (۱۰–۵۰٪)، 4C زیاد (۵۰–۹۵٪). در همه موارد بیوپسی لازم است.',
+              de: 'Die Untergruppen 4A, 4B und 4C unterscheiden einen geringen, mäßigen und hohen Verdacht. In allen drei Fällen ist eine histologische Sicherung durch Stanz- oder Vakuumbiopsie erforderlich.',
+              en: 'Subcategories 4A, 4B and 4C indicate low, moderate and high suspicion. All three require tissue diagnosis by core or vacuum-assisted biopsy.',
+              fa: 'زیرگروه‌های 4A، 4B و 4C به‌ترتیب نشان‌دهندهٔ شک کم، متوسط و زیاد هستند. هر سه به تأیید بافت‌شناختی با بیوپسی سوزنی ضخیم یا بیوپسی با کمک وکیوم نیاز دارند.',
             },
           },
           {

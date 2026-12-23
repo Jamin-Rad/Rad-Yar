@@ -5,6 +5,8 @@ import Image from 'next/image'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { REF_COPY, REF_DATA, tx } from '@/data/referenzen'
 import { buildClassificationTopics, classificationIcon, logos } from '@/lib/classificationAtlas'
+import ClassificationTables from './ClassificationTables'
+import { subjects } from '@/data/classificationSubjects'
 import styles from './KlassDetailPage.module.css'
 
 function referenceHref(href, lang) {
@@ -275,8 +277,125 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
   const imageBeforeTables = item.imagePosition === 'beforeTables'
   const sourceLinks = SourceLinks({ item, lang })
 
+  const navigation = (
+    <nav className={styles.sidebar} aria-label={copy.chooseClass}>
+      <Link href={backHref} className={styles.sidebarBack}>
+        <span>←</span>
+        <span>{isAnatomie ? copy.btnAnatomie : copy.btnKlass}</span>
+      </Link>
+      <div className={styles.currentTopic} style={{ '--ref-color': color }}>
+        <span className={styles.currentTopicIcon}><ClassificationTopicLogo topicId={activeTopic.id} size={32} /></span>
+        <span>
+          <small>{lang === 'de' ? 'Aktueller Bereich' : lang === 'fa' ? 'بخش فعلی' : 'Current section'}</small>
+          <strong>{tx(activeTopic.name, lang)}</strong>
+        </span>
+      </div>
+      <div className={styles.currentList}>
+        <div className={styles.sidebarSectionLabel}>
+          {lang === 'de' ? 'In diesem Bereich' : lang === 'fa' ? 'در این بخش' : 'In this section'}
+        </div>
+        {siblings.map((sib, index) => (
+          <Link
+            key={sib.id}
+            href={`/referenzen/${isAnatomie ? 'anatomie' : topic.id}/${sib.id}${lang !== 'de' ? `?lang=${lang}` : ''}`}
+            className={`${styles.sibLink} ${sib.id === item.id ? styles.sibActive : ''}`}
+            style={{ '--ref-color': color }}
+            aria-current={sib.id === item.id ? 'page' : undefined}
+          >
+            <span className={styles.sibIndex}>{String(index + 1).padStart(2, '0')}</span>
+            <span>{tx(sib.name, lang)}</span>
+          </Link>
+        ))}
+      </div>
+
+      <div className={styles.otherGroup}>
+        <div className={styles.sidebarSectionLabel}>
+          {lang === 'de' ? 'Bereich wechseln' : lang === 'fa' ? 'تغییر بخش' : 'Switch section'}
+        </div>
+        <div className={styles.otherTopicGrid}>
+          {otherTopics.map(t => (
+            <Link
+              key={t.id}
+              href={isAnatomie ? `/referenzen/anatomie/${t.items[0].id}?lang=${lang}` : `/klassifikationen?lang=${lang}&group=${t.id}`}
+              className={styles.otherTopicLink}
+              style={{ '--ref-color': t.color }}
+            >
+              <span className={styles.otherTopicIcon}><ClassificationTopicLogo topicId={t.id} size={20} /></span>
+              <span>{tx(t.name, lang)}</span>
+              <small>{t.items.length}</small>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </nav>
+  )
+  const lightbox = zoomSrc && (
+    <div className={styles.lightboxOverlay} onClick={() => setZoomSrc(null)} role="dialog" aria-modal="true">
+      <button type="button" className={styles.lightboxClose} onClick={() => setZoomSrc(null)} aria-label={lang === "fa" ? "بستن" : lang === "en" ? "Close" : "Schließen"}>×</button>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={zoomSrc.src} alt={zoomSrc.alt} className={styles.lightboxImg} onClick={e => e.stopPropagation()} />
+    </div>
+  )
+
+  if (!isAnatomie) {
+    const context = <>
+      {(item.kompakt || item.erklaerung || item.radiologie) && (
+        <section id="erklaerung" className={styles.infoPanel}>
+          {item.sectionTitles ? <h2 className={styles.namedSectionTitle}>{tx(item.sectionTitles.prerequisites, lang)}</h2> : <span className={styles.infoPanelLabel}>{infoLabel}</span>}
+          {item.kompakt && !item.sectionTitles && <InfoText text={tx(item.kompakt, lang)} />}
+          {item.erklaerung && <InfoText text={tx(item.erklaerung, lang)} />}
+          {item.radiologie && <DetailList detail={item.radiologie} lang={lang} color={color} />}
+        </section>
+      )}
+    </>
+    const links = <>
+      {item.links && <nav className={styles.relatedLinks} aria-label={lang === 'de' ? 'Weiterführende Inhalte' : lang === 'fa' ? 'مطالب مرتبط' : 'Related content'}>{item.links.map(link => <Link key={link.href} href={referenceHref(link.href, lang)}>{tx(link.label, lang)} <span aria-hidden="true">→</span></Link>)}</nav>}
+    </>
+    const detail = item.detail && <section className={styles.explanation}>
+      <h2>{item.sectionTitles ? tx(item.sectionTitles.detail, lang) : copy.ausfuehrlich}</h2>
+      <DetailList detail={item.detail} lang={lang} color={color} />
+    </section>
+    return <main className={styles.atlas} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+      <div className={styles.breadcrumb}>
+        <Link href={directory} className={styles.backLink}>{lang === 'fa' ? '→' : '←'} {copy.btnKlass}</Link>
+        <span>/</span>
+        <Link href={referenceHref('/klassifikationen?group=' + activeTopic.id, lang)}>{tx(activeTopic.name, lang)}</Link>
+        <details className={styles.switcher}>
+          <summary>{copy.chooseClass}</summary>
+          {navigation}
+        </details>
+      </div>
+      <article>
+        <header className={styles.hero}>
+          <Image unoptimized data-no-zoom="" src={classificationIcon(item.id)} width={88} height={88} alt="" />
+          <h1>{tx(item.name, lang)}</h1>
+          <p>{tx(subjects[item.id], lang)}</p>
+        </header>
+        {item.sectionTitles && <p className={styles.referenceIntro}>{tx(item.kompakt, lang)}</p>}
+        {item.sectionTitles && context}
+        {item.detailPosition === 'beforeTables' && detail}
+        <ClassificationTables item={item} lang={lang} copy={copy} />
+        {item.tableNote && (
+          <div className={styles.tableNote}>
+            <span className={styles.tableNoteStart}>⬤ {tx(item.tableNote.start, lang)}</span>
+            <span className={styles.tableNoteCutoff}>⚠ {tx(item.tableNote.cutoff, lang)}</span>
+          </div>
+        )}
+        {item.linkPosition !== 'afterDetails' && links}
+        {images.length > 0 && <ImageStack images={images} copy={copy} setZoomSrc={setZoomSrc} />}
+        {!item.sectionTitles && context}
+        {item.detailPosition !== 'beforeTables' && detail}
+        {item.linkPosition === 'afterDetails' && links}
+        {sourceLinks && <p id="quelle" className={styles.ref}>
+          <span className={styles.refLabel}>{copy.reference} </span>{sourceLinks}
+        </p>}
+      </article>
+      {lightbox}
+    </main>
+  }
+
   return (
-    <main className={isAnatomie ? styles.page : `${styles.page} ${styles.atlas}`}>
+    <main className={styles.page}>
       {/* Breadcrumb */}
       <div className={styles.breadcrumb}>
         <Link href={backHref} className={styles.backLink}>{lang === 'fa' ? '→' : '←'} {isAnatomie ? copy.btnAnatomie : copy.btnKlass}</Link>
@@ -288,75 +407,13 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
 
       <div className={styles.layout}>
         {/* Sidebar */}
-        <nav className={styles.sidebar} aria-label={copy.chooseClass}>
-          <Link href={backHref} className={styles.sidebarBack}>
-            <span>←</span>
-            <span>{isAnatomie ? copy.btnAnatomie : copy.btnKlass}</span>
-          </Link>
-          <div className={styles.currentTopic} style={{ '--ref-color': color }}>
-            <span className={styles.currentTopicIcon}><ClassificationTopicLogo topicId={activeTopic.id} size={32} /></span>
-            <span>
-              <small>{lang === 'de' ? 'Aktueller Bereich' : lang === 'fa' ? 'بخش فعلی' : 'Current section'}</small>
-              <strong>{tx(activeTopic.name, lang)}</strong>
-            </span>
-          </div>
-          <div className={styles.currentList}>
-            <div className={styles.sidebarSectionLabel}>
-              {lang === 'de' ? 'In diesem Bereich' : lang === 'fa' ? 'در این بخش' : 'In this section'}
-            </div>
-            {siblings.map((sib, index) => (
-              <Link
-                key={sib.id}
-                href={`/referenzen/${isAnatomie ? 'anatomie' : topic.id}/${sib.id}${lang !== 'de' ? `?lang=${lang}` : ''}`}
-                className={`${styles.sibLink} ${sib.id === item.id ? styles.sibActive : ''}`}
-                style={{ '--ref-color': color }}
-                aria-current={sib.id === item.id ? 'page' : undefined}
-              >
-                <span className={styles.sibIndex}>{String(index + 1).padStart(2, '0')}</span>
-                <span>{tx(sib.name, lang)}</span>
-              </Link>
-            ))}
-          </div>
-
-          <div className={styles.otherGroup}>
-            <div className={styles.sidebarSectionLabel}>
-              {lang === 'de' ? 'Bereich wechseln' : lang === 'fa' ? 'تغییر بخش' : 'Switch section'}
-            </div>
-            <div className={styles.otherTopicGrid}>
-              {otherTopics.map(t => (
-                <Link
-                  key={t.id}
-                  href={isAnatomie ? `/referenzen/anatomie/${t.items[0].id}?lang=${lang}` : `/klassifikationen?lang=${lang}&group=${t.id}`}
-                  className={styles.otherTopicLink}
-                  style={{ '--ref-color': t.color }}
-                >
-                  <span className={styles.otherTopicIcon}><ClassificationTopicLogo topicId={t.id} size={20} /></span>
-                  <span>{tx(t.name, lang)}</span>
-                  <small>{t.items.length}</small>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </nav>
+        {navigation}
 
         {/* Hauptinhalt */}
         <article className={styles.content} style={{ '--ref-color': color }}>
-          {!isAnatomie && <div className={styles.atlasTopic}>
-            <Image src={classificationIcon(item.id)} alt="" width={54} height={54}/>
-            {tx(activeTopic.name, lang)}
-          </div>}
           <h1 className={styles.heading}>{tx(item.name, lang)}</h1>
 
           {item.sectionTitles && item.kompakt && <p className={styles.referenceIntro}>{tx(item.kompakt, lang)}</p>}
-
-          {!isAnatomie && (item.kompakt || item.erklaerung || item.radiologie) && (
-            <section id="erklaerung" className={styles.infoPanel}>
-              {item.sectionTitles ? <h2 className={styles.namedSectionTitle}>{tx(item.sectionTitles.prerequisites, lang)}</h2> : <span className={styles.infoPanelLabel}>{infoLabel}</span>}
-              {item.kompakt && !item.sectionTitles && <InfoText text={tx(item.kompakt, lang)} />}
-              {item.erklaerung && <InfoText text={tx(item.erklaerung, lang)} />}
-              {item.radiologie && <DetailList detail={item.radiologie} lang={lang} color={color} />}
-            </section>
-          )}
 
           {item.links && item.linkPosition !== 'afterDetails' && <nav className={styles.relatedLinks} aria-label={lang === 'de' ? 'Weiterführende Inhalte' : lang === 'fa' ? 'مطالب مرتبط' : 'Related content'}>{item.links.map(link => <Link key={link.href} href={referenceHref(link.href, lang)}>{tx(link.label, lang)} <span aria-hidden="true">→</span></Link>)}</nav>}
 
