@@ -12,14 +12,22 @@ export default function SequenceGuide({ t }) {
   const protocols = [
     {
       key: 'tumour',
+      acquisition: t('Sequenzen für Tumorsuche und Staging', 'Sequences for tumour detection and staging', 'سکانس‌های تشخیص تومور و مرحله‌بندی'),
+      interpretation: t('Vom Überblick zur Läsionsanalyse', 'From overview to lesion analysis', 'از مرور کلی تصاویر تا بررسی دقیق ضایعه'),
       label: t('Tumorverdacht oder Staging', 'Suspected cancer or staging', 'شک به بدخیمی یا مرحله‌بندی'),
       series: [
         ['T2 FS',
           t('Flüssigkeit, Zysten und Ödem erkennen.', 'Look for fluid, cysts and oedema.', 'مایع، کیست و ادم را در T2 با سرکوب چربی بررسی کنید.'),
           t('Grenze', 'Limitation', 'محدودیت'),
           t('Ein hohes T2-Signal allein beweist keine Zyste.', 'High T2 signal alone does not establish a cyst.', 'سیگنال بالای T2 به‌تنهایی برای تشخیص کیست کافی نیست.')],
-        ['T1 · DCE',
-          t('Beide Brüste mit identischer Schichtführung vor und mehrfach nach Kontrastmittelgabe abbilden.', 'Image both breasts with matching geometry before contrast and at multiple time points afterwards.', 'از هر دو پستان یک سری T1 پیش از تزریق و چند فاز پس از تزریق با برش‌های منطبق بگیرید.')],
+        [t('T1 nativ', 'Precontrast T1', 'T1 پیش از تزریق'),
+          t('Vor der Kontrastmittelgabe eine T1-gewichtete Serie beider Brüste aufnehmen.', 'Acquire a T1-weighted series of both breasts before contrast administration.', 'پیش از تزریق مادهٔ حاجب، از هر دو پستان یک سری تصویر T1 بگیرید.'),
+          t('Referenz für die Subtraktion', 'Subtraction baseline', 'مبنای تصاویر تفریقی'),
+          t('Die Nativserie zeigt, welche Areale bereits vor der Injektion hell sind. Für die Subtraktion wird ihr Signal von dem der jeweiligen Kontrastmittelphase abgezogen.', 'The baseline series shows which areas are already bright. Its signal is subtracted from each postcontrast phase.', 'در تصاویر پیش از تزریق، نواحی‌ با سیگنال بالای اولیه مشخص می‌شوند. برای تهیهٔ تصاویر تفریقی، سیگنال این سری از سیگنال هر فاز پس از تزریق کم می‌شود.')],
+        [t('T1 nach KM', 'Postcontrast T1', 'T1 پس از تزریق'),
+          t('Nach intravenöser Kontrastmittelgabe dieselbe T1-Serie mehrmals mit unveränderter Schichtführung wiederholen.', 'After IV contrast administration, repeat the same T1 series several times with identical slice positioning.', 'پس از تزریق وریدی مادهٔ حاجب، همان سری T1 را چند بار با موقعیت و زاویهٔ یکسان برش‌ها تکرار کنید.'),
+          t('Dynamik (DCE)', 'Dynamic imaging (DCE)', 'تصویربرداری دینامیک (DCE)'),
+          t('Die aufeinanderfolgenden Phasen zeigen, wie rasch das Signal zunächst ansteigt und ob es danach weiter ansteigt, gleich bleibt oder abfällt.', 'Successive phases show how rapidly the signal initially rises and whether it continues to rise, plateaus or declines.', 'با مقایسهٔ فازهای پیاپی می‌توان سرعت افزایش اولیهٔ سیگنال را سنجید و دید که سیگنال در ادامه بیشتر می‌شود، ثابت می‌ماند یا کاهش می‌یابد.')],
         ['DWI + ADC',
           t('Ergänzend möglichst vor der Kontrastmittelgabe aufnehmen.', 'Add DWI, preferably before contrast, and review the ADC map.', 'ترجیحاً پیش از تزریق، DWI بگیرید و نقشهٔ ADC را بررسی کنید.'),
           t('Aussagekraft', 'Diagnostic value', 'ارزش تشخیصی'),
@@ -46,6 +54,8 @@ export default function SequenceGuide({ t }) {
     },
     {
       key: 'rupture',
+      acquisition: t('Silikon und Flüssigkeit unterscheiden', 'Distinguishing silicone from fluid', 'افتراق سیلیکون از مایع'),
+      interpretation: t('Von der Implantathülle bis zur Axilla', 'From the implant shell to the axilla', 'از پوستهٔ ایمپلنت تا آگزیلا'),
       label: t('Silikonimplantat · Rupturfrage', 'Silicone implant · suspected rupture', 'شک به پارگی ایمپلنت سیلیکونی'),
       series: [
         ['T2', t('Implantatform, Hülle und umgebende Flüssigkeit in mindestens zwei Ebenen beurteilen.',
@@ -90,11 +100,11 @@ export default function SequenceGuide({ t }) {
         'اگر سؤال فقط سلامت ایمپلنت سیلیکونی است، تصویربرداری بدون تزریق همراه با سکانس‌های اختصاصی سیلیکون کافی است.')}</span>
       <span data-reading-line="">{' '}<strong>{t('Bei zusätzlichem Tumorverdacht', 'If cancer is also suspected,', 'در صورت شک هم‌زمان به بدخیمی،')}</strong>{' '}{t('beide Protokolle kombinieren.', 'combine both protocols.', 'هر دو پروتکل را انجام دهید.')}</span>
     </p>
-    <LessonTabs label={t('Fragestellung','Clinical question','پرسش بالینی')} choices={protocols}>{({ series, read }) => <>
-      <h4 className={styles.protocolHeading}><strong>{t('Welche Sequenzen aufnehmen?', 'Which sequences should you acquire?', 'چه سکانس‌هایی بگیریم؟')}</strong></h4>
+    <LessonTabs label={t('Fragestellung','Clinical question','پرسش بالینی')} choices={protocols}>{({ acquisition, interpretation, series, read }) => <>
+      <h4 className={styles.protocolHeading}><strong><span>{t('Aufnahme', 'Acquisition', 'تصویربرداری')}</span>{acquisition}</strong></h4>
       <dl className={styles.findingRows} data-protocol="">{series.map(([name, main, cue, detail]) =>
         <div key={name}><dt><bdi>{name}</bdi></dt><dd><GuidePoint main={main} cue={cue} detail={detail} /></dd></div>)}</dl>
-      <h4 className={styles.readHeading}><strong>{t('Bilder Schritt für Schritt beurteilen', 'Review the images step by step', 'ارزیابی گام‌به‌گام تصاویر')}</strong></h4>
+      <h4 className={styles.readHeading}><strong><span>{t('Befundung', 'Interpretation', 'تفسیر تصاویر')}</span>{interpretation}</strong></h4>
       <ol className={styles.readOrder}>{read.map(([name, main, cue, detail]) =>
         <li key={name}><strong>{name}</strong><p><GuidePoint main={main} cue={cue} detail={detail} /></p></li>)}</ol>
     </>}</LessonTabs>

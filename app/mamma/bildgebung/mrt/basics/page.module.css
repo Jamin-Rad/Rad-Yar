@@ -269,10 +269,38 @@ p.followUp.followUp { margin-block-start: 1em; }
 .chapter :is(.protocolHeading, .readHeading) {
   margin: 0;
   color: var(--ink);
-  font-size: 1.22em; font-weight: 800; line-height: 1.45;
+  font-size: clamp(1.25rem, 1.12rem + .55vw, 1.55rem);
+  line-height: 1.32;
+  overflow-wrap: anywhere;
 }
-.chapter :is(.protocolHeading, .readHeading) > strong { font-weight: 800; color: inherit; }
-.chapter .readHeading { margin-block: 1.25rem .8rem; }
+.chapter :is(.protocolHeading, .readHeading) > strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: inherit;
+}
+.chapter :is(.protocolHeading, .readHeading) > strong > span {
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  margin-block-end: .38rem;
+  font: 750 .8rem/1.5 var(--font-inter-core, system-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--lesson-accent-strong);
+}
+.chapter :is(.protocolHeading, .readHeading) > strong > span::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, currentColor 32%, transparent);
+}
+.chapter:dir(rtl) :is(.protocolHeading, .readHeading) :is(strong, span) {
+  font-family: inherit;
+  letter-spacing: normal;
+  line-height: 1.65;
+}
+.chapter:dir(rtl) :is(.protocolHeading, .readHeading) span { font-size: .95rem; }
 .chapter .readOrder {
   list-style: decimal-leading-zero;
   padding-inline-start: 2.2em;
@@ -289,9 +317,7 @@ p.followUp.followUp { margin-block-start: 1em; }
 }
 .chapter .findingRows[data-protocol] > div:last-child { border-block-end: 0; }
 .chapter .readHeading {
-  border-block-start: 1px solid var(--lesson-accent-strong);
-  padding-block-start: 1.15rem;
-  margin-block-start: .55rem;
+  margin-block: 1rem .85rem;
 }
 .chapter .readOrder li + li {
   border-block-start: 1px solid var(--line);
