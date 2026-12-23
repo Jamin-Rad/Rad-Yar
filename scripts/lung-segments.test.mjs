@@ -65,17 +65,7 @@ test('All native CT crosshairs resolve to the selected segment in each plane',()
     }
   }
 })
-test('3D surfaces have valid indices and complete vertex shading',()=>{
-  const buf=gunzipSync(file('segments3d-av.gz'))
-  let p=0
-  for(let id=2;id<=20;id++){
-    const vertices=buf.readUInt32LE(p),faces=buf.readUInt32LE(p+4)
-    assert.ok(vertices>0&&vertices<65536&&faces>0)
-    p+=8+6*vertices
-    for(let i=0;i<faces*3;i++,p+=2)assert.ok(buf.readUInt16LE(p)<vertices)
-    p+=2*vertices
-  }
-  assert.equal(p,buf.length)
+test('The segmental arterial overlay covers the entire 512 × 512 × 157 grid',()=>{
   assert.equal(gunzipSync(file('arteries.gz')).length,157*512*512/8)
 })
 
@@ -102,40 +92,6 @@ test('MIP and vessel overlay respect slab position and leave source voxels intac
   assert.deepEqual(rgb,[202,148,145])
   render(false,false)
   assert.deepEqual(rgb,[40,40,40])
-})
-
-test('Each 3D segment matches its CT volume, side and position',()=>{
-  const ct=gunzipSync(file('territories.gz'))
-  const buf=gunzipSync(file('segments3d-av.gz'))
-  const {nx,ny,spacing:[sx,sy,sz]}=JSON.parse(file('manifest.json'))
-  const stats=Array.from({length:20},()=>[0,0,0,0])
-  for(let n=0;n<ct.length;n++){
-    if(!ct[n])continue
-    const row=stats[ct[n]]
-    row[0]++
-    row[1]+=(n%nx)*sx-160
-    row[2]+=Math.floor(n/(nx*ny))*sz-140
-    row[3]+=158-(Math.floor(n/nx)%ny)*sy
-  }
-  let p=0
-  for(let id=2;id<20;id++){
-    const nv=buf.readUInt32LE(p),nf=buf.readUInt32LE(p+4)
-    p+=8
-    const vertex=i=>[0,2,4].map(k=>buf.readInt16LE(p+i*6+k)/32)
-    let volume=0
-    const moment=[0,0,0]
-    for(let j=0;j<nf;j++){
-      const index=p+nv*6+j*6
-      const [a,b,c]=[0,2,4].map(k=>vertex(buf.readUInt16LE(index+k)))
-      const v=(a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6
-      volume+=v
-      for(let k=0;k<3;k++)moment[k]+=v*(a[k]+b[k]+c[k])/4
-    }
-    const [count,...sum]=stats[id]
-    assert.ok(Math.abs(volume/(count*sx*sy*sz)-1)<.05,segments[id-2].id)
-    assert.ok(Math.hypot(...moment.map((m,k)=>m/volume-sum[k]/count))<2,segments[id-2].id)
-    p+=nv*8+nf*6
-  }
 })
 
 test('CT label pointers stay in their own segment and visible labels do not collide',()=>{
@@ -203,19 +159,21 @@ test('Atlas surfaces map to all CT regions and close at the apex and base', asyn
   assert.equal(ids.size,18)
 })
 
-test('Both DRRs have three independently visible, overlapping lobe layers',async()=>{
+test('Both radiographs are original full resolution PNG files',async()=>{
   const {default:sharp}=await import('sharp')
-  for(const name of ['pa','lateral']){
-    const base=await sharp(file(name+'-drr.png')).metadata()
-    const channels=await Promise.all([0,1,2].map(async j=>{
-      const {data,info}=await sharp(file(name+'-lobe-'+j+'.png')).extractChannel('alpha').raw().toBuffer({resolveWithObject:true})
-      assert.equal(info.width,base.width)
-      assert.equal(info.height,base.height)
-      assert.ok(data.filter(x=>x>50).length>1000)
-      return data
-    }))
-    for(const j of [0,1,2]){
-      assert.ok(channels[j].some((v,i)=>v>50&&channels[(j+1)%3][i]>50))
-    }
+  for(const [name,w,h] of [['pa',2412,1956],['lateral',1956,2412]]){
+    const base=await sharp(file('chest-'+name+'.png')).metadata()
+    assert.deepEqual([base.width,base.height,base.format],[w,h,'png'])
+  }
+})
+
+test('All synthetic CT sheets cover the full registered grid and differ from the source',async()=>{
+  const {default:sharp}=await import('sharp')
+  const {nz}=JSON.parse(file('manifest.json'))
+  for(let i=0;i<Math.ceil(nz/16);i++){
+    const sheet=file('phantom-'+i+'.webp')
+    const {width,height}=await sharp(sheet).metadata()
+    assert.deepEqual([width,height],[2048,2048])
+    assert.equal(sheet.equals(file('full-'+i+'.webp')),false)
   }
 })

@@ -30,12 +30,12 @@ const palette=Object.fromEntries(segments.map((v,i)=>[i+2,{
 const planes=['axial','coronal','sagittal']
 const hues={axial:'#65dced',coronal:'#ffbb66',sagittal:'#e595fa'}
 const text={
- de:['Axial','Koronar','Sagittal','Segmente','Pulmonalarterien','Nummern','Schnittlinien','Deckkraft','Alle zeigen','Zentrieren','Abstand','Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen','Scrollen zum Blättern · Klicken setzt den Schnittpunkt und wählt ein Segment.','Lehr-CT · Geschätzte Segmentgrenzen und Arterienverläufe. Links sind S1+2 und S7+8 zusammengefasst. Nicht zur Diagnostik.','PA aus CT berechnet','Vergrößern','Drei Ebenen','WebGL 2 erforderlich','Bis zu den Segmentarterien'],
- en:['Axial','Coronal','Sagittal','Segments','Pulmonary arteries','Numbers','Crosshairs','Opacity','Show all','Centre','Spacing','Drag to rotate · Wheel or pinch to zoom','Scroll through slices. Click to move the crosshairs and select a segment.','Teaching CT · Estimated segment boundaries and arterial paths. Left S1+2 and S7+8 are shown as combined segments. For education only.','CT-derived PA projection','Enlarge','Three planes','WebGL 2 required','Through segmental arteries'],
- fa:['محوری','کرونال','ساژیتال','سگمان‌ها','شریان‌های ریوی','شماره‌ها','خطوط تقاطع','شدت رنگ','نمایش همه','مرکز سگمان','فاصله','برای چرخش بکشید و برای بزرگ‌نمایی از اسکرول یا دو انگشت استفاده کنید.','با اسکرول بین برش‌ها حرکت کنید. با کلیک، نقطهٔ تقاطع و سگمان را انتخاب کنید.','سی‌تی آموزشی · مرز سگمان‌ها و مسیر شریان‌ها تخمینی‌اند. در ریهٔ چپ S1+2 و S7+8 به‌صورت ترکیبی نمایش داده می‌شوند. برای تشخیص استفاده نشود.','نمای PA محاسبه‌شده از سی‌تی','بزرگ‌نمایی','سه نما','نیاز به WebGL 2','تا سطح شریان‌های سگمانی'],
+ de:['Axial','Koronar','Sagittal','Segmente','Pulmonalarterien','Nummern','Schnittlinien','Deckkraft','Alle zeigen','Zentrieren','Abstand','Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen','Scrollen zum Blättern · Klicken setzt den Schnittpunkt und wählt ein Segment.','Synthetisches Thoraxmodell einer jungen Erwachsenen. Segmentgrenzen und Arterien sind angenähert. Nur zur Lehre.','PA','Vergrößern','Drei Ebenen','WebGL 2 erforderlich','Bis zu den Segmentarterien'],
+ en:['Axial','Coronal','Sagittal','Segments','Pulmonary arteries','Numbers','Crosshairs','Opacity','Show all','Centre','Spacing','Drag to rotate · Wheel or pinch to zoom','Scroll through slices. Click to move the crosshairs and select a segment.','Synthetic young adult female chest model. Segment boundaries and arteries are approximate. For education only.','PA','Enlarge','Three planes','WebGL 2 required','Through segmental arteries'],
+ fa:['محوری','کرونال','ساژیتال','سگمان‌ها','شریان‌های ریوی','شماره‌ها','خطوط تقاطع','شدت رنگ','نمایش همه','مرکز سگمان','فاصله','برای چرخش بکشید و برای بزرگ‌نمایی از اسکرول یا دو انگشت استفاده کنید.','با اسکرول بین برش‌ها حرکت کنید. با کلیک، نقطهٔ تقاطع و سگمان را انتخاب کنید.','مدل مصنوعی قفسهٔ سینهٔ زن جوان با محدودهٔ تقریبی سگمان‌ها و شریان‌ها. فقط برای آموزش.','PA','بزرگ‌نمایی','سه نما','نیاز به WebGL 2','تا سطح شریان‌های سگمانی'],
 }
 const clamp=(v,n)=>Math.max(0,Math.min(n-1,v))
-function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,numbers,borders,lines,mip,labels,expand,expanded}){
+function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,mip,labels,expand,expanded}){
  const ref=useRef(null), drag=useRef(null)
  const [anchors,setMarks]=useState([])
  const [[width,height],resize]=useState([0,0])
@@ -68,9 +68,9 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,n
    return ()=>el.removeEventListener('wheel',scroll)
  },[plane,size])
  useEffect(()=>{
-   const job=requestAnimationFrame(()=>setMarks(paintSlice(ref.current,d,plane,slice,palette,selected,regions,vessels,opacity/100,numbers,mip,borders)))
+   const job=requestAnimationFrame(()=>setMarks(paintSlice(ref.current,d,plane,slice,palette,selected,regions,vessels,opacity/100,true,mip,false)))
    return ()=>cancelAnimationFrame(job)
- },[d,plane,slice,selected,regions,vessels,opacity,numbers,mip,borders])
+ },[d,plane,slice,selected,regions,vessels,opacity,mip])
  function down(e){
    if(e.button!==0)return
    drag.current={y:e.clientY,moved:false}
@@ -100,10 +100,8 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,n
      <canvas ref={ref} role="img" aria-label={title} tabIndex={0} data-mode={plane}
       onPointerDown={down} onPointerMove={motion} onPointerUp={up} onPointerCancel={()=>drag.current=null}
       onKeyDown={e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)}}}/>
-     {lines&&<>
-       <i className={s.vertical} style={{left:(x+.5)/w*100+'%',background:hues[plane==='sagittal'?'coronal':'sagittal']}}/>
+     <i className={s.vertical} style={{left:(x+.5)/w*100+'%',background:hues[plane==='sagittal'?'coronal':'sagittal']}}/>
        <i className={s.horizontal} style={{top:(y+.5)/h*100+'%',background:hues[plane==='axial'?'coronal':'axial']}}/>
-     </>}
      {marks.some(m=>m.leader)&&<svg className={s.pointers} aria-hidden="true">
        {marks.filter(m=>m.leader).map(m=><g key={m.id} stroke={palette[m.id].color}>
         <line x1={m.x*width} y1={m.y*height} x2={m.tx*width} y2={m.ty*height}/>
@@ -131,7 +129,6 @@ function Slice({plane,d,point,setPoint,select,selected,regions,vessels,opacity,n
 function Diagram({selected,view,pick,t,labels,lang}){
  const canvas=useRef(null),tags=useRef(null),scene=useRef(null),callback=useRef(pick)
  const [status,setStatus]=useState('loading')
- const [numbers,setNumbers]=useState(true)
  const names={de:['Ventral','Dorsal','Lateral','Medial','3D-Schema nach Atlas'],en:['Anterior','Posterior','Lateral','Medial','3D atlas illustration'],fa:['قدامی','خلفی','جانبی','داخلی','مدل سه‌بعدی آموزشی بر اساس اطلس']}[lang]
  callback.current=pick
  useEffect(()=>{
@@ -145,7 +142,7 @@ function Diagram({selected,view,pick,t,labels,lang}){
    return ()=>{active=false;scene.current?.dispose();scene.current=null}
  },[])
  useEffect(()=>{if(status==='ready')scene.current.preset(view)},[status,view])
- useEffect(()=>scene.current?.update(selected,true,numbers),[status,selected,numbers])
+ useEffect(()=>scene.current?.update(selected,true,true),[status,selected])
  return <>
   <div className={s.stage}>
    <canvas ref={canvas} role="img" aria-label={names[4]}/>
@@ -153,50 +150,19 @@ function Diagram({selected,view,pick,t,labels,lang}){
    {status!=='ready'&&<p role="status">{status==='webgl'?labels[17]:status==='loading'?t.loading:t.error}</p>}
   </div>
   <div className={s.diagramBar}>
-   <label><input type="checkbox" checked={numbers} onChange={()=>setNumbers(!numbers)}/>{labels[5]}</label>
    <button type="button" onClick={()=>scene.current?.preset(view)}>{names[view]} ↺</button>
   </div>
  </>
 }
 
-function Model({selected,regions,vessels,pick,t,labels,opacity,lang}){
- const canvas=useRef(null),scene=useRef(null), callback=useRef(pick)
- const [hover,setHover]=useState(null)
- const [status,setStatus]=useState('loading'),[spread,setSpread]=useState(0)
- callback.current=pick
- useEffect(()=>{
-   let active=true
-   import('@/lib/lungScene').then(async mod=>{
-     const bytes=await mod.sceneData()
-     if(!active)return
-     if(!canvas.current.getContext('webgl2',{alpha:true,antialias:true})){setStatus('webgl');return}
-     scene.current=mod.createScene(canvas.current,bytes,palette,id=>callback.current(id),setHover)
-     setStatus('ready')
-   }).catch(()=>{if(active)setStatus('error')})
-   return ()=>{active=false;scene.current?.dispose();scene.current=null}
- },[])
- useEffect(()=>scene.current?.update(selected,regions,vessels,spread,opacity/100),[status,selected,regions,vessels,spread,opacity])
- return <>
-  <div className={s.stage}>
-   <canvas ref={canvas} role="img" aria-label={labels[11]}/>
-   {hover&&<span className={s.hover} style={{borderColor:palette[hover].color}}><b dir="ltr">{palette[hover].side} · {palette[hover].code}</b> {palette[hover].name[lang]}</span>}
-   {status!=='ready'&&<p role="status">{status==='webgl'?labels[17]:status==='loading'?t.loading:t.error}</p>}
-  </div>
-  <div className={s.presets}>{t.views.map((v,i)=><button type="button" key={v} onClick={()=>scene.current?.preset(i)}>{v}</button>)}
-   {!vessels&&<label>{labels[10]}<input type="range" min="0" max="45" value={spread} onChange={e=>setSpread(e.target.valueAsNumber)}/></label>}
-  </div>
-  <p>{labels[11]}</p>
- </>
-}
-
 export default function LungSegmentAtlas({lang='de'}){
  const t=copy[lang],labels=text[lang]
- const [,,,territories,vesselLabel,numLabel,lineLabel,,all,center]=labels
+ const [,,,territories,vesselLabel,,,,all,center]=labels
  const [data,setData]=useState(null), [error,setError]=useState(false),[revision,retry]=useState(0)
  const [mode,setMode]=useState('atlas'),[expanded,setExpanded]=useState(null),[mobile,setMobile]=useState('axial')
  const [point,setPoint]=useState(null),[selected,setSelected]=useState(0)
- const [layer,setLayer]=useState('segments'),[numbers,setNumbers]=useState(true),[lines,setLines]=useState(true)
- const [view,setView]=useState(0),[three,setThree]=useState(false),[volume,setVolume]=useState(false)
+ const [layer,setLayer]=useState('segments')
+ const [view,setView]=useState(0),[three,setThree]=useState(false)
  const regions=layer==='segments',vessels=layer==='arteries'
  const current=palette[selected], viewer=useRef(null),pending=useRef(7)
  useEffect(()=>{
@@ -207,7 +173,6 @@ export default function LungSegmentAtlas({lang='de'}){
  },[mode,revision,data])
  function open(next){
    if(next==='mpr'&&mode==='atlas'){
-     setVolume(false)
      if(selected){
        pending.current=selected
        if(data)setPoint(data.centers[selected])
@@ -234,24 +199,17 @@ export default function LungSegmentAtlas({lang='de'}){
    <div className={s.layers}>
     <div className={s.switches}>
      {['segments','arteries'].map((key,i)=><button type="button" key={key} aria-pressed={layer===key} onClick={()=>{
-       setLayer(layer===key?'none':key)
+       setLayer(key)
        setSelected(0)
-       if(key==='arteries')setVolume(false)
      }}>{i?vesselLabel:territories}</button>)}
     </div>
-    {!volume&&regions&&<label><input type="checkbox" checked={numbers} onChange={()=>setNumbers(!numbers)}/>{numLabel}</label>}
-    {!volume&&<label><input type="checkbox" checked={lines} onChange={()=>setLines(!lines)}/>{lineLabel}</label>}
-    <div className={s.switches}>
-     {['MPR','CT · 3D'].map((name,i)=><button type="button" key={name} aria-pressed={volume===!!i} onClick={()=>{setVolume(!!i);setExpanded(null)}}>{name}</button>)}
-    </div>
+    <small>{{de:'Synthetisches Lehrmodell',en:'Synthetic teaching model',fa:'مدل آموزشی مصنوعی'}[lang]}</small>
    </div>
-   {volume?<Model {...{selected,regions,vessels,t,labels,lang}} opacity={30} pick={id=>regions&&pick(id)}/>:<>
     <div className={s.mobile}>{planes.map((p,i)=><button type="button" key={p} aria-pressed={mobile===p} onClick={()=>{setMobile(p);setExpanded(null)}}>{labels[i]}</button>)}</div>
     <div className={s.grid} data-expanded={expanded||''} data-active={mobile} dir="ltr">
-     {planes.map(plane=><Slice key={plane} {...{plane,d:data,point,setPoint,select,selected,regions,vessels,opacity:30,numbers,borders:false,lines,mip:vessels,labels,expanded}}
+     {planes.map(plane=><Slice key={plane} {...{plane,d:data,point,setPoint,select,selected,regions,vessels,opacity:30,mip:vessels,labels,expanded}}
        expand={()=>{setMobile(plane);setExpanded(expanded?null:plane)}}/>)}
     </div>
-   </>}
    {current&&regions&&<div className={s.selection}>
     <strong><b dir="ltr" style={{'--seg-color':current.color}}>{current.code}</b>{current.name[lang]}</strong>
     <small>{t.side[current.side]} · {lobes[current.lobe][lang]}</small>
