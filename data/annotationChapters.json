@@ -25,7 +25,7 @@
   "/gehirn/vaskulaer/subduralhaematom": ["grundlagen","ct","zeit","dd","befund","fallbeispiele","takehome"],
   "/lunge/sarkoidose": ["grundlagen","roentgen","hrct","extrapulmonal","dd","fallbeispiele","takehome"],
   "/mamma/bildgebung/mammographie/grundlagen": ["systematik","composition","mass","kalk","asymmetrie","problemloeser","assessment","algorithmus","action","takehome"],
-  "/mamma/bildgebung/mrt/basics": ["indikationen","sequenzen","fgt-bpe","kinetik","systematik","faelle","prinzip"],
+  "/mamma/bildgebung/mrt/basics": ["indikationen","sequenzen","fgt-bpe","systematik","faelle","prinzip"],
   "/mamma/bildgebung/mrt/besondere-mammakarzinome": ["warum","ilc","muzinoes","tnbc","inflammatorisch","paget","metaplastisch","vergleich","takehome"],
   "/mamma/bildgebung/mrt/laesionscharakterisierung": ["start","mass","nme","kinetik","t2-diffusion","algorithmus","takehome"],
   "/msk/knie/kreuzbaender": ["grading","lateral","medial","acl","pcl","takehome"],

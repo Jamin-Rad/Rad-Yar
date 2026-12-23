@@ -293,71 +293,61 @@ export function Workflow({ t, steps, lang }) {
 
 export function Processing({ t }) {
   const [motion,setMotion] = useState(false)
-  const choices = [
-    {key:'sub',label:t('Subtraktion','Subtraction','تفریق')},
-    {key:'mip',label:'MIP'},
-    {key:'adc',label:'ADC'},
-  ]
   return <>
-    <h3 className={styles.subhead}>{t('Subtraktion, MIP und ADC richtig lesen','Reading subtraction images, MIP and ADC','تفسیر تصاویر تفریقی، MIP و نقشهٔ ADC')}</h3>
-    <LessonTabs label={t('Bildverarbeitung','Post-processing','پردازش تصویر')} choices={choices}>{({key}) => {
-      if (key === 'mip') return <>
-        <h3>Maximum Intensity Projection</h3><Projection t={t}/>
-        <p>{t('Für jeden Bildpunkt wird der höchste Signalwert entlang der Blickrichtung dargestellt, häufig aus den Subtraktionsbildern. So lassen sich beide Seiten rasch vergleichen.',
-          'Each pixel displays the brightest signal along the viewing direction, often from subtraction images. Compare the two breasts at a glance.',
-          'برای هر نقطه، بیشترین شدت سیگنال در امتداد دید نمایش داده می‌شود. این نما اغلب از تصاویر تفریقی ساخته می‌شود و مقایسهٔ سریع دو پستان را ممکن می‌کند.')}</p>
-        <p><strong>{t('Grenze','Limitation','محدودیت')}</strong> · {t('Strukturen überlagern sich. Lage und Ausdehnung auf den Einzelschichten prüfen.',
-          'Structures overlap. Confirm location and extent on individual slices.',
-          'ساختارها روی هم می‌افتند. محل و وسعت یافته را در برش‌های اصلی بررسی کنید.')}</p>
-      </>
-      if (key === 'adc') return <>
-        <div className={styles.split}>{[3,4].map(i => <figure key={i}>
-          <Panel t={t} index={0} panel={i} name={i===3?'DWI':'ADC'}/><figcaption>{i===3?'DWI':'ADC'}</figcaption>
-        </figure>)}</div>
-        <Credit t={t} index={0}/>
-        <dl className={styles.findingRows}>
-          <div><dt>{t('Restriktion','Restriction','محدودیت انتشار')}</dt><dd>{t('Hohes DWI-Signal bei hohem b-Wert und niedriger ADC am selben Ort sprechen für eingeschränkte Diffusion.',
-            'High signal at a high b value and low ADC at the same site support restricted diffusion.',
-            'سیگنال بالای DWI در b-value بالا همراه با کاهش ADC در همان محل به نفع محدودیت انتشار است.')}</dd></div>
-          <div><dt>T2 shine-through</dt><dd>{t('Bei hohem DWI-Signal ohne erniedrigten ADC kann ein langes T2 die Helligkeit erklären.',
-            'If DWI is bright without reduced ADC, a long T2 may explain the high signal.',
-            'اگر DWI روشن است ولی ADC کاهش نیافته، طولانی بودن زمان T2 می‌تواند علت سیگنال بالا باشد.')}</dd></div>
-        </dl>
-        <details className={styles.disclosure}><summary>{t('Wo den ADC messen?', 'Where to measure ADC', 'محل اندازه‌گیری ADC')}</summary>
-          <p>{t('Die ADC-Karte wird aus DWI mit unterschiedlichen b-Werten berechnet. Eine kleine Messregion (ROI) im dunkelsten verlässlichen Bereich des soliden, anreichernden Anteils platzieren. Nekrose, Rauschen und Artefakte aussparen.',
-            'The ADC map is calculated from DWI at different b values. Place a small region of interest (ROI) in the darkest reliable area of enhancing solid tissue. Avoid necrosis, noise and artefacts.',
-            'نقشهٔ ADC از تصاویر DWI با مقادیر مختلف b محاسبه می‌شود. یک ROI کوچک در تیره‌ترین ناحیهٔ قابل اعتماد از بخش جامد دارای جذب قرار دهید. از نکروز، نویز و آرتیفکت دوری کنید.')}</p>
-        </details>
-      </>
-      return <>
-        <p>{t('Schema · Vom Bild nach Injektion wird das passende native Bild abgezogen. Nur die Signaländerung bleibt.',
-          'Diagram · Subtract the matching precontrast image from the postcontrast image to isolate signal change.',
-          'شماتیک · با کم کردن تصویر پیش از تزریق از تصویر متناظر پس از تزریق، تغییر سیگنال مشخص می‌شود.')}</p>
-        <div className={styles.stages} dir="ltr">
-          {['T1 + Gd','T1','SUB'].map((name,i) => <figure key={name}>
-            <svg className={styles.art} viewBox="-4 0 118 105" aria-hidden="true">
-              {i<2 && <Anatomy signal={0} shift={motion && i===0 ? 8:0}/>}
-              {i===2 && motion && <><path d={contour} transform="translate(8 0)" fill="#ffb982"/><path d={contour} fill="#050914" stroke="#7193a5"/></>}
-              {i!==1 && <circle cx={43+(motion?8:0)} cy="53" r="8" fill="#ffffec"/>}
-            </svg>
-            <figcaption>{name}</figcaption>
-          </figure>)}
-        </div>
-        <button type="button" className={styles.toggle} aria-pressed={motion} onClick={() => setMotion(!motion)}>
-          {t('Bewegung simulieren','Simulate motion','شبیه‌سازی حرکت')}
-        </button>
-        <p aria-live="polite">{motion ? t('Der helle Saum ist ein Bewegungsartefakt. Vor der Beurteilung die Ausrichtung der Quellbilder prüfen.',
-          'The bright rim is a motion artefact. Check alignment on the source images before interpreting enhancement.',
-          'حاشیهٔ روشن ناشی از حرکت است. پیش از تفسیر، هم‌ترازی تصاویر اصلی را بررسی کنید.') :
-          t('Bei guter Überlagerung bleibt hier nur der anreichernde Herd hell.',
-            'With correct alignment only the enhancing lesion remains bright here.',
-            'در این مثال با هم‌ترازی درست، فقط کانون جذب مادهٔ حاجب روشن می‌ماند.')}</p>
-      </>
-    }}</LessonTabs>
+    <h3 className={styles.subhead}>{t('Wie wird die Kontrastmittelaufnahme sichtbar?', 'How is enhancement visualised?', 'جذب مادهٔ حاجب چگونه دیده می‌شود؟')}</h3>
+    <h4 className={styles.method}> {t('Subtraktion', 'Subtraction', 'تفریق تصاویر')} </h4>
+    <p>{t('Ein heller Bereich auf der T1-Aufnahme nach Kontrastmittelgabe kann schon vor der Injektion hell gewesen sein. Die Subtraktion zeigt, wo das Signal tatsächlich zugenommen hat.',
+      'An area that looks bright on postcontrast T1 images may already have been bright before injection. Subtraction shows where the signal actually increased.',
+      'ناحیه‌ای که در تصویر T1 پس از تزریق روشن است، ممکن است پیش از تزریق هم روشن بوده باشد. تصویر تفریقی نشان می‌دهد سیگنال در کدام نواحی واقعاً افزایش یافته است.')}</p>
+    <p data-reading-point="">
+      <span data-reading-line="">{t('Für jede Kontrastmittelphase wird das Signal der Nativaufnahme Bildpunkt für Bildpunkt vom Signal der entsprechenden Schicht nach Injektion abgezogen.',
+        'For each postcontrast phase, the signal of the matching precontrast slice is subtracted pixel by pixel from the postcontrast image.',
+        'در هر فاز پس از تزریق، سیگنال هر پیکسل در تصویر پیش از تزریق از سیگنال همان پیکسل در برش متناظر پس از تزریق کم می‌شود.')}</span>
+      <span data-reading-line=""><strong>{t('Im Ergebnis', 'On the subtraction image', 'در تصویر تفریقی')}</strong>{' '}{t('Gewebe mit unverändertem Signal erscheint dunkel. Anreichernde Herde und Gefäße heben sich hell davon ab.',
+        'Tissue with unchanged signal appears dark. Enhancing lesions and vessels stand out against this background.',
+        'بافت‌هایی که سیگنال آن‌ها تغییر نکرده است تیره دیده می‌شوند و ضایعات و عروق دارای جذب مادهٔ حاجب روشن به چشم می‌آیند.')}</span>
+    </p>
+    <div className={styles.stages} dir="ltr">
+      {['T1 + Gd','T1','SUB'].map((name,i) => <figure key={name}>
+        <svg className={styles.art} viewBox="-4 0 118 105" aria-hidden="true">
+          {i<2 && <Anatomy signal={0} shift={motion && i===0 ? 8:0}/>}
+          {i===2 && motion && <><path d={contour} transform="translate(8 0)" fill="#ffb982"/><path d={contour} fill="#050914" stroke="#7193a5"/></>}
+          {i!==1 && <circle cx={43+(motion?8:0)} cy="53" r="8" fill="#ffffec"/>}
+        </svg>
+        <figcaption>{name}</figcaption>
+      </figure>)}
+    </div>
+    <button type="button" className={styles.toggle} aria-pressed={motion} onClick={() => setMotion(!motion)}>
+      {t('Bewegung simulieren','Simulate motion','شبیه‌سازی حرکت')}
+    </button>
+    <p aria-live="polite">{motion ? t('Der helle Saum ist ein Bewegungsartefakt. Vor der Beurteilung die Ausrichtung der Quellbilder prüfen.',
+      'The bright rim is a motion artefact. Check alignment on the source images before interpreting enhancement.',
+      'حاشیهٔ روشن ناشی از حرکت است. پیش از تفسیر، هم‌ترازی تصاویر اصلی را بررسی کنید.') :
+      t('Bei guter Überlagerung bleibt hier nur der anreichernde Herd hell.',
+        'With correct alignment only the enhancing lesion remains bright here.',
+        'در این مثال با هم‌ترازی درست، فقط کانون جذب مادهٔ حاجب روشن می‌ماند.')}</p>
+    <h4 className={styles.method} dir="ltr">Maximum Intensity Projection (MIP)</h4>
+    <p>{t('Die MIP fasst mehrere Schichten in einem Übersichtsbild zusammen. In der Mamma-MRT werden dafür häufig die frühen Subtraktionsbilder beider Brüste verwendet.',
+      'A maximum intensity projection combines multiple slices into one overview. Breast MRI often uses early subtraction images of both breasts for this purpose.',
+      'در روش MIP چندین برش در یک تصویر نمایش داده می‌شوند. در MRI پستان معمولاً برای این کار از تصاویر تفریقی فاز زودرس هر دو پستان استفاده می‌شود.')}</p>
+    <p data-reading-point="">
+      <span data-reading-line="">{t('Für jeden Punkt im Projektionsbild wird der gesamte Schichtstapel in Blickrichtung durchlaufen. Nur der höchste Signalwert entlang dieser Linie geht in das Bild ein.',
+        'At each location, the projection looks through the entire stack along the viewing direction. Only the highest signal value along that line is displayed.',
+        'برای هر نقطه از تصویر نهایی، سیگنال تمام برش‌ها در امتداد خط دید مقایسه می‌شود. فقط بیشترین مقدار سیگنال در آن مسیر نمایش داده می‌شود.')}</span>
+      <span data-reading-line=""><strong>{t('Im Überblick', 'At a glance', 'در یک نگاه')}</strong>{' '}{t('So lassen sich beide Brüste direkt vergleichen und auffällige Anreicherungen aus verschiedenen Schichten gleichzeitig erkennen.',
+        'Both breasts can be compared side by side, with areas of enhancement from different slices visible together.',
+        'می‌توان دو پستان را با هم مقایسه کرد و کانون‌های جذب مادهٔ حاجب را که در برش‌های مختلف قرار دارند هم‌زمان دید.')}</span>
+    </p>
+    <Projection t={t}/>
+    <p className={styles.mipLimit}><strong>{t('Grenze','Limitation','محدودیت')}</strong> · {t('Strukturen überlagern sich. Lage und Ausdehnung auf den Einzelschichten prüfen.',
+      'Structures overlap. Confirm location and extent on individual slices.',
+      'ساختارها روی هم می‌افتند. محل و وسعت یافته را در برش‌های اصلی بررسی کنید.')}</p>
+    <h4 className={styles.method}>{t('Kontrastmitteldynamik', 'Enhancement kinetics', 'دینامیک جذب مادهٔ حاجب')}</h4>
+    <Kinetics t={t}/>
   </>
 }
 
-export function Kinetics({ t }) {
+function Kinetics({ t }) {
   const [early,setEarly] = useState(2)
   const [late,setLate] = useState(1)
   const gain = [35,75,125][early]
@@ -377,7 +367,7 @@ export function Kinetics({ t }) {
         'Place a small region of interest (ROI) in an early-enhancing solid area. Check its position across all phases. The circle illustrates a possible location.',
         'یک ROI کوچک در بخش جامد با جذب زودرس مادهٔ حاجب قرار دهید. محل آن را در همهٔ فازها کنترل کنید. دایره یک محل پیشنهادی برای اندازه‌گیری را نشان می‌دهد.')}</p>
     </div>
-    <h3 className={styles.subhead}>{t('Kurvensimulator · Beispielwerte','Curve simulator · Illustrative values','شبیه‌ساز منحنی با مقادیر فرضی')}</h3>
+    <h5 className={styles.simulatorTitle}>{t('Kurvensimulator · Beispielwerte','Curve simulator · Illustrative values','شبیه‌ساز منحنی با مقادیر فرضی')}</h5>
     <div className={styles.split}>
       <figure>
         <svg className={styles.art} viewBox="0 0 396 260" role="img" dir="ltr" aria-label={phase1+' +'+gain+'%, '+phase2+' '+change+'%'}>
@@ -416,23 +406,50 @@ export function Kinetics({ t }) {
 }
 
 function Projection({ t }) {
-  const [slice,setSlice] = useState(0)
-  const points = [[36,43],[64,67],[74,38]]
-  return <div className={styles.split}>
-    <figure><svg viewBox="0 0 220 107" className={styles.art} aria-hidden="true">
-        {[0,1].map(side => <g key={side} transform={'translate('+side*116+' 0)'}>
-          <Anatomy signal={0}/>
-          {points.map(([x,y],i) => (side || i===slice) ? <circle key={i} cx={x} cy={y} r={i+3} fill={i===slice?'#ffe19b':'#f5fcff'}/> : null)}
+  const id = useId()
+  const spots = [[55,56],[139,76],[176,43]]
+  const output = (indices, transform) => <g transform={transform}>
+    <use href={'#'+id+'-base'}/>
+    {indices.map(i => <use key={i} href={'#'+id+'-layer-'+i}/>)}
+  </g>
+  const description = t('Drei Subtraktionsschichten mit je einem hellen Herd. In der MIP sind alle drei Herde gemeinsam sichtbar.',
+    'Three subtraction slices each contain a bright lesion. The MIP shows all three together.',
+    'در هر یک از سه برش تفریقی یک کانون روشن وجود دارد. در تصویر MIP هر سه کانون هم‌زمان دیده می‌شوند.')
+  return <figure className={styles.projection}>
+    <div>{t('Drei Subtraktionsschichten','Three subtraction slices','سه برش تفریقی')}</div>
+    <svg viewBox="0 0 720 366" role="img" aria-label={description} data-no-zoom>
+      <defs>
+        <radialGradient id={id+'-signal'}>
+          <stop stopColor="#fffef3"/><stop offset=".46" stopColor="#ffdc99"/>
+          <stop offset="1" stopColor="#ffbb65" stopOpacity="0"/>
+        </radialGradient>
+        <linearGradient id={id+'-tissue'} x2="0" y2="1">
+          <stop stopColor="#243647"/><stop offset="1" stopColor="#101c29"/>
+        </linearGradient>
+        <g id={id+'-breast'}>
+          <path d="M5 89C14 71 6 36 32 19Q42 12 57 11Q62 5 66 11C99 13 103 42 110 50L110 103Q45 80 5 97Z"
+            fill={'url(#'+id+'-tissue)'} stroke="#7890a3" strokeWidth="1.25"/>
+          <path d="M10 92Q46 77 110 100M20 74Q37 51 59 57T94 69M32 36Q59 19 83 40M44 76Q62 62 84 78"
+            fill="none" stroke="#60788c" strokeOpacity=".37" strokeWidth="2"/>
+        </g>
+        <g id={id+'-base'}>
+          <rect width="220" height="116" rx="10" fill="#060d17" stroke="#3b5267"/>
+          <use href={'#'+id+'-breast'}/><use href={'#'+id+'-breast'} transform="translate(220 0) scale(-1 1)"/>
+        </g>
+        {spots.map(([x,y],i) => <g id={id+'-layer-'+i} key={i}>
+          <path d={['M22 84Q14 52 41 36L55 21M31 44L28 32','M117 93Q137 55 131 43M127 71L119 55','M204 84Q199 59 187 53L182 25M191 56L202 53'][i]}
+            stroke="#91b5c8" strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+          <g transform={'translate('+x+' '+y+')'}>
+            <circle r="16" fill={'url(#'+id+'-signal)'}/>
+            <path d={['M-8 0Q-6 -9 2 -6T7 4Q-4 11 -8 0','M-7 -4L-2 -8 3 -6 8 -7 7 0 10 5 3 6 -2 9 -5 5 -10 3Z','M-6 2C-9 -6 3 -10 7 -3C11 4 -1 9 -6 2'][i]} fill="#fff5cc"/>
+          </g>
         </g>)}
-        <path d="M102 49h12m-5-5 5 5-5 5" fill="none" stroke="#fff"/>
-      </svg>
-      <figcaption dir="ltr">T1 SUB → MIP</figcaption></figure>
-    <div>
-      <strong>{t('Schema · Schicht auswählen','Diagram · Select a slice','شماتیک · انتخاب برش')}</strong>
-      <Switches value={slice} set={setSlice} label={t('Schicht','Slice','برش')} options={['01','02','03']}/>
-      <p>{t('Links eine Schicht, rechts die Projektion aller drei Schichten. Gold markiert den Beitrag der gewählten Schicht.',
-        'One slice on the left, all three projected on the right. Gold highlights the selected slice’s contribution.',
-        'سمت چپ یک برش و سمت راست نمای ترکیبی هر سه برش را می‌بینید. سهم برش انتخابی با رنگ طلایی مشخص شده است.')}</p>
-    </div>
-  </div>
+      </defs>
+      {spots.map((_,i) => <g key={i}>{output([i], 'translate('+(10+i*240)+' 5)')}</g>)}
+      <path d="M120 133V140Q120 151 132 151H588Q600 151 600 140V133M360 133V177M351 168L360 177 369 168" fill="none" stroke="#c6d5e0" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/>
+      {output([0,1,2], 'translate(195 186) scale(1.5)')}
+    </svg>
+    <div dir="ltr">MIP</div>
+    <figcaption>{t('Schema','Diagram','طرح شماتیک')} · {description}</figcaption>
+  </figure>
 }

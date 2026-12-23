@@ -10,7 +10,6 @@ export function lessonContent(lang) {
     ['indikationen', 'target', t('Indikationen', 'Indications', 'اندیکاسیون‌ها')],
     ['sequenzen', 'layers', t('Sequenzen und Bildverarbeitung', 'Sequences and post-processing', 'سکانس‌ها و پردازش تصاویر')],
     ['fgt-bpe', 'compare', t('Drüsengewebe und BPE', 'FGT and BPE', 'بافت فیبروگلاندولار و BPE')],
-    ['kinetik', 'curve', t('Kontrastmitteldynamik', 'Enhancement kinetics', 'دینامیک جذب مادهٔ حاجب')],
     ['systematik', 'workflow', t('Systematische Befundung', 'Systematic interpretation', 'تفسیر و گزارش مرحله‌به‌مرحله')],
     ['faelle', 'cases', t('Fallbeispiele', 'Clinical cases', 'موارد بالینی')],
     ['prinzip', 'check', 'Take Home Message'],

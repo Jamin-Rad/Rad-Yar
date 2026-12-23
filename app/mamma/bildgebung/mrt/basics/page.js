@@ -4,7 +4,7 @@ import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { lessonContent } from './content'
 import InteractiveTeachingGroups from '@/components/lesson-template/InteractiveTeachingGroups'
-import { Processing, Tissue, Kinetics, Workflow, Cases, SequenceViewer } from './LessonVisuals'
+import { Processing, Tissue, Workflow, Cases, SequenceViewer } from './LessonVisuals'
 import SequenceGuide from './SequenceGuide'
 import styles from './page.module.css'
 
@@ -26,7 +26,6 @@ const SOURCES = [
   { tag: 'DWI / ADC', title: 'Diffusion-weighted imaging of the breast', citation: 'Baltzer et al., EUSOBI consensus, European Radiology, 2020.', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7033067/' },
 ]
 const SECTION_ICONS = {
-  curve: 'M3 3v18h18M6 17l5-12 5 5 5 2',
   cases: 'M3 5h18v14H3zM7 9h3m-3 4h3m4-4h3m-3 4h3',
   target: 'M12 2v3m0 14v3M2 12h3m14 0h3M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   layers: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
@@ -95,7 +94,6 @@ export default function MammaMrtBasicsPage() {
       <Processing t={t} />
     </>,
     'fgt-bpe': <Tissue t={t}/>,
-    kinetik: <Kinetics t={t}/>,
     systematik: <Workflow t={t} steps={steps} lang={lang}/>,
     faelle: <Cases t={t}/>,
     prinzip: <TakeHomeList items={takeHome} />,
