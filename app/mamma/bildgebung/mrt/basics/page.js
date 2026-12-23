@@ -3,7 +3,8 @@
 import { useLanguage } from '@/providers/LanguageProvider'
 import StandardLessonShell, { LessonSection, LessonSources, TakeHomeList } from '@/components/lesson-template/StandardLessonShell'
 import { lessonContent } from './content'
-import { LessonTabs, Processing, Tissue, Kinetics, Workflow, Cases, SequenceViewer } from './LessonVisuals'
+import InteractiveTeachingGroups from '@/components/lesson-template/InteractiveTeachingGroups'
+import { Processing, Tissue, Kinetics, Workflow, Cases, SequenceViewer } from './LessonVisuals'
 import styles from './page.module.css'
 
 const LESSON_PATH = '/mamma/bildgebung/mrt/basics'
@@ -58,13 +59,17 @@ export default function MammaMrtBasicsPage() {
             'Normal glandular tissue and benign lesions can also enhance.',
             'بافت طبیعی غده‌ای و ضایعات خوش‌خیم نیز ممکن است مادهٔ حاجب جذب کنند.')}
             <p className={styles.explanation}>{t(
-              'Für die Einordnung sind daher die Morphologie des Befunds und der zeitliche Verlauf der Kontrastmittelaufnahme wichtig. Der Vergleich mit Voraufnahmen zeigt, ob der Befund neu ist oder sich verändert hat.',
-              'Assess the morphology of the finding and how it enhances over time. Compare with prior images to see whether it is new or has changed.',
-              'برای تفسیر یافته، مورفولوژی و روند زمانی جذب مادهٔ حاجب را بررسی کنید. مقایسه با تصاویر قبلی نشان می‌دهد که آیا یافته جدید است یا نسبت به قبل تغییر کرده است.'
+              'Für die Einordnung sind daher die Morphologie des Befunds und der zeitliche Verlauf der Kontrastmittelaufnahme wichtig.',
+              'Assess the morphology of the finding and how it enhances over time.',
+              'برای تفسیر یافته، مورفولوژی و روند زمانی جذب مادهٔ حاجب را بررسی کنید.'
             )}</p>
           </dd></div>
       </dl>
-      <LessonTabs label={sections[0].label} choices={indications}>{item => <><h3>{item.title}</h3><p>{item.text}</p></>}</LessonTabs>
+      <InteractiveTeachingGroups direction={lang === 'fa' ? 'rtl' : 'ltr'} groups={[{
+        id: 'breast-mri-indications',
+        title: t('Indikationen für die Mamma-MRT', 'Indications for breast MRI', 'اندیکاسیون‌های MRI پستان'),
+        items: indications,
+      }]} />
       <aside className={styles.note}>{t('Ein unauffälliges MRT hebt eine bestehende Biopsieindikation bei einem suspekten Mammographie- oder Ultraschallbefund nicht auf.',
         'A negative MRI does not cancel an indicated biopsy of a suspicious mammographic or ultrasound finding.',
         'اگر یافتهٔ مشکوک در ماموگرافی یا سونوگرافی اندیکاسیون بیوپسی دارد، MRI منفی ضرورت نمونه‌برداری را برطرف نمی‌کند.')}</aside>

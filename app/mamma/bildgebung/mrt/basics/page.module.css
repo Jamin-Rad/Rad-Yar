@@ -42,6 +42,8 @@
 .testPerformance > div + div { border-color: var(--lesson-secondary-strong); }
 .testPerformance dt { font-size: 1.25rem; font-weight: 750; }
 .testPerformance dd { margin: .3rem 0 0; }
+.chapter [data-lesson-print-teaching-group] > header h3 { margin-block: 0; }
+.chapter [data-lesson-print-teaching-group] > header { margin-block-end: 1rem; }
 .chapter .testPerformance .explanation {
   display: grid;
   grid-template-columns: 1.15em minmax(0, 1fr);
