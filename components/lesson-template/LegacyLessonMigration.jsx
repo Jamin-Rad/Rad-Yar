@@ -234,7 +234,7 @@ export default function LegacyLessonMigration({children, lessonRoute, lessonId, 
     breadcrumbs={[{label:'RadYar',href:locale('/')},{label:regionLabel,href:locale(`/lernen/${regionCourse}`)},{label:text(title)}]}
     sections={sections} labels={c} renderIcon={name=><Icon name={name}/>} actions={{mcq:quiz?{href:quiz.props.href,label:text(quiz.props.children)||c.quiz}:null,flashcards:cards?{href:cards.props.href,label:text(cards.props.children)||c.cards}:null}}
     theme={{backgroundImage:'/andarun-galaxy-v3.png',accent:'#417e89',accentStrong:'#24515b',accentSoft:'#e4f1f1',secondary:'#bb8a5b',secondaryStrong:'#785032',heroBase:'#122630'}}>
-    {content.map((chapter,index)=><LessonSection key={chapter.id} id={chapter.id} title={chapter.label} icon={chapter.icon}><div className={styles.content}>{index===0&&headerIntro.length?<div className={styles.intro}>{headerIntro}</div>:null}{chapter.body}</div></LessonSection>)}
+    {content.map((chapter,index)=><LessonSection key={chapter.id} id={chapter.id} title={chapter.label} icon={chapter.icon}><div className={styles.content} data-reading-prose="">{index===0&&headerIntro.length?<div className={styles.intro}>{headerIntro}</div>:null}{chapter.body}</div></LessonSection>)}
     <LessonSection id={summaryId} title={c.takeHome} icon="summary">{summaryExtras.length?<div className={styles.summaryPrelude}>{summaryExtras}</div>:null}{points.length?<div data-migration-summary-rules={points.length}><TakeHomeList items={points}/></div>:null}{summary&&!points.length?<div className={styles.content}>{summary.body}</div>:null}</LessonSection>
     {auxiliary}
   </StandardLessonShell>

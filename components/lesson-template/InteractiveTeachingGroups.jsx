@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { readingLines } from './LessonReading'
 import styles from './InteractiveTeachingGroups.module.css'
 
 const identity = value => value
@@ -70,9 +71,9 @@ function InteractiveTeachingGroup({ group, resolve, direction, renderVisual, ren
                 <h4>{resolve(item.label)}</h4>
               </div>
               {item.question ? <p className={styles.focusQuestion}>{resolve(item.question)}</p> : null}
-              {item.text ? <p>{resolve(item.text)}</p> : null}
+              {item.text ? <p data-reading-answer={item.question ? '' : undefined}>{readingLines(resolve(item.text))}</p> : null}
               {visual && group.visualPlacement === 'inline' ? <div className={styles.inlineVisual}>{visual}</div> : null}
-              {item.details ? <dl className={styles.detailList}>{item.details.map(detail => <div key={detail.id}><dt>{resolve(detail.label)}</dt><dd>{resolve(detail.text)}</dd></div>)}</dl> : null}
+              {item.details ? <dl className={styles.detailList}>{item.details.map(detail => <div key={detail.id}><dt>{resolve(detail.label)}</dt><dd>{readingLines(resolve(detail.text))}</dd></div>)}</dl> : null}
               {renderExtra?.(item, group)}
             </div>
             {visual && group.visualPlacement !== 'inline' ? <div className={styles.panelVisual}>{visual}</div> : null}

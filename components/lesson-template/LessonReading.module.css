@@ -1,8 +1,8 @@
 /* Only teaching copy. Keep the chapter controls, citations and practice UI separate. */
 @media screen {
   .reading {
-    --reading-rule: color-mix(in srgb, var(--lesson-accent-strong) 21%, transparent);
-    --reading-tone: var(--lesson-accent-strong);
+    --reading-rule: color-mix(in srgb, var(--reading-tone) 21%, transparent);
+    --reading-tone: var(--lesson-accent-strong, currentColor);
   }
   .reading :where(p,dd,li):not(:where(button *, nav *, table *, figure *, form *, [role="alert"] *, [role="status"], [role="tablist"] *)) {
     white-space: pre-line;
@@ -28,6 +28,10 @@
   }
   .reading :where(p,dd):not(:where(button *,figure *,table *,[role="status"])) > :is(strong,b):first-child { color: var(--reading-tone); }
 
+  .reading > div:not([role],[data-reading-prose]) > p:first-child + p[class]:last-child {
+    margin-inline-start: .9em;
+    font-size: max(.94em, .9375rem);
+  }
   /* Native markers preserve the actual start value, list type and nesting. */
   .reading :where(ol,ul):not(:where(nav *,table *,figure *,[role],:has(> li :is(button,input)))) > li::marker {
     color: var(--reading-tone);
@@ -48,12 +52,120 @@
   .reading :where(dl:not([class])) dt { font-weight: 750; color: var(--reading-tone); }
   .reading :where(dl:not([class])) dd { margin: .2em 0 .85em; }
 
-  /* Distinguish an opening statement from the material it introduces. */
-  .reading > p:first-child:has(+ :is(div,section,figure,table,aside,ul,ol)):not(:has(a,button,img)) {
-    border-inline-start: 3px solid var(--reading-rule);
-    padding-inline-start: .9em;
-    margin-block: 0 1.15em;
+  /* Frame independent, unboxed subsections without wrapping grids or changing
+     the DOM order that the chapter reader and annotations rely on. */
+  .reading > section:not([class],[role],:has(fieldset,input)):has(> h3:first-child),
+  .reading > [data-reading-prose] > section:not([class],[role],:has(fieldset,input)):has(> h3:first-child) {
+    padding: clamp(.85rem, 2vw, 1.4rem);
+    border: 1px solid var(--reading-rule);
+    border-radius: .8rem;
+    margin-block: 1.15rem;
+    background: color-mix(in srgb, var(--reading-tone) 3%, var(--paper));
   }
+  /* Chapter subsections. CAA teaching groups already supply their own frame. */
+  .reading [data-lesson-legacy] :is(article,section,div) > h2:first-child:not(:has(svg,button,img)),
+  .reading > section:not([class],[role]) > h3:first-child:not(:has(svg,button,img)),
+  .reading > h3:not(:has(svg,button,img)),
+  .reading > [data-reading-prose] > h3:not(:has(svg,button,img)),
+  .reading :where(section,article,div):not(:where(nav *,figure *,table *,form *,[role],aside *,[data-lesson-print-teaching-group] *)) > h3:first-child:has(+ :is(p,ul,ol,dl)):not(:has(svg,button,img,a)) {
+    position: relative;
+    padding-inline-start: 1.05em;
+    text-align: start;
+    line-height: 1.4;
+    margin-block-end: .55em;
+    overflow-wrap: anywhere;
+  }
+  .reading [data-lesson-legacy] :is(article,section,div) > h2:first-child:not(:has(svg,button,img))::before,
+  .reading > section:not([class],[role]) > h3:first-child:not(:has(svg,button,img))::before,
+  .reading > h3:not(:has(svg,button,img))::before,
+  .reading > [data-reading-prose] > h3:not(:has(svg,button,img))::before,
+  .reading :where(section,article,div):not(:where(nav *,figure *,table *,form *,[role],aside *,[data-lesson-print-teaching-group] *)) > h3:first-child:has(+ :is(p,ul,ol,dl)):not(:has(svg,button,img,a))::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: .08em;
+    inset-block-start: .45em;
+    width: .5em;
+    height: .5em;
+    border-radius: .12em;
+    background: var(--reading-tone);
+    box-shadow: 0 0 0 .12em var(--reading-rule);
+  }
+  .reading > h3:not(:first-child),
+  .reading > [data-reading-prose] > h3:not(:first-child) {
+    margin-block-start: 1.7em;
+    border-block-start: 1px solid var(--reading-rule);
+    padding-block-start: .85em;
+  }
+  .reading > h3:not(:first-child)::before,
+  .reading > [data-reading-prose] > h3:not(:first-child)::before {
+    inset-block-start: 1.3em;
+  }
+
+  /* Main points use a diamond. Supporting lines stay aligned on wrapping. */
+  .reading > p:not([role],:has(a,button,img,svg),:empty),
+  .reading > [data-reading-prose] > p:not([role],:has(a,button,img,svg),:empty),
+  .reading > div:not([role],:has(> fieldset)) > p:first-child:has(+ :is(p,div,section,dl,ul,ol)):not([role],:has(a,button,img,svg)),
+  .reading [data-landmark-stage] > div > p:first-child:has(+ p) {
+    position: relative;
+    padding-inline-start: 1.16em;
+    max-inline-size: 80ch;
+    margin-block: .85em;
+    line-height: 1.75;
+  }
+  .reading > p:not([role],:has(a,button,img,svg),:empty)::before,
+  .reading > [data-reading-prose] > p:not([role],:has(a,button,img,svg),:empty)::before,
+  .reading > div:not([role],:has(> fieldset)) > p:first-child:has(+ :is(p,div,section,dl,ul,ol)):not([role],:has(a,button,img,svg))::before,
+  .reading [data-landmark-stage] > div > p:first-child:has(+ p)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: .12em;
+    inset-block-start: .68em;
+    width: .41em;
+    height: .41em;
+    border-radius: .09em;
+    background: var(--reading-tone);
+    transform: rotate(45deg);
+  }
+  .reading > p:first-child,
+  .reading > [data-reading-prose] > p:first-child { margin-block-start: 0; }
+
+  .reading :where(p,dd,li) > [data-reading-line] {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .reading [data-reading-line] + [data-reading-line],
+  .reading [data-reading-answer],
+  .reading :where(article,section,details,[role="tabpanel"],[data-landmark-stage] > div) > p:not([class]) + p:not([class],:has(button,a,img,svg)) {
+    position: relative;
+    padding-inline-start: 1.2em;
+    margin-block-start: .5em;
+    font-size: max(.94em, .9375rem);
+    line-height: 1.7;
+  }
+  .reading [data-reading-line] + [data-reading-line]::before,
+  .reading [data-reading-answer]::before,
+  .reading :where(article,section,details,[role="tabpanel"],[data-landmark-stage] > div) > p:not([class]) + p:not([class],:has(button,a,img,svg))::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: .12em;
+    inset-block-start: .8em;
+    width: .58em;
+    height: 2px;
+    background: var(--reading-tone);
+    border-radius: 2px;
+  }
+  .reading :where(ul,ol):not([class],[role],nav *,table *,figure *,:has(button,input)) :is(ul,ol) {
+    font-size: max(.94em, .9375rem);
+    margin-block: .4em;
+  }
+  .reading :where(dl:not([class])) > :where(div) > dt + dd,
+  .reading dl:not([class]) > dt + dd {
+    padding-inline-start: 1em;
+    font-size: max(.94em, .9375rem);
+    border-inline-start: 2px solid var(--reading-rule);
+  }
+
   /* A short rule anchors a finding to its explanation in a comparison grid. */
   .reading :where(div,section):has(> article + article) > article > h3:first-child:has(+ p):not(:has(button,a,svg)) {
     padding-block-end: .45em;

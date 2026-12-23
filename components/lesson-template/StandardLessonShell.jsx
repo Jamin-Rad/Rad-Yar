@@ -21,6 +21,7 @@ import BookCheckpoint from '@/components/book-view/BookCheckpoint'
 import { LessonViewProvider, LessonViewToggle, useLessonView } from '@/components/book-view/BookViewContext'
 import { BOOK_VIEW_PILOTS, questionIdsForSection } from '@/components/book-view/pilots'
 import { observeLessonHash } from '@/lib/lessonHashNavigation'
+import { formatReading } from './LessonReading'
 import reading from '@/components/lesson-template/LessonReading.module.css'
 import styles from './StandardLessonShell.module.css'
 
@@ -234,6 +235,7 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
   const context = useContext(LessonShellContext)
   if (!context) throw new Error('LessonSection must be rendered inside StandardLessonShell')
 
+  const copy = useMemo(() => presentationQuestion ? children : formatReading(children), [children, presentationQuestion])
   if (context.guest && id !== context.trackedIds[0] && !context.sections.some(s => s.id === id && s.emphasis)) return null
   if (context.reviewIds && !context.reviewIds.has(id)) return null
   const { labels, trackedIds, openId, openSection, summaryOpen, toggleSummary, readSections, toggleSectionRead, sections, renderIcon, lehrMode, book, presentationEnabled } = context
@@ -255,7 +257,7 @@ export function LessonSection({ id, title, icon, children, bodyClassName = '', p
       <span className={`${styles.toggle} ${open ? styles.toggleOpen : ''}`} aria-hidden="true"><Icon name="chevron" /></span>
     </button>}
     <div id={`${id}-panel`} data-book-body={presentationEnabled ? '' : undefined} hidden={!open} className={`${styles.sectionBody} ${emphasis || presentationQuestion ? '' : reading.reading} ${bodyClassName}`}>
-      {children}
+      {emphasis ? children : copy}
       {emphasis && context.guest && <a className={styles.returnLink} href={'#' + trackedIds[0]}>
         {context.lang === 'fa' ? 'بازگشت به فصل اول' : context.lang === 'en' ? 'Back to the first chapter' : 'Zurück zum ersten Kapitel'}
       </a>}

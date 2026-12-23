@@ -1,5 +1,13 @@
 # Standard lesson template
 
+## Reading hierarchy
+
+Use a separate heading for each topic within a chapter. For related interactive topics, use `TeachingGroup` as in CAA. For simple sections, use an `h3` followed by paragraphs, or an unstyled `section` with its own `h3`.
+
+Keep one main point per paragraph. In plain text a deliberate newline introduces an indented explanation. Keep closely related sentences together. Use a list for peers, `TeachingRows` for named findings and a separate aside for warnings. In custom components that render their own paragraphs, use `readingLines(text)` from `LessonReading.jsx` for multiline copy. Leave decorative markers to the shared CSS to preserve text selection and RTL layout.
+
+## Shell
+
 `StandardLessonShell` is the reusable contract for RadYar lesson pages.
 
 - `Newsreader` is used for editorial headings; `Inter` is used for UI and body copy.
