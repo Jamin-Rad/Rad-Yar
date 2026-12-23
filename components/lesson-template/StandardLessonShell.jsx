@@ -597,7 +597,7 @@ function LessonShell({
         {integratedPath ? (
           <span className={styles.author} dir="ltr" lang="en">
             <img className={styles.signature} src="/meniskus/dr-zia.svg" width="115" height="36" alt="Dr. Zia" />
-            <LessonRevision path={pathname} lang={lang} />
+            <LessonRevision path={pathname === '/lesson-preview' ? heroLessonId : pathname || heroLessonId} lang={lang} />
           </span>
         ) : <span className={styles.author}>{author}</span>}
       </div>

@@ -260,3 +260,8 @@
   .chapter .tabPanel .tabList { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .chapter .tabPanel .tabList button { padding-inline: 3px; }
 }
+
+.examples { margin: 1em 0 0; padding-inline-start: 1.3em; color: var(--body); line-height: 1.6; list-style: disc; }
+.examples li + li { margin-block-start: .45em; }
+.examples li::marker { color: var(--text-accent); }
+p.followUp.followUp { margin-block-start: 1em; }

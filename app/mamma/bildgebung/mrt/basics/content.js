@@ -18,22 +18,22 @@ export function lessonContent(lang) {
   const indications = [
     ['screening', t('Hochrisiko-Screening', 'High-risk screening', 'غربالگری افراد پرخطر'),
       t('Für wen ist die jährliche MRT sinnvoll?', 'Who benefits from annual MRI?', 'MRI سالانه برای چه افرادی توصیه می‌شود؟'),
-      t('Bei genetisch erhöhtem Risiko, etwa durch eine pathogene BRCA1/2-Variante, oder einem Lebenszeitrisiko ab 20 % empfiehlt das ACR (2023) die jährliche Kontrastmittel-MRT ab einem Alter von 25 bis 30 Jahren. Der genaue Beginn und die ergänzende Mammographie richten sich nach dem Risikoprofil.',
-        'For genetic risk such as a pathogenic BRCA1/2 variant, or a lifetime risk of at least 20%, the ACR (2023) recommends starting annual contrast-enhanced MRI at age 25–30. The exact starting age and timing of mammography depend on the risk profile.',
-        'طبق توصیهٔ ACR در سال ۲۰۲۳، در افراد با خطر ژنتیکی بالا مانند حاملان واریانت بیماری‌زای BRCA1/2 یا با خطر مادام‌العمر حداقل ۲۰٪، غربالگری سالانه با MRI همراه با تزریق از ۲۵ تا ۳۰ سالگی آغاز می‌شود. سن دقیق شروع و زمان افزودن ماموگرافی به میزان و نوع خطر بستگی دارد.')],
+      t('Bei genetisch erhöhtem Risiko, etwa durch eine pathogene BRCA1/2-Variante, oder einem Lebenszeitrisiko ab 20 % empfiehlt das ACR (2023) die jährliche Kontrastmittel-MRT ab einem Alter von 25 bis 30 Jahren.',
+        'For genetic risk such as a pathogenic BRCA1/2 variant, or a lifetime risk of at least 20%, the ACR (2023) recommends starting annual contrast-enhanced MRI at age 25–30.',
+        'طبق توصیهٔ ACR در سال ۲۰۲۳، در افراد با خطر ژنتیکی بالا مانند حاملان واریانت بیماری‌زای BRCA1/2 یا با خطر مادام‌العمر حداقل ۲۰٪، غربالگری سالانه با MRI همراه با تزریق از ۲۵ تا ۳۰ سالگی آغاز می‌شود.')],
     ['staging', t('Präoperatives Staging', 'Preoperative staging', 'مرحله‌بندی پیش از جراحی'),
       t('Wie weit reicht das bekannte Karzinom?', 'What is the extent of the known cancer?', 'وسعت سرطان تأییدشده چقدر است؟'),
-      t('Bei histologisch gesichertem Mammakarzinom kann die MRT helfen, die Tumorausdehnung vor der Operation genauer einzuschätzen und weitere Herde in derselben oder der gegenüberliegenden Brust zu erkennen. Zusätzliche suspekte Befunde vor einer Änderung des Operationsplans abklären.',
-        'In patients with biopsy-proven breast cancer, preoperative MRI can help define tumour extent more precisely and detect additional lesions in either breast. Investigate suspicious additional findings before changing the surgical plan.',
-        'در صورت تأیید سرطان پستان با بررسی پاتولوژی، MRI پیش از جراحی می‌تواند به تعیین دقیق‌تر وسعت تومور و شناسایی کانون‌های دیگر در همان پستان یا پستان مقابل کمک کند. پیش از تغییر برنامهٔ جراحی، یافته‌های مشکوک جدید به بررسی تکمیلی نیاز دارند.')],
+      t('Bei histologisch gesichertem Mammakarzinom kann die MRT helfen, die Tumorausdehnung vor der Operation genauer einzuschätzen und weitere Herde in derselben oder der gegenüberliegenden Brust zu erkennen.',
+        'In patients with biopsy-proven breast cancer, preoperative MRI can help define tumour extent more precisely and detect additional lesions in either breast.',
+        'در صورت تأیید سرطان پستان با بررسی پاتولوژی، MRI پیش از جراحی می‌تواند به تعیین دقیق‌تر وسعت تومور و شناسایی کانون‌های دیگر در همان پستان یا پستان مقابل کمک کند.')],
     ['response', t('Neoadjuvante Therapie', 'Neoadjuvant therapy', 'درمان نئوادجوانت'),
       t('Wie verändert sich der Tumor unter neoadjuvanter Therapie?', 'How has the tumour responded to neoadjuvant therapy?', 'تومور چه پاسخی به درمان نئوادجوانت داده است؟'),
-      t('Größe und Verteilung des verbleibenden Enhancements mit der Ausgangs-MRT vergleichen.',
-        'Compare the size and distribution of residual enhancement with baseline MRI.',
-        'اندازه و توزیع Enhancement باقی‌مانده را با MRI پیش از درمان مقایسه کنید.'),
-      t('Auch ohne sichtbare Anreicherung kann mikroskopisch Resttumor vorliegen.',
+      t('Die MRT dient zur Verlaufskontrolle des Tumoransprechens und zur Einschätzung eines möglichen Residualtumors.',
+        'MRI is used to monitor tumour response during treatment and assess possible residual disease.',
+        'از MRI برای پیگیری پاسخ تومور به درمان و ارزیابی احتمال باقی‌ماندن تومور استفاده می‌شود.'),
+      { warning: t('Auch ohne sichtbare Anreicherung kann mikroskopisch Resttumor vorliegen.',
         'Microscopic residual tumour may be present even when no enhancement is visible.',
-        'حتی اگر جذب مادهٔ حاجب دیده نشود، ممکن است بقایای میکروسکوپی تومور وجود داشته باشد.')],
+        'حتی اگر جذب مادهٔ حاجب دیده نشود، ممکن است بقایای میکروسکوپی تومور وجود داشته باشد.') }],
     ['occult-primary', t('Okkultes Mammakarzinom', 'Occult breast cancer', 'سرطان پستان با منشأ مخفی'),
       t('Wo liegt der Primärtumor?', 'Where is the primary tumour?', 'محل تومور اولیه کجاست؟'),
       t('Bei einer axillären Lymphknotenmetastase mit vermutetem Ursprung in der Brust kann die MRT helfen, den Primärtumor zu finden, wenn er in Mammographie und Sonographie nicht sichtbar ist.',
@@ -43,13 +43,23 @@ export function lessonContent(lang) {
       t('Bleibt eine konkrete Frage offen?', 'Is a specific question unresolved?', 'کدام پرسش هنوز بی‌پاسخ مانده است؟'),
       t('Bleibt ein Befund in der Mammographie oder Sonographie trotz vollständiger Abklärung unklar, kann die MRT in ausgewählten Fällen bei der Einordnung helfen.',
         'In selected cases, MRI can help clarify a mammographic or ultrasound finding that remains indeterminate after a full conventional work-up.',
-        'اگر یافته‌ای در ماموگرافی یا سونوگرافی پس از تکمیل بررسی‌های معمول همچنان مبهم باشد، در موارد منتخب MRI می‌تواند به تفسیر آن کمک کند.')],
+        'اگر یافته‌ای در ماموگرافی یا سونوگرافی پس از تکمیل بررسی‌های معمول همچنان مبهم باشد، در موارد منتخب MRI می‌تواند به تفسیر آن کمک کند.'), {
+        examples: [
+          t('Nicht sicher erklärbare Asymmetrie', 'Unexplained asymmetry', 'عدم تقارن با علت نامشخص'),
+          t('Unklare Architekturstörung', 'Equivocal architectural distortion', 'اختلال مشکوک در معماری بافت پستان'),
+          t('Diskrepante Befunde zwischen Mammographie und Sonographie', 'Discordant mammographic and ultrasound findings', 'ناهمخوانی یافته‌های ماموگرافی و سونوگرافی'),
+          t('Schwer beurteilbare postoperative Veränderungen', 'Postoperative changes that are difficult to interpret', 'تغییرات پس از جراحی که تفسیر آن‌ها دشوار است'),
+        ],
+      }],
     ['implant', t('Implantatdiagnostik', 'Implant assessment', 'بررسی ایمپلنت پستان'),
       t('Ist das Silikonimplantat intakt?', 'Is the silicone implant intact?', 'آیا ایمپلنت سیلیکونی سالم است؟'),
-      t('Bei reiner Rupturfrage genügen spezielle Sequenzen zur Silikondarstellung ohne intravenöses Kontrastmittel. Besteht zusätzlich Tumorverdacht, wird das Protokoll um dynamische T1-gewichtete Aufnahmen vor und nach intravenöser Kontrastmittelgabe ergänzt.',
-        'For suspected rupture alone, use silicone-specific sequences without IV contrast. If malignancy is also suspected, add dynamic T1-weighted imaging before and after IV contrast administration.',
-        'اگر هدف فقط ارزیابی پارگی ایمپلنت است، سکانس‌های اختصاصی سیلیکون بدون تزریق وریدی کافی‌اند. اگر هم‌زمان به بدخیمی شک داریم، تصاویر دینامیک T1 پیش و پس از تزریق وریدی مادهٔ حاجب را به پروتکل اضافه می‌کنیم.')],
-  ].map(([id, label, question, text, warning]) => ({ id, label, question, text, warning }))
+      t('Bei reiner Rupturfrage genügen spezielle Sequenzen zur Silikondarstellung ohne intravenöses Kontrastmittel.\n\nBesteht zusätzlich Tumorverdacht, wird das Protokoll um dynamische T1-gewichtete Aufnahmen vor und nach intravenöser Kontrastmittelgabe ergänzt.',
+        'For suspected rupture alone, use silicone-specific sequences without IV contrast.\n\nIf malignancy is also suspected, add dynamic T1-weighted imaging before and after IV contrast administration.',
+        'اگر هدف فقط ارزیابی پارگی ایمپلنت است، سکانس‌های اختصاصی سیلیکون بدون تزریق وریدی کافی‌اند.\n\nاگر هم‌زمان به بدخیمی شک داریم، تصاویر دینامیک T1 پیش و پس از تزریق وریدی مادهٔ حاجب را به پروتکل اضافه می‌کنیم.')],
+  ].map(([id, label, question, copy, extra]) => {
+    const [text, followUp] = copy.split('\n\n')
+    return { id, label, question, text, followUp, ...extra }
+  })
 
   const steps = [
     [t('Fragestellung', 'Clinical question', 'پرسش بالینی'), t('Indikation, Voraufnahmen und Histologie abgleichen.', 'Review the indication, prior imaging and pathology.', 'اندیکاسیون، تصاویر قبلی و نتایج پاتولوژی را مرور کنید.')],

@@ -88,6 +88,8 @@ for(const lang of ['de','en','fa']){
       const heading = {de:'Quellen und Bildnachweise', en:'Sources and image credits', fa:'منابع و اعتبار تصاویر'}[record.renderedLang]
       if(credits.length !== 1 || html.indexOf(credits[0]) < last?.index || !credits[0].includes(heading) ||
         /^<details[^>]* open/.test(credits[0]) || credits[0].includes('<details', 1) || clean(credits[0]) === heading) failures.push('expected one populated collapsed credits disclosure after the chapters')
+      const revision = html.replaceAll('<!-- -->', '').match(/class="signature"[^>]*>\s*<span[^>]*>([^<]+)<time dateTime="(\d{4}-\d{2}-\d{2})">([^<]+)<\/time>/)
+      if(!revision || revision[1].trim() !== {de:'Stand',en:'Updated',fa:'ویرایش'}[lang]) failures.push('missing localized date below signature')
       if(record.h1Count!==1)failures.push('expected one h1')
       if(!record.sharedHero)failures.push('missing maintained topic hero')
       if(record.hasNotice)failures.push('in-progress notice remains')

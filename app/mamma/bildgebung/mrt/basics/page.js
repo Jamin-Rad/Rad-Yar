@@ -75,8 +75,13 @@ export default function MammaMrtBasicsPage() {
       <InteractiveTeachingGroups direction={lang === 'fa' ? 'rtl' : 'ltr'} groups={[{
         id: 'breast-mri-indications',
         title: t('Indikationen für die Mamma-MRT', 'Indications for breast MRI', 'اندیکاسیون‌های MRI پستان'),
+        hidePanelTitle: true,
         items: indications,
-      }]} renderExtra={item => item.warning && <Caution t={t}>{item.warning}</Caution>} />
+      }]} renderExtra={item => <>
+        {item.followUp && <p className={styles.followUp}>{item.followUp}</p>}
+        {item.examples && <ul className={styles.examples}>{item.examples.map(example => <li key={example}>{example}</li>)}</ul>}
+        {item.warning && <Caution t={t}>{item.warning}</Caution>}
+      </>} />
       <Caution t={t}>{t('Ein unauffälliges MRT hebt eine bestehende Biopsieindikation bei einem suspekten Mammographie- oder Ultraschallbefund nicht auf.',
         'A negative MRI does not cancel an indicated biopsy of a suspicious mammographic or ultrasound finding.',
         'اگر یافتهٔ مشکوک در ماموگرافی یا سونوگرافی اندیکاسیون بیوپسی دارد، MRI منفی ضرورت نمونه‌برداری را برطرف نمی‌کند.')}</Caution>
