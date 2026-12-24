@@ -400,8 +400,25 @@ p.followUp.followUp { margin-block-start: 1em; }
   overflow-wrap: anywhere;
 }
 .chapter .casePreview { width: 5.25rem; height: auto; border-radius: .45rem; }
-.chapter .implantFinding { max-width: 40rem; margin: 1rem auto; }
-.chapter .implantFinding strong { color: var(--lesson-accent-strong); margin-inline-end: .4em; }
+.chapter .sequenceNote {
+  max-inline-size: 40rem;
+  margin: .85rem auto;
+  border-inline-start: 3px solid var(--lesson-accent-strong);
+  padding-inline-start: .85rem;
+  font-size: .95rem;
+  line-height: 1.6;
+  text-align: start;
+}
+.sequenceNote > div {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  column-gap: .5em;
+}
+.sequenceNote > div + div { margin-block-start: .35rem; }
+.sequenceNote strong { color: var(--lesson-accent-strong); }
+@media (max-width: 540px) {
+  .sequenceNote > div { grid-template-columns: 1fr; }
+}
 @media (max-width: 620px) {
   .chapter .tabList button:has(.casePreview) { flex-direction: column; gap: .3rem; padding: .5rem .15rem; }
   .chapter .casePreview { width: min(100%, 5rem); }

@@ -117,6 +117,115 @@ const implantSeries = [
   frames: Array.from({ length: count }, (_, i) => '/mamma/mrt/basics/188397/' + key + '/' + (i + 1) + '.webp'),
 }))
 
+const implantNotes = {
+  only: [
+    ['Im linken Implantat verläuft eine dunkle Linie parallel zur Kapsel.',
+      'A dark line parallels the capsule in the left implant.',
+      'در ایمپلنت چپ، خطی تیره به موازات کپسول دیده می‌شود.'],
+    ['Dem hellen Silikonsaum zwischen Hülle und Kapsel folgen.',
+      'Trace the bright rim of silicone between the shell and capsule.',
+      'لایهٔ روشن سیلیکون بین پوسته و کپسول را دنبال کنید.'],
+  ],
+  dark: [
+    ['Links hebt sich helle Flüssigkeit vom teilweise unterdrückten Silikon ab.',
+      'On the left, bright fluid stands out against partially suppressed silicone.',
+      'در سمت چپ، مایع روشن‌تر از سیلیکون است. سیگنال سیلیکون کامل سرکوب نشده است.'],
+    ['Den Flüssigkeitssaum mit „Silicone only“ vergleichen.',
+      'Compare the fluid rim with Silicone only.',
+      'حاشیهٔ مایع را با تصویر Silicone only مقایسه کنید.'],
+  ],
+  t2: [
+    ['Links unten innen liegt die gefaltete Hülle im Gel (Linguine-Zeichen).',
+      'The folded shell lies in the gel inferomedially on the left (linguine sign).',
+      'در قسمت تحتانی‌داخلی ایمپلنت چپ، پوسته درون ژل چین خورده است (علامت لینگوئینی).'],
+    ['Die dunklen Linien über mehrere Schichten verfolgen.',
+      'Follow the dark lines across adjacent slices.',
+      'خطوط تیره را در برش‌های مجاور دنبال کنید.'],
+  ],
+  sag: [
+    ['Am linken Implantat ist der helle Flüssigkeitssaum hinten besonders deutlich.',
+      'Bright fluid is most conspicuous along the back of the left implant.',
+      'مایع روشن در امتداد لبهٔ خلفی ایمپلنت چپ واضح‌تر است.'],
+    ['Die dünne dunkle Hülle bis zum unteren Pol verfolgen.',
+      'Trace the thin dark shell to the lower pole.',
+      'پوستهٔ باریک و تیره را تا قطب تحتانی دنبال کنید.'],
+  ],
+  second: [
+    ['Im linken Implantat bilden gewellte dunkle Linien das Linguine-Zeichen.',
+      'Wavy dark lines form the linguine sign in the left implant.',
+      'خطوط تیره و موج‌دار در ایمپلنت چپ، علامت لینگوئینی را ایجاد کرده‌اند.'],
+    ['Rechts im Bild die kollabierte Hülle im hellen Gel verfolgen.',
+      'On the right of the image, trace the collapsed shell within the bright gel.',
+      'در سمت راست تصویر، پوستهٔ فروریخته را درون ژل روشن دنبال کنید.'],
+  ],
+}
+
+const stagingNotes = {
+  t2: [
+    ['Links unten innen ist der Tumor in T2 nur unscharf abgrenzbar.',
+      'The tumour in the lower inner left breast is poorly defined on T2.',
+      'حدود تومور در ربع تحتانی‌داخلی پستان چپ در T2 واضح نیست.'],
+    ['Die Ränder mit der T1-Serie nach Kontrastmittelgabe vergleichen.',
+      'Compare its margins with postcontrast T1.',
+      'حاشیه‌های ضایعه را با T1 پس از تزریق مقایسه کنید.'],
+  ],
+  t1: [
+    ['Der Herd links bei 7–8 Uhr ist schon nativ erkennbar.',
+      'The left breast mass at 7–8 o’clock is visible before contrast.',
+      'توده در موقعیت ساعت ۷ تا ۸ پستان چپ، پیش از تزریق هم دیده می‌شود.'],
+    ['Dieselbe Schicht nach Kontrastmittelgabe auf Signalzunahme prüfen.',
+      'Check the same slice for signal increase after contrast.',
+      'افزایش سیگنال را در برش متناظر پس از تزریق بررسی کنید.'],
+  ],
+  post: [
+    ['Die unregelmäßige Raumforderung links reichert inhomogen an.',
+      'The irregular left breast mass enhances heterogeneously.',
+      'تودهٔ نامنظم پستان چپ به‌صورت ناهمگن مادهٔ حاجب جذب می‌کند.'],
+    ['Die axiale Ausdehnung von etwa 30 × 20 mm nachvollziehen.',
+      'Trace its axial extent of about 30 × 20 mm.',
+      'ابعاد توده را در نمای آکسیال بررسی کنید (حدود ۳۰ × ۲۰ میلی‌متر).'],
+  ],
+  sub: [
+    ['Der Tumor links hebt sich deutlich vom schwach anreichernden Drüsengewebe ab.',
+      'The left tumour stands out against mild background enhancement.',
+      'تومور پستان چپ در زمینهٔ جذب خفیف بافت غددی برجسته است.'],
+    ['Beide Brüste durchsehen. Es zeigt sich kein weiterer suspekter Herd.',
+      'Review both breasts. No other suspicious focus is visible.',
+      'هر دو پستان را بررسی کنید. کانون مشکوک دیگری دیده نمی‌شود.'],
+  ],
+  dwi: [
+    ['Beidseits fallen breite, helle Randzonen auf.',
+      'Broad bright bands appear on both sides.',
+      'در حاشیهٔ هر دو پستان نوارهای روشن دیده می‌شود.'],
+    ['Den Herd links unten innen anhand der Kontrastbilder lokalisieren.',
+      'Use the contrast images to locate the tumour in the lower inner left breast.',
+      'با کمک تصاویر پس از تزریق، توده را در ربع تحتانی‌داخلی پستان چپ پیدا کنید.'],
+  ],
+  adc: [
+    ['Auf der verrauschten ADC-Karte ist der Herd links schwer abzugrenzen.',
+      'The left mass is hard to delineate on this noisy ADC map.',
+      'در نقشهٔ پرنویز ADC، مرز تودهٔ پستان چپ واضح نیست.'],
+    ['Mit der DWI abgleichen. Eine Restriktion ist hier nicht sicher beurteilbar.',
+      'Compare with DWI. Restriction cannot be assessed reliably here.',
+      'با DWI تطبیق دهید. در این تصاویر نمی‌توان محدودیت انتشار را با اطمینان ارزیابی کرد.'],
+  ],
+  cor: [
+    ['Koronar liegt der anreichernde Herd links unten innen.',
+      'The coronal view shows the enhancing mass in the lower inner left breast.',
+      'در نمای کرونال، تودهٔ دارای جذب در ربع تحتانی‌داخلی پستان چپ دیده می‌شود.'],
+    ['Die Ausdehnung von oben nach unten mit den axialen Bildern abgleichen.',
+      'Check the superior and inferior margins against the axial images.',
+      'حدود فوقانی و تحتانی توده را با تصاویر آکسیال تطبیق دهید.'],
+  ],
+}
+
+function SequenceNote({ t, note: [finding, focus] }) {
+  return <div className={styles.sequenceNote}>
+    <div><strong>{t('Befund', 'Finding', 'یافته')}</strong><span>{t(...finding)}</span></div>
+    <div><strong>{t('Blickpunkt', 'Look for', 'نکتهٔ بررسی')}</strong><span>{t(...focus)}</span></div>
+  </div>
+}
+
 function ImplantViewer({ t, lang }) {
   const positions = useRef({})
   const labels = {
@@ -136,11 +245,7 @@ function ImplantViewer({ t, lang }) {
                 progressive: true, compactScroll: true, aspectRatio }}/>
             <small><ScrollHint t={t}/></small>
           </div>
-          {key === 'dark' && <p className={styles.implantFinding}>
-            {t('Das Silikonsignal ist hier nur teilweise unterdrückt. Vergleiche die Signalintensität des Implantats mit der Serie „Silicone only“.',
-              'Silicone signal is only partially suppressed here. Compare the implant signal with the Silicone only series.',
-              'در این سری سیگنال سیلیکون به‌طور کامل سرکوب نشده است. شدت سیگنال ایمپلنت را با سری Silicone only مقایسه کنید.')}
-          </p>}
+          <SequenceNote t={t} note={implantNotes[key]}/>
         </>}
       </LessonTabs>
     </div>
@@ -158,12 +263,7 @@ function ImplantViewer({ t, lang }) {
         }}/>
         <small>{t('T2 axial', 'Axial T2', 'T2 آکسیال')} · <ScrollHint t={t}/></small>
       </div>
-      <p className={styles.implantFinding}>
-        <strong>{t('Linguine-Zeichen', 'Linguine sign', 'علامت لینگوئینی')}</strong>{' '}
-        {t('Im linken Implantat (rechts im Bild) ist die kollabierte Hülle als dunkle, gewellte Linien im hellen Silikongel zu erkennen.',
-          'In the left implant (on the right of the image), the collapsed shell appears as dark, wavy lines within the bright silicone gel.',
-          'در ایمپلنت پستان چپ (سمت راست تصویر)، پوستهٔ فروریخته به‌صورت خطوط تیره و موج‌دار درون ژل روشن سیلیکون دیده می‌شود.')}
-      </p>
+      <SequenceNote t={t} note={implantNotes.second}/>
       <small className={styles.credit} dir="ltr">
         Case courtesy of Fatema Alzahraa Bahai Shurrab, <a href="https://radiopaedia.org/cases/174875/studies/140883" target="_blank" rel="noreferrer">Radiopaedia.org, rID: 174875</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
       </small>
@@ -194,13 +294,16 @@ function StagingViewer({ t, lang }) {
 
   return <>
     <LessonTabs label={t('MRT-Sequenz auswählen', 'Select MRI sequence', 'انتخاب سکانس MRI')} choices={choices}>
-      {({ key, label, initial, frames }) => <div className={styles.stack}>
+      {({ key, label, initial, frames }) => <>
+      <div className={styles.stack}>
         <CaseSequence key={key} lang={lang} onFrameChange={index => remember(key, index)} caseData={{
           frames, initialFrame: positions.current[key] ?? initial, alt: label,
           progressive: true, compactScroll: true, aspectRatio: key === 'adc' || key === 'dwi' ? 192 / 106 : 1,
         }}/>
         <small><ScrollHint t={t}/></small>
-      </div>}
+      </div>
+      <SequenceNote t={t} note={stagingNotes[key]}/>
+      </>}
     </LessonTabs>
     <small className={styles.credit}>
       <bdi dir="ltr">Case courtesy of Benjamin Zia, <a href="https://radiopaedia.org/cases/251669/studies/187889" target="_blank" rel="noreferrer">Radiopaedia.org, rID: 251669</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></bdi>
