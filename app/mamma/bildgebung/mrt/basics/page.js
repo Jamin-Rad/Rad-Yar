@@ -90,7 +90,7 @@ export default function MammaMrtBasicsPage() {
     </>,
     sequenzen: <>
       <SequenceGuide t={t} />
-      <h3 className={styles.subhead}>{t('Bildbeispiel · Tumorstaging', 'Image example · Tumour staging', 'نمونهٔ تصویری مرحله‌بندی تومور')}</h3>
+      <h3 className={styles.subhead}>{t('MRT-Bildbeispiele', 'MRI examples', 'نمونه‌های MRI')}</h3>
       <SequenceViewer t={t} lang={lang} />
       <Processing t={t} />
     </>,

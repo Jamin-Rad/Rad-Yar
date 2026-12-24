@@ -386,3 +386,23 @@ p.followUp.followUp { margin-block-start: 1em; }
   padding-inline-start: .85rem;
   border-inline-start: 3px solid var(--lesson-accent-strong);
 }
+
+.chapter .tabList:has(.casePreview) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.chapter .tabList button:has(.casePreview) {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chapter .casePreview { width: 5.25rem; height: auto; border-radius: .45rem; }
+.chapter .implantFinding { max-width: 40rem; margin: 1rem auto; }
+.chapter .implantFinding strong { color: var(--lesson-accent-strong); margin-inline-end: .4em; }
+@media (max-width: 620px) {
+  .chapter .tabList button:has(.casePreview) { flex-direction: column; gap: .3rem; padding: .5rem .15rem; }
+  .chapter .casePreview { width: min(100%, 5rem); }
+}

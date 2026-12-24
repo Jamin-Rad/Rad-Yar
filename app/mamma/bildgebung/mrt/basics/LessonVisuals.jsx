@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { readingLines } from '@/components/lesson-template/LessonReading'
 import { CaseSequence } from '@/components/LessonCaseFile'
 import { useId, useRef, useState } from 'react'
@@ -21,9 +22,10 @@ export function LessonTabs({ label, choices, children, keepMounted = false }) {
 
   return <div className={styles.tabBox}>
     <div role="tablist" aria-label={label} className={styles.tabList}>
-      {choices.map(({ key, label: tabLabel }, index) => <button key={key} type="button" role="tab"
+      {choices.map(({ key, label: tabLabel, preview }, index) => <button key={key} type="button" role="tab"
         id={`${id}-tab-${key}`} aria-controls={`${id}-panel-${key}`} aria-selected={selected === index}
         tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)} onKeyDown={event => navigate(event, index)}>
+        {preview && <Image className={styles.casePreview} src={preview} width={84} height={84} alt="" unoptimized data-no-zoom/>}
         <bdi>{tabLabel}</bdi>
       </button>)}
     </div>
@@ -92,7 +94,44 @@ const series = [
   frames: Array.from({ length: count }, (_, n) => '/mamma/mrt/basics/251669/' + key + '/' + (n + 1) + '.webp'),
 }))
 
+const implantFrames = Array.from({ length: 35 }, (_, i) => '/mamma/mrt/basics/174875/t2/' + (i + 1) + '.jpg')
+
 export function SequenceViewer({ t, lang }) {
+  const cases = [
+    { key: 'staging', label: t('Tumorstaging', 'Tumour staging', 'مرحله‌بندی تومور'), preview: '/mamma/mrt/basics/251669/post/14.webp' },
+    { key: 'implant', label: t('Implantatruptur', 'Implant rupture', 'پارگی ایمپلنت'), preview: implantFrames[17] },
+  ]
+  return <LessonTabs keepMounted label={t('MRT-Bildbeispiele', 'MRI examples', 'نمونه‌های MRI')} choices={cases}>
+    {item => item.key === 'staging' ? <StagingViewer t={t} lang={lang}/> : <>
+      <div className={styles.stack}>
+        <CaseSequence lang={lang} caseData={{
+          frames: implantFrames, initialFrame: 17, progressive: true, compactScroll: true, aspectRatio: 1,
+          alt: t('T2 axial · Intrakapsuläre Ruptur des linken Silikonimplantats',
+            'Axial T2 · Intracapsular rupture of the left silicone implant',
+            'T2 آکسیال · پارگی داخل‌کپسولی ایمپلنت سیلیکونی پستان چپ'),
+        }}/>
+        <small>{t('T2 axial', 'Axial T2', 'T2 آکسیال')} · <ScrollHint t={t}/></small>
+      </div>
+      <p className={styles.implantFinding}>
+        <strong>{t('Linguine-Zeichen', 'Linguine sign', 'علامت لینگوئینی')}</strong>{' '}
+        {t('Im linken Implantat (rechts im Bild) ist die kollabierte Hülle als dunkle, gewellte Linien im hellen Silikongel zu erkennen.',
+          'In the left implant (on the right of the image), the collapsed shell appears as dark, wavy lines within the bright silicone gel.',
+          'در ایمپلنت پستان چپ (سمت راست تصویر)، پوستهٔ فروریخته به‌صورت خطوط تیره و موج‌دار درون ژل روشن سیلیکون دیده می‌شود.')}
+      </p>
+      <small className={styles.credit} dir="ltr">
+        Case courtesy of Fatema Alzahraa Bahai Shurrab, <a href="https://radiopaedia.org/cases/174875/studies/140883" target="_blank" rel="noreferrer">Radiopaedia.org, rID: 174875</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
+      </small>
+    </>}
+  </LessonTabs>
+}
+
+function ScrollHint({ t }) {
+  return t('Mit dem Mausrad, den Pfeiltasten oder durch seitliches Wischen durch die Schichten blättern.',
+          'Scroll, use the arrow keys or swipe sideways to browse slices.',
+          'برای مرور برش‌ها از اسکرول ماوس، کلیدهای جهت یا کشیدن انگشت به طرفین استفاده کنید.')
+}
+
+function StagingViewer({ t, lang }) {
   const positions = useRef({})
   const choices = series.map(item => ({ ...item, label: item.labels.length === 1 ? item.labels[0] : t(...item.labels) }))
 
@@ -114,9 +153,7 @@ export function SequenceViewer({ t, lang }) {
           frames, initialFrame: positions.current[key] ?? initial, alt: label,
           progressive: true, compactScroll: true, aspectRatio: key === 'adc' || key === 'dwi' ? 192 / 106 : 1,
         }}/>
-        <small>{t('Mit dem Mausrad, den Pfeiltasten oder durch seitliches Wischen durch die Schichten blättern.',
-          'Scroll, use the arrow keys or swipe sideways to browse slices.',
-          'برای مرور برش‌ها از اسکرول ماوس، کلیدهای جهت یا کشیدن انگشت به طرفین استفاده کنید.')}</small>
+        <small><ScrollHint t={t}/></small>
       </div>}
     </LessonTabs>
     <small className={styles.credit}>
