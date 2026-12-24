@@ -117,6 +117,26 @@ const implantSeries = [
   frames: Array.from({ length: count }, (_, i) => '/mamma/mrt/basics/188397/' + key + '/' + (i + 1) + '.webp'),
 }))
 
+// One-based slice numbers match the files and counter. Arrow tips are percentages
+// of the full image (physical left and top, also in RTL), just outside each target.
+const stagingTargets = {
+  t2:   { slice: 12, x: 67, y: 36, angle: 35 },
+  t1:   { slice: 27, x: 66, y: 38, angle: 15 },
+  post: { slice: 14, x: 66, y: 38, angle: 15 },
+  sub:  { slice: 14, x: 66, y: 38, angle: 15 },
+  dwi:  { slice: 9, x: 62, y: 45, angle: 65 },
+  adc:  { slice: 5, x: 65, y: 39, angle: 25 },
+  cor:  { slice: 27, x: 67, y: 72, angle: 0 },
+}
+
+const implantTargets = {
+  only: { slice: 17, x: 81, y: 23, angle: -65 },
+  dark: { slice: 17, x: 64, y: 35, angle: 30 },
+  t2:   { slice: 20, x: 64, y: 46, angle: 160 },
+  sag:  { slice: 11, x: 62, y: 65, angle: 175 },
+  second: { slice: 18, x: 65, y: 47, angle: 25 },
+}
+
 const implantNotes = {
   only: [
     ['Im linken Implantat verläuft eine dunkle Linie parallel zur Kapsel.',
@@ -197,17 +217,17 @@ const stagingNotes = {
     ['Beidseits fallen breite, helle Randzonen auf.',
       'Broad bright bands appear on both sides.',
       'در حاشیهٔ هر دو پستان نوارهای روشن دیده می‌شود.'],
-    ['Den Herd links unten innen anhand der Kontrastbilder lokalisieren.',
-      'Use the contrast images to locate the tumour in the lower inner left breast.',
-      'با کمک تصاویر پس از تزریق، توده را در ربع تحتانی‌داخلی پستان چپ پیدا کنید.'],
+    ['Der Pfeil zeigt das helle Randband. Den Tumor auf den Kontrastbildern lokalisieren.',
+      'The arrow marks the bright band. Locate the tumour on the contrast images.',
+      'فلش نوار روشن حاشیه‌ای را نشان می‌دهد. محل تومور را در تصاویر پس از تزریق بررسی کنید.'],
   ],
   adc: [
     ['Auf der verrauschten ADC-Karte ist der Herd links schwer abzugrenzen.',
       'The left mass is hard to delineate on this noisy ADC map.',
       'در نقشهٔ پرنویز ADC، مرز تودهٔ پستان چپ واضح نیست.'],
-    ['Mit der DWI abgleichen. Eine Restriktion ist hier nicht sicher beurteilbar.',
-      'Compare with DWI. Restriction cannot be assessed reliably here.',
-      'با DWI تطبیق دهید. در این تصاویر نمی‌توان محدودیت انتشار را با اطمینان ارزیابی کرد.'],
+    ['Der Pfeil markiert die Region zum DWI-Vergleich. Eine Restriktion ist hier nicht sicher beurteilbar.',
+      'Compare the indicated region with DWI. Restriction cannot be assessed reliably here.',
+      'ناحیهٔ مشخص‌شده را با DWI مقایسه کنید. محدودیت انتشار در این تصاویر به‌طور قطعی قابل ارزیابی نیست.'],
   ],
   cor: [
     ['Koronar liegt der anreichernde Herd links unten innen.',
@@ -241,7 +261,7 @@ function ImplantViewer({ t, lang }) {
         {({ key, frames, label, initialFrame, aspectRatio }) => <>
           <div className={styles.stack}>
             <CaseSequence key={key} lang={lang} onFrameChange={index => { positions.current[key] = index }}
-              caseData={{ frames, initialFrame: positions.current[key] ?? initialFrame, alt: label,
+              caseData={{ frames, finding: implantTargets[key], initialFrame: positions.current[key] ?? initialFrame, alt: label,
                 progressive: true, compactScroll: true, aspectRatio }}/>
             <small><ScrollHint t={t}/></small>
           </div>
@@ -256,7 +276,7 @@ function ImplantViewer({ t, lang }) {
       <summary>{t('Zweiter Fall · Linguine-Zeichen im T2', 'Second case · Linguine sign on T2', 'کیس دوم · علامت لینگوئینی در T2')}</summary>
       <div className={styles.stack}>
         <CaseSequence lang={lang} caseData={{
-          frames: implantFrames, initialFrame: 17, progressive: true, compactScroll: true, aspectRatio: 1,
+          frames: implantFrames, finding: implantTargets.second, initialFrame: 17, progressive: true, compactScroll: true, aspectRatio: 1,
           alt: t('T2 axial · Intrakapsuläre Ruptur des linken Silikonimplantats',
             'Axial T2 · Intracapsular rupture of the left silicone implant',
             'T2 آکسیال · پارگی داخل‌کپسولی ایمپلنت سیلیکونی پستان چپ'),
@@ -297,7 +317,7 @@ function StagingViewer({ t, lang }) {
       {({ key, label, initial, frames }) => <>
       <div className={styles.stack}>
         <CaseSequence key={key} lang={lang} onFrameChange={index => remember(key, index)} caseData={{
-          frames, initialFrame: positions.current[key] ?? initial, alt: label,
+          frames, finding: stagingTargets[key], initialFrame: positions.current[key] ?? initial, alt: label,
           progressive: true, compactScroll: true, aspectRatio: key === 'adc' || key === 'dwi' ? 192 / 106 : 1,
         }}/>
         <small><ScrollHint t={t}/></small>

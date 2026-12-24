@@ -30,8 +30,10 @@ function Icon({ name, className = '' }) {
 }
 
 export function CaseSequence({ lang, caseData, onFrameChange }) {
-  const { frames, initialFrame, alt } = caseData
+  const { frames, initialFrame, alt, finding } = caseData
   const [frameIndex, setFrameIndex] = useState(initialFrame)
+  const [marked, setMarked] = useState(false)
+  const showing = marked && finding && frameIndex === finding.slice - 1
   const [aspectRatio, setAspectRatio] = useState(caseData.aspectRatio || 1)
   const viewerRef = useRef(null)
   const frameIndexRef = useRef(initialFrame)
@@ -77,6 +79,7 @@ export function CaseSequence({ lang, caseData, onFrameChange }) {
 
   const selectFrame = useCallback(index => {
     const next = Math.min(frames.length - 1, Math.max(0, index))
+    if (next !== frameIndexRef.current) setMarked(false)
     frameIndexRef.current = next
     setFrameIndex(next)
     onFrameChange?.(next)
@@ -180,6 +183,11 @@ export function CaseSequence({ lang, caseData, onFrameChange }) {
   return <div className={styles.caseViewer} data-compact-scroll={caseData.compactScroll || undefined}>
     <div ref={viewerRef} className={styles.caseViewport} style={caseData.aspectRatio || caseData.autoAspectRatio ? { aspectRatio } : undefined} data-no-zoom data-lesson-print-case-viewport role="group" aria-busy={!ready && !loadFailed} tabIndex={0} onKeyDown={handleKeyDown} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerEnd} onPointerCancel={handlePointerEnd} onLostPointerCapture={() => { pointerStartRef.current = null }} aria-label={pick(alt, lang)}>
       {frames.map((src, index) => (!progressive || decoded.includes(index) || (near && (index===frameIndex || warm.includes(index)))) && <Image key={`${loadAttempt}-${index}-${src}`} src={src} alt={index === frameIndex ? `${pick(alt, lang)} · ${index + 1}/${frames.length}` : ''} aria-hidden={index !== frameIndex} style={{...caseData.frameStyles?.[index], visibility: index === frameIndex ? 'visible' : 'hidden' }} width={320} height={320} unoptimized loading="eager" draggable={false} onLoad={event => handleFrameLoad(event.currentTarget, index, loadAttempt)} fetchPriority={progressive ? (index===frameIndex ? 'high' : 'low') : undefined} onError={() => failFrame(index,loadAttempt)} />)}
+      {showing && ready && !loadFailed && <svg className={styles.findingArrow} aria-hidden="true"
+        style={{ left: finding.x + '%', top: finding.y + '%', transform: 'translate(-100%, -50%) rotate(' + finding.angle + 'deg)' }}
+        viewBox="0 0 52 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 12H50M39 5l11 7-11 7"/>
+      </svg>}
       <div className={styles.caseImageMeta}><strong dir={caseData.frameLabels ? undefined : 'ltr'} aria-live="polite">{caseData.frameLabels ? pick(caseData.frameLabels[frameIndex],lang) : <>{String(frameIndex + 1).padStart(2, '0')} <i>/ {frames.length}</i></>}</strong></div>
       {!ready || loadFailed ? <small className={styles.caseViewportHint} dir={lang === 'fa' ? 'rtl' : 'ltr'} role="status">{loadFailed ? <>{labels.error} <button type="button" onClick={retrySeries}>{labels.retry}</button></> : labels.loading}</small> : null}
       {frames.length > 1 && <div className={styles.caseControls} dir="ltr" onPointerDown={event => event.stopPropagation()} onPointerMove={event => event.stopPropagation()}>
@@ -188,6 +196,16 @@ export function CaseSequence({ lang, caseData, onFrameChange }) {
         <button type="button" onClick={() => moveFrame(1)} disabled={!seriesReady || frameIndex === frames.length - 1} aria-label={labels.next} title={labels.next}><Icon name="next" /></button>
       </div>}
     </div>
+    {finding && <button className={styles.findingToggle} type="button" aria-pressed={showing}
+      onClick={() => {
+        if (!showing) selectFrame(finding.slice - 1)
+        setMarked(!showing)
+      }}>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+        <path d="M3 17 16 4M6 4h10v10"/>
+      </svg>
+      {pick(showing ? L('Pfeil ausblenden', 'Hide arrow', 'پنهان کردن فلش') : L('Befund zeigen', 'Show finding', 'نمایش یافته'), lang)}
+    </button>}
   </div>
 }
 
