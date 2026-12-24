@@ -5,6 +5,7 @@ import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { createContext, useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
+import { TeachingGroup, TeachingGroups } from '@/components/lesson-template/InteractiveTeachingGroups'
 import { LessonTabs } from '../basics/LessonVisuals'
 import Link from 'next/link'
 import { useLanguage } from '@/providers/LanguageProvider'
@@ -158,8 +159,8 @@ function DecisionTrainer({ lang, withLang }) {
 function FeatureAtlas({ lang }) {
   const title = pick({ de: 'Die fünf Merkmale', en: 'The five features', fa: 'پنج ویژگی' }, lang)
   const choices = FEATURES.map(feature => ({ ...feature, key: feature.id, label: pick(feature.title, lang) }))
-  return <div id="merkmale" className={styles.atlas}>
-    <h3>{title}</h3>
+  return <TeachingGroup id="kaiser-features" title={title}>
+    <div id="merkmale" className={styles.atlas}>
     <LessonTabs label={title} choices={choices}>
       {feature => <div className={styles.featureDetail}>
         <strong>{pick(feature.short, lang)}</strong>
@@ -168,7 +169,8 @@ function FeatureAtlas({ lang }) {
       </div>}
     </LessonTabs>
     <figure className={styles.atlasImage}><a href="/mamma/mrt/kaiser-score/kaiser-features-synthetic.png" target="_blank" rel="noreferrer"><Image src="/mamma/mrt/kaiser-score/kaiser-features-synthetic.png" width={1536} height={1024} sizes="(max-width: 900px) calc(100vw - 48px), 780px" alt={pick({ de: 'Synthetische Mamma-MRT-Lehrdarstellung mit Root Sign, umschriebener Läsion, Rim Enhancement und perifokalem Ödem', en: 'Synthetic breast MRI teaching image showing root sign, circumscribed lesion, rim enhancement and perifocal oedema', fa: 'تصویر آموزشی مصنوعی MRI پستان شامل علامت ریشه‌ای (Root sign)، ضایعه با حاشیه مشخص، تقویت حلقوی و ادم پریفوکال' }, lang)}/></a><figcaption><strong>{pick(COPY.synthetic, lang)}</strong><span>{pick(COPY.zoom, lang)}</span></figcaption></figure>
-  </div>
+    </div>
+  </TeachingGroup>
 }
 
 function MobileLearningPath({ lang, openId, readSections, onSelect }) {
@@ -251,27 +253,39 @@ export default function KaiserScoreLessonPage() {
         <LessonTemplateContext.Provider value={context}>
         <Section id="orientierung" icon={SECTIONS[0].icon} title={tx(SECTIONS[0].label)} migrationChapter>
           <div className={styles.intro}>
-            <h3>{tx({ de: 'Was der Score leistet', en: 'What the score does', fa: 'کاربرد امتیاز کایزر' })}</h3>
-            <p>{tx({
-              de: 'Der Kaiser Score hilft, das Malignitätsrisiko einer anreichernden Läsion in der Mamma-MRT einzuschätzen. Je höher der Wert auf der Skala von 1 bis 11, desto höher das Risiko.',
-              en: 'The Kaiser score estimates the risk of malignancy of an enhancing lesion on breast MRI. Higher scores on the scale from 1 to 11 indicate higher risk.',
-              fa: 'امتیاز کایزر احتمال بدخیمی ضایعه‌ای را که در MRI پستان مادهٔ حاجب جذب می‌کند، برآورد می‌کند. هرچه امتیاز از ۱ به ۱۱ نزدیک‌تر باشد، احتمال بدخیمی بیشتر است.',
-            })}</p>
-            <dl>
-              <div>
-                <dt>{tx({ de: 'Voraussetzung', en: 'Prerequisite', fa: 'پیش‌شرط' })}</dt>
-                <dd>{tx({ de: 'Morphologie und zeitlicher Verlauf der Kontrastmittelaufnahme müssen zuverlässig beurteilbar sein.', en: 'Both lesion morphology and enhancement kinetics must be reliably assessable.', fa: 'مورفولوژی ضایعه و تغییرات جذب مادهٔ حاجب در طول زمان باید به‌خوبی قابل ارزیابی باشند.' })}</dd>
-              </div>
-              <div>
-                <dt>{tx({ de: 'Entscheidungsweg', en: 'Decision path', fa: 'مسیر تصمیم‌گیری' })}</dt>
-                <dd>{tx({ de: 'Zuerst das Root Sign prüfen, dann den Kurventyp bestimmen. Je nach Ergebnis folgt noch die Beurteilung von Rand, internem Enhancement oder Ödem.', en: 'Check the root sign first, then assess the curve. Depending on the result, you may also need to assess the margin, internal enhancement or oedema.', fa: 'ابتدا علامت ریشه‌ای و سپس نوع منحنی را بررسی کنید. بسته به نتیجه، ممکن است لازم باشد حاشیهٔ ضایعه، الگوی جذب داخلی یا ادم را هم ارزیابی کنید.' })}</dd>
-              </div>
-            </dl>
-            <aside className={styles.caution}>
-              <strong>{tx({ de: 'Wichtig', en: 'Important', fa: 'توجه' })}</strong>
-              <p>{tx({ de: 'Für das weitere Vorgehen zählen auch Klinik, Voraufnahmen, Mammographie, Sonographie und bisherige Therapien. Liegt eine Histologie vor, muss sie zum Bildbefund passen.', en: 'Management also depends on clinical findings, prior imaging, mammography, ultrasound and treatment history. If histology is available, check for agreement with imaging.', fa: 'برای تصمیم‌گیری، یافته‌های بالینی، تصاویر قبلی، ماموگرافی، سونوگرافی و سابقهٔ درمان را هم در نظر بگیرید. اگر نتیجهٔ پاتولوژی در دسترس است، تطابق آن را با تصویربرداری بررسی کنید.' })}</p>
-            </aside>
-            <FeatureAtlas lang={lang}/>
+            <TeachingGroups direction={lang === 'fa' ? 'rtl' : 'ltr'}>
+              <TeachingGroup id="kaiser-purpose" title={tx({ de: 'Was der Kaiser Score leistet', en: 'What the Kaiser score does', fa: 'کاربرد امتیاز کایزر' })}>
+                <p>{tx({ de: 'In der Mamma-MRT fällt ein Bereich auf, der nach der Kontrastmittelgabe heller wird. Eine solche Anreicherung kommt sowohl bei gutartigen als auch bei bösartigen Veränderungen vor.', en: 'An area of the breast appears brighter on MRI after contrast injection. Both benign and malignant lesions can show this enhancement.', fa: 'در MRI پستان، ناحیه‌ای پس از تزریق مادهٔ حاجب روشن‌تر می‌شود. این افزایش سیگنال هم در ضایعات خوش‌خیم دیده می‌شود و هم در ضایعات بدخیم.' })}</p>
+                <p className={styles.definition}>{tx({ de: 'Wie verdächtig ist dieser Befund? Der Kaiser Score hilft, das Risiko einer bösartigen Veränderung einzuschätzen. Dazu führt dich ein Entscheidungsbaum mit zwei oder drei Fragen durch die MRT-Bilder.', en: 'How suspicious is this finding? The Kaiser score estimates the risk of malignancy. A decision tree guides you through two or three questions about the MRI findings.', fa: 'این یافته چقدر مشکوک است؟ امتیاز کایزر به برآورد احتمال بدخیمی کمک می‌کند. برای تعیین آن، در یک درخت تصمیم به دو یا سه پرسش دربارهٔ یافته‌های MRI پاسخ می‌دهید.' })}</p>
+                <dl>
+                  <div>
+                    <dt>{tx({ de: 'Was wird beurteilt?', en: 'What do you assess?', fa: 'چه چیزی را بررسی می‌کنیم؟' })}</dt>
+                    <dd>{tx({ de: 'Zunächst prüfst du, ob vom Rand der Läsion feine strahlenförmige Ausläufer ausgehen (Root Sign). Dann vergleichst du die frühen und späten Aufnahmen. Nimmt das Signal weiter zu, bleibt es gleich oder fällt es ab?', en: 'First, look for fine spikes extending from the lesion margin (root sign). Then compare early and late images. Does the signal continue to rise, level off or fall?', fa: 'ابتدا حاشیهٔ ضایعه را از نظر زوائد باریک و شعاعی (Root sign) بررسی کنید. سپس تصاویر زودرس و تأخیری را مقایسه کنید. آیا شدت سیگنال بیشتر می‌شود، ثابت می‌ماند یا کاهش می‌یابد؟' })}</dd>
+                  </div>
+                  <div>
+                    <dt>{tx({ de: 'Wie entsteht der Wert?', en: 'How is the score assigned?', fa: 'امتیاز چگونه تعیین می‌شود؟' })}</dt>
+                    <dd>{tx({ de: 'Jede Antwort führt zum nächsten Ast. Je nach Verlauf prüfst du noch den Rand, die Verteilung der Anreicherung innerhalb der Läsion oder ein Ödem. Am Ende des Pfads liest du den Wert direkt ab. Du zählst keine Punkte zusammen.', en: 'Each answer leads to the next branch. Depending on the path, you may also assess the margin, the pattern of enhancement within the lesion or oedema. Read the score at the end of the path. There are no points to add up.', fa: 'هر پاسخ مسیر بعدی را مشخص می‌کند. بسته به مسیر، ممکن است لازم باشد حاشیهٔ ضایعه، الگوی جذب مادهٔ حاجب درون ضایعه یا ادم را هم بررسی کنید. امتیاز در انتهای مسیر مشخص است و نیازی به جمع‌زدن امتیازها نیست.' })}</dd>
+                  </div>
+                  <div className={styles.example}>
+                    <dt>{tx({ de: 'Ein Beispiel', en: 'Example', fa: 'مثال' })}</dt>
+                    <dd>{tx({ de: 'Die Läsion hat keine strahlenförmigen Ausläufer. Das Signal steigt bis zur Spätphase weiter an. Ist der Rand glatt und klar begrenzt, führt dieser Pfad zum Kaiser Score 1.', en: 'There are no spikes and the signal continues to rise into the late phase. If the margin is smooth and well defined, this path leads to a Kaiser score of 1.', fa: 'ضایعه زوائد شعاعی ندارد و شدت سیگنال تا فاز تأخیری افزایش می‌یابد. اگر حاشیهٔ ضایعه صاف و مشخص باشد، این مسیر به امتیاز ۱ می‌رسد.' })}</dd>
+                  </div>
+                  <div>
+                    <dt>{tx({ de: 'Was bedeutet der Wert?', en: 'What does the score mean?', fa: 'امتیاز چه معنایی دارد؟' })}</dt>
+                    <dd>{tx({ de: 'Die Skala reicht von 1 bis 11. Je höher der Wert, desto größer ist der Verdacht auf Brustkrebs. Der Wert gibt keine Prozentzahl an.', en: 'The scale runs from 1 to 11. Higher scores indicate greater suspicion of breast cancer. The score is not a percentage.', fa: 'امتیاز بین ۱ تا ۱۱ است. هرچه امتیاز بالاتر باشد، احتمال بدخیمی بیشتر است. این عدد بیانگر درصد احتمال بدخیمی نیست.' })}</dd>
+                  </div>
+                </dl>
+                <aside className={styles.caution}>
+                  <strong>{tx({ de: 'Wichtig', en: 'Important', fa: 'توجه' })}</strong>
+                  <p>{tx({
+                    de: 'Der Score setzt voraus, dass sich Form und Kontrastmittelaufnahme zuverlässig beurteilen lassen. Für das weitere Vorgehen zählen auch die Beschwerden, frühere Untersuchungen und gegebenenfalls das Ergebnis einer Gewebeprobe.',
+                    en: 'The lesion’s appearance and enhancement must be reliably assessable. Decisions about further care also depend on symptoms, previous examinations and any biopsy results.',
+                    fa: 'برای تعیین امتیاز باید بتوان شکل ضایعه و جذب مادهٔ حاجب را به‌درستی ارزیابی کرد. در تصمیم‌گیری برای اقدام بعدی، علائم بیمار، بررسی‌های قبلی و نتیجهٔ نمونه‌برداری در صورت وجود نیز اهمیت دارند.',
+                  })}</p>
+                </aside>
+              </TeachingGroup>
+              <FeatureAtlas lang={lang}/>
+            </TeachingGroups>
           </div>
         </Section>
 
