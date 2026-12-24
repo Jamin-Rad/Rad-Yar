@@ -17,7 +17,6 @@ function GroupTitle({ value }) {
 function ReferenceTable({ item, table, lang, title }) {
   const { cols, widths, rows } = classificationTable(item, table, lang)
   const groups = groupRows(rows)
-  const risk = rows.some(row => row.risk)
   return <section className={s.block}>
     {title && <h2>{title}</h2>}
     <table aria-label={title || tx(item.name, lang)} className={s.matrix}>
@@ -40,11 +39,6 @@ function ReferenceTable({ item, table, lang, title }) {
           </tr>)}
       </tbody>)}
     </table>
-    {risk && <p className={s.legend}>{{
-      de: 'Malignitätsrisiko auf einer Skala von 0 bis 100 %. Balken markieren Bereiche, Punkte Schätzwerte.',
-      en: 'Malignancy risk on a scale from 0 to 100%. Bars indicate ranges and dots indicate estimates.',
-      fa: 'احتمال بدخیمی روی مقیاس صفر تا صد درصد. نوار نشان‌دهندهٔ بازه و نقطه نشان‌دهندهٔ مقدار تقریبی است.',
-    }[lang]}</p>}
   </section>
 }
 
@@ -53,7 +47,7 @@ export default function ClassificationTables({ item, lang, copy }) {
   return <>
     <div id="vollstaendig">
       {full.map((table, i) => <ReferenceTable key={i} item={item} table={table} lang={lang}
-        title={tx(table.title || item.sectionTitles?.classification, lang)} />)}
+        title={tx(table.title, lang)} />)}
     </div>
     {item.einfach && item.id !== 'bosniak' && <div id="einfach">
       <ReferenceTable item={item} table={item.einfach} lang={lang} title={copy.einfachUebersicht} />

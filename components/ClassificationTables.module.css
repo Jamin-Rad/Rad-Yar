@@ -51,7 +51,6 @@
 .track { display: block; position: relative; margin: 9px 0 3px; height: 5px; background: var(--atlas-line); border-radius: 8px; }
 .track span { position: absolute; min-width: 3px; height: 100%; background: var(--tone); border-radius: 8px; }
 .track .dot { width: 7px; height: 7px; top: -1px; }
-.block .legend { font-size: 13px; margin: 12px 0; color: var(--atlas-muted); }
 .block:dir(rtl) { line-height: 1.85; }
 @media (max-width: 850px) {
   .matrix, .matrix tbody { display: block; }

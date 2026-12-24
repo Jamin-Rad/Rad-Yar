@@ -6,7 +6,6 @@ import { useLanguage } from '@/providers/LanguageProvider'
 import { REF_COPY, REF_DATA, tx } from '@/data/referenzen'
 import { buildClassificationTopics, classificationIcon, logos } from '@/lib/classificationAtlas'
 import ClassificationTables from './ClassificationTables'
-import { subjects } from '@/data/classificationSubjects'
 import styles from './KlassDetailPage.module.css'
 
 function referenceHref(href, lang) {
@@ -129,22 +128,6 @@ function GroupedClassStack({ groups, lang }) {
         </section>
       ))}
     </div>
-  )
-}
-
-function InfoText({ text }) {
-  return (
-    <p>
-      {text.split('\n').map((line, index, lines) => {
-        const isCave = ['Cave:', 'نکته احتیاط:'].includes(line.trim())
-        return (
-          <span key={index}>
-            {isCave ? <strong className={styles.infoCave}>{line}</strong> : line}
-            {index < lines.length - 1 && <br />}
-          </span>
-        )
-      })}
-    </p>
   )
 }
 
@@ -272,7 +255,6 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
     document.addEventListener('keydown', close)
     return () => document.removeEventListener('keydown', close)
   }, [zoomSrc])
-  const infoLabel = lang === 'de' ? 'Einordnung & Radiologie-Check' : lang === 'fa' ? 'توضیح و چک رادیولوژی' : 'Context & radiology check'
   const images = normalizeDetailImages(item, lang)
   const imageBeforeTables = item.imagePosition === 'beforeTables'
   const sourceLinks = SourceLinks({ item, lang })
@@ -338,23 +320,9 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
   )
 
   if (!isAnatomie) {
-    const context = <>
-      {(item.kompakt || item.erklaerung || item.radiologie) && (
-        <section id="erklaerung" className={styles.infoPanel}>
-          {item.sectionTitles ? <h2 className={styles.namedSectionTitle}>{tx(item.sectionTitles.prerequisites, lang)}</h2> : <span className={styles.infoPanelLabel}>{infoLabel}</span>}
-          {item.kompakt && !item.sectionTitles && <InfoText text={tx(item.kompakt, lang)} />}
-          {item.erklaerung && <InfoText text={tx(item.erklaerung, lang)} />}
-          {item.radiologie && <DetailList detail={item.radiologie} lang={lang} color={color} />}
-        </section>
-      )}
-    </>
     const links = <>
       {item.links && <nav className={styles.relatedLinks} aria-label={lang === 'de' ? 'Weiterführende Inhalte' : lang === 'fa' ? 'مطالب مرتبط' : 'Related content'}>{item.links.map(link => <Link key={link.href} href={referenceHref(link.href, lang)}>{tx(link.label, lang)} <span aria-hidden="true">→</span></Link>)}</nav>}
     </>
-    const detail = item.detail && <section className={styles.explanation}>
-      <h2>{item.sectionTitles ? tx(item.sectionTitles.detail, lang) : copy.ausfuehrlich}</h2>
-      <DetailList detail={item.detail} lang={lang} color={color} />
-    </section>
     return <main data-classifications="" className={styles.atlas} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
       <div className={styles.breadcrumb}>
         <Link href={directory} className={styles.backLink}>{lang === 'fa' ? '→' : '←'} {copy.btnKlass}</Link>
@@ -369,11 +337,8 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
         <header className={styles.hero}>
           <Image unoptimized data-no-zoom="" src={classificationIcon(item.id)} width={88} height={88} alt="" />
           <h1>{tx(item.name, lang)}</h1>
-          <p>{tx(subjects[item.id], lang)}</p>
+          <p>{tx(item.kompakt, lang)}</p>
         </header>
-        {item.sectionTitles && <p className={styles.referenceIntro}>{tx(item.kompakt, lang)}</p>}
-        {item.sectionTitles && context}
-        {item.detailPosition === 'beforeTables' && detail}
         <ClassificationTables item={item} lang={lang} copy={copy} />
         {item.tableNote && (
           <div className={styles.tableNote}>
@@ -381,11 +346,8 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
             <span className={styles.tableNoteCutoff}>⚠ {tx(item.tableNote.cutoff, lang)}</span>
           </div>
         )}
-        {item.linkPosition !== 'afterDetails' && links}
+        {links}
         {images.length > 0 && <ImageStack images={images} copy={copy} setZoomSrc={setZoomSrc} />}
-        {!item.sectionTitles && context}
-        {item.detailPosition !== 'beforeTables' && detail}
-        {item.linkPosition === 'afterDetails' && links}
         {sourceLinks && <p id="quelle" className={styles.ref}>
           <span className={styles.refLabel}>{copy.reference} </span>{sourceLinks}
         </p>}

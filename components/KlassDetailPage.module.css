@@ -559,6 +559,8 @@
 .hero img { flex: none; width: clamp(68px,7vw,100px); height: 82px; object-fit: contain; }
 .hero img[src*="breast-schema"] { object-fit: cover; }
 .hero h1 {
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--atlas-ink);
   font: italic 750 clamp(32px,3.35vw,50px)/1.14 var(--font-fraunces), Georgia, serif;
@@ -566,6 +568,8 @@
   max-width: 62%;
 }
 .hero p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   margin: 0;
   border-inline-start: 1px solid var(--atlas-line);
   padding-inline-start: 22px;

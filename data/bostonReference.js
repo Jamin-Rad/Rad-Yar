@@ -4,7 +4,11 @@ export const BOSTON_SOURCE = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9389452/'
 export const BOSTON_REFERENCE = {
   id: 'boston-v2',
   name: L('Boston-Kriterien v2.0 · CAA', 'Boston criteria v2.0 · CAA', 'معیارهای Boston v2.0 · CAA'),
-  kompakt: L('Klinisch-radiologische Kriterien zur Einstufung einer zerebralen Amyloidangiopathie (CAA).', 'Clinical–radiological criteria for classifying cerebral amyloid angiopathy (CAA).', 'معیارهای بالینی–رادیولوژیک برای طبقه‌بندی آنژیوپاتی آمیلوئید مغزی (CAA).'),
+  kompakt: L(
+    'Die Boston-Kriterien v2.0 beurteilen die Wahrscheinlichkeit einer zerebralen Amyloidangiopathie ab 50 Jahren bei spontaner Hirnblutung, transienten fokalen neurologischen Episoden oder kognitiver Störung. Tiefe Blutungen oder Mikroblutungen und andere erklärende Ursachen müssen ausgeschlossen sein.',
+    'Boston criteria v2.0 assess cerebral amyloid angiopathy in people aged 50 or older with spontaneous intracerebral haemorrhage, transient focal neurological episodes or cognitive impairment. Exclude deep haemorrhages, deep microbleeds and alternative causes.',
+    'معیارهای بوستون ۲ احتمال آنژیوپاتی آمیلوئید مغزی را در افراد ۵۰ ساله و بالاتر با خونریزی خودبه‌خودی داخل مغز، علائم عصبی کانونی گذرا یا اختلال شناختی ارزیابی می‌کنند. خونریزی یا میکروخونریزی عمقی و سایر علل توجیه‌کننده باید رد شوند.'
+  ),
   sectionTitles: { prerequisites: CAA_COPY.eligibilityTitle, classification: L('Klassifikation', 'Classification', 'طبقه‌بندی'), detail: L('Details', 'Details', 'جزئیات') },
   linkPosition: 'afterDetails',
   radiologie: CAA_COPY.eligibility.map(item => ({stage: item.title, text: {de: item.paragraphs.map(p => p.de).join('\n'), en: item.paragraphs.map(p => p.en).join('\n'), fa: item.paragraphs.map(p => p.fa).join('\n')}})),

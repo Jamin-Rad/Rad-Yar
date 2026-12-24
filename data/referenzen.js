@@ -1105,8 +1105,8 @@ export const KLASSIFIKATIONEN = [
           en: 'MRI scale (grade 0–3) for grading cerebral small-vessel white-matter lesions on FLAIR/T2.',
           fa: 'مقیاس MRI (درجه ۰–۳) برای ارزیابی ضایعات ماده سفید عروق کوچک مغزی در FLAIR/T2.',
         },
-        ref: 'Fazekas F et al., AJR Am J Roentgenol. 1987;149(2):351–6',
-        refUrl: 'https://pubmed.ncbi.nlm.nih.gov/3496763/',
+        ref: 'Vascular Cognitive Impairment and Dementia · Fazekas',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9833847/',
         image: {
           src: 'https://prod-images-static.radiopaedia.org/images/12735148/e69c30bde439e5a216128284f7a681_big_gallery.jpeg',
           alt: { de: 'Fazekas-Skala MRT-Beispiel', en: 'Fazekas scale MRI example', fa: 'نمونه MRI مقیاس فازکاس' },
@@ -1165,7 +1165,8 @@ export const KLASSIFIKATIONEN = [
           src: '/stroke/aspects-schema.png',
           alt: { de: 'ASPECTS-Schema mit den zehn MCA-Regionen', en: 'ASPECTS diagram showing the ten MCA regions', fa: 'نمودار ASPECTS با ده ناحیه MCA' },
         },
-        ref: 'Barber et al., Lancet 2000',
+        ref: 'NCBI Bookshelf · Stroke and Its Mimics',
+        refUrl: 'https://www.ncbi.nlm.nih.gov/books/NBK608608/',
         cols: [{ de: 'Region', en: 'Region', fa: 'ناحیه' }, { de: 'Wertung', en: 'Score', fa: 'امتیاز' }],
         rows: [
           [{ de: 'Nucleus caudatus (C)', en: 'Caudate (C)', fa: 'هسته دمی (C)' }, '−1'],
@@ -1183,12 +1184,12 @@ export const KLASSIFIKATIONEN = [
         id: 'pc-aspects',
         name: { de: 'pc-ASPECTS', en: 'pc-ASPECTS', fa: 'pc-ASPECTS' },
         kompakt: {
-          de: 'CT/MRT-Score (0–10) für frühe Ischämiezeichen im vertebrobasilären Territorium.',
-          en: 'CT/MRI score (0–10) for early ischaemic changes in the posterior circulation (vertebrobasilar territory) – 1 point deducted per affected region; ≤ 6 points indicates large infarct with unfavourable outcome.',
-          fa: 'امتیاز CT/MRI (۰–۱۰) برای تغییرات ایسکمیک زودرس در گردش خلفی (قلمرو ورتبروبازیلار)؛ به ازای هر ناحیه درگیر امتیاز کم می‌شود و ≤۶ امتیاز به نفع انفارکت وسیع با پیش‌آگهی نامطلوب است.',
+          de: 'Der pc-ASPECTS bewertet frühe Ischämiezeichen im hinteren Hirnkreislauf in CT oder MRT auf einer Skala von 0 bis 10.',
+          en: 'The pc-ASPECTS score rates early ischaemic changes in the posterior circulation on CT or MRI from 0 to 10.',
+          fa: 'امتیاز pc-ASPECTS تغییرات ایسکمیک زودرس گردش خون خلفی مغز را در CT یا MRI از ۰ تا ۱۰ درجه‌بندی می‌کند.',
         },
-        ref: 'Puetz V et al., AJNR Am J Neuroradiol. 2008;29(10):1862–8',
-        refUrl: 'https://pubmed.ncbi.nlm.nih.gov/18719026/',
+        ref: 'Posterior circulation stroke · pc-ASPECTS',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8876281/',
         image: {
           src: '/stroke/pc-aspects-schema.png',
           alt: { de: 'pc-ASPECTS: 8 Regionen des Posteriorkreislaufs auf CT-Ebenen', en: 'pc-ASPECTS: 8 regions of the posterior circulation on CT levels', fa: 'pc-ASPECTS: ۸ ناحیه گردش پسین در سطوح CT' },
@@ -1210,12 +1211,12 @@ export const KLASSIFIKATIONEN = [
         id: 'mcdonald',
         name: { de: 'McDonald-Kriterien', en: 'McDonald Criteria', fa: 'معیارهای مک‌دونالد' },
         kompakt: {
-          de: 'MS-Diagnosekriterien über räumliche und zeitliche Dissemination typischer ZNS-Läsionen.',
-          en: 'Diagnostic criteria for multiple sclerosis (2017 revision): demonstration of dissemination in space (DIS – ≥2 MS-typical regions) and time (DIT – different time points or CSF OCBs). Allow MS diagnosis after the very first clinical attack (CIS).',
-          fa: 'معیارهای تشخیصی مالتیپل اسکلروز (بازنگری ۲۰۱۷): اثبات انتشار در فضا (DIS – ≥۲ ناحیه معمول MS) و زمان (DIT – نقاط زمانی مختلف یا OCB مایع نخاعی). امکان تشخیص MS پس از اولین حمله بالینی (CIS) را می‌دهند.',
+          de: 'Die McDonald-Kriterien von 2017 kombinieren klinische Befunde, MRT und Liquordiagnostik zur Diagnose der Multiplen Sklerose.',
+          en: 'The 2017 McDonald criteria combine clinical findings, MRI and cerebrospinal fluid analysis to diagnose multiple sclerosis.',
+          fa: 'معیارهای مک‌دونالد ۲۰۱۷ برای تشخیص ام‌اس، یافته‌های بالینی، MRI و بررسی مایع مغزی‌نخاعی را ترکیب می‌کنند.',
         },
-        ref: 'Thompson AJ et al., Lancet Neurol. 2018;17(2):162–173',
-        refUrl: 'https://pubmed.ncbi.nlm.nih.gov/29275977/',
+        ref: 'Multiple sclerosis · McDonald 2017',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6630948/',
         einfach: {
           cols: [
             { de: 'Frage', en: 'Question', fa: 'سؤال' },
@@ -1290,7 +1291,8 @@ export const KLASSIFIKATIONEN = [
           en: 'CT score quantifying SAH blood volume as a vasospasm predictor (original grade 1–4 / modified grade 0–4).',
           fa: 'امتیاز CT برای برآورد حجم خون SAH به‌عنوان شاخص خطر وازواسپاسم (نسخه اصلی درجه ۱–۴ / نسخه اصلاح‌شده درجه ۰–۴).',
         },
-        ref: 'Fisher et al., Neurosurgery 1980 · Claassen et al., Stroke 2001',
+        ref: 'Fisher grading of subarachnoid haemorrhage',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6838856/',
         tables: [
           {
             title: { de: 'Original Fisher-Skala (1980)', en: 'Original Fisher Scale (1980)', fa: 'مقیاس فیشر اصلی (۱۹۸۰)' },
@@ -1331,8 +1333,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Visual MRI rating (0–4) of medial temporal atrophy (hippocampus) as an Alzheimer imaging marker — T1 coronal at mamillary body level, each hemisphere rated separately.',
           fa: 'امتیازدهی بصری MRI (۰–۴) آتروفی گیجگاهی مدیال (هیپوکامپ) به عنوان نشانگر تصویربرداری آلزهایمر — T1 کرونال در سطح جسم ماميلار، هر نیمکره جداگانه.',
         },
-        ref: 'Scheltens P et al., J Neurol Neurosurg Psychiatry. 1992;55(10):967–72',
-        refUrl: 'https://pubmed.ncbi.nlm.nih.gov/1431963/',
+        ref: 'Italian consensus on dementia imaging · MTA',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9508052/',
         image: {
           src: '/mta-score/mta-score.jpeg',
           alt: {
@@ -1391,7 +1393,8 @@ export const KLASSIFIKATIONEN = [
           en: 'ACR scoring (cat. 0–4X) for low-dose CT lung cancer screening – each category directly specifies the recommended management.',
           fa: 'سیستم ACR با دسته‌های ۰ تا 4X برای غربالگری سرطان ریه با CT دوز پایین؛ هر دسته توصیه مدیریتی مشخصی دارد.',
         },
-        ref: 'ACR Lung-RADS v2022',
+        ref: 'Lung-RADS · 2022 update',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9935959/',
         einfach: {
           cols: [{ de: 'Kategorie', en: 'Category', fa: 'دسته' }, { de: 'Bedeutung', en: 'Meaning', fa: 'معنا' }],
           rows: [
@@ -1421,7 +1424,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Standardises CT reporting in suspected COVID-19 pneumonia across 6 categories from "normal/non-infectious" (1) to "PCR-confirmed" (6).',
           fa: 'گزارش‌دهی CT در مشکوک به پنومونی COVID-19 را در ۶ دسته از «طبیعی/غیرعفونی» (۱) تا «تأییدشده با PCR» (۶) استانداردسازی می‌کند.',
         },
-        ref: 'Prokop et al., Radiology 2020',
+        ref: 'CO-RADS · Prokop et al.',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7233402/',
         cols: [{ de: 'Kategorie', en: 'Category', fa: 'دسته' }, { de: 'Wahrscheinlichkeit', en: 'Probability', fa: 'احتمال' }],
         rows: [
           ['1', { de: 'Sehr niedrig (normal / nicht-infektiös)', en: 'Very low (normal / non-infectious)', fa: 'بسیار پایین (طبیعی / غیرعفونی)' }],
@@ -1436,12 +1440,14 @@ export const KLASSIFIKATIONEN = [
         id: 'fleischner',
         name: { de: 'Fleischner-Kriterien', en: 'Fleischner criteria', fa: 'معیارهای Fleischner' },
         kompakt: {
-          de: 'Fleischner-Society-Leitlinien (2017) für Management inzidenteller Lungenrundherde.',
-          en: 'Fleischner Society guidelines (2017) for management of incidental pulmonary nodules.',
-          fa: 'دستورالعمل‌های انجمن Fleischner در سال ۲۰۱۷ برای مدیریت ندول‌های ریوی اتفاقی.',
+          de: 'Die Fleischner-Empfehlungen von 2017 gelten für zufällig entdeckte Lungenrundherde ab 35 Jahren außerhalb des Screenings, bei Personen ohne bekannte Krebserkrankung oder Immunsuppression.',
+          en: 'The 2017 Fleischner guidelines cover incidental lung nodules outside screening in adults aged 35 or older without known cancer or immunosuppression.',
+          fa: 'توصیه‌های فلایشنر ۲۰۱۷ برای ندول‌های اتفاقی ریه خارج از غربالگری در افراد ۳۵ ساله و بالاتر، بدون سرطان شناخته‌شده یا سرکوب ایمنی است.',
         },
-        ref: 'MacMahon et al., Radiology 2017;284:228–243 (Fleischner Society 2017)',
-        refUrl: 'https://www.ncbi.nlm.nih.gov/books/NBK553863/table/ch5.Tab1/',
+        sources: [
+          { label: 'Fleischner 2017 · Solid nodules', url: 'https://www.ncbi.nlm.nih.gov/books/NBK553863/table/ch5.Tab1/' },
+          { label: 'Fleischner 2017 · Subsolid nodules', url: 'https://www.ncbi.nlm.nih.gov/books/NBK553863/table/ch5.Tab2/' },
+        ],
         detailPosition: 'beforeTables',
         einfach: {
           cols: [{ de: 'Situation', en: 'Situation', fa: 'وضعیت' }, { de: 'Grobe Empfehlung', en: 'Simplified recommendation', fa: 'توصیه ساده‌شده' }],
@@ -1504,7 +1510,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Two commonly used anatomical classifications of aortic dissection: Stanford is based on ascending aortic involvement, while DeBakey describes origin and extent.',
           fa: 'دو طبقه‌بندی آناتومیک رایج دیسکسیون آئورت: استنفورد بر درگیری آئورت صعودی و دبیکی بر محل شروع و وسعت تکیه دارد.',
         },
-        ref: 'DeBakey et al., J Thorac Cardiovasc Surg. 1965 · Daily et al., Ann Thorac Surg. 1970',
+        ref: 'ACC/AHA Guideline for Aortic Disease · 2022',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9860464/',
         tables: [
           {
             title: { de: 'Stanford-Klassifikation', en: 'Stanford classification', fa: 'طبقه‌بندی استنفورد' },
@@ -1534,7 +1541,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Point-based ACR ultrasound system for thyroid nodules (TR1–TR5) with direct FNA recommendation by category and nodule size.',
           fa: 'سیستم امتیازی ACR سونوگرافی برای ندول‌های تیروئید (TR1–TR5) با توصیه مستقیم FNA بر اساس دسته و اندازه ندول.',
         },
-        ref: 'ACR TI-RADS (2017), Tessler et al., J Am Coll Radiol',
+        ref: 'Thyroid nodule assessment · TI-RADS',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9462918/',
         cols: [{ de: 'Kategorie (Punkte)', en: 'Category (points)', fa: 'دسته (امتیاز)' }, { de: 'Risiko', en: 'Risk', fa: 'خطر' }, { de: 'FNA', en: 'FNA', fa: 'FNA' }],
         rows: [
           ['TR1 (0)', { de: 'Benigne', en: 'Benign', fa: 'خوش‌خیم' }, { de: 'Keine', en: 'None', fa: 'لازم نیست' }],
@@ -1608,7 +1616,8 @@ export const KLASSIFIKATIONEN = [
           en: 'ACR categorisation of hepatic lesions in HCC-risk patients (LR-1 to LR-5, plus LR-M and LR-TIV) on CT and MRI.',
           fa: 'دسته‌بندی ACR ضایعات کبدی در بیماران پرخطر HCC (LR-1 تا LR-5، به‌اضافه LR-M و LR-TIV) در CT و MRI.',
         },
-        ref: 'ACR LI-RADS v2018',
+        ref: 'LI-RADS Version 2018',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6677371/',
         einfach: {
           cols: [{ de: 'Kategorie', en: 'Category', fa: 'دسته' }, { de: 'HCC-Wahrscheinlichkeit', en: 'HCC probability', fa: 'احتمال HCC' }],
           rows: [
@@ -1638,7 +1647,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Classification of cystic renal lesions (cat. I–IV) by malignancy risk with direct management recommendations.',
           fa: 'طبقه‌بندی ضایعات کیستیک کلیه (دسته I–IV) بر اساس خطر بدخیمی با توصیه‌های مدیریتی مستقیم.',
         },
-        ref: 'Silverman et al., Bosniak v2019',
+        ref: 'Canadian Urological Association · Bosniak v2019',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10263289/',
         einfach: {
           cols: [{ de: 'Kategorie', en: 'Category', fa: 'دسته' }, { de: 'Malignitätsrisiko', en: 'Malignancy risk', fa: 'خطر بدخیمی' }, { de: 'Management', en: 'Management', fa: 'مدیریت' }],
           rows: [
@@ -1666,7 +1676,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Combines the Balthazar grade (A–E, 0–4 pts) and degree of necrosis (0–6 pts) into the CT Severity Index (0–10) for grading acute pancreatitis.',
           fa: 'درجه بالتازار (A–E، ۰–۴ امتیاز) را با میزان نکروز (۰–۶ امتیاز) در شاخص شدت CT (۰–۱۰) برای درجه‌بندی پانکراتیت حاد ترکیب می‌کند.',
         },
-        ref: 'Balthazar et al., Radiology 1990',
+        ref: 'Acute pancreatitis · CT Severity Index',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4963736/',
         einfach: {
           cols: [{ de: 'Grad (Punkte)', en: 'Grade (points)', fa: 'درجه (امتیاز)' }, { de: 'CT-Befund', en: 'CT finding', fa: 'یافته CT' }],
           rows: [
@@ -1695,7 +1706,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Divides the liver into 8 functionally independent segments (I–VIII) with individual vascular and biliary supply – the basis for all hepatic surgical planning.',
           fa: 'کبد را به ۸ سگمان مستقل عملکردی (I–VIII) با تأمین عروقی و صفراوی مجزا تقسیم می‌کند – پایه هر برنامه‌ریزی جراحی کبدی.',
         },
-        ref: 'Couinaud 1957',
+        ref: 'The Radiology Assistant · Segmental Anatomy',
+        refUrl: 'https://radiologyassistant.nl/abdomen/liver/segmental-anatomy',
         cols: [{ de: 'Segment', en: 'Segment', fa: 'سگمان' }, { de: 'Lage', en: 'Location', fa: 'موقعیت' }],
         rows: [
           ['I', { de: 'Lobus caudatus', en: 'Caudate lobe', fa: 'لوب دمی (کودات)' }],
@@ -1726,7 +1738,8 @@ export const KLASSIFIKATIONEN = [
             ['4', { de: 'Divertikelblutung', en: 'Diverticular bleeding', fa: 'خونریزی دیورتیکولی' }],
           ],
         },
-        ref: 'Leifeld et al., Z Gastroenterol 2014 · DGAV/DGVS-Leitlinie',
+        ref: 'German guideline · Diverticular disease',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9731664/',
         cols: [{ de: 'Typ', en: 'Type', fa: 'نوع' }, { de: 'Befund', en: 'Finding', fa: 'یافته' }, { de: 'CT-Merkmal', en: 'CT feature', fa: 'یافته CT' }],
         rows: [
           ['0', { de: 'Asymptomatische Divertikulose', en: 'Asymptomatic diverticulosis', fa: 'دیورتیکولوز بدون علامت' }, { de: 'Divertikel ohne Entzündungszeichen', en: 'Diverticula without inflammation', fa: 'دیورتیکول بدون التهاب' }],
@@ -1749,8 +1762,11 @@ export const KLASSIFIKATIONEN = [
           en: 'CT-based grading of traumatic liver, spleen and kidney injuries according to the joint 2018 AAST OIS revision.',
           fa: 'درجه‌بندی مبتنی بر CT آسیب‌های تروماتیک کبد، طحال و کلیه بر اساس بازنگری مشترک AAST OIS سال ۲۰۱۸.',
         },
-        ref: 'Kozar et al., J Trauma Acute Care Surg. 2018;85:1119–1122 (AAST-OIS 2018)',
-        refUrl: 'https://www.aast.org/resources-detail/injury-scoring-scale',
+        sources: [
+          { label: 'Dartmouth · AAST 2018 · Liver', url: 'https://geiselmed.dartmouth.edu/radiology/wp-content/uploads/sites/47/2022/12/AAST-Liver-2018.pdf' },
+          { label: 'Dartmouth · AAST 2018 · Spleen', url: 'https://geiselmed.dartmouth.edu/radiology/wp-content/uploads/sites/47/2022/12/AAST-spleen-2018.pdf' },
+          { label: 'Dartmouth · AAST 2018 · Kidney', url: 'https://geiselmed.dartmouth.edu/radiology/wp-content/uploads/sites/47/2022/12/AAST-kidney-2018.pdf' },
+        ],
         tables: [
           {
             title: { de: 'Leberverletzung', en: 'Liver injury', fa: 'آسیب کبد' },
@@ -1806,8 +1822,8 @@ export const KLASSIFIKATIONEN = [
           en: 'AAST grading (2018) of traumatic kidney injuries on CT – Grade I to V.',
           fa: 'درجه‌بندی AAST (۲۰۱۸) آسیب‌های تروماتیک کلیه در CT – درجه I تا V.',
         },
-        ref: 'Kozar et al., J Trauma Acute Care Surg. 2018;85:1119–1122 (AAST-OIS 2018)',
-        refUrl: 'https://www.aast.org/resources-detail/injury-scoring-scale',
+        ref: 'Dartmouth · AAST 2018 · Kidney',
+        refUrl: 'https://geiselmed.dartmouth.edu/radiology/wp-content/uploads/sites/47/2022/12/AAST-kidney-2018.pdf',
         imagePosition: 'beforeTables',
         image: {
           src: '/referenzen/klassifikationen/aast-renal-injury-grading.png',
@@ -1902,11 +1918,12 @@ export const KLASSIFIKATIONEN = [
         id: 'bi-rads',
         name: { de: 'BI-RADS', en: 'BI-RADS', fa: 'BI-RADS' },
         kompakt: {
-          de: 'ACR-Kategorien 0–6 für Brustbildgebung und Managementempfehlung.',
-          en: 'ACR standardisation of mammography, breast US and breast MRI into categories 0–6, with directly assigned management from routine to biopsy.',
-          fa: 'استانداردسازی ACR ماموگرافی، سونوگرافی و MRI پستان در دسته‌های ۰–۶، با اقدام مستقیم از روتین تا بیوپسی.',
+          de: 'BI-RADS (Breast Imaging Reporting and Data System) ordnet Befunde der Brustbildgebung in Kategorien von 0 bis 6 ein und gibt Empfehlungen für das weitere Vorgehen.',
+          en: 'BI-RADS (Breast Imaging Reporting and Data System) classifies breast imaging findings into categories 0 to 6 and guides further management.',
+          fa: 'BI-RADS سامانه‌ای استاندارد برای دسته‌بندی یافته‌های تصویربرداری پستان از ۰ تا ۶ و تعیین اقدام بعدی است.',
         },
-        ref: 'ACR BI-RADS® Atlas, 5. Auflage (2013), D’Orsi et al.',
+        ref: 'American Cancer Society – Understanding Your Mammogram Report',
+        refUrl: 'https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/mammograms/understanding-your-mammogram-report.html',
         cols: [{ de: 'Kat.', en: 'Cat.', fa: 'دسته' }, { de: 'Bedeutung', en: 'Meaning', fa: 'معنی' }, { de: 'Management', en: 'Management', fa: 'اقدام' }],
         rows: [
           ['0', { de: 'Unvollständig', en: 'Incomplete', fa: 'ناقص' }, { de: 'Zusatzdiagnostik', en: 'Additional imaging', fa: 'تصویربرداری تکمیلی' }],
@@ -1917,74 +1934,17 @@ export const KLASSIFIKATIONEN = [
           ['5', { de: 'Hochsuspekt (≥ 95 %)', en: 'Highly suspicious (≥ 95%)', fa: 'بسیار مشکوک (≥ ۹۵٪)' }, { de: 'Biopsie / Therapie', en: 'Biopsy / treatment', fa: 'بیوپسی / درمان' }],
           ['6', { de: 'Histologisch gesichertes Karzinom', en: 'Biopsy-proven malignancy', fa: 'بدخیمی اثبات‌شده' }, { de: 'Therapie', en: 'Treatment', fa: 'درمان' }],
         ],
-        detail: [
-          {
-            stage: { de: 'Kategorie 0 – Unvollständig', en: 'Category 0 – Incomplete', fa: 'دسته ۰ – ناقص' },
-            text: {
-              de: 'Die Bildgebung reicht für eine endgültige Beurteilung nicht aus. Es werden Zusatzaufnahmen (z. B. Spot-Kompression, Vergrößerung, ergänzender Ultraschall) oder Voraufnahmen zum Vergleich benötigt. Es wird noch keine Risikoaussage getroffen.',
-              en: 'Imaging is insufficient for a final assessment. Additional views (e.g. spot compression, magnification, supplementary ultrasound) or prior images for comparison are required. No risk statement is made yet.',
-              fa: 'تصویربرداری برای ارزیابی نهایی کافی نیست. نماهای تکمیلی (مثل فشردگی موضعی، بزرگ‌نمایی، سونوگرافی) یا تصاویر قبلی برای مقایسه لازم است. هنوز اظهارنظر درباره خطر انجام نمی‌شود.',
-            },
-          },
-          {
-            stage: { de: 'Kategorie 1 – Unauffällig', en: 'Category 1 – Negative', fa: 'دسته ۱ – طبیعی' },
-            text: {
-              de: 'Kein pathologischer Befund: symmetrisches Drüsengewebe, keine Herde, keine verdächtigen Mikroverkalkungen, keine Architekturstörung. Malignitätsrisiko praktisch 0 %. Weiter im regulären Screening-Intervall.',
-              en: 'No abnormal finding: symmetric fibroglandular tissue, no masses, no suspicious microcalcifications, no architectural distortion. Malignancy risk practically 0%. Continue routine screening interval.',
-              fa: 'یافته غیرطبیعی وجود ندارد: بافت غده‌ای متقارن، بدون توده، بدون میکروکلسیفیکاسیون مشکوک. خطر بدخیمی عملاً ۰٪. ادامه غربالگری روتین.',
-            },
-          },
-          {
-            stage: { de: 'Kategorie 2 – Sicher benigne', en: 'Category 2 – Benign', fa: 'دسته ۲ – خوش‌خیم' },
-            text: {
-              de: 'Eindeutig gutartiger Befund, der benannt wird – z. B. einfache Zyste, verkalktes Fibroadenom, intramammärer Lymphknoten, Lipom, Ölzyste oder Implantat. 0 % Malignität, kein Handlungsbedarf außer Routine.',
-              en: 'A clearly benign finding that is named – e.g. simple cyst, calcified fibroadenoma, intramammary lymph node, lipoma, oil cyst or implant. 0% malignancy, no action beyond routine.',
-              fa: 'یافته آشکارا خوش‌خیم که نام‌گذاری می‌شود – مثل کیست ساده، فیبروآدنوم کلسیفیه، لنف‌نود داخل پستانی، لیپوم. بدخیمی ۰٪، فقط پیگیری روتین.',
-            },
-          },
-          {
-            stage: { de: 'Kategorie 3 – Wahrscheinlich benigne', en: 'Category 3 – Probably benign', fa: 'دسته ۳ – احتمالاً خوش‌خیم' },
-            text: {
-              de: 'Befund mit sehr geringem Malignitätsrisiko (≤ 2 %), z. B. ein solider, glatt begrenzter ovaler Herd, eine fokale Asymmetrie oder gruppierte runde Mikroverkalkungen. Statt Biopsie eine kurzfristige Verlaufskontrolle nach 6 Monaten, dann über insgesamt 2–3 Jahre. Bleibt der Befund stabil, wird er zu Kategorie 2.',
-              en: 'Finding with very low malignancy risk (≤ 2%), e.g. a solid, circumscribed oval mass, focal asymmetry or grouped round microcalcifications. Instead of biopsy, short-interval follow-up at 6 months, then over a total of 2–3 years. If stable, it is downgraded to category 2.',
-              fa: 'یافته با خطر بدخیمی بسیار پایین (≤ ۲٪)، مثل توده تو‌پر بیضی با حاشیه صاف. به‌جای بیوپسی، کنترل کوتاه‌مدت در ۶ ماه و سپس طی ۲–۳ سال. در صورت ثبات به دسته ۲ تبدیل می‌شود.',
-            },
-          },
-          {
-            stage: { de: 'Kategorie 4 – Suspekt (4A / 4B / 4C)', en: 'Category 4 – Suspicious (4A / 4B / 4C)', fa: 'دسته ۴ – مشکوک (4A/4B/4C)' },
-            text: {
-              de: 'Die Untergruppen 4A, 4B und 4C unterscheiden einen geringen, mäßigen und hohen Verdacht. In allen drei Fällen ist eine histologische Sicherung durch Stanz- oder Vakuumbiopsie erforderlich.',
-              en: 'Subcategories 4A, 4B and 4C indicate low, moderate and high suspicion. All three require tissue diagnosis by core or vacuum-assisted biopsy.',
-              fa: 'زیرگروه‌های 4A، 4B و 4C به‌ترتیب نشان‌دهندهٔ شک کم، متوسط و زیاد هستند. هر سه به تأیید بافت‌شناختی با بیوپسی سوزنی ضخیم یا بیوپسی با کمک وکیوم نیاز دارند.',
-            },
-          },
-          {
-            stage: { de: 'Kategorie 5 – Hochsuspekt', en: 'Category 5 – Highly suspicious', fa: 'دسته ۵ – بسیار مشکوک' },
-            text: {
-              de: 'Klassische Malignitätszeichen mit ≥ 95 % Karzinomwahrscheinlichkeit – z. B. spikulierter, irregulärer Herd oder feine pleomorphe, linear/segmental angeordnete Mikroverkalkungen. Biopsie und bereits parallele Therapieplanung.',
-              en: 'Classic malignant features with ≥ 95% probability of cancer – e.g. a spiculated, irregular mass or fine pleomorphic, linear/segmental microcalcifications. Biopsy with treatment planning already in parallel.',
-              fa: 'علائم کلاسیک بدخیمی با احتمال ≥ ۹۵٪ – مثل توده اسپیکوله یا میکروکلسیفیکاسیون پلئومورف خطی. بیوپسی همراه با برنامه‌ریزی درمان.',
-            },
-          },
-          {
-            stage: { de: 'Kategorie 6 – Gesichertes Karzinom', en: 'Category 6 – Proven malignancy', fa: 'دسته ۶ – بدخیمی اثبات‌شده' },
-            text: {
-              de: 'Das Karzinom ist bereits histologisch gesichert. Die Bildgebung dient der Therapieplanung bzw. der Verlaufskontrolle unter neoadjuvanter Behandlung vor der definitiven Operation.',
-              en: 'The cancer is already biopsy-proven. Imaging serves treatment planning or monitoring under neoadjuvant therapy before definitive surgery.',
-              fa: 'سرطان قبلاً با بیوپسی اثبات شده است. تصویربرداری برای برنامه‌ریزی درمان یا پایش طی درمان نئوادجوانت پیش از جراحی نهایی است.',
-            },
-          },
-        ],
       },
       {
         id: 'mamma-mrt-dichte',
         name: { de: 'Mamma-MRT: Drüsendichte & BPE', en: 'Breast MRI: Fibroglandular Tissue & BPE', fa: 'MRI پستان: بافت غده‌ای و BPE' },
         kompakt: {
-          de: 'Mamma-MRT-Kategorien für fibroglanduläres Gewebe und Background Enhancement.',
-          en: 'ACR BI-RADS MRI describes fibroglandular tissue (FGT a–d) and background parenchymal enhancement (BPE). Both affect breast MRI sensitivity and individual cancer risk.',
-          fa: 'BI-RADS MRI پستان بافت فیبروغده‌ای (FGT a–d) و تقویت زمینه پارانشیمی (BPE) را توصیف می‌کند. هر دو بر حساسیت MRI پستان و خطر فردی سرطان تأثیر می‌گذارند.',
+          de: 'Die Brust-MRT bewertet den Anteil des fibroglandulären Gewebes (FGT) und dessen Kontrastmittelaufnahme im Hintergrund (BPE) getrennt.',
+          en: 'Breast MRI assesses the amount of fibroglandular tissue (FGT) and background parenchymal enhancement (BPE) separately.',
+          fa: 'در MRI پستان، میزان بافت فیبروگلاندولار (FGT) و تقویت زمینه‌ای پارانشیم (BPE) جداگانه ارزیابی می‌شوند.',
         },
-        ref: "ACR BI-RADS® MRI Atlas, 5. Auflage (2013), D'Orsi et al.",
+        ref: 'Breast MRI · Fibroglandular tissue and BPE',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11615933/',
         cols: [
           { de: 'Grad', en: 'Grade', fa: 'درجه' },
           { de: 'Fibroglanduläres Gewebe (FGT)', en: 'Fibroglandular Tissue (FGT)', fa: 'بافت فیبروغده‌ای (FGT)' },
@@ -2055,7 +2015,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Prostate MRI classification (level 1–5) for the probability of clinically significant prostate cancer.',
           fa: 'طبقه‌بندی MRI پروستات (سطح ۱–۵) برای احتمال سرطان پروستات مهم بالینی.',
         },
-        ref: 'PI-RADS v2.1 (2019), Turkbey et al., Eur Urol',
+        ref: 'PI-RADS v2.1 · Assessment categories',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9184264/',
         cols: [{ de: 'Kategorie', en: 'Category', fa: 'دسته' }, { de: 'Bedeutung', en: 'Meaning', fa: 'معنی' }],
         rows: [
           ['1', { de: 'Sehr niedrig', en: 'Very low', fa: 'بسیار پایین' }],
@@ -2116,8 +2077,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Practical ultrasound/CT grading of hydronephrosis by dilatation of the renal pelvis, calyces and parenchymal thinning.',
           fa: 'درجه‌بندی عملی هیدرونفروز در سونوگرافی/CT بر اساس اتساع لگنچه، کالیس‌ها و نازک‌شدن پارانشیم.',
         },
-        ref: 'Society for Fetal Urology (SFU) hydronephrosis grading; praktische radiologische Gradierung',
-        refUrl: 'https://radiopaedia.org/articles/hydronephrosis-grading-sfu-system',
+        ref: 'Hydronephrosis · SFU grading',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7526330/',
         einfach: {
           cols: [
             { de: 'Grad', en: 'Grade', fa: 'درجه' },
@@ -2204,7 +2165,8 @@ export const KLASSIFIKATIONEN = [
           en: 'The fracture line’s location in the odontoid process of C2 defines three types. Type II carries the highest risk of nonunion.',
           fa: 'شکستگی دنس مهرهٔ دوم گردنی (C2) بر اساس محل خط شکستگی به سه نوع تقسیم می‌شود. خطر جوش‌نخوردن در نوع II بیشترین است.',
         },
-        ref: 'Anderson LD, D’Alonzo RT. Fractures of the odontoid process of the axis. J Bone Joint Surg Am. 1974;56(8):1663–1674.',
+        ref: 'DGOU · Treatment of Odontoid Fractures',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6130105/',
         cols: [
           { de: 'Typ', en: 'Type', fa: 'نوع' },
           { de: 'Frakturverlauf', en: 'Fracture pattern', fa: 'مسیر خط شکستگی' },
@@ -2247,7 +2209,8 @@ export const KLASSIFIKATIONEN = [
           src: '/referenzen/klassifikationen/modic.png',
           alt: { de: 'Modic-Typen I bis III an Wirbelkörperabschlussplatten', en: 'Modic types I to III at vertebral endplates', fa: 'انواع مودیک I تا III در صفحات انتهایی مهره' },
         },
-        ref: 'Modic et al., Radiology 1988',
+        ref: 'BACPAC Spine Imaging · Modic changes',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10403314/',
         cols: [{ de: 'Stadium', en: 'Stage', fa: 'نوع' }, { de: 'Pathologie', en: 'Pathology', fa: 'بستر' }, { de: 'T1-Signal', en: 'T1 signal', fa: 'سیگنال T1' }, { de: 'T2-Signal', en: 'T2 signal', fa: 'سیگنال T2' }],
         rows: [
           [{ de: 'Modic I', en: 'Modic I', fa: 'Modic I' }, { de: 'Ödem (akut/aktiv)', en: 'Oedema (acute/active)', fa: 'ادم / التهاب' }, '↓', '↑'],
@@ -2279,7 +2242,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Grades intervertebral disc degeneration on T2 MRI (grade I–V) by signal, structure and height.',
           fa: 'دژنراسیون دیسک بین‌مهره‌ای را در T2 MRI بر اساس سیگنال، ساختار و ارتفاع (درجه I–V) درجه‌بندی می‌کند.',
         },
-        ref: 'Pfirrmann et al., Spine 2001',
+        ref: 'Disc degeneration · Pfirrmann grading',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4365830/',
         cols: [{ de: 'Grad', en: 'Grade', fa: 'درجه' }, { de: 'Befund (T2)', en: 'Finding (T2)', fa: 'یافته (T2)' }],
         rows: [
           ['I', { de: 'Homogen hyperintens, normale Höhe', en: 'Homogeneous hyperintense, normal height', fa: 'همگن هایپرانتنس، ارتفاع طبیعی' }],
@@ -2297,7 +2261,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Semi-quantitative radiographic grading of osteoporotic vertebral fractures by height loss (grade 1–3).',
           fa: 'درجه‌بندی نیمه‌کمی رادیوگرافیک شکستگی‌های مهره‌ای استئوپروتیک بر اساس کاهش ارتفاع (درجه ۱–۳).',
         },
-        ref: 'Genant et al., JBMR 1993',
+        ref: 'Vertebral fractures · Genant grading',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3591834/',
         cols: [{ de: 'Grad', en: 'Grade', fa: 'درجه' }, { de: 'Höhenminderung', en: 'Height loss', fa: 'کاهش ارتفاع' }],
         rows: [
           ['0', { de: 'Normal', en: 'Normal', fa: 'طبیعی' }],
@@ -2318,7 +2283,8 @@ export const KLASSIFIKATIONEN = [
           src: '/referenzen/klassifikationen/salter-harris.jpg',
           alt: { de: 'Salter-Harris Typ I bis V', en: 'Salter-Harris types I to V', fa: 'انواع I تا V سالتر-هریس' },
         },
-        ref: 'Salter & Harris, JBJS 1963',
+        ref: 'Classifications in Brief · Salter-Harris',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/',
         einfach: {
           cols: [{ de: 'Merkwort', en: 'Mnemonic', fa: 'یادآور' }, { de: 'Bedeutung', en: 'Meaning', fa: 'معنا' }],
           rows: [
@@ -2356,7 +2322,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Radiographic severity grading of osteoarthritis (grade 0–4) based on osteophytes, joint-space narrowing and sclerosis.',
           fa: 'درجه‌بندی شدت رادیوگرافیک استئوآرتریت (درجه ۰–۴) بر اساس استئوفیت، باریک‌شدن فضای مفصلی و اسکلروز.',
         },
-        ref: 'Kellgren & Lawrence, ARD 1957',
+        ref: 'Classifications in Brief · Kellgren-Lawrence',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4925407/',
         cols: [{ de: 'Grad', en: 'Grade', fa: 'درجه' }, { de: 'Befund', en: 'Finding', fa: 'یافته' }],
         rows: [
           ['0', { de: 'Keine Zeichen', en: 'No features', fa: 'بدون یافته' }],
@@ -2379,10 +2346,8 @@ export const KLASSIFIKATIONEN = [
           src: '/referenzen/klassifikationen/vancouver.png',
           alt: { de: 'Vancouver-Klassifikation periprothetischer Femurfrakturen', en: 'Vancouver classification of periprosthetic femoral fractures', fa: 'طبقه‌بندی ونکوور شکستگی‌های فمور اطراف پروتز' },
         },
-        ref: 'Vancouver classification of periprosthetic femoral fractures',
-        sources: [
-          { label: { de: 'Duncan & Masri, Instr Course Lect 1995', en: 'Duncan & Masri, Instr Course Lect 1995', fa: 'Duncan & Masri, Instr Course Lect 1995' }, url: 'https://pubmed.ncbi.nlm.nih.gov/?term=%22Fractures+of+the+femur+after+hip+replacement%22' },
-        ],
+        ref: 'Classifications in Brief · Vancouver',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3069264/',
         einfach: {
           cols: [
             { de: 'Typ', en: 'Type', fa: 'نوع' },
@@ -2481,7 +2446,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Classifies medial femoral neck fractures by displacement (grade I–IV) – key for choosing between osteosynthesis (I/II) and arthroplasty (III/IV).',
           fa: 'شکستگی‌های گردن داخلی فمور را بر اساس جابجایی (درجه I–IV) طبقه‌بندی می‌کند – تعیین‌کننده انتخاب بین استئوسنتز (I/II) و پروتز (III/IV).',
         },
-        ref: 'Garden, JBJS 1961',
+        ref: 'Classifications in Brief · Garden',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/',
         cols: [{ de: 'Grad', en: 'Grade', fa: 'درجه' }, { de: 'Befund', en: 'Finding', fa: 'یافته' }],
         rows: [
           ['I', { de: 'Inkomplett / valgus-impaktiert', en: 'Incomplete / valgus-impacted', fa: 'ناکامل / impakت والگوس' }],
@@ -2504,7 +2470,8 @@ export const KLASSIFIKATIONEN = [
           en: 'International standard for solid tumour treatment response (CR/PR/SD/PD) based on percentage change in the sum of target lesion diameters.',
           fa: 'استاندارد بین‌المللی برای پاسخ به درمان تومورهای جامد (CR/PR/SD/PD) بر اساس درصد تغییر مجموع قطرهای ضایعات هدف.',
         },
-        ref: 'Eisenhauer et al., EJC 2009',
+        ref: 'Cancer Response Criteria · RECIST 1.1',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2938069/',
         cols: [{ de: 'Ansprechen', en: 'Response', fa: 'پاسخ' }, { de: 'Kriterium', en: 'Criterion', fa: 'معیار' }],
         rows: [
           ['CR', { de: 'Verschwinden aller Zielläsionen', en: 'Disappearance of all target lesions', fa: 'ناپدید شدن همه ضایعات هدف' }],
@@ -2521,7 +2488,8 @@ export const KLASSIFIKATIONEN = [
           en: 'Universal staging system for solid tumours: T (size/extent), N (lymph nodes), M (metastasis) – combined into overall stage I–IV.',
           fa: 'سیستم جهانی مرحله‌بندی تومورهای جامد: T برای اندازه/گسترش تومور، N برای غدد لنفاوی و M برای متاستاز؛ در نهایت مرحله کلی I–IV تعیین می‌شود.',
         },
-        ref: 'UICC TNM, 8. Auflage',
+        ref: 'National Cancer Institute · Cancer Staging',
+        refUrl: 'https://www.cancer.gov/about-cancer/diagnosis-staging/staging',
         cols: [{ de: 'Komponente', en: 'Component', fa: 'مؤلفه' }, { de: 'Bedeutung', en: 'Meaning', fa: 'معنی' }],
         rows: [
           ['T', { de: 'Tumorgröße / -ausdehnung (T1–T4)', en: 'Tumour size / extent (T1–T4)', fa: 'اندازه / گسترش تومور (T1–T4)' }],
@@ -2537,7 +2505,8 @@ export const KLASSIFIKATIONEN = [
           en: '5-point PET/CT scale for metabolic treatment response in lymphomas (reference: mediastinum / liver).',
           fa: 'مقیاس ۵ امتیازی PET/CT برای پاسخ متابولیک به درمان در لنفوم (مرجع: مدیاستینوم / کبد).',
         },
-        ref: 'Deauville-Kriterien, Meignan 2009',
+        ref: 'Lugano 2014 · Deauville scale',
+        refUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5479259/',
         cols: [{ de: 'Punkte', en: 'Score', fa: 'امتیاز' }, { de: 'FDG-Uptake', en: 'FDG uptake', fa: 'جذب FDG' }],
         rows: [
           ['1', { de: 'Kein Uptake', en: 'No uptake', fa: 'بدون جذب' }],
@@ -2593,484 +2562,6 @@ export const KLASSIFIKATIONEN = [
     ],
   },
 ]
-
-const CLASSIFICATION_ENHANCEMENTS = {
-  'boston-v2': { radiologie: BOSTON_REFERENCE.radiologie },
-  fazekas: {
-    erklaerung: { de: 'Fazekas beschreibt die Ausprägung chronischer Marklagerläsionen in der MRT. Nützlich ist die Skala vor allem, um Mikroangiopathie standardisiert, knapp und verlaufstauglich zu berichten.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'T2/FLAIR: punktförmige, konfluierende oder ausgedehnte periventrikuläre und tiefe Marklagerhyperintensitäten getrennt beurteilen.' } },
-      { stage: { de: 'Wichtig im Befund' }, text: { de: 'Alter, vaskuläre Risikofaktoren, Lakunen/Mikroblutungen und Differenzialdiagnosen wie MS oder vaskulitische Muster mitdenken.' } },
-    ],
-    sources: [{ label: { de: 'Fazekas et al., AJR 1987' }, url: 'https://pubmed.ncbi.nlm.nih.gov/3496763/' }],
-  },
-  aspects: {
-    erklaerung: { de: 'ASPECTS quantifiziert frühe Ischämiezeichen im Mediastromgebiet im nativen CT oder in der DWI. Ausgangspunkt sind 10 Punkte; für jedes betroffene Areal wird 1 Punkt abgezogen.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Caudatus, Lentiforme, Insula, Kapsel sowie M1–M6 systematisch prüfen; Hypodensität, Schwellung und aufgehobene Rinden-Mark-Grenze zählen.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'Immer Seite, Modalität und Endpunkt nennen, z. B. „ASPECTS rechts 7/10 im nativen CT“.' } },
-    ],
-    sources: [{ label: { de: 'Barber et al., Lancet 2000' }, url: 'https://pubmed.ncbi.nlm.nih.gov/10972352/' }],
-  },
-  'pc-aspects': {
-    erklaerung: { de: 'pc-ASPECTS überträgt das ASPECTS-Prinzip auf den posterioren Kreislauf. Er dient der standardisierten Beschreibung früher Ischämiezeichen in Hirnstamm, Thalamus, Okzipitallappen und Kleinhirn.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Mittelhirn und Pons sind doppelt gewichtet; Thalami, Okzipitallappen und Kleinhirnseiten werden einzeln bewertet.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'DWI ist sensitiver als CT; bei Basilarisverschluss Score und betroffene Kernstrukturen klar benennen.' } },
-    ],
-    sources: [{ label: { de: 'Puetz et al., Stroke 2008' }, url: 'https://pubmed.ncbi.nlm.nih.gov/18719026/' }],
-  },
-  mcdonald: {
-    erklaerung: { de: 'Die McDonald-Kriterien dienen der MS-Diagnose durch Nachweis räumlicher und zeitlicher Dissemination. Radiologisch geht es um typische Läsionsorte, neue Läsionen und Kontrastmittelaufnahme.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Periventrikulär, kortikal/juxtakortikal, infratentoriell und spinal prüfen; typische Dawson-Finger und KM-aktive Läsionen erwähnen.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'MRT-Befund nicht allein als MS diagnostizieren: klinischen Schub, Liquor und Differenzialdiagnosen berücksichtigen.' } },
-    ],
-    sources: [{ label: { de: 'Thompson et al., Lancet Neurol 2018' }, url: 'https://pubmed.ncbi.nlm.nih.gov/29275977/' }],
-  },
-  fisher: {
-    erklaerung: { de: 'Die Fisher-Skala beschreibt Blutmenge und Blutverteilung bei aneurysmatischer SAB im CT. Sie wird genutzt, um Vasospasmus-Risiko grob zu kommunizieren.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Dicke subarachnoidaler Blutauflagerungen, intraventrikuläre Blutanteile und intrazerebrale Hämatome im initialen CT beurteilen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Zusätzlich Hydrozephalus, Aneurysmaverdacht und Blutverteilung zur Lokalisation der Blutungsquelle nennen.' } },
-    ],
-    sources: [{ label: { de: 'Fisher et al., Neurosurgery 1980' }, url: 'https://pubmed.ncbi.nlm.nih.gov/7354890/' }],
-  },
-  'mta-score': {
-    erklaerung: { de: 'Der MTA-Score bewertet mediale Temporallappenatrophie, insbesondere Hippokampusatrophie. Er hilft als strukturierter Baustein bei Demenzabklärung, ersetzt aber keine klinische Diagnose.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Koronare T1/T2-Ebene: Choroidfissur, Temporalhornweite und Hippokampushöhe beidseits beurteilen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Seitendifferenz, Alter und zusätzliche Atrophiemuster wie frontotemporal oder posterior-kortikal erwähnen.' } },
-    ],
-    sources: [{ label: { de: 'Scheltens et al., J Neurol Sci 1992' }, url: 'https://pubmed.ncbi.nlm.nih.gov/1431963/' }],
-  },
-  'lung-rads': {
-    erklaerung: { de: 'Lung-RADS standardisiert CT-Lungenkrebs-Screeningbefunde. Es ist für Screening-Programme gedacht und nicht identisch mit Fleischner-Management inzidenteller Rundherde.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Nodulustyp, mittlere Größe, Wachstum, neue Noduli und solide Komponente bei subsoliden Herden erfassen.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'Kategorie und Managementempfehlung nennen; Zusatzmodifier wie S oder C nur bei passenden Befunden verwenden.' } },
-    ],
-    sources: [{ label: { de: 'ACR Lung-RADS' }, url: 'https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Lung-Rads' }],
-  },
-  'co-rads': {
-    erklaerung: { de: 'CO-RADS beschreibt die CT-Wahrscheinlichkeit einer COVID-19-Pneumonie. Es ist ein Befundwahrscheinlichkeits-System und keine klinische Schweregradeinteilung.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Bilaterale periphere Milchglastrübungen, Crazy Paving, Konsolidierungen, Verteilung und alternative Diagnosen prüfen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Kategorie mit klinischem Kontext und PCR/Labordaten korrelieren; andere infektiöse oder ödematöse Muster nennen.' } },
-    ],
-    sources: [{ label: { de: 'Prokop et al., Radiology 2020' }, url: 'https://pubmed.ncbi.nlm.nih.gov/32339082/' }],
-  },
-  fleischner: {
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Nodulustyp, mittlere Größe, solitär/multipel, Wachstum, solide Komponente und suspekte Morphologie wie Spikulation beurteilen.' } },
-      { stage: { de: 'Anwendung prüfen' }, text: { de: 'Nur für inzidentelle Rundherde bei Erwachsenen ohne bekannte aktive Tumorerkrankung/Immunsuppression; Screening fällt eher unter Lung-RADS.' } },
-    ],
-    sources: [
-      { label: { de: 'MacMahon et al., Radiology 2017' }, url: 'https://pubmed.ncbi.nlm.nih.gov/28240562/' },
-      { label: { de: 'Tabellen: NCBI Bookshelf' }, url: 'https://www.ncbi.nlm.nih.gov/books/NBK553863/table/ch5.Tab1/' },
-    ],
-  },
-  'stanford-debakey': {
-    erklaerung: { de: 'Stanford und DeBakey klassifizieren Aortendissektionen anatomisch. Für die Akutentscheidung ist vor allem wichtig, ob die Aorta ascendens beteiligt ist.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Intimaflap, Entry, Ausdehnung, Aorta ascendens, supraaortale Äste, viszerale/renale Gefäße und Malperfusion systematisch prüfen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Stanford-Typ immer nennen; zusätzlich Komplikationen wie Perikarderguss, Rupturzeichen oder Organischämie beschreiben.' } },
-    ],
-    sources: [{ label: { de: 'Daily et al., Ann Thorac Surg 1970' }, url: 'https://pubmed.ncbi.nlm.nih.gov/?term=Daily+Stanford+classification+aortic+dissection+1970' }],
-  },
-  'ti-rads': {
-    erklaerung: { de: 'ACR TI-RADS ist ein punktbasiertes Ultraschallsystem für Schilddrüsenknoten. Aus Morphologiepunkten ergeben sich TR-Kategorie, FNA-Schwelle und Verlaufsempfehlung.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Zusammensetzung, Echogenität, Form, Rand und echogene Foci einzeln bewerten und Punkte addieren.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'Knotengröße mit Kategorie kombinieren; FNA und Verlaufsschwelle sind größenabhängig.' } },
-    ],
-    sources: [
-      { label: { de: 'Tessler et al., JACR 2017' }, url: 'https://pubmed.ncbi.nlm.nih.gov/28372962/' },
-      { label: { de: 'ACR TI-RADS' }, url: 'https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/TI-RADS' },
-    ],
-  },
-  'li-rads': {
-    erklaerung: { de: 'LI-RADS standardisiert die CT/MRT-Diagnostik von Leberläsionen bei HCC-Risikopatient:innen. Es verbindet Hauptkriterien, Zusatzkriterien und Managementsprache.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Nicht-randständige arterielle Hyperenhancement, Washout, Kapsel, Schwellenwachstum und Läsionsgröße prüfen.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'Nur bei passender Risikopopulation anwenden; Tumor-in-Vein und nicht-HCC-Malignitätszeichen separat kennzeichnen.' } },
-    ],
-    sources: [{ label: { de: 'ACR LI-RADS' }, url: 'https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/LI-RADS' }],
-  },
-  bosniak: {
-    erklaerung: { de: 'Bosniak klassifiziert zystische Nierenläsionen nach Malignitätsrisiko. Entscheidend sind Septen, Wandverdickung, Verkalkungen, KM-Enhancement und solide Anteile.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Kontrastmittel-Enhancement sauber von hyperdensen Blut-/Proteinanteilen trennen; bei Zweifel Subtraktion/MRT erwägen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Kategorie, maximalen Durchmesser und die begründenden Merkmale nennen, z. B. „Bosniak IIF wegen multipler dünner septaler KM-Aufnahme“.' } },
-    ],
-    sources: [{ label: { de: 'Bosniak v2019, Radiology' }, url: 'https://pubmed.ncbi.nlm.nih.gov/31210616/' }],
-  },
-  balthazar: {
-    erklaerung: { de: 'Balthazar/CTSI bewertet CT-Schweregrad der akuten Pankreatitis anhand entzündlicher Morphologie und Nekroseausmaß. Nützlich ist es für strukturierte Risikokommunikation.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Pankreasvergrößerung, peripankreatische Entzündung, Flüssigkeitskollektionen und prozentuale Nekrose nach KM beurteilen.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'Zeitpunkt der CT beachten: Nekrose ist früh oft unterschätzt; Komplikationen wie Thrombosen oder infizierte Nekrose separat nennen.' } },
-    ],
-    sources: [{ label: { de: 'Balthazar et al., Radiology 1990' }, url: 'https://pubmed.ncbi.nlm.nih.gov/?term=Balthazar+CT+severity+index+acute+pancreatitis+1990' }],
-  },
-  couinaud: {
-    erklaerung: { de: 'Couinaud teilt die Leber nach portaler Versorgung und venöser Drainage in funktionelle Segmente. Radiologisch ist es vor allem für Läsionslokalisation und OP-/Interventionsplanung relevant.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Portalvenenäste teilen kraniokaudal, Lebervenen trennen rechts/links/anterior/posterior; Segment I separat betrachten.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Läsionen immer mit Segment, Größe, Gefäß-/Gallengangsbezug und Resektabilitätsaspekten beschreiben.' } },
-    ],
-    sources: [{ label: { de: 'Couinaud-Leberanatomie, NCBI Bookshelf' }, url: 'https://www.ncbi.nlm.nih.gov/books/?term=Couinaud+liver+segments' }],
-  },
-  cdd: {
-    erklaerung: { de: 'Die CDD-Klassifikation strukturiert die Divertikelkrankheit inklusive unkomplizierter und komplizierter Divertikulitis. In der CT hilft sie, Abszess, Perforation und freie Luft konsistent einzuordnen.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Wandverdickung, entzündliches Fettgewebe, gedeckte/freie Perforation, Abszessgröße, Fistel und Stenose beurteilen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Abszesse mit Größe und Drainagezugang beschreiben; freie Luft/Peritonitis klar von Mikroperforation abgrenzen.' } },
-    ],
-    sources: [{ label: { de: 'AWMF Divertikelkrankheit/Divertikulitis' }, url: 'https://register.awmf.org/de/leitlinien/detail/021-020' }],
-  },
-  'aast-ois': {
-    erklaerung: { de: 'AAST-OIS beschreibt traumatische Organverletzungen graduiert nach CT-Morphologie und Gefäß-/Hilusbeteiligung. Es unterstützt Kommunikation zwischen Radiologie, Chirurgie und Intervention.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Lazerationstiefe, Hämatom, Devaskularisation, aktive Blutung, Pseudoaneurysma, AV-Fistel und Hilarverletzung prüfen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Organ, Grad, aktive Kontrastmittelextravasation und relevante Begleitverletzungen getrennt nennen.' } },
-    ],
-  },
-  'bi-rads': {
-    erklaerung: { de: 'BI-RADS standardisiert Brustbildgebung und Managementempfehlungen. Es ist modalitätsübergreifend für Mammographie, Ultraschall und MRT nutzbar, die Deskriptoren unterscheiden sich aber.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Befundtyp, Form, Rand, Dichte/Echogenität, Verkalkungsmuster, Verteilung, KM-Dynamik und Vergleich zu Voraufnahmen prüfen.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'Erst deskriptiv sauber benennen, dann BI-RADS-Kategorie und konkrete Empfehlung formulieren.' } },
-    ],
-    sources: [{ label: { de: 'ACR BI-RADS' }, url: 'https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Bi-Rads' }],
-  },
-  'mamma-mrt-dichte': {
-    erklaerung: { de: 'Drüsendichte und Background Parenchymal Enhancement beschreiben die Beurteilbarkeit und hormonell geprägte KM-Aufnahme im Mamma-MRT. Sie sind Kontextmerkmale, keine Läsionskategorie.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Fibroglanduläres Gewebe und BPE getrennt bewerten; BPE symmetrisch/asymmetrisch und fokal/diffus einordnen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Starkes BPE kann kleine Läsionen maskieren; Zyklus, Hormontherapie und Voraufnahmen berücksichtigen.' } },
-    ],
-    sources: [{ label: { de: 'ACR BI-RADS' }, url: 'https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Bi-Rads' }],
-  },
-  'pi-rads': {
-    erklaerung: { de: 'PI-RADS standardisiert die mpMRT der Prostata zur Wahrscheinlichkeit eines klinisch signifikanten Karzinoms. Dominante Sequenz hängt von peripherer Zone oder Transitionalzone ab.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Periphere Zone: DWI/ADC dominant; Transitionalzone: T2-Morphologie dominant; DCE kann PI-RADS 3 in PZ aufwerten.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Läsion mit Zone, Sektor, Größe, PI-RADS, Kapselkontakt/EPE-Zeichen und Biopsierelevanz berichten.' } },
-    ],
-    sources: [{ label: { de: 'ACR PI-RADS' }, url: 'https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/PI-RADS' }],
-  },
-  pfirrmann: {
-    erklaerung: { de: 'Pfirrmann graduiert Bandscheibendegeneration in der T2-MRT nach Signal, Struktur und Höhenverlust. Es hilft, degenerative Befunde einheitlich zu beschreiben.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'T2-Signal des Nucleus, Homogenität, Abgrenzbarkeit von Anulus/Nucleus und Bandscheibenhöhe prüfen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Grad nicht isoliert interpretieren: Protrusion/Extrusion, Modic-Veränderungen, Stenose und klinische Seite ergänzen.' } },
-    ],
-    sources: [{ label: { de: 'Pfirrmann et al., Spine 2001' }, url: 'https://pubmed.ncbi.nlm.nih.gov/11725234/' }],
-  },
-  genant: {
-    erklaerung: { de: 'Genant ist eine semiquantitative Methode zur Einteilung osteoporotischer Wirbelkörperfrakturen nach Höhenminderung. Sie hilft, Frakturlast und Verlauf zu standardisieren.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Vordere, mittlere und hintere Wirbelkörperhöhe vergleichen; Keil-, bikonkave und Kompressionsform beschreiben.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Akuität nicht allein aus Genant ableiten: Knochenmarködem/STIR, Frakturlinie und Hinterkantenbeteiligung separat beurteilen.' } },
-    ],
-    sources: [{ label: { de: 'Genant et al., JBMR 1993' }, url: 'https://pubmed.ncbi.nlm.nih.gov/8237484/' }],
-  },
-  'salter-harris': {
-    erklaerung: { de: 'Salter-Harris klassifiziert Frakturen mit Beteiligung der Wachstumsfuge. Radiologisch geht es darum, ob nur die Physe oder zusätzlich Metaphyse, Epiphyse und Gelenkfläche betroffen sind.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Fugenverbreiterung, metaphysäres Thurston-Holland-Fragment, epiphysäre Gelenkbeteiligung, Dislokation und Achsfehler prüfen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Bei Kindern mit lokaler Druckdolenz kann Typ I röntgenokkult sein; Vergleichsaufnahme, Verlauf oder MRT je nach Situation erwägen.' } },
-    ],
-    sources: [{ label: { de: 'Salter & Harris, JBJS 1963' }, url: 'https://pubmed.ncbi.nlm.nih.gov/14056420/' }],
-  },
-  'kellgren-lawrence': {
-    erklaerung: { de: 'Kellgren-Lawrence graduiert radiologische Arthrosezeichen. Es ist eine Röntgenskala, die Osteophyten, Gelenkspaltverschmälerung, Sklerose und Deformierung kombiniert.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Belastungsaufnahme bevorzugen; Osteophyten, Gelenkspalt, subchondrale Sklerose und Achs-/Formveränderung beurteilen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Grad mit Kompartiment/Lokalisation nennen, z. B. medial betonte Gonarthrose KL 3.' } },
-    ],
-    sources: [{ label: { de: 'Kellgren & Lawrence, Ann Rheum Dis 1957' }, url: 'https://pubmed.ncbi.nlm.nih.gov/13498604/' }],
-  },
-  garden: {
-    erklaerung: { de: 'Garden klassifiziert mediale Schenkelhalsfrakturen nach Dislokation. Die Einteilung ist therapeutisch relevant, weil Dislokation mit Durchblutungsrisiko des Hüftkopfs korreliert.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'AP-Becken und axiale Aufnahme: Vollständigkeit, Valgusimpaktion, Trabekelkontinuität und Dislokation beurteilen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Zusätzlich Pauwels-Winkel, Hinterwand-/Trochanterbeteiligung und CT-Bedarf bei okkulter Fraktur erwähnen.' } },
-    ],
-    sources: [{ label: { de: 'Garden, JBJS 1961' }, url: 'https://pubmed.ncbi.nlm.nih.gov/13748280/' }],
-  },
-  recist: {
-    erklaerung: { de: 'RECIST 1.1 standardisiert das Therapieansprechen solider Tumoren anhand der Summe langer Durchmesser von Zielläsionen. Es ist für Studien/Verlauf gedacht, nicht für jede klinische Einzelsituation ausreichend.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Zielläsionen messbar auswählen, kurze Achse pathologischer Lymphknoten beachten und Nicht-Zielläsionen separat verfolgen.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'Baseline-Summe, Nadir, prozentuale Änderung, neue Läsionen und eindeutige Progression getrennt dokumentieren.' } },
-    ],
-    sources: [{ label: { de: 'Eisenhauer et al., EJC 2009' }, url: 'https://pubmed.ncbi.nlm.nih.gov/19097774/' }],
-  },
-  tnm: {
-    erklaerung: { de: 'TNM beschreibt anatomische Tumorausdehnung: Primärtumor, regionäre Lymphknoten und Fernmetastasen. Radiologisch ist es Grundlage für Staging, Therapieplanung und Tumorboard.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Tumorgröße/Organüberschreitung, Gefäß-/Nachbarorganinvasion, regionäre Lymphknotenstationen und Fernmetastasen systematisch prüfen.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'TNM ist tumorspezifisch: immer die jeweilige Entität/Auflage verwenden und unsichere Befunde als cT/cN/cM kontextualisieren.' } },
-    ],
-    sources: [{ label: { de: 'UICC TNM' }, url: 'https://www.uicc.org/resources/tnm' }],
-  },
-  deauville: {
-    erklaerung: { de: 'Deauville ist eine 5-Punkte-PET-Skala für FDG-avid Lymphome. Sie vergleicht Läsionsuptake mit Mediastinum und Leber und steuert die metabolische Response-Beurteilung.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Uptake der Läsion relativ zu Mediastinum und Leber beurteilen; neue FDG-avide Herde separat bewerten.' } },
-      { stage: { de: 'Befund-Tipp' }, text: { de: 'Interim- und Abschluss-PET unterscheiden; Entzündung, Therapieeffekte und physiologische Uptakes nicht als Progress fehlwerten.' } },
-    ],
-    sources: [{ label: { de: 'Meignan et al., Leuk Lymphoma 2009' }, url: 'https://pubmed.ncbi.nlm.nih.gov/19622555/' }],
-  },
-  lugano: {
-    erklaerung: { de: 'Lugano standardisiert Staging und Response bei Lymphomen. Für FDG-avide Lymphome ist PET/CT zentral; bei anderen Subtypen bleibt CT-Morphologie wichtig.' },
-    radiologie: [
-      { stage: { de: 'Was ansehen?' }, text: { de: 'Nodale Stationen beidseits des Zwerchfells, Milz, extranodale Organe, Bulky Disease und Knochenmarkbeteiligung beurteilen.' } },
-      { stage: { de: 'Vorgehen' }, text: { de: 'Bei Response FDG-Avidität und Deauville-Score mit morphologischer Restmasse und neuen Läsionen kombinieren.' } },
-    ],
-  },
-}
-
-const CLASSIFICATION_FA_ENHANCEMENTS = {
-  fazekas: {
-    erklaerung: { fa: 'مقیاس فازکاس شدت ضایعات مزمن ماده سفید را در MRI توصیف می‌کند. برای گزارش استاندارد میکروآنژیوپاتی و مقایسه در پیگیری مفید است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'در T2/FLAIR، هایپراینتنسیتی‌های نقطه‌ای، همگرا یا وسیعِ پری‌ونتریکولار و ماده سفید عمقی را جداگانه ارزیابی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'سن، عوامل خطر عروقی، لاکون‌ها/میکروبلیدها و افتراق‌هایی مثل MS یا الگوی واسکولیتی را در نظر بگیرید.' } },
-    ],
-  },
-  aspects: {
-    erklaerung: { fa: 'ASPECTS تغییرات ایسکمیک زودرس در قلمرو MCA را در CT بدون کنتراست یا DWI عددی می‌کند. شروع از ۱۰ امتیاز است و برای هر ناحیه درگیر ۱ امتیاز کم می‌شود.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'کادات، لنتیفرم، اینسولا، کپسول داخلی و نواحی M1 تا M6 را سیستماتیک بررسی کنید؛ هیپودنسیتی، تورم و از بین رفتن تمایز خاکستری-سفید مهم‌اند.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'همیشه سمت، روش تصویربرداری و امتیاز نهایی را بنویسید؛ مثال: «ASPECTS راست ۷/۱۰ در CT بدون کنتراست».' } },
-    ],
-  },
-  'pc-aspects': {
-    erklaerung: { fa: 'pc-ASPECTS همان منطق ASPECTS را برای گردش خون خلفی به کار می‌برد و تغییرات ایسکمیک زودرس در ساقه مغز، تالاموس، لوب اکسیپیتال و مخچه را استاندارد گزارش می‌کند.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'مغز میانی و پونز وزن بیشتری دارند؛ تالاموس‌ها، لوب‌های اکسیپیتال و نیمکره‌های مخچه هر سمت جداگانه امتیازدهی می‌شوند.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'DWI از CT حساس‌تر است؛ در انسداد بازیلار، امتیاز و ساختارهای اصلی درگیر را واضح ذکر کنید.' } },
-    ],
-  },
-  mcdonald: {
-    erklaerung: { fa: 'معیارهای مک‌دونالد برای تشخیص MS بر اساس اثبات انتشار ضایعات در فضا و زمان به کار می‌روند. نقش رادیولوژی تشخیص محل‌های معمول، ضایعات جدید و ضایعات فعال با کنتراست است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'ناحیه پری‌ونتریکولار، کورتیکال/جوکستاکورتیکال، اینفراتنتوریال و نخاع را بررسی کنید؛ Dawson fingers و ضایعات فعال با کنتراست را ذکر کنید.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'MRI به‌تنهایی تشخیص MS نیست؛ حمله بالینی، CSF و تشخیص‌های افتراقی باید در نظر گرفته شوند.' } },
-    ],
-  },
-  fisher: {
-    erklaerung: { fa: 'مقیاس فیشر مقدار و توزیع خون در خونریزی ساب‌آراکنوئید آنوریسمال را در CT توصیف می‌کند و برای بیان تقریبی خطر وازواسپاسم به کار می‌رود.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'ضخامت خون ساب‌آراکنوئید، خون داخل بطنی و هماتوم داخل مغزی را در CT اولیه ارزیابی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'هیدروسفالی، شک به آنوریسم و توزیع خون برای حدس محل منبع خونریزی را جداگانه ذکر کنید.' } },
-    ],
-  },
-  'mta-score': {
-    erklaerung: { fa: 'MTA آتروفی لوب تمپورال داخلی، به‌خصوص هیپوکامپ، را به‌صورت بصری امتیازدهی می‌کند. در بررسی دمانس کمک‌کننده است اما جایگزین تشخیص بالینی نمی‌شود.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'در برش کرونال T1/T2، شیار کورویید، عرض شاخ تمپورال و ارتفاع هیپوکامپ را در دو طرف ارزیابی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'اختلاف دو طرف، سن بیمار و الگوهای دیگر آتروفی مثل فرونتوتمپورال یا پس‌سری-کورتیکال را هم بنویسید.' } },
-    ],
-  },
-  'lung-rads': {
-    erklaerung: { fa: 'Lung-RADS یافته‌های CT در غربالگری سرطان ریه را استاندارد می‌کند. این سیستم برای برنامه‌های غربالگری است و با مدیریت ندول‌های اتفاقی بر اساس Fleischner یکی نیست.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'نوع ندول، اندازه میانگین، رشد، ندول جدید و جزء جامد در ندول‌های ساب‌سالید را ثبت کنید.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'دسته و توصیه مدیریتی را ذکر کنید؛ modifierهایی مثل S یا C فقط در صورت وجود یافته مناسب استفاده شوند.' } },
-    ],
-  },
-  'co-rads': {
-    erklaerung: { fa: 'CO-RADS احتمال پنومونی COVID-19 را در CT بیان می‌کند. این یک سیستم احتمال تشخیصی است، نه درجه‌بندی شدت بالینی بیماری.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'کدورت‌های ground-glass محیطی دوطرفه، crazy paving، consolidation، توزیع ضایعات و تشخیص‌های جایگزین را بررسی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'دسته CO-RADS باید با زمینه بالینی و PCR/آزمایش‌ها تفسیر شود؛ الگوهای عفونی دیگر یا ادم را هم ذکر کنید.' } },
-    ],
-  },
-  fleischner: {
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'نوع ندول، اندازه میانگین، منفرد/متعدد بودن، رشد، جزء جامد و مورفولوژی مشکوک مثل spiculation را ارزیابی کنید.' } },
-      { stage: { fa: 'کاربرد را چک کنید' }, text: { fa: 'فقط برای ندول‌های اتفاقی در بزرگسالان بدون بدخیمی فعال شناخته‌شده یا سرکوب ایمنی؛ غربالگری بیشتر با Lung-RADS گزارش می‌شود.' } },
-    ],
-  },
-  'stanford-debakey': {
-    erklaerung: { fa: 'Stanford و DeBakey دیسکسیون آئورت را بر اساس آناتومی طبقه‌بندی می‌کنند. برای تصمیم حاد، مهم‌ترین نکته درگیری یا عدم درگیری آئورت صعودی است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'intimal flap، محل entry، وسعت، آئورت صعودی، شاخه‌های سوپرا آئورتیک، عروق احشایی/کلیوی و malperfusion را سیستماتیک بررسی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'نوع Stanford را همیشه ذکر کنید؛ عوارضی مثل افیوژن پریکارد، علائم پارگی یا ایسکمی ارگان را جداگانه بنویسید.' } },
-    ],
-  },
-  'ti-rads': {
-    erklaerung: { fa: 'ACR TI-RADS یک سیستم امتیازدهی سونوگرافی برای ندول تیروئید است. از امتیازهای مورفولوژی، دسته TR، آستانه FNA و توصیه پیگیری به دست می‌آید.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'ترکیب، اکوژنیسیته، شکل، حاشیه و کانون‌های اکوژن را جداگانه ارزیابی و امتیازها را جمع کنید.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'اندازه ندول را با دسته TR ترکیب کنید؛ آستانه FNA و پیگیری وابسته به اندازه است.' } },
-    ],
-  },
-  'li-rads': {
-    erklaerung: { fa: 'LI-RADS تشخیص ضایعات کبدی در CT/MRI بیماران پرخطر برای HCC را استاندارد می‌کند و معیارهای اصلی، فرعی و زبان مدیریتی را یکپارچه می‌کند.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: "تقویت پس از تزریق شریانی غیرحاشیه‌ای، واش‌اوت، کپسول، رشد آستانه‌ای و اندازه ضایعه را بررسی کنید." } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'فقط در جمعیت پرخطر مناسب استفاده شود؛ tumor-in-vein و نشانه‌های بدخیمی غیر HCC جداگانه مشخص شوند.' } },
-    ],
-  },
-  bosniak: {
-    erklaerung: { fa: 'Bosniak ضایعات کیستیک کلیه را بر اساس خطر بدخیمی طبقه‌بندی می‌کند. سپتا، ضخامت دیواره، کلسیفیکاسیون، تقویت پس از تزریق و جزء جامد تعیین‌کننده‌اند.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'تقویت پس از تزریق واقعی را از محتوای خون/پروتئین هایپردنس جدا کنید؛ در موارد مبهم MRI یا subtraction کمک‌کننده است.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'دسته، اندازه بیشینه و علت دسته‌بندی را ذکر کنید؛ مثال: «Bosniak IIF به علت چند سپتای نازک با تقویت پس از تزریق».' } },
-    ],
-  },
-  balthazar: {
-    erklaerung: { fa: 'Balthazar/CTSI شدت CT پانکراتیت حاد را بر اساس مورفولوژی التهاب و میزان نکروز ارزیابی می‌کند و برای گزارش ساختارمند خطر مفید است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'بزرگی پانکراس، التهاب پری‌پانکراتیک، کالکشن‌های مایع و درصد نکروز پس از کنتراست را ارزیابی کنید.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'زمان CT مهم است؛ نکروز در مراحل خیلی زود ممکن است کمتر برآورد شود. ترومبوز یا نکروز عفونی را جداگانه ذکر کنید.' } },
-    ],
-  },
-  couinaud: {
-    erklaerung: { fa: 'Couinaud کبد را بر اساس خون‌رسانی پورتال و درناژ وریدی به سگمان‌های عملکردی تقسیم می‌کند. برای محل‌یابی ضایعه و برنامه‌ریزی جراحی/مداخله‌ای مهم است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'شاخه‌های پورتال تقسیم کرانیوکودال را نشان می‌دهند؛ وریدهای کبدی مرزهای راست/چپ و قدامی/خلفی را جدا می‌کنند؛ سگمان I جداگانه است.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'ضایعه را با سگمان، اندازه، ارتباط با عروق/مجاری صفراوی و نکات مربوط به رزکتابیلیتی توصیف کنید.' } },
-    ],
-  },
-  cdd: {
-    erklaerung: { fa: 'CDD بیماری دیورتیکولی و دیورتیکولیت بدون عارضه یا عارضه‌دار را ساختارمند می‌کند. در CT برای طبقه‌بندی آبسه، پرفوراسیون و هوای آزاد مفید است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'ضخیم‌شدن دیواره، التهاب چربی اطراف، پرفوراسیون محدود یا آزاد، اندازه آبسه، فیستول و تنگی را ارزیابی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'آبسه‌ها را با اندازه و مسیر احتمالی درناژ توصیف کنید؛ هوای آزاد/پریتونیت را از میکروپرفوراسیون جدا کنید.' } },
-    ],
-  },
-  'aast-ois': {
-    erklaerung: { fa: 'AAST-OIS آسیب‌های تروماتیک ارگان را بر اساس مورفولوژی CT و درگیری عروقی/ناف ارگان درجه‌بندی می‌کند و زبان مشترک بین رادیولوژی، جراحی و مداخله می‌سازد.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'عمق پارگی، هماتوم، قطع خون‌رسانی، خونریزی فعال، شبه‌آنوریسم، فیستول شریانی‌وریدی و آسیب ناف ارگان را بررسی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'ارگان، درجه، نشت ماده حاجب فعال کنتراست و آسیب‌های همراه مهم را جداگانه ذکر کنید.' } },
-    ],
-  },
-  'bi-rads': {
-    erklaerung: { fa: 'BI-RADS گزارش تصویربرداری پستان و توصیه مدیریتی را استاندارد می‌کند. برای ماموگرافی، سونوگرافی و MRI کاربرد دارد، ولی descriptorها در هر روش متفاوت‌اند.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'نوع یافته، شکل، حاشیه، دانسیته/اکوژنیسیته، الگوی کلسیفیکاسیون، توزیع، دینامیک کنتراست و مقایسه با تصاویر قبلی را بررسی کنید.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'ابتدا descriptorها را دقیق بنویسید، سپس دسته BI-RADS و توصیه مشخص را ذکر کنید.' } },
-    ],
-  },
-  'mamma-mrt-dichte': {
-    erklaerung: { fa: "دانسیته بافت غده‌ای و تقویت زمینه‌ای پارانشیم (BPE) میزان قابلیت ارزیابی و تقویت پس از تزریق هورمونی در MRI پستان را توصیف می‌کنند؛ این‌ها دسته ضایعه نیستند." },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'مقدار بافت فیبروگلاندولار و BPE را جداگانه ارزیابی کنید؛ BPE را از نظر تقارن و الگوی کانونی/منتشر توصیف کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'BPE شدید می‌تواند ضایعات کوچک را پنهان کند؛ سیکل قاعدگی، هورمون‌درمانی و تصاویر قبلی را در نظر بگیرید.' } },
-    ],
-  },
-  'pi-rads': {
-    erklaerung: { fa: 'PI-RADS mpMRI پروستات را برای احتمال سرطان clinically significant استاندارد می‌کند. توالی غالب بسته به زون محیطی یا transition zone متفاوت است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'در زون محیطی DWI/ADC غالب است؛ در transition zone مورفولوژی T2 غالب است؛ DCE می‌تواند PI-RADS 3 در PZ را ارتقا دهد.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'ضایعه را با زون، سکتور، اندازه، PI-RADS، تماس با کپسول/نشانه‌های EPE و اهمیت برای بیوپسی گزارش کنید.' } },
-    ],
-  },
-  pfirrmann: {
-    erklaerung: { fa: 'Pfirrmann دژنراسیون دیسک را در MRI T2 بر اساس سیگنال، ساختار و کاهش ارتفاع درجه‌بندی می‌کند و برای توصیف یکنواخت تغییرات دژنراتیو مفید است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'سیگنال T2 نوکلئوس، همگنی، تفکیک آنولوس/نوکلئوس و ارتفاع دیسک را بررسی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'درجه را تنها تفسیر نکنید؛ protrusion/extrusion، تغییرات Modic، تنگی کانال و سمت علائم را اضافه کنید.' } },
-    ],
-  },
-  genant: {
-    erklaerung: { fa: 'Genant یک روش نیمه‌کمی برای درجه‌بندی شکستگی‌های استئوپروتیک مهره بر اساس کاهش ارتفاع است و برای استانداردسازی بار شکستگی و پیگیری کمک می‌کند.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'ارتفاع قدامی، میانی و خلفی جسم مهره را مقایسه کنید و شکل wedge، biconcave یا compression را بنویسید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'حاد بودن را فقط از Genant نتیجه نگیرید؛ ادم مغز استخوان/STIR، خط شکستگی و درگیری دیواره خلفی را جداگانه ارزیابی کنید.' } },
-    ],
-  },
-  'salter-harris': {
-    erklaerung: { fa: 'Salter-Harris شکستگی‌های درگیرکننده صفحه رشد را طبقه‌بندی می‌کند. در گزارش باید مشخص شود فقط فیز درگیر است یا متافیز، اپی‌فیز و سطح مفصلی هم درگیرند.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'گشادشدن فیز، قطعه متافیزی Thurston-Holland، درگیری سطح مفصلی اپی‌فیز، جابه‌جایی و خطای محور را بررسی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'در کودکان با درد موضعی، نوع I ممکن است در رادیوگرافی دیده نشود؛ بسته به شرایط مقایسه دو طرف، پیگیری یا MRI را در نظر بگیرید.' } },
-    ],
-  },
-  'kellgren-lawrence': {
-    erklaerung: { fa: 'Kellgren-Lawrence علائم رادیوگرافیک آرتروز را درجه‌بندی می‌کند و استئوفیت، کاهش فضای مفصلی، اسکلروز و تغییر شکل را با هم در نظر می‌گیرد.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'تصویر weight-bearing ترجیح دارد؛ استئوفیت، فضای مفصلی، اسکلروز ساب‌کندرال و تغییر محور/شکل را ارزیابی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'درجه را همراه compartment/محل ذکر کنید؛ مثال: گونارتروز غالب مدیال KL 3.' } },
-    ],
-  },
-  garden: {
-    erklaerung: { fa: 'Garden شکستگی‌های گردن فمور داخل‌کپسولی را بر اساس میزان جابه‌جایی طبقه‌بندی می‌کند و از نظر درمانی مهم است، چون جابه‌جایی با خطر اختلال خون‌رسانی سر فمور مرتبط است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'در AP لگن و نمای axial، کامل بودن شکستگی، valgus impaction، پیوستگی ترابکول‌ها و جابه‌جایی را بررسی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'زاویه Pauwels، درگیری دیواره خلفی/تروکانتر و نیاز به CT در شکستگی مخفی را هم ذکر کنید.' } },
-    ],
-  },
-  recist: {
-    erklaerung: { fa: 'RECIST 1.1 پاسخ درمانی تومورهای جامد را بر اساس مجموع قطرهای بلند ضایعات هدف استاندارد می‌کند. برای مطالعات و پیگیری طراحی شده و همیشه برای همه تصمیم‌های بالینی کافی نیست.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'ضایعات هدف قابل اندازه‌گیری را انتخاب کنید، محور کوتاه غدد لنفاوی غیرطبیعی را در نظر بگیرید و ضایعات غیرهدف را جداگانه دنبال کنید.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'مجموع baseline، nadir، درصد تغییر، ضایعات جدید و progression واضح را جداگانه ثبت کنید.' } },
-    ],
-  },
-  tnm: {
-    erklaerung: { fa: 'TNM گسترش آناتومیک تومور را با T برای تومور اولیه، N برای غدد لنفاوی ناحیه‌ای و M برای متاستاز دور توصیف می‌کند و پایه staging، برنامه درمان و tumor board است.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'اندازه تومور/عبور از ارگان، تهاجم به عروق یا ارگان‌های مجاور، ایستگاه‌های لنفاوی ناحیه‌ای و متاستاز دور را سیستماتیک بررسی کنید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'TNM وابسته به نوع تومور است؛ همیشه نسخه و entity مناسب را به کار ببرید و یافته‌های نامطمئن را به‌صورت cT/cN/cM در زمینه بالینی بنویسید.' } },
-    ],
-  },
-  deauville: {
-    erklaerung: { fa: 'Deauville یک مقیاس ۵ امتیازی PET برای لنفوم‌های FDG-avid است. uptake ضایعه را با مدیاستن و کبد مقایسه می‌کند و ارزیابی پاسخ متابولیک را هدایت می‌کند.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'uptake ضایعه را نسبت به مدیاستن و کبد ارزیابی کنید و کانون‌های جدید FDG-avid را جداگانه بسنجید.' } },
-      { stage: { fa: 'نکته گزارش' }, text: { fa: 'PET میانی درمان و پایان درمان را جدا کنید؛ التهاب، اثرات درمان و uptake فیزیولوژیک را اشتباهاً progression گزارش نکنید.' } },
-    ],
-  },
-  lugano: {
-    erklaerung: { fa: 'Lugano مرحله‌بندی و ارزیابی پاسخ درمانی لنفوم را استاندارد می‌کند. برای لنفوم‌های FDG-avid، PET/CT مرکزی است؛ در سایر زیرگروه‌ها مورفولوژی CT همچنان مهم می‌ماند.' },
-    radiologie: [
-      { stage: { fa: 'چه چیزی را ببینیم؟' }, text: { fa: 'ایستگاه‌های لنفاوی در دو سوی دیافراگم، طحال، ارگان‌های خارج‌گرهی، bulky disease و درگیری مغز استخوان را بررسی کنید.' } },
-      { stage: { fa: 'روش گزارش' }, text: { fa: 'در ارزیابی پاسخ، FDG-avidity و Deauville score را با توده باقیمانده مورفولوژیک و ضایعات جدید ترکیب کنید.' } },
-    ],
-  },
-}
-
-function mergeClassificationEnhancement(base = {}, localized = {}) {
-  const merged = {
-    ...base,
-    ...localized,
-    erklaerung: { ...(base.erklaerung || {}), ...(localized.erklaerung || {}) },
-    radiologie: (base.radiologie || localized.radiologie)
-      ? (base.radiologie || []).map((entry, index) => {
-          const localEntry = localized.radiologie?.[index] || {}
-          return {
-            ...entry,
-            ...localEntry,
-            stage: { ...(entry.stage || {}), ...(localEntry.stage || {}) },
-            text: { ...(entry.text || {}), ...(localEntry.text || {}) },
-          }
-        })
-      : undefined,
-  }
-  if (base.sources || localized.sources) {
-    merged.sources = localized.sources || base.sources
-  }
-  return merged
-}
-
-const KLASSIFIKATIONEN_ERWEITERT = KLASSIFIKATIONEN.map(topic => ({
-  ...topic,
-  items: topic.items.map(item => ({
-    ...item,
-    ...mergeClassificationEnhancement(
-      CLASSIFICATION_ENHANCEMENTS[item.id] || {},
-      CLASSIFICATION_FA_ENHANCEMENTS[item.id] || {},
-    ),
-  })),
-}))
 
 // ── Rechner ──────────────────────────────────────────────────
 export const RECHNER = [
@@ -3429,4 +2920,4 @@ export const RECHNER = [
   },
 ]
 
-export const REF_DATA = { anatomie: ANATOMIE_NEU, messwerte: MESSWERTE, klassifikationen: KLASSIFIKATIONEN_ERWEITERT, rechner: RECHNER }
+export const REF_DATA = { anatomie: ANATOMIE_NEU, messwerte: MESSWERTE, klassifikationen: KLASSIFIKATIONEN, rechner: RECHNER }
