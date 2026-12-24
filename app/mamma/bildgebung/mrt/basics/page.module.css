@@ -406,3 +406,10 @@ p.followUp.followUp { margin-block-start: 1em; }
   .chapter .tabList button:has(.casePreview) { flex-direction: column; gap: .3rem; padding: .5rem .15rem; }
   .chapter .casePreview { width: min(100%, 5rem); }
 }
+
+.chapter .implantSeries .tabList {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 700px) {
+  .chapter .implantSeries .tabList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

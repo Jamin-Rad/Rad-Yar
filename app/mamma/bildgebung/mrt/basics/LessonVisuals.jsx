@@ -99,10 +99,56 @@ const implantFrames = Array.from({ length: 35 }, (_, i) => '/mamma/mrt/basics/17
 export function SequenceViewer({ t, lang }) {
   const cases = [
     { key: 'staging', label: t('Tumorstaging', 'Tumour staging', 'مرحله‌بندی تومور'), preview: '/mamma/mrt/basics/251669/post/14.webp' },
-    { key: 'implant', label: t('Implantatruptur', 'Implant rupture', 'پارگی ایمپلنت'), preview: implantFrames[17] },
+    { key: 'implant', label: t('Implantatruptur', 'Implant rupture', 'پارگی ایمپلنت'), preview: implantSeries[0].frames[16] },
   ]
   return <LessonTabs keepMounted label={t('MRT-Bildbeispiele', 'MRI examples', 'نمونه‌های MRI')} choices={cases}>
-    {item => item.key === 'staging' ? <StagingViewer t={t} lang={lang}/> : <>
+    {item => item.key === 'staging' ? <StagingViewer t={t} lang={lang}/> : <ImplantViewer t={t} lang={lang}/>}
+  </LessonTabs>
+}
+
+// Study 149817. Each series has its own slice positions and field of view.
+const implantSeries = [
+  ['only', 38, 567 / 367, 16],
+  ['dark', 38, 599 / 395, 16],
+  ['t2', 38, 643 / 443, 16],
+  ['sag', 36, 366 / 411, 10],
+].map(([key, count, aspectRatio, initialFrame]) => ({
+  key, aspectRatio, initialFrame,
+  frames: Array.from({ length: count }, (_, i) => '/mamma/mrt/basics/188397/' + key + '/' + (i + 1) + '.webp'),
+}))
+
+function ImplantViewer({ t, lang }) {
+  const positions = useRef({})
+  const labels = {
+    only: 'Silicone only',
+    dark: 'Silicone dark',
+    t2: t('T2 axial', 'Axial T2', 'T2 آکسیال'),
+    sag: t('Sagittal', 'Sagittal', 'ساژیتال'),
+  }
+  const choices = implantSeries.map(item => ({ ...item, label: labels[item.key] }))
+  return <>
+    <div className={styles.implantSeries}>
+      <LessonTabs label={t('Implantatsequenz auswählen', 'Select implant sequence', 'انتخاب سکانس ایمپلنت')} choices={choices}>
+        {({ key, frames, label, initialFrame, aspectRatio }) => <>
+          <div className={styles.stack}>
+            <CaseSequence key={key} lang={lang} onFrameChange={index => { positions.current[key] = index }}
+              caseData={{ frames, initialFrame: positions.current[key] ?? initialFrame, alt: label,
+                progressive: true, compactScroll: true, aspectRatio }}/>
+            <small><ScrollHint t={t}/></small>
+          </div>
+          {key === 'dark' && <p className={styles.implantFinding}>
+            {t('Das Silikonsignal ist hier nur teilweise unterdrückt. Vergleiche die Signalintensität des Implantats mit der Serie „Silicone only“.',
+              'Silicone signal is only partially suppressed here. Compare the implant signal with the Silicone only series.',
+              'در این سری سیگنال سیلیکون به‌طور کامل سرکوب نشده است. شدت سیگنال ایمپلنت را با سری Silicone only مقایسه کنید.')}
+          </p>}
+        </>}
+      </LessonTabs>
+    </div>
+    <small className={styles.credit} dir="ltr">
+      Case courtesy of Bhavna Batohi, <a href="https://radiopaedia.org/cases/188397/studies/149817" target="_blank" rel="noreferrer">Radiopaedia.org, rID: 188397</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
+    </small>
+    <details className={styles.disclosure}>
+      <summary>{t('Zweiter Fall · Linguine-Zeichen im T2', 'Second case · Linguine sign on T2', 'کیس دوم · علامت لینگوئینی در T2')}</summary>
       <div className={styles.stack}>
         <CaseSequence lang={lang} caseData={{
           frames: implantFrames, initialFrame: 17, progressive: true, compactScroll: true, aspectRatio: 1,
@@ -121,8 +167,8 @@ export function SequenceViewer({ t, lang }) {
       <small className={styles.credit} dir="ltr">
         Case courtesy of Fatema Alzahraa Bahai Shurrab, <a href="https://radiopaedia.org/cases/174875/studies/140883" target="_blank" rel="noreferrer">Radiopaedia.org, rID: 174875</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
       </small>
-    </>}
-  </LessonTabs>
+    </details>
+  </>
 }
 
 function ScrollHint({ t }) {
