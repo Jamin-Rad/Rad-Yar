@@ -116,3 +116,14 @@
   border-color: var(--chip-color, #f97316);
   color: #f0ece8;
 }
+
+:global(html:has(main[data-classifications])) .modal { background: var(--atlas-panel); border-color: var(--atlas-edge); box-shadow: 0 16px 48px var(--atlas-shadow); }
+:global(html[data-theme='light']:has(main[data-classifications])) .overlay { background: #1b385453; }
+:global(html:has(main[data-classifications])) .modal :is(.input,.resultTitle,.chip) { color: var(--atlas-ink); }
+:global(html:has(main[data-classifications])) .modal :is(.resultBreadcrumb,.empty,.tag) { color: var(--atlas-muted); }
+:global(html:has(main[data-classifications])) .modal .input::placeholder { color: var(--atlas-muted); opacity: 1; }
+:global(html:has(main[data-classifications])) .modal :is(.icon,.escBtn,.actionBtn,.suggestLabel,.mark) { color: var(--atlas-gold); }
+:global(html:has(main[data-classifications])) .modal :is(.mark,.escBtn,.actionBtn,.chip,.tag) { background: var(--atlas-raised); border-color: var(--atlas-line); }
+:global(html:has(main[data-classifications])) .modal :is(.chip:hover,.resultItemActive,.resultItem:hover) { background: var(--atlas-hover); }
+:global(html:has(main[data-classifications])) .modal .mark { color: var(--atlas-title); font-weight: 800; }
+:global(html:has(main[data-classifications])) .modal .inputRow { border-color: var(--atlas-line); }

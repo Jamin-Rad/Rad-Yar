@@ -33,3 +33,8 @@
   background: rgba(3, 7, 18, 0.98);
   border-top-color: rgba(255,255,255,0.05);
 }
+
+:global(html:has(main[data-classifications])) .footer .copy, :global(html:has(main[data-classifications])) .footer .privacyButton { color: var(--atlas-muted); }
+:global(html[data-theme='light']:has(main[data-classifications])) .footer { background: var(--atlas-panel); border-top-color: var(--atlas-line); }
+:global(html:has(main[data-classifications])) .footer .brandLink { color: var(--atlas-ink); }
+:global(html:has(main[data-classifications])) .footer :is(.brandLink,.privacyButton):hover { color: var(--atlas-gold); }

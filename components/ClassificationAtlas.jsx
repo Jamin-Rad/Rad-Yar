@@ -147,7 +147,13 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: 'start' }))
     }
   }
-  return <main className={s.page} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+  return <main data-classifications="" className={s.page} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+    {/* Keep fine anatomy visible on pale surfaces by fading only the black image matte. */}
+    <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
+      <filter id="atlas-matte" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3 3 3 0 -0.18" />
+      </filter>
+    </svg>
     <dialog ref={dialog} className={s.dialog} aria-labelledby="favourites-title" aria-describedby="favourites-message"
       onClick={event => { if (event.target === dialog.current) dialog.current.close() }}>
       <div>
@@ -184,7 +190,7 @@ export default function ClassificationAtlas({ groups, initialGroup }) {
         <div className={s.toolbar}>
           <h2 aria-live="polite">{query.trim() ? search.results : heading}</h2>
         </div>
-        {schema && <figure className={s.schema}>
+        {schema && <figure className={s.schema} data-opaque={!breast || undefined}>
           <Image key={schema} src={schema} unoptimized width={breast ? 1100 : 512} height={breast ? 668 : 512} alt={heading}/>
         </figure>}
         {current?.error && <div role="alert" className={s.empty}>
