@@ -4,9 +4,9 @@
 import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { createContext, useContext, useEffect, useState } from 'react'
-import Image from 'next/image'
 import { TeachingGroup, TeachingGroups } from '@/components/lesson-template/InteractiveTeachingGroups'
 import { LessonTabs } from '../basics/LessonVisuals'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress'
@@ -156,19 +156,71 @@ function DecisionTrainer({ lang, withLang }) {
   </div>
 }
 
+function CurveExample({ lang }) {
+  const [active, setActive] = useState(0)
+  const curves = [
+    [30, { de: 'I · Persistierend', en: 'I · Persistent', fa: '۱ · افزایشی' }, { de: 'Das Signal steigt auch in der Spätphase weiter an.', en: 'The signal continues to rise in the delayed phase.', fa: 'شدت سیگنال در فاز تأخیری همچنان افزایش می‌یابد.' }],
+    [78, { de: 'II · Plateau', en: 'II · Plateau', fa: '۲ · پلاتو' }, { de: 'Nach dem ersten Anstieg bleibt das Signal nahezu konstant.', en: 'The signal levels off after the initial rise.', fa: 'پس از افزایش اولیه، شدت سیگنال تقریباً ثابت می‌ماند.' }],
+    [132, { de: 'III · Wash-out', en: 'III · Washout', fa: '۳ · Wash-out' }, { de: 'Nach dem frühen Maximum fällt das Signal wieder ab.', en: 'The signal decreases after the early peak.', fa: 'پس از رسیدن به اوج در فاز زودرس، شدت سیگنال کاهش می‌یابد.' }],
+  ]
+  const [end, label, explanation] = curves[active]
+  return <figure className={styles.featureExample}>
+    <svg className={styles.kinetics} viewBox="0 0 360 224" role="img" aria-label={pick(label, lang)}>
+      <path d="M22 37V178H339" stroke="currentColor" fill="none"/>
+      <path d="M126 45V178M22 78H329" stroke="currentColor" strokeDasharray="4 5" opacity=".35"/>
+      <text x="68" y="24">{pick({ de: 'Signal', en: 'Signal', fa: 'شدت سیگنال' }, lang)}</text>
+      <text x="126" y="205">{pick({ de: 'Frühphase', en: 'Early', fa: 'فاز زودرس' }, lang)}</text>
+      <text x="301" y="205">{pick({ de: 'Spätphase', en: 'Delayed', fa: 'فاز تأخیری' }, lang)}</text>
+      <path d="M25 165 C75 165 66 78 126 78" stroke="currentColor" strokeWidth="4" fill="none"/>
+      <path d={`M126 78 C190 78 243 ${end} 327 ${end}`} stroke="var(--text-accent)" strokeWidth="5" fill="none"/>
+      <circle cx="126" cy="78" r="5" fill="var(--text-accent)"/>
+      <circle cx="327" cy={end} r="5" fill="var(--text-accent)"/>
+    </svg>
+    <div className={styles.types}>
+      {curves.map(([y, name], i) => <button key={y} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>{pick(name, lang)}</button>)}
+    </div>
+    <figcaption aria-live="polite">{pick(explanation, lang)}</figcaption>
+  </figure>
+}
+
+function FeatureExample({ feature, lang }) {
+  const [expanded, setExpanded] = useState(false)
+  if (feature.id === 'curve') return <CurveExample lang={lang}/>
+  return <figure className={styles.featureExample}>
+    <button className={styles.scans} type="button" aria-expanded={expanded} data-no-zoom
+      aria-label={pick(expanded ? { de: 'Bild verkleinern', en: 'Reduce image size', fa: 'کوچک‌نمایی تصویر' } : COPY.zoom, lang)}
+      onClick={() => setExpanded(value => !value)}>
+      <Image src={`/mamma/mrt/kaiser-score/${feature.id}.png`} width={1254} height={1254}
+        sizes={expanded ? '544px' : '336px'} alt={pick(feature.title, lang)}/>
+    </button>
+    <figcaption>
+      <strong>{pick({ de: 'Im Bild', en: 'In this image', fa: 'در تصویر' }, lang)}</strong>{' '}
+      {pick(feature.example, lang)}
+      <small>{pick({ de: 'KI-generiertes Lehrbild · keine Patientenaufnahme', en: 'AI-generated teaching illustration · no patient data', fa: 'تصویر آموزشی ساخته‌شده با هوش مصنوعی، بدون استفاده از تصویر بیمار' }, lang)}</small>
+    </figcaption>
+  </figure>
+}
+
 function FeatureAtlas({ lang }) {
   const title = pick({ de: 'Die fünf Merkmale', en: 'The five features', fa: 'پنج ویژگی' }, lang)
   const choices = FEATURES.map(feature => ({ ...feature, key: feature.id, label: pick(feature.title, lang) }))
   return <TeachingGroup id="kaiser-features" title={title}>
     <div id="merkmale" className={styles.atlas}>
-    <LessonTabs label={title} choices={choices}>
-      {feature => <div className={styles.featureDetail}>
-        <strong>{pick(feature.short, lang)}</strong>
-        <p>{pick(feature.text, lang)}</p>
-        <small>{pick(feature.tip, lang)}</small>
-      </div>}
-    </LessonTabs>
-    <figure className={styles.atlasImage}><a href="/mamma/mrt/kaiser-score/kaiser-features-synthetic.png" target="_blank" rel="noreferrer"><Image src="/mamma/mrt/kaiser-score/kaiser-features-synthetic.png" width={1536} height={1024} sizes="(max-width: 900px) calc(100vw - 48px), 780px" alt={pick({ de: 'Synthetische Mamma-MRT-Lehrdarstellung mit Root Sign, umschriebener Läsion, Rim Enhancement und perifokalem Ödem', en: 'Synthetic breast MRI teaching image showing root sign, circumscribed lesion, rim enhancement and perifocal oedema', fa: 'تصویر آموزشی مصنوعی MRI پستان شامل علامت ریشه‌ای (Root sign)، ضایعه با حاشیه مشخص، تقویت حلقوی و ادم پریفوکال' }, lang)}/></a><figcaption><strong>{pick(COPY.synthetic, lang)}</strong><span>{pick(COPY.zoom, lang)}</span></figcaption></figure>
+      <LessonTabs label={title} choices={choices}>
+        {feature => <div className={styles.featureDetail}>
+          <dl>
+            <div>
+              <dt>{pick({ de: 'Sequenz', en: 'Sequence', fa: 'سکانس' }, lang)}</dt>
+              <dd>{pick(feature.sequence, lang)}</dd>
+            </div>
+            <div>
+              <dt>{pick({ de: 'Worauf achten?', en: 'What to look for', fa: 'به چه نکته‌ای توجه کنیم؟' }, lang)}</dt>
+              <dd>{pick(feature.focus, lang)}</dd>
+            </div>
+          </dl>
+          <FeatureExample key={feature.id} feature={feature} lang={lang}/>
+        </div>}
+      </LessonTabs>
     </div>
   </TeachingGroup>
 }
