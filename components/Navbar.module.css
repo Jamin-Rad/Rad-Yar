@@ -385,3 +385,23 @@
   .nav[data-inline-search] .authSlot { order: 2; }
   .nav[data-inline-search] .brandGroup { flex-shrink: 0; }
 }
+
+:global(html:has(main[data-classifications])) .nav :is(.langBtn,.langSep,.greeting) { color: var(--atlas-muted); }
+:global(html:has(main[data-classifications])) .nav :is(.langBtn,.langToggle,.themeBtn,.iconBtn,.profileLink,.signInBtn) { transition-property: transform; }
+:global(html:has(main[data-classifications])) .nav .langOn { color: var(--atlas-gold) !important; background: color-mix(in srgb,var(--atlas-gold) 11%,transparent) !important; }
+:global(html:has(main[data-classifications])) .nav :is(.signInBtn,.themeBtn:hover,.iconBtn:hover) { color: var(--atlas-gold); }
+:global(html:has(main[data-classifications])) .nav .signInBtn { background: color-mix(in srgb,var(--atlas-gold) 8%,transparent); border-color: var(--atlas-gold); }
+:global(html:has(main[data-classifications])) .nav .profileAvatarFallback { color: #281200; }
+:global(html[data-theme='light']:has(main[data-classifications])) .nav {
+  background: #fffffff7;
+  border-bottom-color: var(--atlas-line);
+  box-shadow: 0 2px 18px var(--atlas-shadow);
+}
+:global(html[data-theme='light']:has(main[data-classifications])) .right {
+  --nav-control-bg: #f1f5fb;
+  --nav-control-color: var(--atlas-muted);
+  --nav-control-border: var(--atlas-line);
+}
+:global(html[data-theme='light']:has(main[data-classifications])) .nav :is(.rad,.profileName) { color: var(--atlas-ink); }
+:global(html:has(main[data-classifications])) .nav .yar { color: var(--atlas-gold); }
+:global(html[data-theme='light']:has(main[data-classifications])) .nav .yar { background-image: linear-gradient(130deg,#a43c00,#884a00); }

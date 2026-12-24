@@ -594,3 +594,42 @@ html[data-theme='dark'] section#takehome .sectionHead h2 {
 
 /* Keep the footer edge in place during elastic scrolling on touch devices. */
 html:has([data-radyar-footer]) { overscroll-behavior-y: none; background-color:#080e1c; }
+
+/* The atlas, its detail pages and their shared navigation follow the site theme. */
+html:has(main[data-classifications]) {
+  --atlas-bg: #050f1d;
+  --atlas-ink: #f3f7fc;
+  --atlas-muted: #c3d2e6;
+  --atlas-line: #354b65;
+  --atlas-edge: #7087a4;
+  --atlas-panel: #0c192d;
+  --atlas-raised: #172a43;
+  --atlas-hover: #223b58;
+  --atlas-gold: #ffb15e;
+  --atlas-title: #ffce91;
+  --atlas-accent: #86eadb;
+  --atlas-pin: #ff9a9f;
+  --atlas-stars: .22;
+  --atlas-shadow: #0006;
+  background-color: var(--atlas-bg);
+}
+html[data-theme='light']:has(main[data-classifications]) {
+  --atlas-bg: #f7faff;
+  --atlas-ink: #102139;
+  --atlas-muted: #364d67;
+  --atlas-line: #bfcedf;
+  --atlas-edge: #667e99;
+  --atlas-panel: #fff;
+  --atlas-raised: #e7eff9;
+  --atlas-hover: #d7e6f7;
+  --atlas-gold: #8b4006;
+  --atlas-title: #78390c;
+  --atlas-accent: #006256;
+  --atlas-pin: #a41245;
+  --atlas-stars: .06;
+  --atlas-shadow: #203b5a24;
+}
+main[data-classifications] :is(button, summary, a):focus-visible {
+  outline: 3px solid var(--atlas-accent);
+  outline-offset: -2px;
+}

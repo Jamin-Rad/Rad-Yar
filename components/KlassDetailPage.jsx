@@ -355,7 +355,7 @@ export default function KlassDetailPage({ topic, item, section = 'klassifikation
       <h2>{item.sectionTitles ? tx(item.sectionTitles.detail, lang) : copy.ausfuehrlich}</h2>
       <DetailList detail={item.detail} lang={lang} color={color} />
     </section>
-    return <main className={styles.atlas} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+    return <main data-classifications="" className={styles.atlas} lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}>
       <div className={styles.breadcrumb}>
         <Link href={directory} className={styles.backLink}>{lang === 'fa' ? '→' : '←'} {copy.btnKlass}</Link>
         <span>/</span>
