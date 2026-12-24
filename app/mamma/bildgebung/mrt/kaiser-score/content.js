@@ -2,16 +2,10 @@ export const pick = (value, lang) => typeof value === 'string' ? value : value?.
 
 export const COPY = {
   title: { de: 'Kaiser Score', en: 'Kaiser Score', fa: 'امتیاز کایزر' },
-  subtitle: {
-    de: 'Der Entscheidungsbaum, der Morphologie und Kinetik in bis zu drei Schritten zu einer nachvollziehbaren MRT-Einschätzung verbindet.',
-    en: 'A decision tree that combines morphology and kinetics into a traceable MRI assessment in up to three steps.',
-    fa: 'درخت تصمیمی که مورفولوژی و کینتیک را در حداکثر سه گام به یک ارزیابی قابل‌پیگیری در MRI تبدیل می‌کند.',
-  },
   contents: { de: 'Inhaltsverzeichnis', en: 'Contents', fa: 'فهرست مطالب' },
   mamma: { de: 'Mamma', en: 'Breast', fa: 'پستان' },
   imaging: { de: 'Bildgebung', en: 'Imaging', fa: 'تصویربرداری' },
   breastMri: { de: 'Mamma-MRT', en: 'Breast MRI', fa: 'MRI پستان' },
-  calculator: { de: 'Klinischen Rechner öffnen', en: 'Open clinical calculator', fa: 'باز کردن محاسبه‌گر بالینی' },
   flashcards: { de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' },
   sourceNote: { de: 'Evidenzbasierte Entscheidungshilfe', en: 'Evidence-based decision aid', fa: 'ابزار تصمیم‌یار مبتنی بر شواهد' },
   synthetic: { de: 'Synthetische Lehrdarstellung – keine Patientendaten', en: 'Synthetic teaching image — no patient data', fa: 'تصویر آموزشی مصنوعی — بدون اطلاعات بیمار' },

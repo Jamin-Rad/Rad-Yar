@@ -224,11 +224,6 @@ export default function KaiserScoreLessonPage() {
   const lessonComplete = readSections.size === SECTIONS.length
   const toggleLessonComplete = () => setReadSections(lessonComplete ? new Set() : new Set(SECTIONS.map(section => section.id)))
   const context = { lang, openId, readSections, selectSection, toggleSectionRead }
-  const facts = [
-    ['5', tx({ de: 'Merkmale', en: 'features', fa: 'ویژگی' }), 'features'],
-    ['3', tx({ de: 'Entscheidungen', en: 'decisions', fa: 'تصمیم' }), 'path'],
-    ['1–11', 'Kaiser Score', 'gauge'],
-  ]
 
   return <LegacyLessonMigration className={`${template.page} ${styles.page} ${lang === 'fa' ? styles.rtl : ''}`} data-lesson-progress-managed="true" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang} lessonRoute="/mamma/bildgebung/mrt/kaiser-score" lessonId={ID} summarySectionId="fallstricke">
     <div className={template.ambient} aria-hidden="true"><span/><span/><span/></div>
@@ -238,8 +233,7 @@ export default function KaiserScoreLessonPage() {
         <span className={template.author}>Dr. Zia</span>
       </div>
       <div className={template.hero}>
-        <div className={template.heroCopy}><h1>{tx(COPY.title)}</h1><p className={styles.heroSubtitle}>{tx(COPY.subtitle)}</p><div className={template.actions}><Link className={template.primaryAction} href={withLang(`/ueben/quiz?fach=mamma&n=15&themen=${ID}&from=${encodeURIComponent(withLang(PATH))}`)}>{tx(TEMPLATE_COPY.mcq)}<span aria-hidden="true">→</span></Link><Link className={template.secondaryAction} href={withLang(`/flashcards/${ID}?from=${encodeURIComponent(withLang(PATH))}`)}><SectionIcon name="path"/>{tx(COPY.flashcards)}</Link><Link className={`${template.secondaryAction} ${styles.calculatorButton}`} href={withLang('/kaiser-score')}><SectionIcon name="gauge"/>{tx(COPY.calculator)}</Link></div></div>
-        <div className={template.heroFacts}>{facts.map(([value, description, icon]) => <article key={value}><span className={template.factIcon}><SectionIcon name={icon}/></span><strong>{value}</strong><p>{description}</p></article>)}</div>
+        <div className={template.heroCopy}><h1>{tx(COPY.title)}</h1><div className={template.actions}><Link className={template.primaryAction} href={withLang(`/ueben/quiz?fach=mamma&n=15&themen=${ID}&from=${encodeURIComponent(withLang(PATH))}`)}>{tx(TEMPLATE_COPY.mcq)}<span aria-hidden="true">→</span></Link><Link className={template.secondaryAction} href={withLang(`/flashcards/${ID}?from=${encodeURIComponent(withLang(PATH))}`)}><SectionIcon name="path"/>{tx(COPY.flashcards)}</Link></div></div>
       </div>
       <div className={template.progressBar}><div className={template.progressTrack}><i style={{ width: `${(readSections.size / SECTIONS.length) * 100}%` }}/></div><span>{readSections.size} / {SECTIONS.length} {tx(TEMPLATE_COPY.progress)}</span><div className={template.progressActions}><button type="button" className={`${template.lessonCompleteButton} ${lessonComplete ? template.lessonCompleteButtonDone : ''}`} aria-pressed={lessonComplete} onClick={toggleLessonComplete}><SectionIcon name="shield"/>{tx(lessonComplete ? TEMPLATE_COPY.lessonCompleted : TEMPLATE_COPY.completeLesson)}</button><button type="button" className={template.continueButton} onClick={advance} disabled={activeIndex === SECTIONS.length - 1}>{tx(TEMPLATE_COPY.continue)}<span aria-hidden="true">→</span></button></div></div>
     </header>
