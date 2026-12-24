@@ -13,8 +13,7 @@ export const COPY = {
 }
 
 export const SECTIONS = [
-  { id: 'orientierung', icon: 'compass', label: { de: 'Was der Score leistet', en: 'What the score does', fa: 'کاربرد امتیاز' } },
-  { id: 'merkmale', icon: 'features', label: { de: 'Die fünf Merkmale', en: 'The five features', fa: 'پنج ویژگی' } },
+  { id: 'orientierung', icon: 'compass', label: { de: 'Grundlagen und Merkmale', en: 'Principles and features', fa: 'مبانی و ویژگی‌ها' } },
   { id: 'trainer', icon: 'path', label: { de: 'Interaktiver Entscheidungsweg', en: 'Interactive decision path', fa: 'مسیر تصمیم تعاملی' } },
   { id: 'interpretation', icon: 'gauge', label: { de: 'Score & BI-RADS', en: 'Score & BI-RADS', fa: 'امتیاز و BI-RADS' } },
   { id: 'faelle', icon: 'cases', label: { de: 'Lernfälle', en: 'Learning cases', fa: 'کیس‌های آموزشی' } },
@@ -58,7 +57,7 @@ export const FEATURES = [
   },
   {
     id: 'enhancement', number: '04', accent: 'gold',
-    title: { de: 'Internes Enhancement', en: 'Internal enhancement', fa: 'افزایش سیگنال پس از تزریق داخلی' },
+    title: { de: 'Internes Enhancement', en: 'Internal enhancement', fa: 'الگوی جذب داخلی' },
     short: { de: 'Homogen oder suspekt heterogen?', en: 'Homogeneous or suspiciously heterogeneous?', fa: 'همگن یا ناهمگن مشکوک؟' },
     text: {
       de: 'Homogenes Enhancement ist die nicht suspekte Kategorie. Heterogen, kräftig randständig und clustered-ring werden für den Baum als suspekt zusammengefasst.',

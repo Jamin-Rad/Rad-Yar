@@ -5,6 +5,7 @@ import { readingLines } from '@/components/lesson-template/LessonReading'
 import LegacyLessonMigration from '@/components/lesson-template/LegacyLessonMigration'
 import { createContext, useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
+import { LessonTabs } from '../basics/LessonVisuals'
 import Link from 'next/link'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { usePersistedSectionProgress } from '@/hooks/usePersistedSectionProgress'
@@ -155,12 +156,18 @@ function DecisionTrainer({ lang, withLang }) {
 }
 
 function FeatureAtlas({ lang }) {
-  const [active, setActive] = useState(FEATURES[0].id)
-  const selected = FEATURES.find(feature => feature.id === active)
-  return <div className={styles.atlas}>
+  const title = pick({ de: 'Die fünf Merkmale', en: 'The five features', fa: 'پنج ویژگی' }, lang)
+  const choices = FEATURES.map(feature => ({ ...feature, key: feature.id, label: pick(feature.title, lang) }))
+  return <div id="merkmale" className={styles.atlas}>
+    <h3>{title}</h3>
+    <LessonTabs label={title} choices={choices}>
+      {feature => <div className={styles.featureDetail}>
+        <strong>{pick(feature.short, lang)}</strong>
+        <p>{pick(feature.text, lang)}</p>
+        <small>{pick(feature.tip, lang)}</small>
+      </div>}
+    </LessonTabs>
     <figure className={styles.atlasImage}><a href="/mamma/mrt/kaiser-score/kaiser-features-synthetic.png" target="_blank" rel="noreferrer"><Image src="/mamma/mrt/kaiser-score/kaiser-features-synthetic.png" width={1536} height={1024} sizes="(max-width: 900px) calc(100vw - 48px), 780px" alt={pick({ de: 'Synthetische Mamma-MRT-Lehrdarstellung mit Root Sign, umschriebener Läsion, Rim Enhancement und perifokalem Ödem', en: 'Synthetic breast MRI teaching image showing root sign, circumscribed lesion, rim enhancement and perifocal oedema', fa: 'تصویر آموزشی مصنوعی MRI پستان شامل علامت ریشه‌ای (Root sign)، ضایعه با حاشیه مشخص، تقویت حلقوی و ادم پریفوکال' }, lang)}/></a><figcaption><strong>{pick(COPY.synthetic, lang)}</strong><span>{pick(COPY.zoom, lang)}</span></figcaption></figure>
-    <div className={styles.atlasTabs} role="tablist" aria-label={pick(SECTIONS[1].label, lang)}>{FEATURES.map(feature => <button type="button" role="tab" aria-selected={active === feature.id} key={feature.id} onClick={() => setActive(feature.id)} className={active === feature.id ? styles.atlasTabActive : ''}><span>{feature.number}</span><strong>{pick(feature.title, lang)}</strong></button>)}</div>
-    <article className={`${styles.featureDetail} ${styles[selected.accent]}`} role="tabpanel"><span>{selected.number}</span><div><h3>{pick(selected.title, lang)}</h3><strong>{pick(selected.short, lang)}</strong><p>{pick(selected.text, lang)}</p><small>{pick(selected.tip, lang)}</small></div></article>
   </div>
 }
 
@@ -243,33 +250,50 @@ export default function KaiserScoreLessonPage() {
       <article className={template.lesson}>
         <LessonTemplateContext.Provider value={context}>
         <Section id="orientierung" icon={SECTIONS[0].icon} title={tx(SECTIONS[0].label)} migrationChapter>
-          <p className={styles.lead}>{tx({ de: 'Der Kaiser Score ist keine weitere Liste von Einzelzeichen. Er ist eine klinische Entscheidungsregel, die etablierte BI-RADS-MRT-Merkmale in einer festen Reihenfolge kombiniert. Dadurch wird sichtbar, warum eine Läsion im niedrigen, intermediären oder hohen Risikobereich landet.', en: 'The Kaiser Score is not another checklist of isolated signs. It is a clinical decision rule that combines established BI-RADS MRI features in a fixed order, making the route to a low, intermediate or high-risk result explicit.', fa: "امتیاز کایزر یک فهرست دیگر از علائم منفرد نیست؛ یک قانون تصمیم‌گیری بالینی است که ویژگی‌های شناخته‌شده BI-RADS در MRI را با ترتیب ثابت ترکیب می‌کند و نشان می‌دهد چرا ضایعه در محدوده کم‌خطر، میانی یا پرخطر قرار می‌گیرد." })}</p>
-          <div className={styles.orientationGrid}><article><span>01</span><h3>{tx({ de: 'Voraussetzung', en: 'Prerequisite', fa: 'پیش‌شرط' })}</h3><p>{tx({ de: 'Eine anreichernde Läsion sowie zuverlässig beurteilbare Morphologie und Kinetik.', en: 'An enhancing lesion with reliably assessable morphology and kinetics.', fa: 'ضایعه دارای تقویت پس از تزریق با مورفولوژی و کینتیک قابل‌ارزیابی.' })}</p></article><article><span>02</span><h3>{tx({ de: 'Prinzip', en: 'Principle', fa: 'اصل' })}</h3><p>{tx({ de: 'Von oben nach unten gehen und pro Knoten nur eindeutig vorhandene Merkmale werten.', en: 'Move top to bottom and count only definite features at each node.', fa: 'از بالا به پایین حرکت کنید و در هر گره فقط ویژگی‌های قطعی را لحاظ کنید.' })}</p></article><article><span>03</span><h3>{tx({ de: 'Ziel', en: 'Goal', fa: 'هدف' })}</h3><p>{tx({ de: 'Eine reproduzierbare BI-RADS-nahe Einordnung – immer eingebettet in den klinischen Kontext.', en: 'A reproducible BI-RADS-oriented assessment, always embedded in the clinical context.', fa: 'ارزیابی تکرارپذیر و نزدیک به BI-RADS که همیشه در زمینه بالینی تفسیر می‌شود.' })}</p></article></div>
-          <div className={styles.sequenceLine}><span>Root sign</span><i>→</i><span>Curve</span><i>→</i><span>{tx({ de: 'Rand / Enhancement / Ödem', en: 'Margin / enhancement / oedema', fa: 'حاشیه / تقویت پس از تزریق / ادم' })}</span><i>→</i><strong>Score 1–11</strong></div>
-          <aside className={styles.caution}><strong>{tx({ de: 'Wichtig', en: 'Important', fa: 'مهم' })}</strong><p>{tx({ de: 'Der Score ergänzt die ärztliche Gesamtbeurteilung; Symptome, Voraufnahmen, Mammographie/Ultraschall, Therapieanamnese und radiologisch-pathologische Konkordanz können das Management verändern.', en: 'The score supports rather than replaces integrated physician assessment. Symptoms, priors, mammography/ultrasound, treatment history and radiology–pathology concordance can change management.', fa: 'این امتیاز جایگزین ارزیابی جامع پزشک نیست. علائم، تصاویر قبلی، ماموگرافی/سونوگرافی، سابقه درمان و تطابق رادیولوژی–پاتولوژی می‌توانند مدیریت را تغییر دهند.' })}</p></aside>
+          <div className={styles.intro}>
+            <h3>{tx({ de: 'Was der Score leistet', en: 'What the score does', fa: 'کاربرد امتیاز کایزر' })}</h3>
+            <p>{tx({
+              de: 'Der Kaiser Score hilft, das Malignitätsrisiko einer anreichernden Läsion in der Mamma-MRT einzuschätzen. Je höher der Wert auf der Skala von 1 bis 11, desto höher das Risiko.',
+              en: 'The Kaiser score estimates the risk of malignancy of an enhancing lesion on breast MRI. Higher scores on the scale from 1 to 11 indicate higher risk.',
+              fa: 'امتیاز کایزر احتمال بدخیمی ضایعه‌ای را که در MRI پستان مادهٔ حاجب جذب می‌کند، برآورد می‌کند. هرچه امتیاز از ۱ به ۱۱ نزدیک‌تر باشد، احتمال بدخیمی بیشتر است.',
+            })}</p>
+            <dl>
+              <div>
+                <dt>{tx({ de: 'Voraussetzung', en: 'Prerequisite', fa: 'پیش‌شرط' })}</dt>
+                <dd>{tx({ de: 'Morphologie und zeitlicher Verlauf der Kontrastmittelaufnahme müssen zuverlässig beurteilbar sein.', en: 'Both lesion morphology and enhancement kinetics must be reliably assessable.', fa: 'مورفولوژی ضایعه و تغییرات جذب مادهٔ حاجب در طول زمان باید به‌خوبی قابل ارزیابی باشند.' })}</dd>
+              </div>
+              <div>
+                <dt>{tx({ de: 'Entscheidungsweg', en: 'Decision path', fa: 'مسیر تصمیم‌گیری' })}</dt>
+                <dd>{tx({ de: 'Zuerst das Root Sign prüfen, dann den Kurventyp bestimmen. Je nach Ergebnis folgt noch die Beurteilung von Rand, internem Enhancement oder Ödem.', en: 'Check the root sign first, then assess the curve. Depending on the result, you may also need to assess the margin, internal enhancement or oedema.', fa: 'ابتدا علامت ریشه‌ای و سپس نوع منحنی را بررسی کنید. بسته به نتیجه، ممکن است لازم باشد حاشیهٔ ضایعه، الگوی جذب داخلی یا ادم را هم ارزیابی کنید.' })}</dd>
+              </div>
+            </dl>
+            <aside className={styles.caution}>
+              <strong>{tx({ de: 'Wichtig', en: 'Important', fa: 'توجه' })}</strong>
+              <p>{tx({ de: 'Für das weitere Vorgehen zählen auch Klinik, Voraufnahmen, Mammographie, Sonographie und bisherige Therapien. Liegt eine Histologie vor, muss sie zum Bildbefund passen.', en: 'Management also depends on clinical findings, prior imaging, mammography, ultrasound and treatment history. If histology is available, check for agreement with imaging.', fa: 'برای تصمیم‌گیری، یافته‌های بالینی، تصاویر قبلی، ماموگرافی، سونوگرافی و سابقهٔ درمان را هم در نظر بگیرید. اگر نتیجهٔ پاتولوژی در دسترس است، تطابق آن را با تصویربرداری بررسی کنید.' })}</p>
+            </aside>
+            <FeatureAtlas lang={lang}/>
+          </div>
         </Section>
 
-        <Section id="merkmale" icon={SECTIONS[1].icon} title={tx(SECTIONS[1].label)} migrationChapter><FeatureAtlas lang={lang}/></Section>
+        <Section id="trainer" icon={SECTIONS[1].icon} title={tx(SECTIONS[1].label)} migrationChapter><DecisionTrainer lang={lang} withLang={withLang}/></Section>
 
-        <Section id="trainer" icon={SECTIONS[2].icon} title={tx(SECTIONS[2].label)} migrationChapter><DecisionTrainer lang={lang} withLang={withLang}/></Section>
-
-        <Section id="interpretation" icon={SECTIONS[3].icon} title={tx(SECTIONS[3].label)} migrationChapter>
+        <Section id="interpretation" icon={SECTIONS[2].icon} title={tx(SECTIONS[2].label)} migrationChapter>
           <ScoreRail/>
           <div className={styles.riskGrid}><article className={styles.low}><strong>1–4</strong><h3>BI-RADS 2/3</h3><p>{tx({ de: 'Minimaler bis niedriger Risikobereich im Modell; keine routinemäßige Biopsie allein aufgrund des Kaiser Scores.', en: 'Minimal-to-low risk range in the model; no routine biopsy based on the Kaiser Score alone.', fa: "محدوده حداقل تا کم‌خطر در مدل؛ صرفاً بر اساس امتیاز کایزر بیوپسی روتین مطرح نیست." })}</p></article><article className={styles.intermediate}><strong>5–7</strong><h3>BI-RADS 4</h3><p>{tx({ de: 'Intermediärer Bereich; ab Score 5 sieht der Entscheidungsbaum eine histologische Abklärung vor.', en: 'Intermediate range; the decision tree indicates histological verification from score 5.', fa: 'محدوده میانی؛ از امتیاز ۵ به بالا درخت تصمیم بررسی بافت‌شناسی را مطرح می‌کند.' })}</p></article><article className={styles.high}><strong>8–11</strong><h3>BI-RADS 5</h3><p>{tx({ de: 'Hoher Risikobereich; ein benignes Biopsieergebnis erfordert besonders sorgfältige Konkordanzprüfung.', en: 'High-risk range; a benign biopsy result requires particularly careful concordance review.', fa: 'محدوده پرخطر؛ نتیجه خوش‌خیم بیوپسی نیازمند بررسی بسیار دقیق تطابق است.' })}</p></article></div>
           <div className={styles.threshold}><span>4</span><div><strong>{tx({ de: 'Entscheidende Schwelle', en: 'Decision threshold', fa: 'آستانه تصمیم‌گیری' })}</strong><p>{tx({ de: 'Scores unter 5 gelten im Modell als benigne; ab 5 ist die Läsion biopsiepflichtig. Das ist eine Regel des Modells, kein Ersatz für die individuelle Indikationsstellung.', en: 'Scores below 5 are considered benign in the model; from 5, biopsy is indicated. This is a model rule, not a substitute for individual clinical indication.', fa: 'در مدل، امتیاز کمتر از ۵ خوش‌خیم و از ۵ به بالا نیازمند بیوپسی محسوب می‌شود. این قانون مدل است و جایگزین تصمیم‌گیری فردی بالینی نیست.' })}</p></div><span>5</span></div>
         </Section>
 
-        <Section id="faelle" icon={SECTIONS[4].icon} title={tx(SECTIONS[4].label)} migrationChapter>
+        <Section id="faelle" icon={SECTIONS[3].icon} title={tx(SECTIONS[3].label)} migrationChapter>
           <p className={styles.lead}>{tx({ de: 'Lade die Beispiele im Entscheidungsweg und gehe rückwärts: Welche einzelne Änderung würde die Läsion über oder unter die Schwelle 5 bringen?', en: 'Load these examples in the decision path and reason backwards: which single change would move the lesion across the threshold of 5?', fa: 'مثال‌ها را در مسیر تصمیم بارگذاری و معکوس استدلال کنید: تغییر کدام ویژگی منفرد ضایعه را از آستانه ۵ عبور می‌دهد؟' })}</p>
           <div className={styles.caseGrid}>{PRESETS.map((preset, index) => <article key={preset.id}><span>{String(index + 1).padStart(2, '0')}</span><div className={styles.caseScore}>{preset.score}</div><h3>{tx(preset.title)}</h3><p>{tx(preset.note)}</p><dl>{Object.entries(preset.answers).map(([key, value]) => <div key={key}><dt>{(UI[lang] || UI.de).labels[key]}</dt><dd>{(UI[lang] || UI.de).options[value][0]}</dd></div>)}</dl><button type="button" onClick={() => selectSection('trainer')}>{tx({ de: 'Im Trainer nachvollziehen', en: 'Explore in trainer', fa: 'بررسی در مربی تعاملی' })} ↑</button></article>)}</div>
         </Section>
 
-        <Section id="fallstricke" icon={SECTIONS[5].icon} title={tx(SECTIONS[5].label)} migrationChapter>
+        <Section id="fallstricke" icon={SECTIONS[4].icon} title={tx(SECTIONS[4].label)} migrationChapter>
           <div className={styles.pitfallGrid}><article><strong>01</strong><h3>{tx({ de: 'Unsicher ≠ positiv', en: 'Uncertain ≠ positive', fa: 'نامطمئن ≠ مثبت' })}</h3><p>{tx({ de: 'Eine vermutete Spikula oder ein fraglicher Wash-out durch Bewegung darf nicht zum suspekteren Ast zwingen.', en: 'A suspected spicule or questionable wash-out caused by motion must not force the more suspicious branch.', fa: "اسپیکول احتمالی یا واش‌اوت مشکوک ناشی از حرکت نباید شما را به شاخه مشکوک‌تر ببرد." })}</p></article><article><strong>02</strong><h3>{tx({ de: 'Kontext kann überstimmen', en: 'Context can override', fa: 'زمینه می‌تواند تصمیم را تغییر دهد' })}</h3><p>{tx({ de: 'Blutige Sekretion, suspekte Verkalkungen, Palpabilität oder Diskordanz können trotz Score ≤ 4 eine Abklärung erfordern.', en: 'Bloody discharge, suspicious calcifications, palpability or discordance may require work-up despite a score ≤ 4.', fa: 'ترشح خونی، کلسیفیکاسیون مشکوک، لمس‌پذیری یا عدم تطابق ممکن است با وجود امتیاز ≤۴ نیازمند بررسی باشند.' })}</p></article><article><strong>03</strong><h3>{tx({ de: 'ADC ist komplementär', en: 'ADC is complementary', fa: 'ADC مکمل است' })}</h3><p>{tx({ de: 'DWI/ADC kann die Plausibilität unterstützen, verändert aber nicht automatisch den ursprünglichen Kaiser-Pfad und besitzt keinen universellen Grenzwert.', en: 'DWI/ADC can support plausibility but does not automatically alter the original Kaiser path and has no universal threshold.', fa: 'DWI/ADC می‌تواند از تفسیر حمایت کند، اما مسیر اصلی Kaiser را خودکار تغییر نمی‌دهد و آستانه جهانی واحدی ندارد.' })}</p></article><article><strong>04</strong><h3>{tx({ de: 'Mass und NME', en: 'Mass and NME', fa: 'توده و NME' })}</h3><p>{tx({ de: 'Der Score kann auf beide angewendet werden. Bei NME müssen Rand und internes Muster BI-RADS-konform auf die Läsion übertragen werden.', en: 'The score can be applied to both. For NME, margin and internal pattern must be translated in a BI-RADS-consistent manner.', fa: 'امتیاز برای هر دو قابل استفاده است. در NME باید حاشیه و الگوی داخلی مطابق BI-RADS روی ضایعه اعمال شوند.' })}</p></article></div>
           <div className={styles.takeHome}><span>{tx({ de: 'Take-Home Message', en: 'Take-home message', fa: 'پیام نهایی' })}</span><h3>Root → Curve → {tx({ de: 'relevantes drittes Merkmal', en: 'relevant third feature', fa: 'ویژگی سوم مرتبط' })}</h3><p>{tx({ de: 'Der Kaiser Score ist ein Pfad, keine Summe: sichere Merkmale konsequent von oben nach unten bewerten, die Schwelle 5 kennen und das Ergebnis immer mit Klinik, Voraufnahmen und radiologisch-pathologischer Konkordanz verbinden.', en: 'The Kaiser Score is a path, not a sum: assess definite features consistently from top to bottom, know the threshold of 5, and always integrate the result with clinical context, priors and radiology–pathology concordance.', fa: "امتیاز کایزر یک مسیر است، نه جمع امتیازها: ویژگی‌های قطعی را از بالا به پایین ارزیابی کنید، آستانه ۵ را بشناسید و نتیجه را همیشه با زمینه بالینی، تصاویر قبلی و تطابق رادیولوژی–پاتولوژی ادغام کنید." })}</p><div className={styles.takeHomeSteps}><strong>{tx({ de: 'Sicher statt vermutet', en: 'Definite, not suspected', fa: 'قطعی، نه مشکوک' })}</strong><strong>{tx({ de: 'Ab 5 abklären', en: 'Verify from 5', fa: 'از ۵ بررسی بافتی' })}</strong><strong>{tx({ de: 'Kontext entscheidet mit', en: 'Context still matters', fa: 'زمینه همچنان مهم است' })}</strong></div></div>
         </Section>
 
-        <Section id="quellen" icon={SECTIONS[6].icon} title={tx(SECTIONS[6].label)} migrationChapter>
+        <Section id="quellen" icon={SECTIONS[5].icon} title={tx(SECTIONS[5].label)} migrationChapter>
           <div className={styles.sources}>
             <p className={styles.lead}>{tx({ de: 'Primärliteratur zur Entwicklung und externen Validierung des Kaiser Scores.', en: 'Primary literature on the development and external validation of the Kaiser Score.', fa: 'منابع اصلی درباره توسعه و اعتبارسنجی خارجی امتیاز کایزر.' })}</p>
             {SOURCES.map(source => <a key={source.href} href={source.href} target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span>{source.label}</a>)}
