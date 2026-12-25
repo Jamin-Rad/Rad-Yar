@@ -1,8 +1,8 @@
-import { clerkMiddleware } from '@clerk/nextjs/server'
+import { clerkClient, clerkMiddleware } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 import { familyCookiesAllowAccess } from './lib/familySession'
-import { hasChapterPermissions } from './lib/lessonAccessPaths'
-import { getLessonPreview } from './lib/lessonPreviews'
+import { canReadEarlyLesson, isEarlyLesson } from './lib/earlyLessonAccess'
+import { normalizeLessonPath } from './data/lessonStatus'
 
 const MOBIN_COOKIE = 'mobin_session'
 
@@ -24,11 +24,27 @@ export default clerkMiddleware(async (auth, request) => {
   }
 
   const requestHeaders = new Headers(request.headers)
-  requestHeaders.set('x-radyar-pathname', pathname)
-  if (!hasChapterPermissions(pathname) && getLessonPreview(pathname)?.gated && !(await auth()).userId) {
-    const previewUrl = request.nextUrl.clone()
-    previewUrl.pathname = '/lesson-preview'
-    return NextResponse.rewrite(previewUrl, { request: { headers: requestHeaders } })
+  let path
+  try {
+    path = normalizeLessonPath(decodeURIComponent(pathname))
+  } catch {
+    return new NextResponse(null, { status: 400 })
+  }
+  const early = isEarlyLesson(path)
+  requestHeaders.set('x-radyar-pathname', early ? path : pathname)
+  // Check every navigation, including RSC requests that reuse a parent layout.
+  if (early) {
+    const { userId } = await auth()
+    const user = userId ? await (await clerkClient()).users.getUser(userId) : null
+    const options = { request: { headers: requestHeaders } }
+    const locked = request.nextUrl.clone()
+    locked.pathname = '/lesson-preview'
+    const response = canReadEarlyLesson(user, path)
+      ? NextResponse.next(options)
+      : NextResponse.rewrite(locked, options)
+    response.headers.set('Cache-Control', 'private, no-store')
+    response.headers.set('X-Robots-Tag', 'noindex, noarchive')
+    return response
   }
   return NextResponse.next({ request: { headers: requestHeaders } })
 })

@@ -2,19 +2,20 @@ import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import LessonInProgress from '@/components/LessonInProgress'
-import { generateLessonMetadata } from '@/lib/lessonMetadata'
-import { getLessonPreview } from '@/lib/lessonPreviews'
+import LearningAccessPanel from '@/components/LearningAccessPanel'
+import { isEarlyLesson } from '@/lib/earlyLessonAccess'
+import { lessonRestriction } from '@/lib/lessonRestriction'
 
-export const generateMetadata = generateLessonMetadata
+export const metadata = { title: 'RadYar', robots: { index: false, follow: false } }
 
 export default async function LessonInProgressPage() {
   const pathname = (await headers()).get('x-radyar-pathname')
-  const preview = getLessonPreview(pathname)
-  if (!preview?.gated) notFound()
+  if (!isEarlyLesson(pathname)) notFound()
+  const restriction = await lessonRestriction(pathname, true)
+  if (!restriction) notFound()
   return <>
     <Navbar />
-    <LessonInProgress pathname={pathname} preview={preview} restriction={{ kind: 'sign_in' }} />
+    <LearningAccessPanel pathname={pathname} {...restriction} />
     <Footer />
   </>
 }
