@@ -18,11 +18,16 @@ export async function GET(request) {
   const restriction = await lessonRestriction(BODY_ATLAS_PATH, true)
   if (restriction) return new Response(null, { status: restriction.kind === 'sign_in' ? 401 : 403, headers })
 
-  const volume = new URL(request.url).searchParams.get('volume')
+  const params = new URL(request.url).searchParams
+  const volume = params.get('volume')
+  const part = params.get('part')
   if (volume !== null && volume !== 'male' && volume !== 'female') {
     return new Response(null, { status: 404, headers })
   }
-  const file = volume ? volume + '.json.gz' : 'viewer.html'
+  if (part !== null && (!volume || !/^(?:0|[1-9]\d?)$/.test(part))) {
+    return new Response(null, { status: 404, headers })
+  }
+  const file = volume ? volume + '.' + (part ?? 'index') : 'viewer.html'
   const key = Buffer.from(process.env.BODY_ATLAS_KEY || '', 'base64')
   if (key.length !== 32) return new Response(null, { status: 503, headers })
   try {
@@ -33,17 +38,11 @@ export async function GET(request) {
     const data = decipher.update(sealed.subarray(28))
     // Authenticate the full payload before sending the first byte.
     decipher.final()
-    headers['Content-Type'] = volume ? 'application/octet-stream' : 'text/html; charset=utf-8'
-    let offset = 0
-    return new Response(new ReadableStream({
-      pull(controller) {
-        const chunk = data.subarray(offset, offset + 128 * 1024)
-        controller.enqueue(chunk)
-        offset += chunk.length
-        if (offset >= data.length) controller.close()
-      },
-    }), { headers })
-  } catch {
+    headers['Content-Type'] = !volume ? 'text/html; charset=utf-8'
+      : part === null ? 'application/json' : 'application/octet-stream'
+    return new Response(data, { headers })
+  } catch (error) {
+    if (error.code === 'ENOENT' && part !== null) return new Response(null, { status: 404, headers })
     console.error('Unable to load protected body atlas asset', file)
     return new Response(null, { status: 503, headers })
   }

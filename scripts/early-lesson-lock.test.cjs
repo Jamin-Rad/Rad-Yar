@@ -1,6 +1,8 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const path = require('node:path')
+const { createHash } = require('node:crypto')
+const { gunzipSync } = require('node:zlib')
 process.env.TSX_TSCONFIG_PATH = path.resolve(__dirname, '../jsconfig.json')
 require('tsx/cjs')
 const { NextRequest } = require('next/server')
@@ -91,7 +93,7 @@ test('the body atlas and both private volumes require the atlas grant', async ()
   assert.ok(isEarlyLesson(route))
   assert.equal(getLessonStatus(route), 'in_progress')
   assert.ok(unstable_doesMiddlewareMatch({ config, url: route }))
-  for (const suffix of ['', '?volume=male', '?volume=female']) {
+  for (const suffix of ['', '?volume=male', '?volume=female', '?volume=male&part=0', '?volume=female&part=0']) {
     const url = new Request('https://www.rad-yar.com' + route + suffix)
     for (const account of [null, member(), member(early[0])]) {
       user = account
@@ -108,12 +110,38 @@ test('the body atlas and both private volumes require the atlas grant', async ()
     assert.equal(result.status, 200)
     assert.match(result.headers.get('cache-control'), /private, no-store/)
     if (!suffix) assert.match(await result.text(), /id="model"/)
-    else {
-      const reader = result.body.getReader()
-      assert.deepEqual([...((await reader.read()).value.slice(0, 2))], [31, 139])
-      await reader.cancel()
+    else if (suffix.includes('&part=')) {
+      assert.equal(result.headers.get('content-type'), 'application/octet-stream')
+      assert.deepEqual([...new Uint8Array(await result.arrayBuffer()).slice(0, 2)], [31, 139])
+    } else {
+      const { chunks, sizes, size: [width, height, depth], pad } = await result.json()
+      const files = []
+      for (const [i, chunk] of chunks.entries()) {
+        const response = await getAtlas(new Request(url.url + '&part=' + i))
+        assert.equal(response.status, 200)
+        assert.match(response.headers.get('cache-control'), /private, no-store/)
+        const bytes = Buffer.from(await response.arrayBuffer())
+        assert.equal(bytes.length, chunk.length)
+        assert.ok(bytes.length > 0 && bytes.length <= 3 * 1024 * 1024)
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), chunk.hash)
+        files.push(bytes)
+      }
+      const bundle = Buffer.concat(files)
+      let offset = 0
+      for (const [field, length] of Object.entries(sizes)) {
+        const raw = gunzipSync(bundle.subarray(offset, offset + length))
+        assert.ok(raw.length > 0)
+        if (field === 'ct') assert.equal(raw.length, (width - 2 * pad) * height * depth)
+        if (field === 'labels') assert.equal(raw.length, 2 * width * height * depth)
+        offset += length
+      }
+      assert.equal(offset, bundle.length)
+      assert.equal(Boolean(sizes.pelvic), suffix === '?volume=female')
+      assert.equal((await getAtlas(new Request(url.url + '&part=' + chunks.length))).status, 404)
     }
   }
-  assert.equal((await getAtlas(new Request('https://www.rad-yar.com' + route + '?volume=invalid'))).status, 404)
+  for (const suffix of ['?volume=invalid', '?part=0', '?volume=male&part=-1', '?volume=female&part=../']) {
+    assert.equal((await getAtlas(new Request('https://www.rad-yar.com' + route + suffix))).status, 404)
+  }
   user = null
 })
