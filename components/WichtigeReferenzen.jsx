@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/providers/LanguageProvider'
 import { REF_COPY, REF_DATA, tx } from '@/data/referenzen'
+import { BODY_ATLAS_PATH, BODY_ATLAS_TITLE } from '@/data/bodyAtlas'
 import { captureHomeArrival } from './rechner/homeArrival'
 import styles from './WichtigeReferenzen.module.css'
 
@@ -327,6 +328,13 @@ function AnatomieModal({ copy, lang, onClose }) {
     >
       <div className={`${styles.split} ${showDetail ? styles.showDetail : ''}`}>
         <nav className={`${styles.sidebar} ${styles.anatomySidebar}`} aria-label={copy.chooseTopic}>
+          <a className={styles.bodyAtlas} href={BODY_ATLAS_PATH} target="_blank" rel="noopener noreferrer">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M7 12l5-3 5 3-5 3zM7 12v5l5 3 5-3v-5m-5 3v5"/>
+            </svg>
+            <span>{tx(BODY_ATLAS_TITLE, lang)}<span className={styles.earlyBadge}>{tx({de:'Frühzugriff',en:'Early access',fa:'دسترسی زودهنگام'}, lang)}</span></span>
+            <span aria-hidden="true">↗</span>
+          </a>
           {topics.map(anatomyTopic => {
             const isActiveTopic = anatomyTopic.id === topicId
             const groups = anatomyTopic.groups || [{ id: `${anatomyTopic.id}-items`, name: null, items: anatomyTopic.items }]
