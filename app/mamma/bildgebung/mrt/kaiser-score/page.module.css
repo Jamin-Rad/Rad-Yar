@@ -111,6 +111,29 @@
 .matrices button:hover, .matrices button[aria-pressed='true'] { border-color: currentColor; }
 .heading, .links { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
 .links { margin-block-start: 1.5rem; font-size: .94em; }
+.chapter .flowchart { margin-block-start: 1.75rem; }
+.flowchart button {
+  display: block;
+  width: 100%;
+  padding: clamp(.5rem, 2cqi, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: #fff;
+  color: #225854;
+  cursor: zoom-in;
+}
+.chapter .flowchart img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+.flowchart button span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+  margin-block-start: .65rem;
+  font-size: .91rem;
+  font-weight: 700;
+}
+.flowchart figcaption { text-align: center; }
+@media print { .flowchart button span { display: none; } }
 .chapter .trainer {
   scroll-margin-block: 1.5rem;
   padding: clamp(.8rem, 2.5cqi, 1.6rem);

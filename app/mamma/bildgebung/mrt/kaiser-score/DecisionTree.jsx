@@ -88,6 +88,30 @@ function DecisionTable({ root, t, labels, active, select }) {
   </table>
 }
 
+function OriginalFlowchart({ t }) {
+  const image = useRef(null)
+  return <figure className={styles.flowchart}>
+    <button type="button" aria-haspopup="dialog"
+      onClick={event => { if (event.target !== image.current) image.current?.click() }}>
+      <img ref={image} src="/mamma/mrt/kaiser-score/dietzel-baltzer-2018-fig7.jpg"
+        width={2055} height={1068} loading="lazy"
+        alt={t('Originaldiagramm mit den elf Entscheidungswegen der Tabellen und ihrer BI-RADS-Zuordnung',
+          'Original Kaiser flowchart showing the eleven paths listed in the tables and their BI-RADS categories',
+          'نمودار اصلی کایزر با یازده مسیر تصمیم جدول‌ها و دسته‌های متناظر BI-RADS')}/>
+      <span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/>
+        </svg>
+        {t('Diagramm vergrößern', 'Enlarge flowchart', 'بزرگ‌نمایی نمودار')}
+      </span>
+    </button>
+    <figcaption dir="ltr">
+      <a href={article + '/figures/7'} target="_blank" rel="noreferrer">Dietzel &amp; Baltzer (2018), Fig. 7</a>
+      {' · '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+    </figcaption>
+  </figure>
+}
+
 export function DecisionTree({ t, lang, labels }) {
   const [answers, setAnswers] = useState(example)
   const trainer = useRef(null)
@@ -135,8 +159,8 @@ export function DecisionTree({ t, lang, labels }) {
     <div className={styles.matrices}>{['no', 'yes'].map(root =>
       <DecisionTable key={root} root={root} labels={labels} t={t} active={score} select={loadPath}/>)}
     </div>
+    <OriginalFlowchart t={t}/>
     <div className={styles.links}>
-      <a href={article + '/figures/7'} target="_blank" rel="noreferrer">{t('Originaldiagramm', 'Original flowchart', 'نمودار اصلی')} · Fig. 7</a>
       <Link href={'/kaiser-score?lang=' + lang}>{t('Kaiser-Rechner öffnen', 'Open Kaiser calculator', 'باز کردن محاسبه‌گر کایزر')}</Link>
     </div>
   </>
