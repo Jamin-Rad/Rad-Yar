@@ -20,6 +20,8 @@ require.cache[clerk] = { loaded: true, exports: {
 const { default: middleware, config } = require('../middleware.js')
 const { unstable_doesMiddlewareMatch } = require('next/experimental/testing/server')
 const { lessonRestriction } = require('../lib/lessonRestriction.js')
+const { BODY_ATLAS_PATH } = require('../data/bodyAtlas.js')
+const { GET: getAtlas } = require('../app/referenzen/anatomie/koerperatlas/route.js')
 const member = (...earlyAccessPaths) => ({ publicMetadata: {
   subscription: { status: 'active' }, learningAccess: { earlyAccessPaths },
 } })
@@ -82,4 +84,36 @@ test('only an active entitlement and a matching grant unlock an early lesson', a
     assert.equal((await request(url)).headers.get('x-middleware-next'), '1')
   }
   assert.equal(getLessonStatus('/msk/knie/meniskus'), 'complete')
+})
+
+test('the body atlas and both private volumes require the atlas grant', async () => {
+  const route = BODY_ATLAS_PATH
+  assert.ok(isEarlyLesson(route))
+  assert.equal(getLessonStatus(route), 'in_progress')
+  assert.ok(unstable_doesMiddlewareMatch({ config, url: route }))
+  for (const suffix of ['', '?volume=male', '?volume=female']) {
+    const url = new Request('https://www.rad-yar.com' + route + suffix)
+    for (const account of [null, member(), member(early[0])]) {
+      user = account
+      assert.equal(new URL((await request(route + suffix)).headers.get('x-middleware-rewrite')).pathname, '/lesson-preview')
+      assert.equal((await getAtlas(url)).status, account ? 403 : 401)
+    }
+    user = member(route)
+    assert.equal((await request(route + suffix)).headers.get('x-middleware-next'), '1')
+    const result = await getAtlas(url)
+    if (!process.env.BODY_ATLAS_KEY) {
+      assert.equal(result.status, 503)
+      continue
+    }
+    assert.equal(result.status, 200)
+    assert.match(result.headers.get('cache-control'), /private, no-store/)
+    if (!suffix) assert.match(await result.text(), /id="model"/)
+    else {
+      const reader = result.body.getReader()
+      assert.deepEqual([...((await reader.read()).value.slice(0, 2))], [31, 139])
+      await reader.cancel()
+    }
+  }
+  assert.equal((await getAtlas(new Request('https://www.rad-yar.com' + route + '?volume=invalid'))).status, 404)
+  user = null
 })

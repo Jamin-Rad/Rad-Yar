@@ -38,5 +38,9 @@ env.local
 # Private MHBA originals are stored in authenticated object storage.
 /data/mhba/
 
+# Only sealed body atlas assets belong in the repository.
+/data/body-atlas/*
+!/data/body-atlas/*.enc
+
 # clerk configuration (can include secrets)
 /.clerk/
