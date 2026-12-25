@@ -639,35 +639,6 @@
   font-weight: 650;
 }
 .anatomySidebar { background: #fbfaff; }
-.bodyAtlas {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: center;
-  margin-bottom: 8px;
-  padding: 10px 12px;
-  border: 1px solid #dcd1fa;
-  border-radius: 12px;
-  background: #f3efff;
-  color: #52259c;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1.45;
-}
-.bodyAtlas:hover, .bodyAtlas:focus-visible { border-color: currentColor; }
-.earlyBadge {
-  display: block;
-  width: fit-content;
-  margin-top: 4px;
-  padding: 2px 8px;
-  border-radius: 20px;
-  font-size: 11px;
-  background: #ffedc5;
-  color: #804100;
-}
-:global(html[data-theme='dark']) .bodyAtlas { background: #241e40; color: #e4d8ff; border-color: #514078; }
-:global(html[data-theme='dark']) .earlyBadge { background: #493416; color: #ffd994; }
 .anatomyNavSection { display: grid; gap: 5px; }
 .anatomyNavSection + .anatomyNavSection { margin-top: 5px; }
 .anatomyNavArrowOpen { transform: rotate(90deg); }

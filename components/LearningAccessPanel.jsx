@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/providers/LanguageProvider'
-import { BODY_ATLAS_PATH, BODY_ATLAS_TITLE } from '@/data/bodyAtlas'
 import styles from './LearningAccessPanel.module.css'
 
 const COPY = {
@@ -132,7 +131,7 @@ export default function LearningAccessPanel({
         body: JSON.stringify({
           type: kind === 'pro' ? 'pro' : 'early_access',
           pathname,
-          title: pathname === BODY_ATLAS_PATH ? BODY_ATLAS_TITLE.de : document.title,
+          title: document.title,
         }),
       })
       const data = await response.json()

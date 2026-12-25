@@ -2,12 +2,6 @@ import { SHOULDER_MRI_PATH, shoulderMriTopics } from './data/shoulderMriChapter.
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingIncludes: {
-    '/referenzen/anatomie/koerperatlas': ['./data/body-atlas/viewer.html.enc','./data/body-atlas/*.index.enc'],
-  },
-  outputFileTracingExcludes: {
-    '/referenzen/anatomie/koerperatlas': ['./data/body-atlas/*.ct*.enc','./data/body-atlas/*.model.enc'],
-  },
   async headers() {
     // Limit caching to public assets. Authenticated HTML and progress APIs
     // must never inherit these headers. Unversioned artwork can be replaced.

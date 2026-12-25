@@ -6,7 +6,7 @@
     "generate:study-metadata": "tsx scripts/generate-study-metadata.mjs",
     "generate:lesson-revisions": "tsx scripts/generate-lesson-revisions.mjs",
     "predev": "npm run generate:lesson-revisions && npm run generate:study-metadata",
-    "prebuild": "node scripts/upload-body-atlas.mjs && npm run generate:lesson-revisions && npm run generate:study-metadata",
+    "prebuild": "node scripts/retire-ct-objects.mjs && npm run generate:lesson-revisions && npm run generate:study-metadata",
     "dev": "next dev",
     "build": "next build",
     "test:progress": "node --experimental-vm-modules --import tsx scripts/test-progress-account-isolation.mjs && node --experimental-vm-modules --import tsx scripts/test-learning-progress-integrity.mjs && node --experimental-vm-modules --import tsx scripts/test-practice-progress-integrity.mjs",
