@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Kaiser Score lernen | Mamma-MRT | RadYar',
-  description: 'Interaktive, evidenzbasierte Lernseite zum Kaiser Score in der Mamma-MRT mit Merkmalatlas, Entscheidungsweg und Lernfällen.',
+  title: 'Kaiser-Score in der Mamma-MRT | RadYar',
+  description: 'Fünf MRT-Merkmale erkennen, alle elf Pfade des Kaiser-Scores ausprobieren und vier klinische Beispiele mit MRT-Aufnahmen aus Radiopaedia beurteilen.',
   alternates: { canonical: '/mamma/bildgebung/mrt/kaiser-score' },
 }
 

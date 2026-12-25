@@ -129,7 +129,7 @@
   "lungenoedem": ["start","sequence","hrct","differentiate","ards","case","take-home"],
   "lungenzysten-differentialdiagnose": ["morphologie","quellbild","verteilung","takehome"],
   "lymphom-zns": ["location","pattern","differentials","takehome"],
-  "mamma-mrt-kaiser-score": ["orientierung","trainer","interpretation","faelle","fallstricke"],
+  "mamma-mrt-kaiser-score": ["orientierung","merkmale","trainer","faelle","interpretation","fallstricke"],
   "mammographie-mikrokalk": ["grundlagen","groesse","morphologie","verteilung","ausdehnung","kombination","benigne","ultraschall","algorithmus"],
   "medulloblastom": ["location","pattern","extent","takehome"],
   "melorheostose": ["pattern","ct","mri","case","takehome"],

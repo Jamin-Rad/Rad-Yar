@@ -1,160 +1,59 @@
-export const pick = (value, lang) => typeof value === 'string' ? value : value?.[lang] || value?.de || ''
+export const article = 'https://link.springer.com/article/10.1007/s13244-018-0611-8'
+export const sources = [
+  { tag: 'Kaiser Score', title: 'How to use the Kaiser score as a clinical decision rule for diagnosis in multiparametric breast MRI', citation: 'Dietzel M, Baltzer PAT. Insights Imaging. 2018, 9, 325–335.', href: article },
+  { tag: 'Mass / NME', title: 'Diagnostic performance of Kaiser score in the evaluation of breast cancer using MRI', citation: 'Mohammadzadeh S et al. Eur J Radiol. 2025, 186, 112055.', href: 'https://pubmed.ncbi.nlm.nih.gov/40121897/' },
+  { tag: 'BI-RADS 4', title: 'Can structured integration of BI-RADS criteria by a clinical decision rule reduce the number of unnecessary biopsies in BI-RADS 4 lesions?', citation: 'Vatteroni G, Dietzel M, Baltzer PAT. Eur Radiol. 2025.', href: 'https://pubmed.ncbi.nlm.nih.gov/39694886/' },
+  { tag: 'DWI / ADC', title: 'Breast lesions on MRI in mass and non-mass enhancement', citation: 'Kaiser score and modified Kaiser score + for readers of variable experience. PMCID PMC11631689.', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11631689/' },
+]
 
-export const COPY = {
-  title: { de: 'Kaiser Score', en: 'Kaiser Score', fa: 'امتیاز کایزر' },
-  contents: { de: 'Inhaltsverzeichnis', en: 'Contents', fa: 'فهرست مطالب' },
-  mamma: { de: 'Mamma', en: 'Breast', fa: 'پستان' },
-  imaging: { de: 'Bildgebung', en: 'Imaging', fa: 'تصویربرداری' },
-  breastMri: { de: 'Mamma-MRT', en: 'Breast MRI', fa: 'MRI پستان' },
-  flashcards: { de: 'Flashcards', en: 'Flashcards', fa: 'Flashcards' },
-  sourceNote: { de: 'Evidenzbasierte Entscheidungshilfe', en: 'Evidence-based decision aid', fa: 'ابزار تصمیم‌یار مبتنی بر شواهد' },
-  zoom: { de: 'Vergrößern', en: 'Enlarge', fa: 'بزرگ‌نمایی' },
+export function content(lang) {
+  const t = (de, en, fa) => lang === 'fa' ? fa : lang === 'en' ? en : de
+  const labels = {
+    root: t('Spikulation', 'Spiculation', 'اسپیکولاسیون'),
+    curve: t('Kinetik', 'Kinetics', 'کینتیک'),
+    margin: t('Begrenzung', 'Margin', 'حاشیه'),
+    pattern: t('Internes Enhancement', 'Internal enhancement', 'الگوی جذب داخلی'),
+    edema: t('Ödem', 'Oedema', 'ادم'),
+    no: t('Ohne Spikulation', 'No spiculation', 'بدون اسپیکول'),
+    yes: t('Mit Spikulation', 'Spiculation present', 'با اسپیکول'),
+    persistent: t('Persistierend', 'Persistent', 'افزایشی'),
+    plateau: t('Plateau', 'Plateau', 'پلاتو'),
+    washout: t('Washout', 'Washout', 'شست‌وشو'),
+    smooth: t('Glatt', 'Circumscribed', 'صاف'),
+    irregular: t('Irregulär', 'Irregular', 'نامنظم'),
+    uniform: t('Homogen oder zentrifugal', 'Homogeneous or centrifugal', 'همگن یا از مرکز به محیط'),
+    mixed: t('Heterogen, zentripetal oder randbetont', 'Heterogeneous, centripetal or rim', 'ناهمگن، از محیط به مرکز یا حلقوی'),
+    absent: t('Kein Ödem', 'No oedema', 'بدون ادم'),
+    present: t('Ödem vorhanden', 'Oedema present', 'همراه ادم'),
+    low: t('Geringer Verdacht', 'Low suspicion', 'احتمال کم بدخیمی'),
+    medium: t('Suspekt', 'Suspicious', 'مشکوک به بدخیمی'),
+    high: t('Hochgradig suspekt', 'Highly suspicious', 'بسیار مشکوک به بدخیمی'),
+  }
+  const sections = [
+    { id: 'orientierung', label: t('BI-RADS 3 oder 4?', 'BI-RADS 3 or 4?', 'BI-RADS ۳ یا ۴؟') },
+    { id: 'merkmale', label: t('Die fünf Merkmale', 'The five features', 'پنج ویژگی') },
+    { id: 'trainer', label: t('Entscheidungsbaum', 'Decision tree', 'درخت تصمیم') },
+    { id: 'faelle', label: t('Vier klinische Beispiele', 'Four clinical cases', 'چهار کیس بالینی') },
+    { id: 'interpretation', label: t('ADC, NME und BI-RADS', 'ADC, NME and BI-RADS', 'ADC، NME و BI-RADS') },
+    { id: 'fallstricke', label: t('Merkregeln', 'Key rules', 'نکات کلیدی'), emphasis: true },
+  ]
+  const takeHome = [
+    { title: t('Eine sichere Spikula genügt für mindestens KS 6.', 'One definite spicule means at least KS 6.', 'یک اسپیکول قطعی برای حداقل امتیاز ۶ کافی است.'),
+      detail: t('Bei persistierender Kurve endet dieser Pfad direkt bei 6. Prüfe, ob wirklich ein Ausläufer der Läsion vorliegt.',
+        'With persistent enhancement this path ends at 6. Confirm that the strand truly arises from the lesion.',
+        'در منحنی افزایشی این مسیر مستقیماً به ۶ می‌رسد. مطمئن شوید که زائده واقعاً از ضایعه منشأ می‌گیرد.') },
+    { title: t('Ohne Spikulation entscheiden bei Typ I und II der Rand, bei Typ III das Innere.',
+        'Without spiculation, assess the margin for types I and II and the internal pattern for type III.',
+        'بدون اسپیکول، در نوع I و II حاشیه و در نوع III الگوی جذب داخلی را بررسی کنید.'),
+      detail: t('Bei einem Plateau ändert ein irregulärer Rand den Score von 2 auf 5. Beim Washout trennt das Enhancement KS 4 von KS 8.',
+        'With a plateau, an irregular margin changes 2 to 5. With washout, the enhancement pattern distinguishes 4 from 8.',
+        'در پلاتو، نامنظمی حاشیه امتیاز را از ۲ به ۵ می‌رساند. در شست‌وشو، الگوی جذب داخلی بین ۴ و ۸ تمایز می‌دهد.') },
+    { title: t('Mit Spikulation entscheidet bei Typ II und III das Ödem.',
+        'With spiculation, oedema decides the score for types II and III.',
+        'با اسپیکول، در نوع II و III ادم تعیین‌کننده است.'),
+      detail: t('Mit Ödem steigt der Score beim Plateau von 7 auf 10 und beim Washout von 9 auf 11.',
+        'Oedema raises the score from 7 to 10 for plateau and from 9 to 11 for washout.',
+        'ادم امتیاز پلاتو را از ۷ به ۱۰ و امتیاز شست‌وشو را از ۹ به ۱۱ افزایش می‌دهد.') },
+  ]
+  return { t, labels, sections, takeHome }
 }
-
-export const SECTIONS = [
-  { id: 'orientierung', icon: 'compass', label: { de: 'Grundlagen und Merkmale', en: 'Principles and features', fa: 'مبانی و ویژگی‌ها' } },
-  { id: 'trainer', icon: 'path', label: { de: 'Interaktiver Entscheidungsweg', en: 'Interactive decision path', fa: 'مسیر تصمیم تعاملی' } },
-  { id: 'interpretation', icon: 'gauge', label: { de: 'Score & BI-RADS', en: 'Score & BI-RADS', fa: 'امتیاز و BI-RADS' } },
-  { id: 'faelle', icon: 'cases', label: { de: 'Lernfälle', en: 'Learning cases', fa: 'کیس‌های آموزشی' } },
-  { id: 'fallstricke', icon: 'shield', label: { de: 'Fallstricke & Merksätze', en: 'Pitfalls & takeaways', fa: 'دام‌ها و نکات کلیدی' } },
-  { id: 'quellen', icon: 'book', label: { de: 'Quellen', en: 'Sources', fa: 'منابع' } },
-]
-
-export const FEATURES = [
-  {
-    id: 'root', title: { de: 'Root Sign', en: 'Root sign', fa: 'علامت ریشه‌ای (Root sign)' },
-    sequence: { de: 'T1 nach Kontrastmittelgabe. Den Rand auf frühen und späten Subtraktionsbildern vergleichen.', en: 'Postcontrast T1. Compare the margin on early and delayed subtraction images.', fa: 'تصاویر T1 پس از تزریق. حاشیهٔ ضایعه را در تصاویر تفریقی زودرس و تأخیری مقایسه کنید.' },
-    focus: { de: 'Geht vom Rand eine feine Spitze strahlenförmig ins Gewebe aus? Eine eindeutige Spikula genügt. Auf Nachbarschichten ein Gefäß ausschließen.', en: 'Look for a fine projection radiating into adjacent tissue. One definite spicule is enough. Check adjacent slices to exclude a vessel.', fa: 'به زوائد باریک و شعاعی در حاشیهٔ ضایعه دقت کنید. یک اسپیکول واضح کافی است. در برش‌های مجاور مطمئن شوید که این ساختار رگ نیست.' },
-    example: { de: 'Vom hellen Herd ziehen mehrere spitze Ausläufer ins umliegende Gewebe. Das Root Sign ist positiv.', en: 'Several pointed projections extend from the bright mass into adjacent tissue. The root sign is positive.', fa: 'چند زائدهٔ نوک‌تیز از تودهٔ روشن به بافت اطراف کشیده شده‌اند. علامت ریشه‌ای مثبت است.' },
-  },
-  {
-    id: 'curve', title: { de: 'Kurventyp', en: 'Curve type', fa: 'نوع منحنی' },
-    sequence: { de: 'Dynamische T1-Serie vor und nach Kontrastmittelgabe (DCE).', en: 'Dynamic T1 series before and after contrast injection (DCE).', fa: 'سری دینامیک T1 پیش و پس از تزریق مادهٔ حاجب (DCE).' },
-    focus: { de: 'Dieselbe anreichernde Stelle im Verlauf vergleichen. Nach dem frühen Anstieg steigt das Signal weiter (persistierend), bleibt stabil (Plateau) oder fällt ab (Wash-out).', en: 'Follow the same enhancing area. After the initial rise, the signal continues to increase (persistent), levels off (plateau) or decreases (washout).', fa: 'یک ناحیهٔ مشخص از ضایعه را در فازهای مختلف مقایسه کنید. پس از افزایش اولیه، سیگنال ممکن است همچنان افزایش یابد، ثابت بماند (پلاتو) یا کاهش یابد (Wash-out).' },
-  },
-  {
-    id: 'margin', title: { de: 'Rand', en: 'Margin', fa: 'حاشیه' },
-    sequence: { de: 'Frühe kontrastverstärkte T1-Aufnahmen und die zugehörige Subtraktion.', en: 'Early postcontrast T1 images and the corresponding subtraction.', fa: 'تصاویر T1 فاز زودرس پس از تزریق و تصاویر تفریقی متناظر.' },
-    focus: { de: 'Ohne Root Sign die gesamte Kontur verfolgen. Ist sie überall scharf begrenzt oder geht sie stellenweise unregelmäßig in das umliegende Gewebe über?', en: 'If the root sign is absent, trace the entire outline. Is it sharply defined throughout, or does part of it blend irregularly into adjacent tissue?', fa: 'اگر علامت ریشه‌ای وجود ندارد، تمام حاشیه را دنبال کنید. آیا مرز ضایعه در همه‌جا مشخص است یا در بخشی از آن به‌طور نامنظم در بافت اطراف محو می‌شود؟' },
-    example: { de: 'Die Kontur ist leicht gelappt, aber rundum glatt und scharf begrenzt. Der Rand ist umschrieben.', en: 'The contour is gently lobulated but smooth and sharply defined throughout. The margin is circumscribed.', fa: 'با وجود لوبولاسیون خفیف، حاشیهٔ توده در تمام محیط صاف و مشخص است.' },
-  },
-  {
-    id: 'enhancement', title: { de: 'Internes Enhancement', en: 'Internal enhancement', fa: 'الگوی جذب داخلی' },
-    sequence: { de: 'Frühe T1-Subtraktion, bei Bedarf mit der Spätphase vergleichen.', en: 'Early T1 subtraction, compared with the delayed phase if needed.', fa: 'تصویر تفریقی T1 در فاز زودرس و در صورت نیاز مقایسه با فاز تأخیری.' },
-    focus: { de: 'Rand und Zentrum vergleichen. Neben einer ungleichmäßigen Anreicherung sind ein breiter, unregelmäßiger Randsaum oder gruppierte kleine Ringe bei Non-Mass Enhancement verdächtig.', en: 'Compare the rim and centre. Look for heterogeneous enhancement, a thick irregular rim or clustered rings in non-mass enhancement.', fa: 'حاشیه و مرکز را مقایسه کنید. به جذب ناهمگن، حاشیهٔ حلقوی ضخیم و نامنظم یا حلقه‌های کوچک خوشه‌ای در جذب غیرتوده‌ای توجه کنید.' },
-    example: { de: 'Der helle Randsaum ist rechts deutlich breiter als links. Das Zentrum bleibt dunkel (Rim Enhancement).', en: 'The bright rim is much thicker on the right than on the left. The centre remains dark (rim enhancement).', fa: 'حلقهٔ روشن در سمت راست تصویر ضخیم‌تر از سمت چپ است. مرکز ضایعه تیره مانده است (Rim Enhancement).' },
-  },
-  {
-    id: 'edema', title: { de: 'Perifokales Ödem', en: 'Perifocal oedema', fa: 'ادم پریفوکال' },
-    sequence: { de: 'T2 mit Fettsättigung oder STIR. Die Lage der Läsion mit T1 nach Kontrastmittelgabe abgleichen.', en: 'Fat-suppressed T2 or STIR. Confirm lesion location on postcontrast T1.', fa: 'تصاویر T2 با سرکوب چربی یا STIR. محل ضایعه را با T1 پس از تزریق تطبیق دهید.' },
-    focus: { de: 'Auf helles Signal im Gewebe um die Läsion oder diffus in derselben Brust achten. Zysten und erweiterte Milchgänge abgrenzen.', en: 'Look for high signal around the lesion or diffusely in the same breast. Distinguish it from cysts and dilated ducts.', fa: 'به سیگنال بالا در بافت اطراف ضایعه یا به‌صورت منتشر در همان پستان توجه کنید. کیست‌ها و مجاری شیری متسع را از ادم افتراق دهید.' },
-    example: { de: 'Helle Streifen im Gewebe außerhalb der dunklen Raumforderung zeigen ein perifokales Ödem.', en: 'Bright streaks in the tissue outside the dark mass illustrate perifocal oedema.', fa: 'رگه‌های روشن در بافت اطراف تودهٔ تیره، نمای ادم اطراف ضایعه را نشان می‌دهند.' },
-  },
-]
-
-export const UI = {
-  de: {
-    trainerEyebrow: 'Drei Entscheidungen · ein nachvollziehbarer Pfad', trainerTitle: 'Baue den Score selbst auf', trainerIntro: 'Beginne mit dem Root Sign. Der Baum zeigt nur das Merkmal, das auf deinem Pfad wirklich noch gebraucht wird.',
-    reset: 'Neu starten', back: 'Einen Schritt zurück', choose: 'Wähle eine Antwort', step: 'Schritt', of: 'von 3', path: 'Dein Pfad', result: 'Ergebnis', openCalculator: 'Mit dem klinischen Rechner prüfen',
-    questions: {
-      root: ['Root Sign vorhanden?', 'Bereits eine einzelne sichere Spikula zählt.'],
-      curve: ['Welcher Kurventyp liegt vor?', 'Beurteile den suspektesten sicher erkennbaren Kurvenanteil.'],
-      margin: ['Wie ist der Rand?', 'Diese Abfrage erscheint nur, wenn kein Root Sign vorliegt.'],
-      enhancement: ['Wie ist das interne Enhancement?', 'Diese Abfrage entscheidet den Wash-out-Pfad ohne Root Sign.'],
-      edema: ['Ist perifokales Ödem vorhanden?', 'Diese Abfrage differenziert den Plateau-/Wash-out-Pfad mit Root Sign.'],
-    },
-    options: {
-      no: ['Nein', 'keine sichere Spikula'], yes: ['Ja', 'mindestens eine sichere Spikula'],
-      persistent: ['Persistierend', 'Signal steigt weiter'], plateau: ['Plateau', 'Signal bleibt annähernd stabil'], washout: ['Wash-out', 'Signal fällt in der Spätphase'],
-      circumscribed: ['Umschrieben', 'scharf begrenzt'], irregular: ['Irregulär', 'nicht umschrieben'],
-      homogeneous: ['Homogen', 'gleichmäßige Aufnahme'], heterogeneous: ['Heterogen / Rim', 'inkl. clustered-ring'],
-      absent: ['Nicht vorhanden', 'kein suspektes Ödem'], present: ['Vorhanden', 'perifokal oder ipsilateral diffus'],
-    },
-    labels: { root: 'Root Sign', curve: 'Kurve', margin: 'Rand', enhancement: 'Enhancement', edema: 'Ödem' },
-    risks: {
-      low: ['niedriger Bereich', 'BI-RADS 2/3', 'Im Kaiser-Modell unterhalb der Biopsieschwelle. Klinischen Kontext und Voraufnahmen trotzdem berücksichtigen.'],
-      intermediate: ['intermediärer Bereich', 'BI-RADS 4', 'Histologische Abklärung ist im Kaiser-Modell ab Score 5 vorgesehen.'],
-      high: ['hoher Bereich', 'BI-RADS 5', 'Hohe Malignitätswahrscheinlichkeit; bei benignem Biopsieergebnis Radiologie-Pathologie-Konkordanz besonders kritisch prüfen.'],
-    },
-    presets: 'Geführte Beispiele', load: 'Pfad laden',
-  },
-  en: {
-    trainerEyebrow: 'Three decisions · one traceable path', trainerTitle: 'Build the score yourself', trainerIntro: 'Start with the root sign. The tree reveals only the feature still required on your path.',
-    reset: 'Start over', back: 'One step back', choose: 'Choose an answer', step: 'Step', of: 'of 3', path: 'Your path', result: 'Result', openCalculator: 'Check in the clinical calculator',
-    questions: {
-      root: ['Is the root sign present?', 'A single definite spicule is sufficient.'],
-      curve: ['Which curve type is present?', 'Assess the most suspicious curve component definitely present.'],
-      margin: ['What is the margin?', 'This question appears only when the root sign is absent.'],
-      enhancement: ['What is the internal enhancement?', 'This question determines the wash-out path without a root sign.'],
-      edema: ['Is perifocal oedema present?', 'This question differentiates plateau/wash-out paths with a root sign.'],
-    },
-    options: {
-      no: ['No', 'no definite spicule'], yes: ['Yes', 'at least one definite spicule'],
-      persistent: ['Persistent', 'signal continues to rise'], plateau: ['Plateau', 'signal remains near-stable'], washout: ['Wash-out', 'signal falls on delayed imaging'],
-      circumscribed: ['Circumscribed', 'sharply defined'], irregular: ['Irregular', 'non-circumscribed'],
-      homogeneous: ['Homogeneous', 'uniform enhancement'], heterogeneous: ['Heterogeneous / rim', 'including clustered-ring'],
-      absent: ['Absent', 'no suspicious oedema'], present: ['Present', 'perifocal or diffuse ipsilateral'],
-    },
-    labels: { root: 'Root sign', curve: 'Curve', margin: 'Margin', enhancement: 'Enhancement', edema: 'Oedema' },
-    risks: {
-      low: ['low range', 'BI-RADS 2/3', 'Below the biopsy threshold in the Kaiser model. Clinical context and priors still matter.'],
-      intermediate: ['intermediate range', 'BI-RADS 4', 'Histological verification is intended from score 5 in the Kaiser model.'],
-      high: ['high range', 'BI-RADS 5', 'High likelihood of malignancy; scrutinise radiology–pathology concordance if biopsy is benign.'],
-    },
-    presets: 'Guided examples', load: 'Load path',
-  },
-  fa: {
-    trainerEyebrow: 'حداکثر سه تصمیم · یک مسیر قابل‌پیگیری', trainerTitle: 'خودتان امتیاز را بسازید', trainerIntro: 'از علامت ریشه‌ای (Root sign) شروع کنید. درخت فقط ویژگی‌ای را نشان می‌دهد که در مسیر شما واقعاً لازم است.',
-    reset: 'شروع دوباره', back: 'یک گام عقب', choose: 'یک پاسخ انتخاب کنید', step: 'گام', of: 'از ۳', path: 'مسیر شما', result: 'نتیجه', openCalculator: 'بررسی با محاسبه‌گر بالینی',
-    questions: {
-      root: ['آیا علامت ریشه‌ای (Root sign) وجود دارد؟', 'وجود یک اسپیکول قطعی کافی است.'],
-      curve: ['نوع منحنی چیست؟', 'مشکوک‌ترین بخش قطعی منحنی را ارزیابی کنید.'],
-      margin: ['حاشیه چگونه است؟', 'این پرسش فقط در نبود علامت ریشه‌ای (Root sign) ظاهر می‌شود.'],
-      enhancement: ['افزایش سیگنال پس از تزریق داخلی چگونه است؟', 'این پرسش مسیر شست‌وشوی سریع بدون علامت ریشه‌ای (Root sign) را تعیین می‌کند.'],
-      edema: ['آیا ادم پریفوکال وجود دارد؟', 'این پرسش مسیر پلاتو/شست‌وشوی سریع همراه علامت ریشه‌ای (Root sign) را تفکیک می‌کند.'],
-    },
-    options: {
-      no: ['خیر', 'اسپیکول قطعی ندارد'], yes: ['بله', 'حداقل یک اسپیکول قطعی'],
-      persistent: ['پایدار', 'سیگنال همچنان افزایش می‌یابد'], plateau: ['پلاتو', 'سیگنال تقریباً ثابت می‌ماند'], washout: ['واش‌اوت', 'سیگنال در فاز تأخیری کاهش می‌یابد'],
-      circumscribed: ['با حاشیه مشخص', 'حاشیه واضح'], irregular: ['نامنظم', 'حاشیه نامشخص'],
-      homogeneous: ['همگن', 'جذب یکنواخت'], heterogeneous: ['ناهمگن / حلقوی', 'شامل حلقه‌های خوشه‌ای'],
-      absent: ['وجود ندارد', 'ادم مشکوک دیده نمی‌شود'], present: ['وجود دارد', 'پریفوکال یا منتشر یک‌طرفه'],
-    },
-    labels: { root: 'علامت ریشه‌ای (Root sign)', curve: 'منحنی', margin: 'حاشیه', enhancement: 'تقویت پس از تزریق', edema: 'ادم' },
-    risks: {
-      low: ['محدوده کم‌خطر', 'BI-RADS 2/3', 'در مدل Kaiser پایین‌تر از آستانه بیوپسی است؛ با این حال زمینه بالینی و تصاویر قبلی باید لحاظ شوند.'],
-      intermediate: ['محدوده میانی', 'BI-RADS 4', 'در مدل Kaiser از امتیاز ۵ به بالا بررسی بافت‌شناسی توصیه می‌شود.'],
-      high: ['محدوده پرخطر', 'BI-RADS 5', 'احتمال بدخیمی بالاست؛ در صورت بیوپسی خوش‌خیم، تطابق رادیولوژی–پاتولوژی باید با دقت بررسی شود.'],
-    },
-    presets: 'مثال‌های هدایت‌شده', load: 'بارگذاری مسیر',
-  },
-}
-
-export const PRESETS = [
-  {
-    id: 'fibro', score: 1, answers: { root: 'no', curve: 'persistent', margin: 'circumscribed' },
-    title: { de: 'Umschriebene persistierende Mass', en: 'Circumscribed persistent mass', fa: 'توده با حاشیه واضح و منحنی پایدار' },
-    note: { de: 'Typischer niedrig-riskanter Pfad; zum Beispiel bei passender Morphologie eines Fibroadenoms.', en: 'A typical low-risk path, for example with fibroadenoma-like morphology.', fa: 'یک مسیر تیپیک کم‌خطر؛ برای مثال در مورفولوژی سازگار با فیبروآدنوم.' },
-  },
-  {
-    id: 'plateau', score: 5, answers: { root: 'no', curve: 'plateau', margin: 'irregular' },
-    title: { de: 'Irregulärer Plateau-Befund', en: 'Irregular plateau lesion', fa: 'ضایعه نامنظم با منحنی پلاتو' },
-    note: { de: 'Die Morphologie hebt den Befund genau über die Biopsieschwelle.', en: 'Morphology moves the lesion just above the biopsy threshold.', fa: 'مورفولوژی ضایعه را درست از آستانه بیوپسی عبور می‌دهد.' },
-  },
-  {
-    id: 'rim', score: 8, answers: { root: 'no', curve: 'washout', enhancement: 'heterogeneous' },
-    title: { de: 'Wash-out mit suspektem Enhancement', en: 'Wash-out with suspicious enhancement', fa: 'شست‌وشوی سریع با افزایش سیگنال پس از تزریق مشکوک' },
-    note: { de: 'Heterogenes, Rim- oder clustered-ring Enhancement führt in den hohen Bereich.', en: 'Heterogeneous, rim or clustered-ring enhancement leads to the high range.', fa: 'افزایش سیگنال پس از تزریق از نوع ناهمگن، حلقوی یا حلقه‌های خوشه‌ای مسیر را به محدوده پرخطر می‌برد.' },
-  },
-  {
-    id: 'rooted', score: 11, answers: { root: 'yes', curve: 'washout', edema: 'present' },
-    title: { de: 'Root Sign, Wash-out und Ödem', en: 'Root sign, wash-out and oedema', fa: 'علامت ریشه‌ای (Root sign) همراه شست‌وشوی سریع و ادم' },
-    note: { de: 'Kombination maximal suspekter sicherer Merkmale.', en: 'Combination of maximally suspicious definite features.', fa: 'ترکیب ویژگی‌های قطعی با بیشترین درجه شک.' },
-  },
-]
-
-export const SOURCES = [
-  { href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5990997/', label: 'Dietzel & Baltzer · Insights into Imaging · 2018' },
-  { href: 'https://pubmed.ncbi.nlm.nih.gov/23579418/', label: 'Baltzer et al. · European Radiology · 2013' },
-  { href: 'https://pubmed.ncbi.nlm.nih.gov/40121897/', label: 'Mohammadzadeh et al. · European Journal of Radiology · 2025' },
-]
