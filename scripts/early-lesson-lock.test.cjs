@@ -90,7 +90,7 @@ test('only an active entitlement and a matching grant unlock an early lesson', a
 
 test('the body atlas and both private volumes require the atlas grant', async () => {
   const route = BODY_ATLAS_PATH
-  const remote = !!process.env.ATLAS_R2_ACCOUNT
+  const remote = process.env.VERCEL_ENV === 'production' || process.env.ATLAS_USE_STORAGE === '1'
   assert.ok(isEarlyLesson(route))
   assert.equal(getLessonStatus(route), 'in_progress')
   assert.ok(unstable_doesMiddlewareMatch({ config, url: route }))
@@ -130,9 +130,9 @@ test('the body atlas and both private volumes require the atlas grant', async ()
         const path = url.url + '&field=' + field + '&part='
         if (remote) {
           const signed = new URL(link)
-          assert.ok(signed.hostname.endsWith('.r2.cloudflarestorage.com'))
-          assert.ok(signed.searchParams.has('X-Amz-Signature'))
-          assert.equal(signed.searchParams.get('X-Amz-Expires'),'600')
+          assert.ok(signed.hostname.endsWith('.supabase.co'))
+          assert.ok(signed.pathname.endsWith('/body-atlas-private/'+hash+'.enc'))
+          assert.ok(signed.searchParams.has('token'))
           continue
         }
         assert.equal(link,undefined)

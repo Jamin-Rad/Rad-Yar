@@ -1,5 +1,5 @@
 import { createDecipheriv } from 'node:crypto'
-import { atlasStore } from '@/lib/bodyAtlasR2.mjs'
+import { supabaseAdmin } from '@/lib/supabase/server'
 import { open, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { BODY_ATLAS_PATH } from '@/data/bodyAtlas'
@@ -47,17 +47,25 @@ export async function GET(request) {
       return new Response(data,{headers})
     }
     const meta = JSON.parse(data)
-    const store = atlasStore()
+    const remote = process.env.VERCEL_ENV === 'production' || process.env.ATLAS_USE_STORAGE === '1'
     if (part === null) {
-      if (store) await Promise.all(Object.values(meta.files).map(async entry => {
-        entry.url = await store.signed(entry.hash)
-      }))
+      if (remote) {
+        const objects = Object.values(meta.files)
+        const paths = objects.map(entry => entry.hash+'.enc')
+        const { data: signed, error } = await supabaseAdmin.storage.from('body-atlas-private').createSignedUrls(paths,600)
+        if (error) throw error
+        for (const entry of objects) {
+          const object = signed.find(item => item.path === entry.hash+'.enc')
+          if (!object?.signedUrl || object.error) throw Error('Missing signed atlas object')
+          entry.url = object.signedUrl
+        }
+      }
       return Response.json(meta,{headers})
     }
-    // With direct storage enabled Vercel never proxies bulk data.
+    // Production serves only access-controlled metadata. Local QA reads encrypted packets from disk.
     const { offsets } = meta.files[field]
     const index = Number(part)
-    if (store || index >= offsets.length-1) return new Response(null,{status:404,headers})
+    if (remote || index >= offsets.length-1) return new Response(null,{status:404,headers})
     const start = offsets[index]
     const bytes = Buffer.alloc(offsets[index+1]-start)
     const handle = await open(join(folder,volume+'.'+field+'.enc'),'r')
