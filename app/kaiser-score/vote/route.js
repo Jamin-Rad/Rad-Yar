@@ -3,11 +3,11 @@
 export const dynamic = 'force-dynamic'
 const endpoint = 'https://mri-case-vote.dr-med-hamed-zia.chatgpt.site/api/poll'
 const cases = [
-  [14,16,17,'Would you biopsy this mass with washout?', 'No spiculation · Washout · Homogeneous enhancement', 4, 'Intraductal papilloma', 'Washout alone did not determine the score. Uniform enhancement led to the lower branch.'],
-  [19,20,21,'Would you biopsy this T2-bright mass?', 'No spiculation · Washout · Heterogeneous enhancement', 8, 'Triple-negative invasive ductal carcinoma', 'Heterogeneous enhancement changed the score despite the circumscribed margin.'],
-  [24,25,26,'Would you biopsy this finding after lactation?', 'No spiculation · Persistent enhancement · Irregular margin', 3, 'Chronic periductal mastitis', 'An irregular margin does not establish spiculation. The clinical history also mattered.'],
-  [28,29,30,'Would you biopsy this finding on surveillance MRI?', 'Spiculation · Persistent enhancement', 6, 'Recurrent invasive ductal carcinoma', 'Persistent enhancement did not rule out recurrence. Definite spiculation led to a score of 6.'],
-  [31,32,33,'Would you biopsy this separate area of linear non-mass enhancement?', 'No spiculation · Persistent enhancement · Circumscribed margins in the published tree', 1, 'Ductal carcinoma in situ (DCIS)', 'The linear distribution in another quadrant remained concerning even with a low score. MRI-guided biopsy confirmed DCIS.']
+  [11,12,13,'Would you biopsy this mass with washout?', 'No spiculation · Washout · Homogeneous enhancement', 4, 'Intraductal papilloma', 'Washout alone did not determine the score. Uniform enhancement led to the lower branch.'],
+  [15,16,17,'Would you biopsy this T2-bright mass?', 'No spiculation · Washout · Heterogeneous enhancement', 8, 'Triple-negative invasive ductal carcinoma', 'Heterogeneous enhancement changed the score despite the circumscribed margin.'],
+  [20,21,22,'Would you biopsy this finding after lactation?', 'No spiculation · Persistent enhancement · Irregular margin', 3, 'Chronic periductal mastitis', 'An irregular margin does not establish spiculation. The clinical history also mattered.'],
+  [24,25,26,'Would you biopsy this finding on surveillance MRI?', 'Spiculation · Persistent enhancement', 6, 'Recurrent invasive ductal carcinoma', 'Persistent enhancement did not rule out recurrence. Definite spiculation led to a score of 6.'],
+  [27,28,29,'Would you biopsy this separate area of linear non-mass enhancement?', 'No spiculation · Persistent enhancement · Circumscribed margins in the published tree', 1, 'Ductal carcinoma in situ (DCIS)', 'The linear distribution in another quadrant remained concerning even with a low score. MRI-guided biopsy confirmed DCIS.']
 ]
 const headers={'Cache-Control':'private, no-store', 'X-Robots-Tag':'noindex, noarchive', 'Referrer-Policy':'no-referrer', 'X-Content-Type-Options':'nosniff'}
 function json(data,status=200){return Response.json(data,{headers,status})}
@@ -43,7 +43,7 @@ function withCase(s,host){
   if(!s.step)return s
   const i=Math.floor((s.step-1)/4),phase=(s.step-1)%4+1
   const [first,again,last,question,path,score,outcome,lesson]=cases[i]
-  return {...s,question,...(host?{slide:[first,i===0?15:first,again,last][phase-1]}:{}),
+  return {...s,question,...(host?{slide:[first,first,again,last][phase-1]}:{}),
     ...(phase>=3?{path,score}:{}),...(phase===4?{outcome,lesson}:{})}
 }
 export async function GET(request){
@@ -90,7 +90,7 @@ const next=['شروع رأی‌گیری کیس ۱','بستن رأی اول و ن
 function panel(){
  if(!key)return
  let action=phase===4?(n===5?'پایان':'شروع کیس '+fa(n+1)):next[phase]
- const tips=['اسلاید ۱۴ را نشان بده. حضار یک بار کد را اسکن کنند و در همان صفحه بمانند. وقتی آماده‌ای، شروع را بزن.','برای ثبت رأی صبر کن. سپس رأی اول را ببند.','مسیر درخت را با حضار مرور کن. سپس اسلاید '+fa([16,20,25,29,32][n-1])+' را نشان بده و رأی دوم را باز کن.','بعد از ثبت رأی دوم، پاسخ و مقایسهٔ دو دور را نشان بده.','پاسخ روی گوشی‌ها دیده می‌شود. '+(n<5?'در اسلاید '+fa([14,19,24,28,31][n])+' کیس بعدی را شروع کن.':'هر پنج کیس تمام شد. جدول مقایسه را پایین صفحه ببین.')]
+ const tips=['اسلاید ۱۱ را نشان بده. حضار یک بار کد را اسکن کنند و در همان صفحه بمانند. وقتی آماده‌ای، شروع را بزن.','برای ثبت رأی صبر کن. سپس رأی اول را ببند.','مسیر درخت را با حضار مرور کن. سپس اسلاید '+fa([12,16,21,25,28][n-1])+' را نشان بده و رأی دوم را باز کن.','بعد از ثبت رأی دوم، پاسخ و مقایسهٔ دو دور را نشان بده.','پاسخ روی گوشی‌ها دیده می‌شود. '+(n<5?'در اسلاید '+fa([11,15,20,24,27][n])+' کیس بعدی را شروع کن.':'هر پنج کیس تمام شد. جدول مقایسه را پایین صفحه ببین.')]
  $('ctl').innerHTML=(trial?'<div class="trial">تمرین خصوصی · حضار هیچ تغییری نمی‌بینند.</div>':'')+'<h2>'+(s.step?'کیس '+fa(n)+' از ۵ · اسلاید '+fa(s.slide):'کنترل خصوصی سخنران')+'</h2><p>'+tips[phase]+'</p>'+
  ((phase===1||phase===3)&&!trial?'<b id="count">'+fa(s.count||0)+' رأی ثبت شده</b>':'')+
  (s.step<20?btn('next',action,'primary'):'')+
