@@ -7,7 +7,7 @@ const cases = [
   [15,16,17,'Would you biopsy this T2-bright mass?', 'No spiculation · Washout · Heterogeneous enhancement', 8, 'Triple-negative invasive ductal carcinoma', 'Heterogeneous enhancement changed the score despite the circumscribed margin.'],
   [20,21,22,'Would you biopsy this finding after lactation?', 'No spiculation · Persistent enhancement · Irregular margin', 3, 'Chronic periductal mastitis', 'An irregular margin does not establish spiculation. The clinical history also mattered.'],
   [24,25,26,'Would you biopsy this finding on surveillance MRI?', 'Spiculation · Persistent enhancement', 6, 'Recurrent invasive ductal carcinoma', 'Persistent enhancement did not rule out recurrence. Definite spiculation led to a score of 6.'],
-  [27,28,29,'Would you biopsy this separate area of linear non-mass enhancement?', 'No spiculation · Persistent enhancement · Circumscribed margins in the published tree', 1, 'Ductal carcinoma in situ (DCIS)', 'The linear distribution in another quadrant remained concerning even with a low score. MRI-guided biopsy confirmed DCIS.']
+  [27,28,29,'Would you biopsy this mass? Give your first impression, then vote again after the delayed images.', 'No spiculation · Washout · Heterogeneous enhancement', 8, 'Invasive lobular carcinoma (luminal type)', 'The mass looked fairly well defined. Washout with heterogeneous enhancement led to a score of 8. The comparison fibroadenoma showed persistent enhancement and scored 1.']
 ]
 const headers={'Cache-Control':'private, no-store', 'X-Robots-Tag':'noindex, noarchive', 'Referrer-Policy':'no-referrer', 'X-Content-Type-Options':'nosniff'}
 function json(data,status=200){return Response.json(data,{headers,status})}
